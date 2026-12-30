@@ -111,21 +111,48 @@ test('the side of a face that looks at the light is lighter, and in the dark bot
   assert.ok(dark.value <= LIMITS.darkDifference, `${dark.name}: ${dark.value}`);
 });
 
-test('eyes and mark stand on navy with 7 to 1', (context) => {
-  const contrasts = everyDrawing.flatMap((drawing) => {
+const neighboursOf = (cells, { x, y }) => [[-FACE_BLOCK, 0], [FACE_BLOCK, 0], [0, -FACE_BLOCK], [0, FACE_BLOCK]].map(([stepX, stepY]) => cells.get(`${x + stepX},${y + stepY}`));
+
+// 眼白与 mark 是 cream，它们的底色是 navy。闭着的眼睛是皮肤上的 navy 线条，与嘴一样使用图形的界限
+test('eyes and mark stand on navy with 7 to 1, and the lines of closed eyes have 3 to 1 on the skin', (context) => {
+  const contrastsOf = (ink, isGround) =>
+    everyDrawing.flatMap((drawing) => {
+      const cells = cellsFor(drawing);
+      return [...cells.values()]
+        .filter((cell) => (cell.piece === 'eyes' || cell.piece === 'mark') && cell.ink === ink)
+        .flatMap((cell) => neighboursOf(cells, cell).filter((neighbour) => isGround(neighbour, drawing)).map((neighbour) => ({ name: `${drawing.name} ${cell.piece}`, value: inkContrast(ink, neighbour.ink) })));
+    });
+  const white = worst(contrastsOf('cream', ({ ink }) => ink !== 'cream'), 1);
+  const closed = worst(contrastsOf('navy', ({ piece }, { mood }) => mood === 'served' && piece === 'face'), 1);
+  context.diagnostic(`${white.name}: ${white.value.toFixed(2)}; closed ${closed.name}: ${closed.value.toFixed(2)}`);
+  assert.ok(white.value >= LIMITS.markContrast, `${white.name}: ${white.value}`);
+  assert.ok(closed.value >= LIMITS.figureContrast, `${closed.name}: ${closed.value}`);
+});
+
+test('skin lies between the navy rings of both eyes, between eyes and mark, and between mark and mouth', () => {
+  for (const drawing of everyDrawing) {
     const cells = cellsFor(drawing);
-    return [...cells.values()]
-      .filter(({ piece }) => piece === 'eyes' || piece === 'mark')
-      .flatMap(({ x, y, ink, piece }) =>
-        [[-FACE_BLOCK, 0], [FACE_BLOCK, 0], [0, -FACE_BLOCK], [0, FACE_BLOCK]]
-          .map(([stepX, stepY]) => cells.get(`${x + stepX},${y + stepY}`))
-          .filter((neighbour) => neighbour.piece !== piece)
-          .map((neighbour) => ({ name: `${drawing.name} ${piece}`, value: inkContrast(ink, neighbour.ink) })),
-      );
-  });
-  const lowest = worst(contrasts, 1);
-  context.diagnostic(`${lowest.name}: ${lowest.value.toFixed(2)}`);
-  assert.ok(lowest.value >= LIMITS.markContrast, `${lowest.name}: ${lowest.value}`);
+    const isDrawn = (cell) => ['eyes', 'mark', 'mouth', 'band'].includes(cell?.piece);
+    // 每一组相连的方块里只有一只眼睛、一个 mark 或一张嘴
+    const seen = new Set();
+    let eyeGroupCount = 0;
+    for (const start of cells.values()) {
+      if (!isDrawn(start) || seen.has(start)) continue;
+      const group = [start];
+      seen.add(start);
+      for (const cell of group) {
+        for (const neighbour of neighboursOf(cells, cell)) {
+          if (!isDrawn(neighbour) || seen.has(neighbour)) continue;
+          seen.add(neighbour);
+          group.push(neighbour);
+        }
+      }
+      const pieces = new Set(group.map(({ piece }) => piece).filter((piece) => piece !== 'band'));
+      assert.ok(pieces.size <= 1, `${drawing.name}: ${[...pieces].join(' and ')} touch`);
+      if (pieces.has('eyes')) eyeGroupCount += 1;
+    }
+    assert.ok(eyeGroupCount >= 2, `${drawing.name}: the two eyes touch`);
+  }
 });
 
 test('the light side, the middle and the shade of a person have 3 to 1 on the navy edge', () => {
@@ -140,7 +167,8 @@ test('a face fills 0.55% of the picture and shares no pixel with the knife', () 
     const share = (cells.length * FACE_BLOCK ** 2) / (PICTURE.width * PICTURE.height);
     assert.ok(share >= LIMITS.faceShare, `${drawing.name}: ${share}`);
     const box = boxOf(cells);
-    assert.deepEqual([box.width, box.height, box.y + COUNTER_Y], [80, 64, 308], drawing.name);
+    // 下巴的两行方块在 y 372 到 380，下面是刀
+    assert.deepEqual([box.width, box.height, box.y + COUNTER_Y], [80, 72, 308], drawing.name);
     assert.ok(!isOverlapping(box, knife), drawing.name);
   }
 });
@@ -213,11 +241,16 @@ test('a near view is 144 × 264 with a head of 184 to 200 and shoulders of 64 or
   }
 });
 
-test('a face is a full box, apart from its two rounded corners', () => {
+test('a face has its full width down to the jaw, and from there every row is as wide as the one above it or narrower', () => {
   for (const drawing of everyDrawing) {
     const cells = [...cellsFor(drawing).values()].filter((cell) => isInFace(cell));
-    const { width, height } = boxOf(cells);
-    const corners = (width * height) / FACE_BLOCK ** 2 - cells.length;
-    assert.ok(corners <= 3, `${drawing.name}: ${corners} blocks of the face are missing`);
+    const box = boxOf(cells);
+    const rows = Object.values(Object.groupBy(cells, ({ y }) => y - box.y)).map((row) => ({ ...boxOf(row), count: row.length }));
+    rows.forEach(({ x, width, count }, at) => {
+      assert.equal(count * FACE_BLOCK, width, `${drawing.name}: a gap in row ${at}`);
+      if (at < 0.65 * rows.length) assert.equal(width, box.width, `${drawing.name}: width of row ${at}`);
+      else assert.ok(x >= rows[at - 1].x && x + width <= rows[at - 1].x + rows[at - 1].width, `${drawing.name}: row ${at} is wider than the row above it`);
+    });
+    assert.ok(rows.at(-1).width <= 0.9 * box.width, `${drawing.name}: the chin is as wide as the face`);
   }
 });
