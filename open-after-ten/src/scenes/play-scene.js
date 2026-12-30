@@ -4,7 +4,6 @@ import {
   addNeighbourFigure,
   addPlate,
   addText,
-  bodyTexture,
   fitWidth,
   FRUIT_SIZE,
   fruitHeightAt,
@@ -12,6 +11,9 @@ import {
   GLOW_EDGES,
   KNIFE_LOOKS,
   PALETTE,
+  personLight,
+  personOrigin,
+  personTexture,
   SIZES,
   toolTexture,
   wantTexture,
@@ -34,7 +36,7 @@ import { addLessons } from '../lessons.js';
 import { MODE_GOAL_KEYS } from '../modes.js';
 import { openMorning } from '../morning.js';
 import { prefersReducedMotion } from '../motion.js';
-import { NAMED_NEIGHBOURS } from '../neighbours.js';
+import { NAMED_NEIGHBOURS, STRANGERS } from '../neighbours.js';
 import { createNightRules, NIGHTS } from '../nights.js';
 import {
   advanceRound,
@@ -85,9 +87,8 @@ const BLINK_SECONDS = 0.5;
 
 // 公司的电表：左边是箱子，右边上面是一排点，下面写着被抓住要付的钱
 const METER = { x: 44, y: 194, dotX: 86, dotSpacing: 18, dotY: 176, fineX: 76, fineY: 214 };
-// 探照灯在街道的窗户上来回找，扫过柜台的时候是一条光柱，从 BEAM_TOP 到柜台木头的接缝
+// 探照灯在街道的窗户上来回找，扫过柜台的时候是一条光柱，从墙的上边缘到柜台木头的接缝
 const SPOT = { x: 640, y: 206, travelX: 300, travelY: 3, scale: 0.7 };
-const BEAM_TOP = 270;
 const BEAM_ALPHA = 0.35;
 // 光柱的中心离开一个位置这么远之后，那里的光回来，新的一件果子放上案板
 const SWEPT_DISTANCE = 60;
@@ -107,8 +108,8 @@ const LID_OFFSET_Y = -40;
 // Osric 留下的东西：他的铃，或者他对面的摊子
 const OSRIC_GIFT = { x: 1036, y: 186, scale: 1.15 };
 const OSRIC_GIFT_IDS = ['warning-bell', 'rival-stall'];
-// 告别的人站在柜台的最右边
-const FAREWELL_FIGURE = { x: 1238, y: 474, scale: 0.5 };
+// 告别的人站在柜台的最右边，第三个位置的机器部分与画面的右边缘之间
+const FAREWELL_FIGURE = { x: 1240, y: 476, scale: 0.5 };
 // 有故事的客人的两块牌子，在柜台的亮线下面、教学那一行的上面
 const ANSWER_PLATE = { width: 330, height: 78, y: [523, 605] };
 const SIGN_KEYS = { wild: 'signWild', sealed: 'signSealed' };
@@ -142,6 +143,8 @@ export class PlayScene extends Phaser.Scene {
     this.prepareNight(this.ledger.week);
     // neighbourFigures[seat] 是坐在这个位置的邻居的图形，没有人的时候是 null
     this.neighbourFigures = this.state.seats.map(() => null);
+    // 已经离开座位、还在画面上的图形
+    this.leavingFigures = [];
     this.answerPlates = [];
     this.questionStatus = 'none';
     this.createShop();
@@ -212,10 +215,8 @@ export class PlayScene extends Phaser.Scene {
     this.spot = this.add.image(SPOT.x, SPOT.y, 'spot').setScale(SPOT.scale).setVisible(false);
     // 光柱找到了刀下面的 wild，它离开那里之前案板是空的
     this.isPieceTaken = false;
-    this.beam = this.add.image(0, BEAM_TOP, 'beam').setOrigin(0.5, 0).setAlpha(BEAM_ALPHA).setDepth(MARK_DEPTH).setVisible(false);
     // 墙上的一段由背景画在人的后面，这里只有柜台上的一段
-    const wallHeight = COUNTER_TOP - BEAM_TOP;
-    this.beam.setCrop(0, wallHeight, this.beam.width, this.beam.height - wallHeight);
+    this.beam = this.add.image(0, COUNTER_TOP, 'beam').setOrigin(0.5, 0).setAlpha(BEAM_ALPHA).setDepth(MARK_DEPTH).setVisible(false);
     this.osricGift = this.add.image(OSRIC_GIFT.x, OSRIC_GIFT.y, OSRIC_GIFT_IDS[0]).setScale(OSRIC_GIFT.scale);
   }
 
@@ -256,7 +257,8 @@ export class PlayScene extends Phaser.Scene {
     // 有名字的人说的话，与电表的消息，每一种只有一行
     this.speech = addText(this, 0, SPEECH_Y, '', SIZES.smallestText, 'gain').setOrigin(0.5).setDepth(SPEECH_DEPTH).setVisible(false);
     this.alarm = addText(this, width / 2, ALARM_Y, '', ALARM_SIZE, 'loss').setOrigin(0.5).setDepth(HUD_DEPTH).setVisible(false);
-    this.farewellFigure = this.add.image(FAREWELL_FIGURE.x, FAREWELL_FIGURE.y, bodyTexture('baker')).setOrigin(0.5, 1).setScale(FAREWELL_FIGURE.scale).setVisible(false);
+    this.farewellFigure = this.add.image(FAREWELL_FIGURE.x, FAREWELL_FIGURE.y, personTexture('baker'));
+    this.farewellFigure.setScale(FAREWELL_FIGURE.scale).setData('person', 'baker').setVisible(false);
 
     // 触屏设备没有 P 键与 M 键，用这两个控件暂停与静音
     const { x, y } = CONTROL_POSITIONS.pause;
@@ -365,7 +367,8 @@ export class PlayScene extends Phaser.Scene {
       answer: () => this.showAnswer(happening),
       farewell: () => {
         const { person, story, lineKey } = happening.visit;
-        this.farewellFigure.setTexture(bodyTexture(person)).setVisible(true);
+        this.farewellFigure.setData('person', person).setVisible(true);
+        this.refreshDark();
         this.time.delayedCall(TUNING.visits.endSeconds * 1000, () => this.farewellFigure.setVisible(false));
         this.speak('farewell', FAREWELL_FIGURE.x, storyById(story).nameKey, lineKey);
       },
@@ -389,12 +392,12 @@ export class PlayScene extends Phaser.Scene {
           happen(this, 'latePay', { notice: this.boardTextAt(seat), words: t('latePay', { coins: this.rules.light.thanksCoins }) });
         }
         const figure = this.takeFigure(seat);
-        figure.setLight(neighbour.way, TUNING.light.blocks, false);
+        figure.setLight({ way: neighbour.way, litCount: TUNING.light.blocks, mood: 'served' });
         happen(this, 'sale', { words: `+${happening.coins}`, figure, neighbour: figure });
       },
       lightOut: () => {
         const figure = this.takeFigure(seat);
-        figure.setLight(neighbour.way, 0, true);
+        figure.setLight({ way: neighbour.way, litCount: 0, mood: 'worried' });
         if (isAsking(neighbour)) this.speech.setVisible(false);
         const words = happening.coins === 0 ? t('guestLeft') : t('guestLost', { coins: -happening.coins });
         happen(this, 'lightOut', { words, figure, neighbour: figure });
@@ -455,13 +458,26 @@ export class PlayScene extends Phaser.Scene {
   takeFigure(seat) {
     const figure = this.neighbourFigures[seat];
     this.neighbourFigures[seat] = null;
+    this.leavingFigures = [...this.leavingFigures.filter(({ active }) => active), figure];
     return figure;
+  }
+
+  // 画出来的人。同一个 stranger 已经在画面上的时候，新来的人使用另一个 stranger 的样子：先选画面上没有的，再选只是正在离开的
+  drawnPerson(person) {
+    if (!STRANGERS.includes(person)) return person;
+    const personsOf = (figures) => figures.filter((figure) => figure !== null && figure.active).map((figure) => figure.getData('person'));
+    const seated = personsOf(this.neighbourFigures);
+    const shown = [...seated, ...personsOf(this.leavingFigures)];
+    const first = STRANGERS.indexOf(person);
+    const candidates = STRANGERS.map((unused, index) => STRANGERS[(first + index) % STRANGERS.length]);
+    return candidates.find((candidate) => !shown.includes(candidate)) ?? candidates.find((candidate) => !seated.includes(candidate));
   }
 
   // 有故事的客人在回答之前没有要买的果子，身上的光是 sealed 的颜色
   addNeighbour(x, neighbour) {
     const want = this.add.image(WANT.x, WANT.y, wantTexture(neighbour.way ?? 'sealed')).setVisible(neighbour.way !== null);
-    return addNeighbourFigure(this, x, NEIGHBOUR_Y, neighbour).add(want).setData({ want });
+    const person = this.drawnPerson(neighbour.person);
+    return addNeighbourFigure(this, x, NEIGHBOUR_Y, { person, part: neighbour.part }).add(want).setData({ want });
   }
 
   // ---- 画面 ----
@@ -479,7 +495,7 @@ export class PlayScene extends Phaser.Scene {
       const litCount = litBlocks(neighbour, this.rules);
       const isAlarmed = litCount <= BLINK_BLOCKS;
       const isBlinking = isAlarmed && !this.reducedMotion && state.elapsedSeconds % BLINK_SECONDS > BLINK_SECONDS / 2;
-      figure.setLight(neighbour.way, litCount, isAlarmed, isBlinking);
+      figure.setLight({ way: neighbour.way, litCount, mood: isAlarmed ? 'worried' : 'waiting', isBlinking });
     });
     this.refreshShelf();
     this.refreshAnswers();
@@ -494,8 +510,19 @@ export class PlayScene extends Phaser.Scene {
     return this.beam.visible && (this.reducedMotion || this.beam.x > x - SWEPT_DISTANCE);
   }
 
+  // 街道变暗的时候，每个人身上的光也熄灭，正在离开的与告别的人也一样。告别的人得到了光，它是 sealed 的颜色
+  refreshDark() {
+    for (const figure of [...this.neighbourFigures, ...this.leavingFigures]) if (figure?.active) figure.setDark(this.isDarkAt(figure.x));
+    const { farewellFigure } = this;
+    const person = farewellFigure.getData('person');
+    const light = personLight('sealed', TUNING.light.blocks, this.isDarkAt(farewellFigure.x));
+    const origin = personOrigin(person);
+    farewellFigure.setTexture(personTexture(person, 'served', light)).setOrigin(origin.x, origin.y);
+  }
+
   // 墙上的光属于坐着的人：离开的人的位置已经空出来，那里是暗的
   refreshGround() {
+    this.refreshDark();
     const { seats, place, servedWays, lostCount, secondsLeft } = this.state;
     const lights = seats.flatMap((neighbour, seat) => {
       const x = this.placeX(seat);

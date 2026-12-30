@@ -7,67 +7,51 @@
 // C7 的近处的人是 play scene 的 nearView：正在问的人在刀前面的时候是一个对象，其余的时候是 null。
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
-import { houseLights } from '../src/looks/house-lights.js';
+import { LOCALES, resources } from '../src/locales.js';
+import { houseLights, mixInks } from '../src/looks/house-lights.js';
+import { PARTS, WAYS } from '../src/neighbours.js';
+import { PEOPLE, personRects } from '../src/people.js';
 import { createNeighbour, createRoundState, SHELF } from '../src/rules.js';
-import { visitsOfNight } from '../src/stories.js';
+import { storyById, visitsOfNight } from '../src/stories.js';
 import { TUNING } from '../src/tuning.js';
 import { closeNight, createLedger, nextNight, rentOf, rulesOfNight } from '../src/week.js';
 import { CHECKED_CHANGES } from './light-checked.mjs';
+import { readResult } from './game.mjs';
 import {
   areaOf,
+  blocksOf,
   both,
   boundsOf,
+  boundsOfPieces,
+  contrastOf,
+  countColorsOfShare,
   firstMark,
+  largestRectangleWithoutEdge,
   lightnessOf,
   listColors,
+  listOverlaps,
   maskOfBoxes,
   maskOfColors,
   maskOfSame,
+  meanLightness,
+  ringAround,
+  shareOfCalmCells,
+  shareOfDetailIn,
+  shareOfLightness,
+  shiftMask,
   widestDarkColumn,
   without,
 } from './light-measures.mjs';
-import { openScreen } from './look-measures.mjs';
+import { listScreens, openScreen } from './look-measures.mjs';
 import { openStepped, watch } from './page.mjs';
-import { assertBuildIsCurrent, builtFileUrl, CHECKED_MODE } from './play.mjs';
+import { assertBuildIsCurrent, builtFileUrl, CHECKED_KEYS, CHECKED_MODE, fillText, playToEnd, startRound } from './play.mjs';
 
 assertBuildIsCurrent('dist');
 const startedAt = performance.now();
 
 // ---- 颜色 ----
 
-const { inks } = houseLights;
-
-// under 与 over 混在一起，share 是 over 占的比例
-function mix(under, over, share) {
-  const channels = [1, 3, 5].map((at) => {
-    const [from, to] = [under, over].map((color) => Number.parseInt(color.slice(at, at + 2), 16));
-    return Math.round(from + (to - from) * share).toString(16).padStart(2, '0');
-  });
-  return `#${channels.join('')}`;
-}
-
-// 光的每一级，来自 LOOK.md 与它引用的表格
-const wall = mix(inks.navy, inks.slate, 0.15);
-const steps = {
-  wall,
-  house: mix(inks.navy, inks.slate, 0.3),
-  coralWall1: mix(wall, inks.coral, 0.2),
-  coralWall2: mix(wall, inks.coral, 0.34),
-  mintWall1: mix(wall, inks.mint, 0.2),
-  mintWall2: mix(wall, inks.mint, 0.36),
-  creamWall: mix(wall, inks.cream, 0.15),
-  wood1: mix(inks.wood, inks.cream, 0.1),
-  wood2: mix(inks.wood, inks.cream, 0.2),
-  coralBody1: mix(inks.slate, inks.coral, 0.45),
-  coralBody2: mix(inks.slate, inks.coral, 0.65),
-  coralBody3: mix(inks.slate, inks.coral, 0.9),
-  mintBody1: mix(inks.slate, inks.mint, 0.35),
-  mintBody2: mix(inks.slate, inks.mint, 0.5),
-  mintBody3: mix(inks.slate, inks.mint, 0.7),
-  quietCoral: mix(inks.navy, inks.coral, 0.6),
-  quietMint: mix(inks.navy, inks.mint, 0.5),
-  meterRest: mix(inks.navy, inks.cream, 0.5),
-};
+const { inks, steps } = houseLights;
 const LIT_WALL = [steps.coralWall1, steps.coralWall2, steps.mintWall1, steps.mintWall2, steps.creamWall];
 const LIT_WOOD = [steps.wood1, steps.wood2];
 const LIT_BODY = [steps.coralBody1, steps.coralBody2, steps.coralBody3, steps.mintBody1, steps.mintBody2, steps.mintBody3];
@@ -90,6 +74,23 @@ const POOL = { y: 548, outer: { x: 256, y: 128 }, inner: { x: 176, y: 88 } };
 const BEAM = { top: 270, halfTop: 30, widening: 90 / 354 };
 // 光柱的中心离开一个人的位置向左这么远之后，这个人的光回来
 const SWEPT_DISTANCE = 60;
+// 图形四周 navy 描边的宽度
+const EDGE = 4;
+// 坐在中间的人的头与牌子：第 0 到 12 行，两边留出空处
+const SIGN_ROWS = { x: seatX[1] - 160, y: 276, width: 320, height: 13 * BLOCK };
+// 状态的一行与柜台之间的街道，上下边缘是 16 的倍数
+const STREET = { y: 64, height: 416 };
+const DOOR = { x: 1208, y: 236, width: 64, height: 240 };
+const DOOR_WINDOW = { x: 1224, y: 284, width: 32, height: 48 };
+const MORNING_LIGHT = { x: 1144, y: 232, width: 136, height: 244 };
+const GIFT = { x: 1080, y: 104 };
+// 每个画面里柜台的上边缘，与 house-lights.js 的 COUNTERS 相同
+const COUNTER_TOPS = { title: 536, play: 476, over: 644 };
+// 果子的边占的宽度，它里面是果肉
+const RIM_DEPTH = 12;
+
+// 代码 02fb8ff 的 build 里，seed 1 的第一夜由 tests/game.mjs 的 bot 用键盘玩完，与 frames-browser.mjs 的那一局相同
+const SEED_NIGHT = { income: 163, served: 29, lost: 0 };
 
 // ---- 画面 ----
 
@@ -120,6 +121,10 @@ const lateLedger = morningOf(6, TOLD, ['maker', 'basket']);
 
 const [wennaVisit] = visitsOfNight(firstLedger.week.stories, 1, TUNING);
 const WENNA = { person: wennaVisit.person, part: 'hand', way: null, visit: wennaVisit };
+const osricVisit = visitsOfNight(firstLedger.week.stories, 2, TUNING).find(({ story }) => story === 'meter');
+const OSRIC = { person: osricVisit.person, part: 'ear', way: null, visit: osricVisit };
+// 一个故事里要玩家回答的每一句话
+const questionLines = (storyId) => (({ ask, turn }) => [...Object.values(ask), ...Object.values(turn)])(storyById(storyId).lines);
 
 // 今晚已经得到果子的 20 个人，每人点亮一扇窗
 const SERVED = Array.from({ length: 20 }, (unused, index) => (index % 10 < 7 ? 'wild' : 'sealed'));
@@ -286,9 +291,113 @@ function litSharesOfWall(whole, ground) {
   return { behind: shareIn(maskOfBox(ground, WALL)), visible: shareIn(maskOfSame(whole, ground)) };
 }
 
-// 每个函数检查一项改变。tools 是 { check, usePage }：
+const shapeOf = (picture) => maskOfColors(picture, [BACKDROP]).map((value) => 1 - value);
+// 图形最外面的 depth 层以里的部分
+function insetOf(shape, picture, depth) {
+  let inner = shape;
+  for (let layer = 0; layer < depth; layer += 1) inner = without(inner, ringAround(inner.map((value) => 1 - value), picture));
+  return inner;
+}
+
+// 坐在中间的 person 的脸上，pieces 里的部分在 mood 里占的矩形，来自 people.js
+const faceBoxes = (person, mood, pieces) =>
+  personRects(person, mood)
+    .filter(({ piece }) => pieces.includes(piece))
+    .map(({ x, y, ...size }) => ({ x: seatX[1] + x, y: COUNTER_TOPS.play + y, width: size.width, height: size.height }));
+const FACE_PIECES = ['face', 'band', 'eyes', 'mark', 'mouth'];
+
+// 坐在中间的 person 的脸。states 是他的身体单独画出来的画面：waiting（coral 的光）、mint、worried、dark（没有光）与 served
+function measureFace(person, { waiting, mint, worried, dark, served }) {
+  const face = boundsOf(maskOfBoxes(waiting, faceBoxes(person, 'waiting', FACE_PIECES)), waiting);
+  const faceMask = both(shapeOf(waiting), maskOfBox(waiting, face));
+  // 右半边的皮肤比左半边亮多少。navy 与 cream 在每一种光里都相同，它们不算皮肤
+  const differenceIn = (picture) => {
+    const skin = without(both(shapeOf(picture), maskOfBox(picture, face)), maskOfColors(picture, [inks.navy, inks.cream]));
+    const [left, right] = [0, 1].map((half) => meanLightness(picture, both(skin, maskOfBox(picture, { ...face, x: face.x + (half * face.width) / 2, width: face.width / 2 }))));
+    return right - left;
+  };
+  const cream = both(faceMask, maskOfColors(waiting, [inks.cream]));
+  const markContrasts = listColors(waiting, ringAround(cream, waiting)).map(({ color }) => contrastOf(inks.cream, color));
+  const mouthMask = maskOfBoxes(waiting, ['waiting', 'worried', 'served'].flatMap((mood) => faceBoxes(person, mood, ['mouth'])));
+  const [first, second, third] = [waiting, worried, served].map((picture) => both(mouthMask, maskOfColors(picture, [inks.navy])));
+  const differenceOf = (one, other) => areaOf(without(one, other)) + areaOf(without(other, one));
+  return {
+    faceBox: face,
+    faceShare: areaOf(faceMask) / (width * height),
+    colorCount: countColorsOfShare(listColors(waiting, faceMask), 0.9),
+    litDifferences: [waiting, mint].map(differenceIn),
+    darkDifference: Math.abs(differenceIn(dark)),
+    markContrast: markContrasts.length === 0 ? 1 : Math.min(...markContrasts),
+    mouthChange: Math.min(differenceOf(first, second), differenceOf(first, third), differenceOf(second, third)),
+  };
+}
+
+// 坐在中间的一个人的身体与牌子，states 与 measureFace 的相同
+function measureBody({ waiting, mint, dark }) {
+  const shape = shapeOf(waiting);
+  const inner = insetOf(shape, waiting, EDGE);
+  // 身体在柜台的上边缘停下，那里没有描边
+  const aboveCounter = maskOfBox(waiting, { x: 0, y: 0, width, height: COUNTER_TOPS.play - EDGE });
+  const navy = maskOfColors(waiting, [inks.navy]);
+  const edge = both(without(shape, inner), aboveCounter);
+  // 紧靠着描边的一圈里，左半边与右半边各自最多的颜色
+  const beside = without(both(without(inner, insetOf(inner, waiting, 1)), aboveCounter), navy);
+  const bounds = boundsOf(shape, waiting);
+  const contrasts = [0, 1].map((half) => {
+    const [most] = listColors(waiting, both(beside, maskOfBox(waiting, { ...bounds, x: bounds.x + (half * bounds.width) / 2, width: bounds.width / 2 })));
+    return most === undefined ? 1 : contrastOf(inks.navy, most.color);
+  });
+  const left = seatX[1] - 136 - EDGE;
+  const allowed = maskOfBoxes(waiting, [
+    { x: left, y: SIGN_ROWS.y - EDGE, width: 144 + 2 * EDGE, height: COUNTER_TOPS.play - SIGN_ROWS.y + EDGE },
+    { x: left, y: SIGN_ROWS.y - EDGE, width: 208 + 2 * EDGE, height: 5 * BLOCK + 2 * EDGE },
+  ]);
+  const litAreaOf = (picture) => areaOf(maskOfColors(picture, LIT_BODY));
+  return {
+    edgeShare: areaOf(both(edge, navy)) / areaOf(edge),
+    edgeContrast: Math.min(...contrasts),
+    strayArea: areaOf(without(shape, allowed)),
+    litAreas: [waiting, mint].map(litAreaOf),
+    darkArea: litAreaOf(dark),
+  };
+}
+
+// 近处的人的头与肩膀的高度：脖子是 NECK_ROWS 里图形最窄的一行，几行一样窄的时候取最下面的一行
+const NECK_ROWS = { from: 372, to: 452 };
+function measureNearView(shape, picture) {
+  const bounds = boundsOf(shape, picture);
+  let neck = { bottom: NECK_ROWS.from, area: Infinity };
+  for (let y = NECK_ROWS.from; y < NECK_ROWS.to; y += 1) {
+    const area = areaOf(shape.subarray(y * picture.width, (y + 1) * picture.width));
+    if (area <= neck.area) neck = { bottom: y + 1, area };
+  }
+  return { head: neck.bottom - bounds.y, shoulders: bounds.y + bounds.height - neck.bottom };
+}
+
+// 街道上的窗户：墙的上面，大小像一扇窗的一块 grey、coral 或 mint
+const WINDOW_INKS = [inks.grey, inks.coral, inks.mint, steps.quietCoral, steps.quietMint];
+const SKY = { x: 0, y: 0, width, height: 224 };
+const isWindowSized = (box) => box.width >= 24 && box.width <= 72 && box.height >= 24 && box.height <= 56;
+const windowsOf = (ground) => boundsOfPieces(within(ground, WINDOW_INKS, SKY), ground).filter(isWindowSized);
+
+// 屋顶的高度，从高到低：一列里最上面的房子在哪一行，至少有 ROOF_WIDTH 列在同一行
+const ROOF_WIDTH = 64;
+function roofHeightsOf(ground) {
+  const houses = within(ground, [steps.house], SKY);
+  const widths = new Map();
+  for (let x = 0; x < width; x += 1) {
+    let y = 0;
+    while (y < SKY.height && !houses[y * width + x]) y += 1;
+    if (y < SKY.height) widths.set(y, (widths.get(y) ?? 0) + 1);
+  }
+  return [...widths].filter(([, columns]) => columns >= ROOF_WIDTH).map(([y]) => y).toSorted((first, second) => first - second);
+}
+
+// 每个函数检查一项改变。tools 是 { check, usePage, playFirstNight }：
 //   check(rule, isWithin, measured, limit)   记下一条规则的结果
 //   usePage(options, visit)                  打开一个页面，执行 visit({ page, stepper, open })，open(screen) 打开一个画面
+//   playFirstNight()                         seed 1 的第一夜由 bot 用键盘玩完，几项改变使用同一局。返回 { twins, readCount, result }：
+//                                            twins 是两个人有同样外形的时刻，result 是 { income, served, lost }
 const CHANGES = {
   async C1({ check, usePage }) {
     await usePage({}, async ({ page, open }) => {
@@ -395,8 +504,11 @@ const CHANGES = {
         const front = play.children.list.filter((object) => object.visible && object !== play.beam && object.getData?.('part') === undefined && !['Rectangle', 'Graphics'].includes(object.type));
         return [window.readAlone(body), window.readAlone([...figures, ...front, part])];
       });
-      const outside = maskOfBox(swept, COUNTER_EDGE);
-      const litLeft = areaOf(without(maskOfColors(swept, [...LIT_WALL, ...LIT_WOOD, ...LIT_BODY]), outside));
+      // 每个表面单独读：墙与木头从背景里读，身体在 BACKDROP 上读。整个画面里，文字与圆弧的边缘在木头上的过渡色与 wood1 相同
+      const sweptGround = await readGround(page);
+      const sweptBodies = await page.evaluate(() => (({ figures, partsOf }) => window.readAlone(figures.flatMap((figure) => partsOf(figure).body)))(window.thingsOf()));
+      const litGround = without(maskOfColors(sweptGround, [...LIT_WALL, ...LIT_WOOD]), maskOfBox(sweptGround, COUNTER_EDGE));
+      const litLeft = areaOf(litGround) + areaOf(maskOfColors(sweptBodies, LIT_BODY));
       check('lit steps of wall, wood and people in the middle of a sweep', before > 0 && litLeft === 0, before > 0 ? `${litLeft} px` : 'no light before the sweep', '0 px');
 
       const beam = new Uint8Array(width * height);
@@ -410,44 +522,47 @@ const CHANGES = {
       const body = both(without(beam, maskOfColors(bodyPicture, [BACKDROP])), maskOfSame(bodyPicture, frontPicture));
       const bodyShare = areaOf(both(body, maskOfSame(bodyPicture, swept))) / areaOf(body);
       check('the person in the beam keeps its own colours', bodyShare >= 0.95, percent(bodyShare), '95% or more');
-      const woodInBeam = areaOf(within(swept, [mix(inks.wood, inks.cream, 0.35)], WOOD));
+      const woodInBeam = areaOf(within(swept, [mixInks(inks.wood, inks.cream, 0.35)], WOOD));
       check('the beam keeps its present form over the wood', woodInBeam > 0, `${woodInBeam} px of wood under a third of cream`, 'above 0 px');
       await stepper.step(66);
       const after = areaOf(maskOfColors(await readGround(page), LIT_WALL));
       check('the light on the wall once the beam is gone, with reduced motion', before > 0 && after === before, `${after} px`, `${before} px`);
     });
 
-    // 平常的样子：每个人的光在光柱离开他之后回来
+    // 平常的样子：每个人的光在光柱离开他之后回来。光柱的 tween 跟随实际时间，所以这里让它停下，把光柱依次放在固定的位置
     await usePage({ reducedMotion: 'no-preference' }, async ({ page, open, stepper }) => {
       await open(nightScreen(threePeople(8, ['sealed', 'sealed', 'sealed']), { place: 1 }));
       await stepper.step(30);
-      const readAreas = async () => {
-        const ground = await readGround(page);
-        return [0, 1, 2].map((seat) => areaOf(patchOf(ground, seat, 1)));
-      };
-      const areasBefore = await readAreas();
-      await page.evaluate(() => window.game.scene.getScene('play').show({ id: 'checkPasses', place: 1, taken: 0 }));
-      const readBeam = () => page.evaluate(() => (({ visible, x }) => ({ visible, x }))(window.game.scene.getScene('play').beam));
+      const lightsOf = (ground) => [0, 1, 2].map((seat) => patchOf(ground, seat, 1));
+      const lightsBefore = lightsOf(await readGround(page));
+      const isSweeping = await page.evaluate(() => {
+        const play = window.game.scene.getScene('play');
+        play.show({ id: 'checkPasses', place: 1, taken: 0 });
+        const isMoving = play.tweens.isTweening(play.beam);
+        play.tweens.killTweensOf(play.beam);
+        return isMoving;
+      });
+      // 每个人的光回来的位置，它右边一个像素的位置，与它们之间的位置，从右到左
+      const returnX = seatX.map((x) => x - SWEPT_DISTANCE);
+      const beamPlaces = [...returnX.flatMap((x) => [x, x + 1, x + 160]), width, 0].toSorted((first, second) => second - first);
       const problems = [];
-      const returnedAt = [null, null, null];
-      let readCount = 0;
-      for (let stepCount = 0; stepCount < 70; stepCount += 1) {
+      for (const x of beamPlaces) {
+        await page.evaluate((beamX) => {
+          window.game.scene.getScene('play').beam.x = beamX;
+        }, x);
         await stepper.step();
-        const { visible, x } = await readBeam();
-        if (!visible) break;
-        if (stepCount % 3 !== 0) continue;
-        readCount += 1;
-        (await readAreas()).forEach((area, seat) => {
-          const edge = seatX[seat] - SWEPT_DISTANCE;
-          // 光柱在一步里走过的距离以内，光可以亮着，也可以熄灭
-          if (Math.abs(x - edge) <= 45) return;
-          const isPassed = x < edge;
-          if (isPassed && returnedAt[seat] === null) returnedAt[seat] = x;
-          if (area !== (isPassed ? areasBefore[seat] : 0)) problems.push(`place ${seat + 1} has ${area} px with the beam at x ${Math.round(x)}`);
+        const ground = await readGround(page);
+        // 光柱自己盖住墙的一部分，那里与它的斜边上的过渡色不比较
+        const beam = maskOfColors(ground, [inks.cream]);
+        const free = without(without(maskOfBox(ground, WALL), beam), ringAround(beam, ground));
+        lightsOf(ground).forEach((light, seat) => {
+          const [area, areaBefore] = [light, lightsBefore[seat]].map((mask) => areaOf(both(mask, free)));
+          if (area !== (x <= returnX[seat] ? areaBefore : 0)) problems.push(`place ${seat + 1} has ${area} of ${areaBefore} px with the beam at x ${x}`);
         });
       }
-      const isLit = Math.min(...areasBefore) > 0;
-      check('each light is dark ahead of the beam and back in full behind it', isLit && readCount >= 10 && problems.length === 0, isLit ? (problems[0] ?? `${readCount} moments, back at x ${returnedAt.map((x) => (x === null ? 'none' : Math.round(x))).join(', ')}`) : 'no light before the sweep', 'back once the beam is at seat − 60');
+      const isLit = Math.min(...lightsBefore.map(areaOf)) > 0;
+      const measured = problems[0] ?? `${beamPlaces.length} places of the beam, back at x ${returnX.join(', ')}`;
+      check('each light is dark ahead of the beam and back in full behind it', isLit && isSweeping && problems.length === 0, isLit ? measured : 'no light before the sweep', 'back once the beam is at seat − 60');
     });
   },
 
@@ -486,7 +601,7 @@ const CHANGES = {
       const isInPool = creamBox !== null && creamBox.x >= seatX[1] - POOL.outer.x && creamBox.x + creamBox.width <= seatX[1] + POOL.outer.x && areaOf(cream) === creamBox.width * COUNTER_EDGE.height;
       check('the bright edge of the counter is cream only inside the pool', isInPool, creamBox === null ? 'no cream' : `x ${creamBox.x} to ${creamBox.x + creamBox.width}`, `x ${seatX[1] - POOL.outer.x} to ${seatX[1] + POOL.outer.x}`);
       const woodShare = areaOf(both(without(edge, cream), maskOfColors(ground, [steps.wood2]))) / areaOf(without(edge, cream));
-      check('the bright edge outside the pool in wood step 2', woodShare === 1, percent(woodShare), '100%');
+      check('the bright edge outside the pool in wood step 2', woodShare === 1, Number.isNaN(woodShare) ? 'no pool' : percent(woodShare), '100%');
 
       const [meter, dots, litDots] = await page.evaluate(() => {
         const { meterBox, meterDots } = window.game.scene.getScene('play');
@@ -505,6 +620,411 @@ const CHANGES = {
       check('the windows burn in full ink when the rent is paid', full > 0 && left === 0, `${full} px full, ${left} px quiet`, 'above 0 px full, 0 px quiet');
     });
   },
+
+  async C4({ check, usePage, playFirstNight }) {
+    await usePage({}, async ({ page, open }) => {
+      // 坐在中间的一个人单独画出来：kind 是 'body'、'arm'、'part' 或 'want'
+      const readPart = (kind) =>
+        page.evaluate((wanted) => {
+          const { play, figures, partsOf } = window.thingsOf();
+          const figure = figures.find(({ x }) => x === play.placeX(1));
+          const { body, part, want } = partsOf(figure);
+          const kinds = { body, part: [part], want: [want], arm: figure.list.filter(({ texture }) => texture.key.startsWith('arm')) };
+          return window.readAlone(kinds[wanted]);
+        }, kind);
+      const alone = (person, details = {}) => nightScreen([null, { person, part: 'hand', way: 'wild', ...details }, null], { place: 1 });
+
+      const bodies = {};
+      const measures = [];
+      for (const person of PEOPLE) {
+        const states = {};
+        for (const [state, details] of Object.entries({ waiting: {}, mint: { way: 'sealed' }, worried: { blocks: 2 }, dark: { blocks: 0 } })) {
+          await open(alone(person, details));
+          states[state] = await readPart('body');
+        }
+        // 得到果子的人离开之前的样子：他的位置已经空出来
+        const { stage, ...screen } = alone(person);
+        const [neighbour] = stage.round.seats.filter((seated) => seated !== null);
+        const sale = { id: 'sale', seat: 1, neighbour, coins: TUNING.ways.wild.pay, thanks: TUNING.light.thanksCoins, isGift: false };
+        await open({ ...screen, stage: { round: { ...stage.round, seats: [null, null, null] }, happenings: [...stage.happenings, sale] } });
+        states.served = await readPart('body');
+        bodies[person] = shapeOf(states.waiting);
+        measures.push({ person, ...measureFace(person, states), ...measureBody(states) });
+      }
+      const every = (rule, isWithin, describe, limit) =>
+        check(rule, measures.every(isWithin), measures.map((measure) => `${measure.person} ${describe(measure)}`).join(', '), limit);
+      every('the colours that cover 90% of a face', ({ colorCount }) => colorCount === 5 || colorCount === 6, ({ colorCount }) => colorCount, '5 or 6');
+      every('the lit half of the skin above the other, in coral and in mint', ({ litDifferences }) => Math.min(...litDifferences) >= 10, ({ litDifferences }) => litDifferences.map((value) => value.toFixed(1)).join('/'), '10 steps of lightness or more');
+      every('the two halves of the skin without light', ({ darkDifference }) => darkDifference <= 3, ({ darkDifference }) => darkDifference.toFixed(1), '3 steps apart or less');
+      every('eyes and mark on their ground', ({ markContrast }) => markContrast >= 7, ({ markContrast }) => markContrast.toFixed(1), '7 to 1 or more');
+      every('the face as a share of the picture', ({ faceShare }) => faceShare >= 0.0055, ({ faceShare }) => `${(faceShare * 100).toFixed(2)}%`, '0.55% or more');
+      every('the mouth changes between waiting, worried and served', ({ mouthChange }) => mouthChange >= 32, ({ mouthChange }) => `${mouthChange} px`, 'two blocks of 4, 32 px, or more');
+      every('a navy edge of 4 around every person', ({ edgeShare }) => edgeShare >= 0.99, ({ edgeShare }) => percent(edgeShare), '99% of the outline or more');
+      every('a person on its navy edge, the lit and the shade side', ({ edgeContrast }) => edgeContrast >= 3, ({ edgeContrast }) => edgeContrast.toFixed(2), '3 to 1 or more');
+      every('a body with its sign stays in its place', ({ strayArea }) => strayArea === 0, ({ strayArea }) => `${strayArea} px`, '0 px outside seat − 136 to seat + 8, in rows 0 to 4 to seat + 72');
+      every('the body takes the light of the part and is dark without it', ({ litAreas, darkArea }) => Math.min(...litAreas) > 0 && darkArea === 0, ({ litAreas, darkArea }) => `${litAreas.join('/')} px, ${darkArea} px dark`, 'above 0 px in coral and mint, 0 px with no block');
+
+      await open(alone('baker'));
+      const [arm, knife] = [await readPart('arm'), await page.evaluate(() => window.readAlone([window.thingsOf().play.knife]))];
+      const armLight = areaOf(maskOfColors(arm, LIT_BODY));
+      check('the arm takes the light', armLight > 0, `${armLight} px`, 'above 0 px');
+      const knifeShape = shapeOf(knife);
+      every('the face shares no pixel with the knife', ({ faceBox }) => areaOf(both(knifeShape, maskOfBox(knife, faceBox))) === 0, ({ faceBox }) => `${areaOf(both(knifeShape, maskOfBox(knife, faceBox)))} px`, '0 px');
+      await page.evaluate((visit) => window.game.scene.getScene('play').show({ id: 'farewell', visit }), { ...wennaVisit, lineKey: 'handEndSealed' });
+      const farewell = await page.evaluate(() => window.readAlone([window.thingsOf().play.farewellFigure]));
+      const farewellLight = areaOf(maskOfColors(farewell, LIT_BODY));
+      check('the farewell figure takes the light', farewellLight > 0, `${farewellLight} px`, 'above 0 px');
+
+      const [overlap] = listOverlaps(Object.fromEntries(Object.entries(bodies).map(([person, shape]) => [person, blocksOf(shape, knife, SIGN_ROWS, BLOCK)])));
+      check('head and sign of the most alike of 28 pairs', overlap.overlap <= 0.65, `${overlap.names.join(' and ')} ${overlap.overlap.toFixed(2)}`, 'an overlap of 0.65 or less');
+
+      // 每个人的图形在每个位置都相同，所以别的位置上的东西是中间的那一个左右移动一个位置
+      const others = [];
+      for (const part of PARTS) {
+        for (const way of WAYS) {
+          await open(alone('stranger-0', { part, way }));
+          for (const kind of ['part', 'want']) others.push({ name: `the ${kind} of ${kind === 'part' ? part : way}`, shape: shapeOf(await readPart(kind)), distances: [-1, 0, 1] });
+        }
+      }
+      for (const [person, shape] of Object.entries(bodies)) others.push({ name: person, shape, distances: [-1, 1] });
+      await open(fullScreen(0, [threePeople(8)[0], null, null], { meter: { lit: 4, lightSecondsLeft: 4, hasRung: false } }));
+      const box = await page.evaluate(() => {
+        const { play } = window.thingsOf();
+        return window.readAlone([play.roofBox, play.roofBoxLid]);
+      });
+      others.push({ name: 'the roof box', shape: shapeOf(box), distances: [1] });
+      const seatDistance = seatX[1] - seatX[0];
+      const touches = Object.entries(bodies).flatMap(([person, body]) =>
+        others.flatMap(({ name, shape, distances }) =>
+          distances.map((distance) => ({ words: `${person} and ${name}`, area: areaOf(both(body, shiftMask(shape, knife, distance * seatDistance))) })).filter(({ area }) => area > 0),
+        ),
+      );
+      check('a body or sign on a part, a wanted fruit, another body or the roof box', touches.length === 0, touches.length === 0 ? '0 px' : touches.slice(0, 3).map(({ words, area }) => `${words} ${area} px`).join(', '), '0 px');
+
+      const shares = [];
+      for (const place of [0, 1, 2]) {
+        await open(nightScreen(threePeople(8), { place }));
+        shares.push(shareOfLightness(await readWhole(page), 35, 72));
+      }
+      check('three people with 8 blocks: the picture between lightness 35 and 72', Math.min(...shares) >= 0.16, shares.map(percent).join(', '), '16% or more');
+    });
+
+    const { twins, readCount } = await playFirstNight();
+    check('two people with the same body in a played night', twins.length === 0, twins.length === 0 ? `none in ${readCount} readings` : `${twins.length} of ${readCount} readings, first ${twins[0]}`, 'none');
+  },
+
+  async C5({ check, usePage }) {
+    const SCREENS = {
+      nobody: nightScreen([null, null, null]),
+      'one person': nightScreen([ONE_WILD, null, null]),
+      'three people': nightScreen(threePeople(8).map((person, seat) => ({ ...person, blocks: [8, 5, 2][seat] })), { place: 2 }),
+    };
+    await usePage({}, async ({ page, open, stepper }) => {
+      const rectangles = [];
+      const calmShares = [];
+      for (const [name, screen] of Object.entries(SCREENS)) {
+        await open(screen);
+        const picture = await readWhole(page);
+        const { box, share } = largestRectangleWithoutEdge(picture, STREET.y, STREET.y + STREET.height);
+        rectangles.push({ share, words: `${name} ${percent(share)}${box === null ? '' : ` at x ${box.x}, y ${box.y}`}` });
+        calmShares.push({ share: shareOfCalmCells(picture), name });
+      }
+      check('the largest rectangle without an edge between y 64 and the counter', rectangles.every(({ share }) => share <= 0.1), rectangles.map(({ words }) => words).join(', '), '10% of the picture or less');
+      check('the cells without edges', calmShares.every(({ share }) => share >= 0.3), calmShares.map(({ name, share }) => `${name} ${percent(share)}`).join(', '), '30% or more');
+
+      await open(SCREENS.nobody);
+      const ground = await readGround(page);
+      const windows = windowsOf(ground);
+      const walls = maskOfColors(ground, [steps.house, steps.wall, inks.grey]);
+      const isInHouse = (box) => {
+        const around = maskOfBox(ground, { x: box.x - 4, y: box.y - 4, width: box.width + 8, height: box.height + 8 });
+        const ring = without(around, maskOfBox(ground, box));
+        return areaOf(both(ring, walls)) === areaOf(ring);
+      };
+      const outside = windows.filter((box) => !isInHouse(box));
+      check('every window inside a house', windows.length >= SERVED.length && outside.length === 0, `${windows.length - outside.length} of ${windows.length} windows`, `all, and ${SERVED.length} windows or more`);
+      const roofs = roofHeightsOf(ground);
+      check('the heights of the roofs', roofs.length >= 3, roofs.length === 0 ? 'no house' : `y ${roofs.join(', ')}`, '3 or more');
+      const ledge = { x: 0, y: 224, width, height: 8 };
+      const ledgeShare = areaOf(within(ground, [inks.grey], ledge)) / (ledge.width * ledge.height);
+      check('the ledge between y 224 and 232 in grey', ledgeShare >= 0.9, percent(ledgeShare), '90% or more');
+      const [{ color: wallColor }] = listColors(ground, maskOfBox(ground, WALL));
+      check('slate on the wall behind the people', wallColor === steps.wall && contrastOf(inks.slate, wallColor) >= 3, `${contrastOf(inks.slate, wallColor).toFixed(2)} on ${wallColor}`, `3 to 1 or more on ${steps.wall}`);
+      // 门框的左右两边，门的中间没有它
+      const sides = [DOOR.x, DOOR.x + DOOR.width - BLOCK].map((x) => ({ x, y: DOOR.y + BLOCK, width: BLOCK, height: DOOR.height - 2 * BLOCK }));
+      const frameShares = sides.map((side) => boundsOf(within(ground, [inks.grey], side), ground)?.height ?? 0);
+      check('the frame of the door at x 1208 and x 1272', frameShares.every((side) => side >= sides[0].height * 0.9), frameShares.map((side) => `${side} px high`).join(', '), `${sides[0].height * 0.9} px or more`);
+
+      // 店里什么都有的一夜，最右边的人在场，故事里的人告别
+      await open(fullScreen(2));
+      const windowPixels = DOOR_WINDOW.width * DOOR_WINDOW.height;
+      const creamIn = (picture) => areaOf(within(picture, [inks.cream], DOOR_WINDOW));
+      const darkCream = creamIn(await readWhole(page));
+      await page.evaluate((visit) => window.game.scene.getScene('play').show({ id: 'farewell', visit }), { ...wennaVisit, lineKey: 'handEndSealed' });
+      await stepper.step();
+      const [whole, bare] = [await readWhole(page), await readGround(page)];
+      const seen = areaOf(both(maskOfSame(whole, bare), maskOfBox(whole, DOOR_WINDOW)));
+      check('the window of the door is dark while a night runs', darkCream === 0, `${darkCream} px of cream`, '0 px');
+      check('the window of the door is lit and in full view during a farewell', creamIn(whole) >= windowPixels / 2 && seen === windowPixels, `${creamIn(whole)} px of cream, ${seen} px in view`, `half of ${windowPixels} px or more, all in view`);
+
+      const readPlaces = () =>
+        page.evaluate(() => {
+          const { play } = window.thingsOf();
+          return { sign: window.boxOf(play.doorSign), gift: window.boxOf(play.osricGift) };
+        });
+      const { sign, gift } = await readPlaces();
+      const [giftX, giftY] = [gift.x + gift.width / 2, gift.y + gift.height / 2];
+      check('the centre of the gift of Osric', Math.hypot(giftX - GIFT.x, giftY - GIFT.y) <= 2, `x ${giftX}, y ${giftY}`, `x ${GIFT.x}, y ${GIFT.y}`);
+      const covered = windows.filter((box) => box.x < gift.x + gift.width && gift.x < box.x + box.width && box.y < gift.y + gift.height && gift.y < box.y + box.height);
+      check('the windows under the gift of Osric', covered.length === 0, `${covered.length}`, '0');
+      await open(morningScreen(lateLedger));
+      await page.keyboard.press('ArrowRight');
+      await stepper.step();
+      const { sign: otherSign } = await readPlaces();
+      const ends = [sign, otherSign].map((box) => box.x + box.width);
+      check('the right end of the door sign, WILD and SEALED', ends.every((end) => Math.abs(end - DOOR.x - DOOR.width) <= 1), ends.map((end) => end.toFixed(0)).join(', '), `x ${DOOR.x + DOOR.width}`);
+    });
+  },
+
+  async C6({ check, usePage }) {
+    const ledger = { ...firstLedger, bestCoins: 200 };
+    const strays = [];
+    const missingBest = [];
+    for (const lang of LOCALES) {
+      await usePage({ lang }, async ({ page, open }) => {
+        const best = fillText(resources[lang].translation.bestWeek, { coins: ledger.bestCoins });
+        const screens = [
+          nightScreen([null, ONE_WILD, null], { place: 1 }, ledger),
+          nightScreen([WENNA, null, ONE_WILD], { place: 2 }, ledger),
+          fullScreen(2),
+        ];
+        for (const screen of screens) {
+          await open(screen);
+          const texts = await page.evaluate(() => {
+            const { play } = window.thingsOf();
+            const passing = [play.doorSign, play.fineText, play.alarm, play.nearView ? play.speech : null];
+            return play.children.list
+              .filter((object) => object.type === 'Text' && object.visible && object.text !== '' && !passing.includes(object))
+              .map((object) => {
+                const { y, height } = window.boxOf(object);
+                return { words: object.text, top: y, bottom: y + height };
+              });
+          });
+          for (const { words, top, bottom } of texts.filter((text) => text.bottom > 64 && text.top < 224)) {
+            // 外框里有空的行，所以跨过边界的一段文字由它的笔画决定
+            const isAcross = top < 64 || bottom > 224;
+            const letters = isAcross ? await page.evaluate((content) => window.readAlone([window.thingsOf().play.children.list.find((object) => object.visible && object.text === content)]), words) : null;
+            if (!isAcross || areaOf(both(shapeOf(letters), maskOfBox(letters, { x: 0, y: 64, width, height: 160 }))) > 0) strays.push(`"${words}" ${lang}`);
+          }
+          if (texts.some(({ words }) => words === best)) missingBest.push(`the night shows it in ${lang}`);
+        }
+        await open({ ...screens[0], sceneKey: 'pause', stage: null });
+        const isShown = await page.evaluate((words) => window.game.scene.getScene('pause').children.list.some((object) => object.type === 'Text' && object.visible && object.text.includes(words)), best);
+        if (!isShown) missingBest.push(`the pause screen has no best week in ${lang}`);
+      });
+    }
+    const uniqueStrays = [...new Set(strays)];
+    check('texts that stand still between y 64 and 224', strays.length === 0, uniqueStrays.length === 0 ? 'none' : uniqueStrays.slice(0, 4).join(', '), 'none');
+    check('the best week stands on the pause screen alone', missingBest.length === 0, missingBest[0] ?? 'in three languages', 'in three languages');
+
+    await usePage({}, async ({ page, open, stepper }) => {
+      await open(nightScreen([null, ONE_WILD, null], { place: 1 }));
+      const boxes = await page.evaluate(() => {
+        const { play, status } = window.thingsOf();
+        return status.filter((object) => ![play.fineText, play.meterBox, ...play.meterDots].includes(object)).map(window.boxOf);
+      });
+      const share = shareOfDetailIn(await readWhole(page), boxes);
+      check('one person: the tiles with detail that the row of counts and the two controls hold', share <= 0.12, percent(share), '12% or less');
+      await open(nightScreen([null, ONE_WILD, null], { place: 1, meter: { lit: 6, lightSecondsLeft: 4, hasRung: false } }));
+      await page.evaluate(() => window.game.scene.getScene('play').show({ id: 'check' }));
+      await stepper.step();
+      const { alarmY, spotX } = await page.evaluate(() => (({ alarm, spot }) => ({ alarmY: alarm.visible ? alarm.y : null, spotX: spot.visible ? spot.x : null }))(window.game.scene.getScene('play')));
+      check('the line for the search', alarmY === 100, `y ${alarmY}`, 'y 100');
+      check('the ring of the search at rest, with reduced motion', spotX === 488, `x ${spotX}`, 'x 488');
+    });
+  },
+
+  async C7({ check, usePage }) {
+    // Wenna 与 Osric 在每一个位置问，箱子、礼物、探照灯与两个邻居都在场
+    const askingAt = (person, place, blocks) => {
+      const people = threePeople(8).map((other, seat) => (seat === place ? { ...person, blocks } : other));
+      return fullScreen(place, people, { meter: { lit: 4, lightSecondsLeft: 4, hasRung: false } });
+    };
+    const hasNearView = (page) => page.evaluate(() => Boolean(window.game.scene.getScene('play').nearView?.visible));
+
+    await usePage({}, async ({ page, open, stepper }) => {
+      const sizes = [];
+      const touches = [];
+      const strays = [];
+      const missing = [];
+      for (const asker of [WENNA, OSRIC]) {
+        const pictures = [];
+        for (const blocks of [8, 2]) {
+          for (const place of [0, 1, 2]) {
+            await open(askingAt(asker, place, blocks));
+            await page.evaluate(() => window.game.scene.getScene('play').show({ id: 'check' }));
+            const name = `${asker.person} at place ${place + 1}`;
+            if (!(await hasNearView(page))) {
+              missing.push(name);
+              continue;
+            }
+            const near = await page.evaluate(() => window.readAlone([window.thingsOf().play.nearView]));
+            const shape = maskOfColors(near, [BACKDROP]).map((value) => 1 - value);
+            if (place === 1) pictures.push(near);
+            sizes.push({ name, ...measureNearView(shape, near) });
+            const area = { x: seatX[place] - 136 - EDGE, y: 212 - EDGE, width: 144 + 2 * EDGE, height: 264 + EDGE };
+            strays.push(areaOf(without(shape, maskOfBox(near, area))));
+            const rest = await page.evaluate((asked) => {
+              const { play, figures, partsOf } = window.thingsOf();
+              const own = figures.find(({ x }) => x === play.placeX(asked));
+              const neighbours = figures.filter((figure) => figure !== own).flatMap(({ list }) => list);
+              const box = [play.roofBox, play.roofBoxLid, ...play.boxPieces];
+              return window.readAlone([partsOf(own).part, ...neighbours, ...box, play.osricGift, play.doorSign, play.spot].filter(({ visible }) => visible));
+            }, place);
+            const touched = areaOf(both(shape, maskOfColors(rest, [BACKDROP]).map((value) => 1 - value)));
+            if (touched > 0) touches.push(`${name} ${touched} px`);
+          }
+        }
+        if (pictures.length === 2) check(`the near face of ${asker.person} changes when the light runs short`, areaOf(maskOfSame(...pictures)) < width * height, `${width * height - areaOf(maskOfSame(...pictures))} px`, 'above 0 px');
+      }
+      check('the near view shows for Wenna and Osric at each place', missing.length === 0, missing.length === 0 ? 'in 12 screens' : `missing for ${missing.length} of 12 screens`, 'in 12 screens');
+      const isThere = sizes.length > 0;
+      const list = (key) => (isThere ? [...new Set(sizes.map((size) => size[key]))].join(', ') : 'no near view');
+      check('the height of the near head', isThere && sizes.every(({ head }) => head >= 184 && head <= 200), list('head'), '184 to 200 px');
+      check('the height of the shoulders below it', isThere && sizes.every(({ shoulders }) => shoulders >= 64), list('shoulders'), '64 px or more');
+      check('the near view outside its place', isThere && Math.max(...strays) === 0, isThere ? `${Math.max(...strays)} px` : 'no near view', '0 px outside seat − 136 to seat + 8, y 212 to 476');
+      check('the near view on box, own part, gift, door sign, ring or neighbour', isThere && touches.length === 0, isThere ? (touches.slice(0, 3).join(', ') || '0 px') : 'no near view', '0 px');
+
+      // 回答的那一步之后，与转开的那一步之后
+      for (const [name, key] of [['the answer', 'ArrowUp'], ['a turn to another person', 'ArrowRight']]) {
+        await open(askingAt(WENNA, 1, 8));
+        const wasShown = await hasNearView(page);
+        await page.keyboard.press(key);
+        await stepper.step();
+        const { isLeft, isSpoken, y } = await page.evaluate(() => {
+          const { nearView, speech } = window.game.scene.getScene('play');
+          return { isLeft: Boolean(nearView?.visible), isSpoken: speech.visible, y: speech.y };
+        });
+        check(`the near view is gone in the step after ${name}`, wasShown && !isLeft, wasShown ? (isLeft ? 'still there' : 'gone') : 'no near view', 'gone');
+        if (key === 'ArrowUp') check('the reply returns to the usual line', wasShown && isSpoken && y === 245, wasShown ? `y ${y}` : 'no near view', 'y 245');
+      }
+    });
+
+    const places = [];
+    for (const lang of LOCALES) {
+      await usePage({ lang }, async ({ page, open }) => {
+        for (const asker of [WENNA, OSRIC]) {
+          for (const place of [0, 1, 2]) {
+            for (const lineKey of questionLines(asker.visit.story)) {
+              await open(askingAt({ ...asker, visit: { ...asker.visit, lineKey } }, place, 8));
+              const { box, y, isNear } = await page.evaluate(() => {
+                const { speech, nearView } = window.game.scene.getScene('play');
+                return { box: window.boxOf(speech), y: speech.y, isNear: Boolean(nearView?.visible) };
+              });
+              places.push({ left: box.x, right: box.x + box.width, y, isNear });
+            }
+          }
+        }
+      });
+    }
+    const isNearEverywhere = places.every(({ isNear }) => isNear);
+    const [left, right] = [Math.min(...places.map((place) => place.left)), Math.max(...places.map((place) => place.right))];
+    const lines = [...new Set(places.map(({ y }) => y))];
+    check('the question above a near view, in three languages', isNearEverywhere && left >= 252 && right <= 1098 && lines.every((y) => y === 168), `x ${left.toFixed(0)} to ${right.toFixed(0)}, y ${lines.join(', ')}`, 'x 252 to 1098, y 168');
+  },
+
+  async C8({ check, usePage }) {
+    const pages = listScreens();
+    const pagesOf = (sceneKey) => pages.filter((screen) => screen.sceneKey === sceneKey);
+    const screens = [
+      ...pagesOf('title'),
+      { ...nightScreen([null, ONE_WILD, null], { place: 1 }), name: 'a night' },
+      { ...morningScreen(morningOf(2)), name: 'a morning' },
+      ...pagesOf('over'),
+    ];
+    await usePage({}, async ({ page, open }) => {
+      const dark = [];
+      const contrasts = [];
+      let lowestArea = Infinity;
+      for (const { name, ...screen } of screens) {
+        await open(screen);
+        const { sceneKey } = screen;
+        const ground = await readGround(page, sceneKey);
+        // 柜台的亮边在每一页都有，它不算照着光的表面
+        const edge = maskOfBox(ground, { ...COUNTER_EDGE, y: COUNTER_TOPS[sceneKey] });
+        const lit = without(maskOfColors(ground, [...LIT_WALL, ...LIT_WOOD]), edge);
+        const area = areaOf(lit);
+        lowestArea = Math.min(lowestArea, area);
+        if (area === 0) dark.push(name);
+        const texts = await page.evaluate(
+          (key) =>
+            window.game.scene
+              .getScene(key)
+              .children.list.filter((object) => object.type === 'Text' && object.visible && object.text !== '' && !object.style.backgroundColor)
+              .map((object) => ({ words: object.text, ink: object.style.color, box: window.boxOf(object) })),
+          sceneKey,
+        );
+        for (const { words, ink, box } of texts) {
+          for (const { color } of listColors(ground, both(lit, maskOfBox(ground, box)))) contrasts.push({ words: words.replaceAll('\n', ' / '), contrast: contrastOf(ink, color) });
+        }
+      }
+      check('pixels in lit steps on the title, a night, a morning and every page of the ledger', dark.length === 0, dark.length === 0 ? `${lowestArea} px or more on ${screens.length} pages` : `none on ${dark.length} of ${screens.length} pages, first ${dark[0]}`, 'above 0 px on each');
+      const lowest = contrasts.toSorted((first, second) => first.contrast - second.contrast)[0];
+      check('texts on a lit step', lowest === undefined || lowest.contrast >= 4.5, lowest === undefined ? 'no text stands on one' : `${lowest.contrast.toFixed(2)} to 1, "${lowest.words}"`, '4.5 to 1 or more');
+
+      await open(morningScreen(morningOf(2)));
+      const morning = await readGround(page);
+      const creamLight = maskOfColors(morning, [steps.creamWall]);
+      const strayLight = areaOf(without(maskOfColors(morning, LIT_WALL), both(creamLight, maskOfBox(morning, MORNING_LIGHT))));
+      check('the morning light at the door', areaOf(creamLight) > 0 && strayLight === 0, `${areaOf(creamLight)} px in cream, ${strayLight} px of other light or outside`, 'above 0 px, all in x 1144 to 1280, y 232 to 476');
+      const doorCream = areaOf(within(morning, [inks.cream], DOOR_WINDOW));
+      check('the window of the door is lit in the morning', doorCream >= (DOOR_WINDOW.width * DOOR_WINDOW.height) / 2, `${doorCream} px of cream`, `half of ${DOOR_WINDOW.width * DOOR_WINDOW.height} px or more`);
+      await page.keyboard.press(CHECKED_KEYS[0].act);
+      const left = areaOf(maskOfColors(await readGround(page), [steps.creamWall]));
+      check('the morning light goes when the shop opens', areaOf(creamLight) > 0 && left === 0, areaOf(creamLight) > 0 ? `${left} px` : 'no morning light', '0 px');
+    });
+  },
+
+  async C9({ check, usePage, playFirstNight }) {
+    await usePage({}, async ({ page }) => {
+      const fruit = await page.evaluate(
+        (ways) =>
+          Object.fromEntries(
+            ways.map((way) => {
+              const canvas = window.game.textures.get(`fruit-${way}`).getSourceImage();
+              const { width, height } = canvas;
+              return [way, { width, height, data: new Uint8Array(canvas.getContext('2d').getImageData(0, 0, width, height).data) }];
+            }),
+          ),
+        WAYS,
+      );
+      const shapes = Object.fromEntries(Object.entries(fruit).map(([way, { data }]) => [way, new Uint8Array(data.length / 4).map((value, index) => (data[index * 4 + 3] === 255 ? 1 : 0))]));
+      const pictureShare = areaOf(shapes.wild) / (width * height);
+      check('the wild fruit as a share of the picture', pictureShare >= 0.014, `${(pictureShare * 100).toFixed(2)}%`, '1.4% or more');
+      const sizes = WAYS.map((way) => `${fruit[way].width} × ${fruit[way].height}`);
+      check('the size of both textures', sizes.every((size) => size === '224 × 128'), sizes.join(', '), '224 × 128');
+      // LOOK.md 给 sealed 三种颜色：mint 的边、安静的 mint 与 navy
+      for (const [way, toneCount] of [['wild', 4], ['sealed', 3]]) {
+        const area = areaOf(shapes[way]);
+        const tones = listColors(fruit[way], shapes[way]).filter(({ count }) => count >= 0.03 * area);
+        check(`the tones that each cover 3% of the ${way} fruit`, tones.length >= toneCount, tones.map(({ color, count }) => `${color} ${percent(count / area)}`).join(', '), `${toneCount} or more`);
+        // 果肉：离果子的外面 RIM_DEPTH 像素以上的部分
+        const flesh = insetOf(shapes[way], fruit[way], RIM_DEPTH);
+        const fleshTones = listColors(fruit[way], flesh).filter(({ count }) => count >= 0.03 * areaOf(flesh));
+        const contrasts = fleshTones.map(({ color }) => contrastOf(inks.cream, color));
+        check(`the cream bar of the glow on every tone of the ${way} flesh`, Math.min(...contrasts) >= 3, fleshTones.map(({ color }, index) => `${color} ${contrasts[index].toFixed(2)}`).join(', '), '3.0 to 1 or more');
+      }
+      const mintShare = areaOf(both(shapes.sealed, maskOfColors(fruit.sealed, [inks.mint]))) / areaOf(shapes.sealed);
+      check('pure mint in the sealed fruit', mintShare >= 0.2, percent(mintShare), '20% or more');
+      const rims = [inks.coral, inks.mint].map((color) => contrastOf(color, steps.wood2));
+      check('the rims of coral and mint on wood step 2', Math.min(...rims) >= 3, rims.map((rim) => rim.toFixed(2)).join(', '), '3 to 1 or more');
+      const [{ overlap }] = listOverlaps(Object.fromEntries(WAYS.map((way) => [way, { ...fruit[way], mask: shapes[way] }])));
+      check('wild and sealed in outline', overlap <= 0.6, overlap.toFixed(2), 'an overlap of 0.60 or less');
+    });
+    const { result } = await playFirstNight();
+    const describe = ({ income, served, lost }) => `${income} coins earned, ${served} served, ${lost} lost`;
+    check('the night of seed 1, played with keys', describe(result) === describe(SEED_NIGHT), describe(result), describe(SEED_NIGHT));
+  },
 };
 
 // ---- 运行 ----
@@ -515,20 +1035,56 @@ for (const name of names) assert.ok(name in CHANGES, `"${name}" is no change of 
 // 同时打开这么多个页面
 const PAGE_COUNT = 4;
 
-async function checkChange(browser, name) {
+async function usePageIn(browser, name, { reducedMotion = 'reduce', lang = 'en' }, visit) {
+  const context = await browser.newContext({ viewport: { width, height }, reducedMotion });
+  const page = await context.newPage();
+  await watch(page, `${name} ${lang}`);
+  await installLightReader(page);
+  // 读取像素的函数自己画出画面，所以前进的时候画面只画第一步
+  const stepper = await openStepped(page, builtFileUrl('dist', { lang, seed: 1 }), Infinity);
+  await visit({ page, stepper, open: (screen) => openScreen(page, stepper, screen) });
+  await context.close();
+}
+
+// 在页面里执行。比较此刻在场的每一个人（正在离开的也在内）的身体的外形，嘴与光的不同不算。
+// 返回外形相同的两个人的 texture，没有这样的两个人时返回 null
+function findTwins() {
+  const { figures, partsOf } = window.thingsOf();
+  window.outlines ??= new Map();
+  const outlineOf = ({ texture, flipX }) => {
+    if (!window.outlines.has(texture.key)) {
+      const canvas = texture.getSourceImage();
+      const { data } = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
+      window.outlines.set(texture.key, `${canvas.width} ${data.filter((value, at) => at % 4 === 3).join('')}`);
+    }
+    return `${flipX} ${window.outlines.get(texture.key)}`;
+  };
+  const people = figures.map((figure) => partsOf(figure).body).map((body) => ({ keys: body.map(({ texture }) => texture.key).join(' + '), outline: body.map(outlineOf).join(' ') }));
+  const twins = people.flatMap((person, index) => people.slice(0, index).filter(({ outline }) => outline === person.outline).map(({ keys }) => `${keys} and ${person.keys}`));
+  return twins[0] ?? null;
+}
+
+async function playFirstNightIn(browser) {
+  const night = { twins: [], readCount: 0, result: null };
+  await usePageIn(browser, 'the night of seed 1', {}, async ({ page, stepper }) => {
+    await startRound(page, stepper);
+    const stepAndLook = async (count) => {
+      await stepper.step(count);
+      const twin = await page.evaluate(findTwins);
+      night.readCount += 1;
+      if (twin !== null) night.twins.push(twin);
+    };
+    await playToEnd(page, stepAndLook);
+    const { income, servedWays, lostCount } = await readResult(page);
+    night.result = { income, served: servedWays.length, lost: lostCount };
+  });
+  return night;
+}
+
+async function checkChange(browser, name, playFirstNight) {
   const results = [];
   const check = (rule, isWithin, measured, limit) => results.push({ isWithin, line: `${name} ${rule}: ${measured} (${limit})` });
-  const usePage = async ({ reducedMotion = 'reduce', lang = 'en' }, visit) => {
-    const context = await browser.newContext({ viewport: { width, height }, reducedMotion });
-    const page = await context.newPage();
-    await watch(page, `${name} ${lang}`);
-    await installLightReader(page);
-    // 读取像素的函数自己画出画面，所以前进的时候画面只画第一步
-    const stepper = await openStepped(page, builtFileUrl('dist', { lang, seed: 1 }), Infinity);
-    await visit({ page, stepper, open: (screen) => openScreen(page, stepper, screen) });
-    await context.close();
-  };
-  await CHANGES[name]({ check, usePage });
+  await CHANGES[name]({ check, usePage: (options, visit) => usePageIn(browser, name, options, visit), playFirstNight });
   assert.ok(results.length > 0, `${name} has checks`);
   return results;
 }
@@ -537,10 +1093,12 @@ const browser = await chromium.launch();
 try {
   const results = new Map();
   const waiting = [...names];
+  let firstNight = null;
+  const playFirstNight = () => (firstNight ??= playFirstNightIn(browser));
   const work = async () => {
     while (waiting.length > 0) {
       const name = waiting.shift();
-      results.set(name, await checkChange(browser, name));
+      results.set(name, await checkChange(browser, name, playFirstNight));
     }
   };
   await Promise.all(Array.from({ length: PAGE_COUNT }, work));
