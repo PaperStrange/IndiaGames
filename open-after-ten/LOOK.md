@@ -13,7 +13,7 @@ The street has been switched off, and every person in it is a lamp that is runni
 - **Pixels** are pixels of the game, 1280 × 720. "Seat" is the x of a place: 400, 720, 1040; the shelf stands at 150. "Lightness" is CIELAB L* from 0 to 100, "chroma" is CIELAB chroma.
 - **[first]** marks what a row draws before anything else. **[may leave]** marks what a row leaves out when its time ends. A rule without a mark comes between the two.
 - **A changed pixel** differs by 8 or more in one channel. **A changed tile** is a square of 16 × 16 pixels with 8 changed pixels or more. **An area that moves** is a connected group of 4 changed tiles or more, corners included. A person with patch and part makes one area, and a single footlight makes none.
-- **The clock.** Phaser's `TweenManager` reads `Date.now()`, so a tween stands almost still while a check steps the game. Every motion of 0.4.0 is a function of the scene's own time (the sum of `delta` in `update`, or `state.elapsedSeconds`). A check then steps 1/60 second at a time and reads exact moments. An old tween moves over to that time when a rule below gives it a number.
+- **The clock.** Phaser's `TweenManager` reads `Date.now()`, so a tween stands almost still while a check steps the game. Every motion of 0.4.0 is a function of the scene's own time: the sum of `delta`, counted in `update` before every early return. A check then steps 1/60 second at a time and reads exact moments. An old tween moves over to that time when a rule below gives it a number.
 - **"Read at rest"**: the check plays with reduced motion, where nothing moves, and reads one picture. All rules of C1 to C9 are read at rest.
 - **"Read in motion"**: the check steps the game without reduced motion and reads the canvas every 4 steps (67 ms).
 
@@ -21,8 +21,8 @@ The street has been switched off, and every person in it is a lamp that is runni
 
 | Row | Files | Its rules | First | May leave |
 |---|---|---|---|---|
-| A, people | `src/people.js`, `src/art.js` | P1 to P9 | P1, P2, P3, P5 | P9, then the habits of the four strangers in P4 |
-| B, looks | `src/looks/`, `src/look.js` | L1 to L8 | L1, L2, L3 with both ink tables, L4 and L5 | L7, then the stripes and slats of L4 and the drawn house lines of L5 |
+| A, people | `src/people.js`, `src/art.js` | P1 to P9 | P1, P2, P3, P5, and of P7 `setAct`, `setSunk`, `hop`, `squint`, `served`, `lost` | P9, then the habits of the four strangers in P4 |
+| B, looks | `src/looks/`, `src/look.js` | L1 to L8 | the inputs of the ground for C, L1, L2, L3 with both ink tables, L4 and L5 | L7, then the stripes and slats of L4 and the drawn house lines of L5 |
 | C, motion | `src/feel.js`, `src/motion.js`, `src/events.js`, `src/scenes/`, `src/morning.js` | M1 to M7, F1 to F12 | M1, M2, F1, F3, F4, F6 | M5, M6, F12, F10 |
 
 **What A hands to C.** `addNeighbourFigure` returns a figure with three new functions. C calls them, A draws what they show.
@@ -33,7 +33,7 @@ The street has been switched off, and every person in it is a lamp that is runni
 
 Until A has pushed them, C works on F1, F6, F8, F9 and M2 to M4, which use none of the three.
 
-**What B hands to A and C.** A look has two new parts: `personStyle`, which `art.js` reads when it makes the textures (L4, L5), and the value `isSearched`, which the ground of `play` receives (F5).
+**What B hands to A and C.** A look has two new parts: `personStyle`, which `art.js` reads when it makes the textures (L4, L5), and the value `isSearched`, which the ground of `play` receives (F5). In the first 20 minutes B pushes the inputs of the ground: `seconds`, for each light `outerShare`, `innerGrowth` and `isFullInk`, plus `poolGrowth`, `lossColumns`, `windowInks` and `footlightPhase`. B draws them, C sets them.
 
 ## 1. People
 
@@ -44,18 +44,18 @@ Until A has pushed them, C works on F1, F6, F8, F9 and M2 to M4, which use none 
 A person is built from separate textures made at the start: the body with what stands behind the head, the head with its hat and face, one living hand, and one small part for the habit. The arm, the machine part and the ring stay as they are.
 
 - The head comes in six states for each light: waiting with the eyes to the left, to the right and down, blinking, worried, served.
-- The head stands on a neck that is drawn 16 longer than what shows, so a head that rises by 8 opens no gap.
-- Program: at each seat a visible person has 4 images or more beside arm, part, ring and wanted fruit. With the head at 8 above its place, no pixel of the wall shows between head and body.
+- The head stands on a neck that is drawn 16 longer than what shows, so a head that rises by 12 opens no gap.
+- Program: at each seat a visible person has 4 images or more beside arm, part, ring and wanted fruit. With the head at 12 above its place, no pixel of the wall shows between head and body.
 
 ### P2. A hand on the counter [first]
 
 - The living hand rests on the counter's edge at seat − 132 to seat − 76, y 448 to 476: four fingers and a thumb in blocks of 4, the navy edge of 4, three tones or more with light on it, and a cuff in the pattern of P3.
-- A second pose, the raised hand, stands at seat − 132 to seat − 84, y 356 to 412.
+- A second pose, the raised hand, stands at seat − 132 to seat − 84, y 356 to 412. In `squint` it stands at seat − 112 to seat − 64, y 308 to 364.
 - Program: the hand has 800 pixels or more in view, shares no pixel with the knife, the roof box or another seat, and its second and third tone cover 10% or more each.
 
 ### P3. Clothes that differ from skin [first]
 
-Each garment carries a pattern in blocks of 8 from steps that exist. It stays one block away from the outline, so the 3 to 1 on the navy edge holds.
+Each garment carries a pattern in blocks of 8 from steps that exist. On the lit side the pattern pairs step 1 with step 3, on the shade side `personShade` with `personDeep`. It stays one block away from the outline, so the 3 to 1 on the navy edge holds.
 
 | Person | Pattern of the garment |
 |---|---|
@@ -115,18 +115,20 @@ Program: at 6, 4 and 2 blocks the head's path over 3 seconds has three different
 
 ### P7. The acts
 
+**[first]**: `setAct`, `setSunk`, `hop`, `squint`, `served` and `lost`.
+
 | Act | Pose | Time and distance |
 |---|---|---|
 | `hop`, after a clean cut that leaves cuts to do | the head jumps | 8 up, back after 160 ms |
 | `flinch`, after a dull cut | eyes closed, the head goes back | 8 to the left for 200 ms |
 | `squint`, while the beam is within 120 of the seat | eyes closed, the hand raised in front of the face | as long as the beam is near |
 | `served` | the served face, the hand raised, two jumps | 12 up, 140 ms each, then `setSunk` from 0 to 208 between 300 and 620 ms |
-| `lost` | wide eyes for 200 ms, then closed, the head 8 lower | `setSunk` from 0 to 208 between 250 and 900 ms; the part follows in F4 |
+| `lost` | wide eyes for 200 ms, then closed, the head 8 lower | `setSunk` from 0 to 208 between 250 and 900 ms. `setSunk` leaves the part out: it turns about its own centre, which moves to y 409 (F4). |
 | arriving | the waiting face, eyes to the knife | `setSunk` from 160 to 0 in 220 ms |
 
 Each act starts from the lowest point of the breath, and breath and habit wait until it ends.
 
-Program: **no pixel of a person, arm or part lies below y 476 in any of these acts**, apart from the arm's and the part's present rows at the counter's edge. The seat is free for the next person at once, as today. A person who leaves stands behind one who arrives.
+Program: **no pixel of a person, arm or part lies below y 476 in any of these acts**, apart from the arm's and the part's present rows at the counter's edge. The seat is free for the next person at once, as today. A person who leaves stands behind one who arrives. An arrival ends the patch, column and part of the last guest in its first frame; coins travel on.
 
 ### P8. The near view lives
 
@@ -310,9 +312,9 @@ Measured on 0.3.0 in 1.0 second: the title changes 2.9% of its pixels, the count
 
 The shares are estimates from the sizes of the moving parts. When a row finds that its finished rules give another number, it reports the number to the lead and leaves the limit as it is.
 
-Upper limit for all: 25% of the pixels, and no text that stands still today moves or changes its size.
+Upper limit for all: 25% of the pixels, and no text that stands still in 0.3.0 moves or changes its size, apart from the plate of the chosen sign (M4).
 
-**M2. The light breathes [first].** The inner step of each patch grows by 8 to every side and shrinks again. Period 1.6 seconds at 8 blocks, 1.0 at 4, 0.5 at 2, so that a short light flutters. Loud Slant: the inner half of the beam gets 8 wider. Negative: a thicker ring, 9 in place of 5, travels outward, one ring every 125 ms. The pool on the counter breathes with 8 and period 2.0 seconds. One patch changes about 5,200 pixels (calculated), so three patches stay under the area of a flash. The size of the outer step stays, because it shows the rule. Baked textures in two sizes are swapped, so nothing is drawn again.
+**M2. The light breathes [first].** The inner step of each patch grows by 8 to every side and shrinks again. Period 1.6 seconds at 8 blocks, 1.0 at 4, 0.5 at 2, so that a short light flutters. Loud Slant: the inner half of the beam gets 8 wider. Negative: one ring at a time is 8 wide, and this place travels outward by one ring every 125 ms, so the period is the number of blocks × 125 ms. The pool on the counter breathes with 8 and period 2.0 seconds. One patch changes about 5,200 pixels (calculated), so three patches stay under the area of a flash. The size of the outer step stays, because it shows the rule. Baked textures in two sizes are swapped, so nothing is drawn again.
 
 **M3. Footlights run** on every page, one lamp every 400 ms, as on the title today. On the ledger and in the morning they run too.
 
@@ -333,13 +335,13 @@ Upper limit for all: 25% of the pixels, and no text that stands still today move
 | F1 [first] | Clean cut | The knife is down in the first frame. A burst of 12 rays in the full ink of the fruit opens around the cut, with 16 shards of 8 to 16 that travel 80 to 200. The halves jump 18 apart. The person hops. | 420 ms | 320 × 200 | 3% at 67 ms | yes |
 | F2 | Dull cut | The knife stands 10 degrees turned and shakes by 4, four times. Three cracks of 48 to 72 in `cream` stand on the fruit. The person flinches. The pool loses its inner step. | 600 ms, the time in which the knife is stuck | 200 × 140 | 1.5% at 100 ms | no |
 | F3 [first] | Sale | The light of the served person stands at 8 blocks in both steps, outer step in the full ink for 160 ms. The person jumps with a raised hand. 8 coins of 12 × 12 in `cream` travel from the part to the count of the coins, which grows to 1.25. At 480 ms the new window opens with a frame of 80 × 64. | 700 ms | 330 × 244, and the path to (100, 52) | 6% at 100 ms | yes |
-| F4 [first] | Lost guest | The patch closes to nothing in 200 ms. A column in the edge's ink, 200 wide, stands behind the person from the ledge to the counter. The person sinks. **The part stays alone on the counter**, tips over by 80 degrees and goes at 900 ms. One window goes dark. The present shake of the camera stays. | 900 ms | 200 × 244 | 4% at 250 ms | yes |
+| F4 [first] | Lost guest | The patch closes to nothing in 200 ms. A column, 200 wide, stands behind the person from the ledge to the counter: `grey` in House lights (1.72 to 1 on the wall), `navy` in Loud Slant (2.53), `slate` in Negative (3.48). Column to wall has 1.7 to 1 or more. The person sinks. **The part stays alone on the counter**, turns by 80 degrees about its own centre, which moves to y 409, covers seat + 15 to seat + 169 and goes at 900 ms. One window goes dark. The present shake of the camera stays. | 900 ms | 200 × 244 | 4% at 250 ms | yes |
 | F5 | Search called | From right to left the lit windows close their upper half within 400 ms (`isSearched`), and open again after the sweep. The dots of the meter jump by 8, one after another, 60 ms apart. The ring searches as today, with its inside in `creamWall`. | until the sweep | the street above the ledge | 1.5% at 400 ms | no |
 | F6 [first] | Sweeping | The beam of C2, with two edge lines of 8 in `cream` drawn **in front of** the people from y 232 to 624. Everybody within 120 squints. | 1000 ms | 164 to 240 wide | 5% in the middle | yes |
-| F7 | Caught | The wild fruit rises inside the beam from y 556 to y 100 in 400 ms and turns by 180 degrees. The count of the coins shakes by 4, four times. The present shake stays. | 700 ms | 176 × 96 on its way | 5% at 200 ms | yes |
+| F7 | Caught | The beam reaches the knife at 350 ms and holds until 650 ms. The fruit stays until 350 ms, rises from y 556 to 280 until 650 ms while it turns by 180 degrees, then is gone. The count of the coins shakes by 4, four times. The present shake stays. | 700 ms | 176 × 96 on its way | 5% at 500 ms | yes |
 | F8 | Passed | Each light comes back behind the beam, as in C2, with its inner step 16 wider for 160 ms, and that person hops. | 200 ms for each person | the patch | 2% at each return | no |
-| F9 | Rent paid | The windows open in full ink from left to right in 500 ms. All footlights burn. Everybody who still waits raises a hand. | 700 ms, then the ledger | the whole street | 6% at 500 ms | yes |
-| | Shop closed | The windows go from right to left in 500 ms, then the footlights, then the pool. | 700 ms | the whole street | 4% at 600 ms | no |
+| F9 | Rent paid | The windows open in full ink from left to right in 500 ms. All footlights burn. Everybody who still waits raises a hand. | 700 ms, then the ledger | the whole street | 3% at 500 ms | yes |
+| | Shop closed | The windows go from right to left in 500 ms, then the footlights, then the pool. | 700 ms | the whole street | 4% at 700 ms, after the pool has gone | no |
 | F10 [may leave] | Turn | The knife leans 10 degrees into its way, and two copies of it at 40% and 20% stand behind it. The pool moves in the first frame, every pair of eyes follows. | 120 ms | 88 × 112 for each copy | 3% at 33 ms | yes |
 | F11 | Arrival | The person rises behind the counter, and the patch opens from the middle in 220 ms. | 220 ms | 144 × 200 | 4% at 150 ms | no |
 | F12 [may leave] | Refused, shelved, handed, bought | as in 0.3.0, with a step of 4 of the thing that is named | 160 ms | the thing | none | no |
@@ -357,13 +359,13 @@ Upper limit for all: 25% of the pixels, and no text that stands still today move
 | F9 | the last picture at once |
 | F10, F11 | knife, pool, eyes and person in their new place at once |
 
-**Flashes.** A flash is a pair of opposite changes of relative luminance by 10% or more, where the darker one is under 0.80, over a connected area of more than 21,824 pixels (WCAG 2.2, 2.3.1, the area rule at 1024 × 768, taken here without enlarging it). At most two in any second, counted together with a pair of changes to and from a saturated red. A second F1 or F3 within 334 ms of the last one shows its shards and coins and leaves out rays and full ink. Program: a night of seed 1 with the bot, one picture every 67 ms, the luminance of blocks of 16 × 16 and the count of pairs in every window of 1 second.
+**Flashes.** A flash is a pair of opposite changes of relative luminance by 10% or more, where the darker one is under 0.80, over a connected area of more than 21,824 pixels (WCAG 2.2, 2.3.1, the area rule at 1024 × 768, taken here without enlarging it). At most two in any second, counted together with a pair of changes to and from a saturated red. A second F1 or F3 within 334 ms of the last one shows its shards and coins and leaves out rays and full ink. F1 and F3 of one press count as one answer; the limit applies between presses. While the beam is visible and 300 ms after, F1 and F3 show shards and coins only, and F8 leaves out the wider step. Program: a night of seed 1 with the bot, one picture every 67 ms, the luminance of blocks of 16 × 16 and the count of pairs in every window of 1 second.
 
 **The strongest moment for a still picture** is F4 in House lights, F3 in Loud Slant and the middle of F6 in Negative. I expect these three to carry a page of pictures.
 
 ## The time of a frame
 
-A frame with three people takes 16.7 ms or less in the software browser of the checks, in each look, and in the middle of F3 with three people. New images are small and opaque; the only large layer with transparency is the beam over the wood. No mask and no filter is used: `setSunk` crops. Textures are made at the start: at most 220 for all people of one look.
+A frame with three people takes 16.7 ms or less in the software browser of the checks, in each look, and in the middle of F3 with three people. New images are small and opaque; the only large layer with transparency is the beam over the wood. No mask and no filter is used: `setSunk` crops. Textures are made at the start: at most 320 for all people of one look.
 
 **When the limit is broken, effects leave in this order:**
 
