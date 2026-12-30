@@ -22,8 +22,8 @@ export const BOARD_LESSONS = [
 
 const TEXT_SIZE = 32;
 const BOTTOM_MARGIN = 3;
-// 两边留给柜台上的工具
-const SIDE_MARGIN = 200;
+// 左边留给柜台上的工具，右边留给 look 的名称
+const SIDE_MARGIN = 240;
 const LESSON_DEPTH = 10;
 
 // learned 是已经做到的 id 的 Set。返回还没有做到的第一项，全部做到时返回 undefined

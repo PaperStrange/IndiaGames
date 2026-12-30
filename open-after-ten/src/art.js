@@ -1,22 +1,58 @@
 import { t } from './i18n.js';
-import { chooseLook } from './look.js';
+import { chooseLook, nextLook } from './look.js';
+import { LOOKS } from './looks/index.js';
 import { PARTS, WAYS } from './neighbours.js';
 import { BODY_BLOCK, drawPerson, EDGE_WIDTH, LIGHTS, MOODS, PEOPLE, peopleIn, personRects, VIEWS } from './people.js';
 import { TUNING } from './tuning.js';
 
 // 画面的全部颜色、文字与图形。颜色、文字的样子、刀的图形与背景来自一个 look（见 src/look.js），其余图形在这里绘制。
 // 图形在启动时绘制成 texture，项目里没有图片文件。
-// 单元测试在 Node 里 import 这个文件，那里没有 location，使用的是 GAME_LOOK_ID 的 look
-const look = chooseLook(globalThis.location?.search);
+// 单元测试在 Node 里 import 这个文件，那里没有 location，使用的是 GAME_LOOK_ID 的 look。
+// 玩家在游戏途中换 look（见这个文件的 switchLook），下面的三个表在那时换成新的颜色，所以每次使用的时候从表里读取
+let look;
 
 const toNumber = (color) => Number.parseInt(color.slice(1), 16);
-const INK_NUMBERS = Object.fromEntries(Object.entries({ ...look.inks, ...look.steps }).map(([name, color]) => [name, toNumber(color)]));
-
-// 每个 role 的颜色，写成 Phaser 使用的数值 0xrrggbb
-export const PALETTE = Object.fromEntries(Object.entries(look.roles).map(([role, ink]) => [role, INK_NUMBERS[ink]]));
-
+// 每种 ink 与 step 的颜色，写成 Phaser 使用的数值 0xrrggbb
+const INK_NUMBERS = {};
+// 每个 role 的颜色，写法相同
+export const PALETTE = {};
 // 游戏以外的页面使用的颜色：canvas 四周的底色，与竖着拿设备时的提示文字
-export const PAGE_COLORS = { ground: look.inks[look.roles.ground], words: look.inks[look.texts.gain.ink] };
+export const PAGE_COLORS = {};
+
+function takeLook(taken) {
+  look = taken;
+  for (const [name, color] of Object.entries({ ...look.inks, ...look.steps })) INK_NUMBERS[name] = toNumber(color);
+  for (const [role, ink] of Object.entries(look.roles)) PALETTE[role] = INK_NUMBERS[ink];
+  PAGE_COLORS.ground = look.inks[look.roles.ground];
+  PAGE_COLORS.words = look.inks[look.texts.gain.ink];
+}
+takeLook(chooseLook(globalThis.location?.search));
+
+// 此刻的 look 的名称在 locales.js 里的 key
+export const lookNameKey = () => look.nameKey;
+
+// ---- 换 look ----
+
+// look 换过之后在 game.events 上发送的事件
+export const LOOK_CHANGED_EVENT = 'lookchanged';
+
+// texture 以外的颜色跟着 look 改变：每次换 look 之后执行 paint，直到 object 离开画面
+export function followLook(object, paint) {
+  const { events } = object.scene.game;
+  events.on(LOOK_CHANGED_EVENT, paint);
+  object.once('destroy', () => events.off(LOOK_CHANGED_EVENT, paint));
+}
+
+// 每个 look 的全部图形在启动时画好。画面上的图形使用不带 look 的名称，例如 'knife'；
+// DRAWN_TEXTURES 是 look 的 id → (这个名称 → 画着它的 { source, image, glTexture })，换 look 就是把这三项放进这个名称的 texture
+const DRAWN_TEXTURES = new Map();
+
+// 换成 LOOKS 里的下一个 look，游戏的状态不变
+export function switchLook(game) {
+  takeLook(nextLook(look));
+  for (const [key, drawn] of DRAWN_TEXTURES.get(look.id)) Object.assign(game.textures.get(key).source[0], drawn);
+  game.events.emit(LOOK_CHANGED_EVENT);
+}
 
 // 刀的 texture：能够落下时的样子、卡住与休息时的样子，以及减少动态效果时落下的样子
 export const KNIFE_LOOKS = { normal: 'knife', cooling: 'knife-cooling', dash: 'knife-cutting' };
@@ -29,20 +65,25 @@ const FONT_FAMILY = "system-ui, 'Hiragino Sans', 'Noto Sans JP', 'PingFang SC', 
 
 // role 是 src/look.js 里 TEXT_ROLES 的一项。上下的 padding 给日文与中文字形留出余量，有底板的文字左右也留出余量
 export function addText(scene, x, y, content, size, role = 'main') {
-  const { ink, plate, fontStyle = '', angle = 0 } = look.texts[role];
-  const style = {
-    fontFamily: FONT_FAMILY,
-    fontSize: `${size}px`,
-    fontStyle,
-    color: look.inks[ink],
-    backgroundColor: plate === undefined ? null : look.inks[plate],
-    padding: plate === undefined ? { top: 8, bottom: 8 } : { x: 14, y: 8 },
+  // look 决定的部分。没有底板的时候 backgroundColor 是空的字符串，它也能去掉前一个 look 的底板
+  const lookStyle = () => {
+    const { ink, plate, fontStyle = '' } = look.texts[role];
+    return { fontStyle, color: look.inks[ink], backgroundColor: plate === undefined ? '' : look.inks[plate] };
   };
-  return scene.add.text(x, y, content, style).setAngle(angle);
+  const angle = () => look.texts[role].angle ?? 0;
+  const padding = look.texts[role].plate === undefined ? { top: 8, bottom: 8 } : { x: 14, y: 8 };
+  const text = scene.add.text(x, y, content, { fontFamily: FONT_FAMILY, fontSize: `${size}px`, padding, ...lookStyle() }).setAngle(angle());
+  followLook(text, () => {
+    text.setStyle(lookStyle()).setAngle(angle());
+    const fitted = text.getData('fitted');
+    if (fitted) fitWidth(text, fitted.size, fitted.widestWidth);
+  });
+  return text;
 }
 
-// 让 text 的宽度不超过 widestWidth。size 是最大的字号，文字更宽的时候字号按比例变小
+// 让 text 的宽度不超过 widestWidth。size 是最大的字号，文字更宽的时候字号按比例变小。换 look 之后宽度重新计算
 export function fitWidth(text, size, widestWidth) {
+  text.setData('fitted', { size, widestWidth });
   text.setFontSize(size);
   const paddingWidth = text.padding.left + text.padding.right;
   const widthRatio = (widestWidth - paddingWidth) / (text.width - paddingWidth);
@@ -62,8 +103,16 @@ export function addPlate(scene, x, y, { width, height, words, size, icon = null,
   const picture = icon === null ? [] : [scene.add.image(-width / 2 + 16 + iconSize / 2, 0, icon).setDisplaySize(iconSize, iconSize)];
   const pointer = scene.add.triangle(width / 2 - 26, 0, POINTER_WIDTH, 0, POINTER_WIDTH, 28, 0, 14, PALETTE.spark).setVisible(false);
   const container = scene.add.container(x, y, [frame, plate, ...picture, text, pointer]).setSize(width, height);
+  let isBright = true;
+  const paint = () => {
+    frame.setFillStyle(isBright ? PALETTE.spark : PALETTE.body);
+    plate.setFillStyle(INK_NUMBERS[look.texts.other.plate]);
+    pointer.setFillStyle(PALETTE.spark);
+  };
+  followLook(container, paint);
   container.setChosen = (isChosen) => {
-    frame.setFillStyle(isChosen ? PALETTE.spark : PALETTE.body);
+    isBright = isChosen;
+    paint();
     pointer.setVisible(isChosen && hasPointer);
     return container;
   };
@@ -78,9 +127,24 @@ export function addGameName(scene, x, y, size, role) {
 }
 
 // 画出一个画面的背景，sceneKey 是 'title'、'play'、'pause' 或 'over'。在这个 scene 的其他对象之前调用。
-// 返回一个函数，用这一刻的情况调用它，情况的形状见 src/look.js 的 grounds
+// 返回一个函数，用这一刻的情况调用它，情况的形状见 src/look.js 的 grounds。换 look 的时候，新的背景显示最后一次的情况
 export function addGround(scene, sceneKey) {
-  return look.grounds[sceneKey](scene, { ...look.inks, ...look.steps }).show;
+  const create = () => look.grounds[sceneKey](scene, { ...look.inks, ...look.steps });
+  let ground = create();
+  let shown = null;
+  const change = () => {
+    ground.layer.destroy();
+    ground = create();
+    scene.children.sendToBack(ground.layer);
+    if (shown !== null) ground.show(shown);
+  };
+  const { events } = scene.game;
+  events.on(LOOK_CHANGED_EVENT, change);
+  scene.events.once('shutdown', () => events.off(LOOK_CHANGED_EVENT, change));
+  return (state) => {
+    shown = state;
+    ground.show(state);
+  };
 }
 
 // ---- 邻居 ----
@@ -92,17 +156,19 @@ const LIGHT_OF_WAY = { wild: 'coral', sealed: 'mint' };
 // 照在身上的光。isDark 时街上没有光
 export const personLight = (way, litCount, isDark) => (litCount === 0 || isDark ? 'none' : LIGHT_OF_WAY[way]);
 
+// 人的右边留给影子的宽度。每个 look 都留出它，所以 texture 的大小在每个 look 里相同
+const SHADOW_ROOM = 8;
 // 每个人的 texture 的大小：从座位的左边 left 到右边 right，下边缘是柜台的上边缘。它只包围这个人自己的图形，全部 mood 相同
 const PERSON_BOXES = Object.fromEntries(
   PEOPLE.map((person) => {
     const rects = MOODS.flatMap((mood) => personRects(person, mood));
     const left = -Math.min(...rects.map(({ x }) => x));
-    const right = Math.max(...rects.map(({ x, width }) => x + width));
+    const right = Math.max(...rects.map(({ x, width }) => x + width)) + SHADOW_ROOM;
     return [person, { left, right, width: left + right, height: -Math.min(...rects.map(({ y }) => y)) }];
   }),
 );
 // 靠近的样子的 texture：四周多出描边的宽度，下边缘是柜台的上边缘
-const NEAR_BOX = { left: EDGE_WIDTH - VIEWS.near.left, width: VIEWS.near.columnCount * BODY_BLOCK + 2 * EDGE_WIDTH, height: EDGE_WIDTH - VIEWS.near.top };
+const NEAR_BOX = { left: EDGE_WIDTH - VIEWS.near.left, width: VIEWS.near.columnCount * BODY_BLOCK + 2 * EDGE_WIDTH + SHADOW_ROOM, height: EDGE_WIDTH - VIEWS.near.top };
 const NEAR_PEOPLE = peopleIn('near');
 export const nearTexture = (person, mood, light) => `near-${person}-${mood}-${light}`;
 // 身体的中间在座位左边这么远的地方
@@ -521,7 +587,48 @@ function createKnifeTextures(scene) {
   }
 }
 
+// 人、机器部分与果子的影子：图形的后面是它自己的外形，向右移动 distance 像素，颜色是 role edge。texture 的边缘以外的影子会被切掉
+const SHADOWED_TEXTURES = /^(person|near|arm|part|fruit)-/;
+function castShadow(texture, distance) {
+  const { canvas, width, height } = texture;
+  const outline = document.createElement('canvas');
+  Object.assign(outline, { width, height });
+  const context = outline.getContext('2d');
+  context.drawImage(canvas, 0, 0);
+  context.globalCompositeOperation = 'source-in';
+  context.fillStyle = look.inks.navy;
+  context.fillRect(0, 0, width, height);
+  const drawing = texture.getContext();
+  drawing.globalCompositeOperation = 'destination-over';
+  drawing.drawImage(outline, distance, 0);
+  drawing.globalCompositeOperation = 'source-over';
+  texture.refresh();
+}
+
+// 每个 look 画一遍。最后画此刻的 look，它的 texture 保留不带 look 的名称，其余的改名为 '<look 的 id>/<名称>'
 export function createTextures(scene) {
+  const { textures } = scene;
+  const usedLook = look;
+  const sizes = new Map();
+  for (const drawnLook of [...LOOKS.filter((other) => other !== usedLook), usedLook]) {
+    const keysBefore = new Set(textures.getTextureKeys());
+    takeLook(drawnLook);
+    drawTextures(scene);
+    const drawn = new Map();
+    for (const key of textures.getTextureKeys().filter((name) => !keysBefore.has(name))) {
+      if (look.personStyle.shadow > 0 && SHADOWED_TEXTURES.test(key)) castShadow(textures.get(key), look.personStyle.shadow);
+      const { source, image, glTexture, width, height } = textures.get(key).source[0];
+      const size = `${width} x ${height}`;
+      if ((sizes.get(key) ?? size) !== size) throw new Error(`look "${look.id}": the texture "${key}" is ${size}, expected ${sizes.get(key)} as in the other looks`);
+      sizes.set(key, size);
+      drawn.set(key, { source, image, glTexture });
+      if (drawnLook !== usedLook) textures.renameTexture(key, `${look.id}/${key}`);
+    }
+    DRAWN_TEXTURES.set(look.id, drawn);
+  }
+}
+
+function drawTextures(scene) {
   createKnifeTextures(scene);
   const graphics = scene.make.graphics({ x: 0, y: 0 }, false);
   createPersonTextures(graphics);

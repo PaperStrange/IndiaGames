@@ -1,5 +1,5 @@
 import * as Phaser from 'phaser';
-import { PAGE_COLORS, PALETTE } from './art.js';
+import { LOOK_CHANGED_EVENT, PAGE_COLORS, PALETTE } from './art.js';
 import { KEY_OWNERS } from './controls.js';
 import { writeDescription } from './description.js';
 import { initI18n, onLocaleChange, t } from './i18n.js';
@@ -17,7 +17,10 @@ import { TUNING } from './tuning.js';
 // ?look=<id> 换一个 look（由 art.js 读取）
 const params = new URLSearchParams(window.location.search);
 
-for (const [name, color] of Object.entries(PAGE_COLORS)) document.documentElement.style.setProperty(`--${name}`, color);
+const paintPage = () => {
+  for (const [name, color] of Object.entries(PAGE_COLORS)) document.documentElement.style.setProperty(`--${name}`, color);
+};
+paintPage();
 
 const turnHint = document.getElementById('turn-hint');
 
@@ -77,6 +80,13 @@ const game = new SteppedGame({
     },
   },
   scene: [BootScene, TitleScene, PlayScene, PauseScene, OverScene],
+});
+
+// 玩家换 look 的时候，页面与 canvas 的底色在同一帧里跟着改变。renderer 每一帧从 config.backgroundColor 读取底色
+game.events.on(LOOK_CHANGED_EVENT, () => {
+  paintPage();
+  const { red, green, blue } = Phaser.Display.Color.IntegerToColor(PALETTE.ground);
+  game.config.backgroundColor.setTo(red, green, blue);
 });
 
 // 声音从浏览器算作用户手势的第一次输入开始，与这次输入在游戏里有没有动作无关。

@@ -7,6 +7,8 @@
 export const EVENTS = {
   // 任何画面上改变音量
   volume: { sound: 'volume', effects: { notice: { milliseconds: 1500 } } },
+  // 换一个 look
+  look: { sound: 'choose', effects: { pop: { milliseconds: 120 } } },
   // 一夜开始，从标题画面或者从账本
   start: { sound: 'start', effects: { openScene: { key: 'play', delayMilliseconds: 0 } } },
   // 早上：换招牌或者选工具，然后开门，买下选中的工具

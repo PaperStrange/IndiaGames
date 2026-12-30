@@ -1,5 +1,5 @@
 import * as Phaser from 'phaser';
-import { addText, SIZES } from './art.js';
+import { addText, lookNameKey, SIZES, switchLook } from './art.js';
 import { happen } from './feel.js';
 import { t } from './i18n.js';
 import { changeVolume, HIGHEST_VOLUME_LEVEL, isMuted, toggleMuted } from './sounds.js';
@@ -152,6 +152,44 @@ export function addMuteControl(scene) {
   control.on('pointerup', toggle);
   onKeyPress(scene, 'M', toggle);
   return control;
+}
+
+// 换 look 的控件：C 键，或者点按写着此刻的 look 的文字。标题画面与一夜（早上在里面）各有一个位置。
+// right 与 bottom 是文字的右边缘与下边缘。area 是点按的范围 { left, top, right, bottom }，标题画面上它跟着文字的宽度，高 SIZES.touchTarget
+const LOOK_CONTROLS = {
+  title: { textKey: 'look', role: 'gain', right: 1150, bottom: 696, area: null },
+  corner: { textKey: 'lookShort', role: 'quiet', right: 1272, bottom: 712, area: { left: 1040, top: 632, right: 1280, bottom: 720 } },
+};
+
+// place 是 LOOK_CONTROLS 的一项。返回 { text, takeTaps }，takeTaps(false) 让点按从文字上经过，C 键仍然有效
+export function addLookControl(scene, place) {
+  const { textKey, role, right, bottom, area } = LOOK_CONTROLS[place];
+  const text = addText(scene, right, bottom, '', SIZES.smallestText, role).setOrigin(1, 1);
+  const hitArea = new Phaser.Geom.Rectangle();
+  const write = () => {
+    text.setText(t(textKey, { name: t(lookNameKey()) }));
+    const { left, top } = { left: right - text.width, top: bottom - text.height };
+    const middle = top + text.height / 2;
+    const taps = area ?? { left, right, top: middle - SIZES.touchTarget / 2, bottom: middle + SIZES.touchTarget / 2 };
+    // hit area 从文字的左上角算起
+    hitArea.setTo(taps.left - left, taps.top - top, taps.right - taps.left, taps.bottom - taps.top);
+  };
+  write();
+  text.setInteractive({ hitArea, hitAreaCallback: Phaser.Geom.Rectangle.Contains, useHandCursor: true });
+
+  const change = () => {
+    switchLook(scene.game);
+    write();
+    happen(scene, 'look', { target: text });
+  };
+  text.on('pointerup', change);
+  onKeyPress(scene, 'C', change);
+  return {
+    text,
+    takeTaps: (isTaking) => {
+      text.input.enabled = isTaking;
+    },
+  };
 }
 
 // 音量的按键：主键盘上数字键 0 右边的两个键，左边的降低一级，右边的升高一级，每个 scene 都有。
