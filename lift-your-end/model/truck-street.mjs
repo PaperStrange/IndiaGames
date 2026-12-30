@@ -10,11 +10,15 @@ import { AFTER, BEFORE } from './truck-values.mjs';
 const SEED = 20261229;
 const PAIRS = ['practised', 'strangers', 'clumsyStrangers'];
 const PLANS = ['choose', 'underWatch', 'under', 'sideways', 'withPartner'];
+// 一个人带着整局走，另一个人不帮忙
+const SOLO_PLANS = ['dragIdleFile', 'dragIdleSide', 'dragIdleDash', 'dragHolderFile', 'leadFollowerFile', 'leadFollowerSide', 'leadFollowerDash', 'leadRandomFile', 'leadRandomSide'];
 
 function readCells(rounds, changes) {
   const versions = { before: BEFORE, after: mergeValues(AFTER, changes) };
   const rows = [
     ...PLANS.flatMap((plan) => PAIRS.map((people) => ({ plan, people, secondVersion: [], panesGiven: 0 }))),
+    ...['chooseNoLift', 'underHoldAlways'].flatMap((plan) => ['practised', 'strangers'].map((people) => ({ plan, people, secondVersion: [], panesGiven: 0 }))),
+    ...SOLO_PLANS.map((plan) => ({ plan, people: 'practised', secondVersion: [], panesGiven: 0 })),
     ...['strangers', 'clumsyStrangers'].map((people) => ({ plan: 'choose', people, secondVersion: [], panesGiven: 1 })),
     ...['onePaneMore', 'heavierGlass'].flatMap((name) => ['practised', 'strangers'].map((people) => ({ plan: 'choose', people, secondVersion: [name], panesGiven: 0 }))),
   ];
