@@ -5,7 +5,7 @@ import { happen } from '../feel.js';
 import { currentLocale, switchToNextLocale, t } from '../i18n.js';
 import { LOCALE_NAMES } from '../locales.js';
 import { OFFERED_MODES } from '../modes.js';
-import { prefersReducedMotion } from '../motion.js';
+import { prefersReducedMotion, PULSE } from '../motion.js';
 import { startAudio } from '../sounds.js';
 import { TUNING } from '../tuning.js';
 import { createLedger } from '../week.js';
@@ -45,7 +45,7 @@ export class TitleScene extends Phaser.Scene {
     const startText = addText(this, width / 2, height * 0.63, t('start'), 36).setOrigin(0.5);
     addSmallText(width / 2, height * 0.81, t('controls'));
     // 这行文字用闪烁来提示玩家可以开始；玩家要求减少动态效果时，它保持静止
-    if (!prefersReducedMotion()) this.tweens.add({ targets: startText, alpha: 0.35, duration: 700, yoyo: true, repeat: -1 });
+    if (!prefersReducedMotion()) this.tweens.add({ targets: startText, ...PULSE });
 
     const languageLabel = t('language', { name: LOCALE_NAMES[currentLocale()] });
     this.languageText = makeTouchTarget(addText(this, 24, height - 24, languageLabel, SIZES.smallestText, 'gain').setOrigin(0, 1));

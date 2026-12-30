@@ -11,10 +11,12 @@ const SIGN_KEYS = { wild: 'signWild', sealed: 'signSealed' };
 const TOOL_KEYS = { maker: 'toolMaker', 'second-blade': 'toolBlade', basket: 'toolBasket' };
 
 const SIGN_X = { wild: 460, sealed: 820 };
-// 从上到下的每一行。第几夜写在街道的窗户上面，其余的在窗户的下面
+// 从上到下的每一行。第几夜写在街道的窗户上面，其余的在窗台的下面
 const TITLE_Y = 152;
-const NEWS_Y = [234, 288];
+const NEWS_Y = [252, 298];
 const SIGN_LABEL_Y = 342;
+// 消息与招牌的说明靠得近，每一行上下只留这么多空处
+const LINE_PADDING_Y = 2;
 const SIGN_Y = 418;
 const TOOL_Y = 520;
 const TOOL_SPACING = 150;
@@ -45,8 +47,8 @@ export function openMorning(scene, week, labels, onOpen) {
   };
 
   addLine(TITLE_Y, t('morning', { number: week.nightNumber }), 36, 'gain');
-  night.news.forEach((key, index) => addLine(NEWS_Y[index], t(key), 30));
-  addLine(SIGN_LABEL_Y, t('signOnDoor', { control: t(labels.sign) }), SIZES.smallestText, 'quiet');
+  night.news.forEach((key, index) => addLine(NEWS_Y[index], t(key), 30).setPadding(0, LINE_PADDING_Y));
+  addLine(SIGN_LABEL_Y, t('signOnDoor', { control: t(labels.sign) }), SIZES.smallestText, 'quiet').setPadding(0, LINE_PADDING_Y);
 
   const state = { sign: week.sign, toolIndex: 0, secondsLeft: TUNING.morningSeconds };
   let isOpen = false;

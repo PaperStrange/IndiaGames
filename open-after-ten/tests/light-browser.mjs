@@ -1069,6 +1069,52 @@ const CHANGES = {
       const left = areaOf(maskOfColors(await readGround(page), [steps.creamWall]));
       check('the morning light goes when the shop opens', areaOf(creamLight) > 0 && left === 0, areaOf(creamLight) > 0 ? `${left} px` : 'no morning light', '0 px');
     });
+
+    // 早上的两行消息与招牌的说明：每一行的笔画从哪里到哪里，六个早上，三种语言
+    const firstRows = [];
+    const gaps = [];
+    for (const lang of LOCALES) {
+      await usePage({ lang }, async ({ page, open }) => {
+        for (const nightNumber of [2, 3, 4, 5, 6, 7]) {
+          await open(morningScreen(morningOf(nightNumber)));
+          const lines = await page.evaluate(() =>
+            window.game.scene
+              .getScene('play')
+              .children.list.filter((object) => object.type === 'Text' && object.visible && object.y > 240 && object.y < 350)
+              .map((text) => {
+                const { width: across, height: down } = text.canvas;
+                const { data } = text.context.getImageData(0, 0, across, down);
+                const rows = Array.from({ length: down }, (unused, y) => y).filter((y) => data.subarray(y * across * 4, (y + 1) * across * 4).some((value, at) => at % 4 === 3 && value > 40));
+                const { y: top } = text.getBounds();
+                return { first: top + rows[0], last: top + rows.at(-1) };
+              })
+              .toSorted((one, other) => one.first - other.first),
+          );
+          firstRows.push(lines.length === 3 ? lines[0].first : -Infinity);
+          gaps.push(...lines.slice(1).map(({ first }, index) => first - lines[index].last - 1));
+        }
+      });
+    }
+    check('the first drawn row of the news of the morning, below the ledge, in 18 mornings', Math.min(...firstRows) >= 236, `y ${Math.min(...firstRows)} or more`, 'y 236 or more');
+    check('the rows between the drawn lines of the news and the sign', Math.min(...gaps) >= 12, `${Math.min(...gaps)} px or more`, '12 px or more');
+
+    // 提示文字最暗的时候，它在亮的木头上
+    await usePage({ reducedMotion: 'no-preference' }, async ({ page, open, stepper }) => {
+      const pulses = [];
+      for (const screen of [pagesOf('title')[0], pagesOf('over')[0]]) {
+        await open(screen);
+        const readPulse = () =>
+          page.evaluate((key) => {
+            const tweens = window.game.scene.getScene(key).tweens.getTweens().filter(({ targets: [target] }) => target.type === 'Text');
+            return tweens.map(({ targets: [text], data }) => ({ ink: text.style.color, alpha: data.find(({ key: property }) => property === 'alpha').getEndValue() }));
+          }, screen.sceneKey);
+        // 账本的提示在停留时间之后才出现
+        for (let second = 0; second < 10 && (await readPulse()).length === 0; second += 1) await stepper.step(60);
+        pulses.push(...(await readPulse()));
+      }
+      const lows = pulses.map(({ ink, alpha }) => contrastOf(mixInks(steps.wood2, ink, alpha), steps.wood2));
+      check('the lines that pulse on the title and the ledger, at their darkest on wood step 2', lows.length === 2 && Math.min(...lows) >= 4.5, lows.map((low, index) => `${low.toFixed(2)} at ${pulses[index].alpha}`).join(', '), 'two lines, 4.5 to 1 or more');
+    });
   },
 
   async C9({ check, usePage, playFirstNight }) {

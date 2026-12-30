@@ -3,7 +3,7 @@ import { addGameName, addGround, addText, fitWidth, SIZES, toolTexture, wantText
 import { addMuteControl, addVolumeKeys, onKeyPress, onTap } from '../controls.js';
 import { happen } from '../feel.js';
 import { t } from '../i18n.js';
-import { prefersReducedMotion } from '../motion.js';
+import { prefersReducedMotion, PULSE } from '../motion.js';
 import { ENDING_COUNT, storyById } from '../stories.js';
 import { TUNING } from '../tuning.js';
 import { isWeekOver, nextNight } from '../week.js';
@@ -120,7 +120,7 @@ export class OverScene extends Phaser.Scene {
     this.againText.setVisible(true);
     // 与标题画面的开始提示相同：玩家要求减少动态效果时，这行文字保持静止
     if (!this.reducedMotion) {
-      this.tweens.add({ targets: this.againText, alpha: 0.35, duration: 700, yoyo: true, repeat: -1 });
+      this.tweens.add({ targets: this.againText, ...PULSE });
     }
 
     let starting = false;
