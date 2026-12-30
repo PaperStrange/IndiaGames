@@ -156,19 +156,17 @@ const LIGHT_OF_WAY = { wild: 'coral', sealed: 'mint' };
 // 照在身上的光。isDark 时街上没有光
 export const personLight = (way, litCount, isDark) => (litCount === 0 || isDark ? 'none' : LIGHT_OF_WAY[way]);
 
-// 人的右边留给影子的宽度。每个 look 都留出它，所以 texture 的大小在每个 look 里相同
-const SHADOW_ROOM = 8;
 // 每个人的 texture 的大小：从座位的左边 left 到右边 right，下边缘是柜台的上边缘。它只包围这个人自己的图形，全部 mood 相同
 const PERSON_BOXES = Object.fromEntries(
   PEOPLE.map((person) => {
     const rects = MOODS.flatMap((mood) => personRects(person, mood));
     const left = -Math.min(...rects.map(({ x }) => x));
-    const right = Math.max(...rects.map(({ x, width }) => x + width)) + SHADOW_ROOM;
+    const right = Math.max(...rects.map(({ x, width }) => x + width));
     return [person, { left, right, width: left + right, height: -Math.min(...rects.map(({ y }) => y)) }];
   }),
 );
 // 靠近的样子的 texture：四周多出描边的宽度，下边缘是柜台的上边缘
-const NEAR_BOX = { left: EDGE_WIDTH - VIEWS.near.left, width: VIEWS.near.columnCount * BODY_BLOCK + 2 * EDGE_WIDTH + SHADOW_ROOM, height: EDGE_WIDTH - VIEWS.near.top };
+const NEAR_BOX = { left: EDGE_WIDTH - VIEWS.near.left, width: VIEWS.near.columnCount * BODY_BLOCK + 2 * EDGE_WIDTH, height: EDGE_WIDTH - VIEWS.near.top };
 const NEAR_PEOPLE = peopleIn('near');
 export const nearTexture = (person, mood, light) => `near-${person}-${mood}-${light}`;
 // 身体的中间在座位左边这么远的地方

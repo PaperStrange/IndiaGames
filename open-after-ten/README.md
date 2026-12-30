@@ -18,6 +18,10 @@ npm run check:look -- house-lights    # the contrast of every text, sign and fig
 npm run build          # dist/index.html, the whole game in one file
 npm run build:session  # dist-session/index.html, the file for a session with people: key 0 saves the log
 node tests/light-browser.mjs          # the rules of LOOK.md for C1 to C9, read from the built game; names such as C4 C7 choose some
+node tests/switch-browser.mjs         # the key C at four moments of seed 1: the nights stay the same, the picture changes
+npm run browser:people                # the pictures of the eight people in each look
+npm run browser:looks                 # what tells the looks apart
+npm run browser:motion                # what moves while nobody presses a key
 node tests/week-browser.mjs           # seven nights by real keys, with both stories and two tools
 node tests/measure-week.mjs 200 100   # the tables of DESIGN.md
 node tests/measure-second.mjs         # the three numbers of a second version
@@ -25,7 +29,7 @@ node tests/measure-second.mjs         # the three numbers of a second version
 
 Every call that starts a browser needs `TMPDIR` as `CLAUDE.md` describes it. A suite of `tests/` that reads a build stops when a file of the source is newer.
 
-URL switches: `?lang=en|ja|zh-Hans`, `?seed=7` for a repeatable week.
+URL switches: `?lang=en|ja|zh-Hans`, `?seed=7` for a repeatable week, `?look=house-lights|loud-slant|negative` for the look at the start.
 
 ## Controls
 
@@ -38,6 +42,7 @@ URL switches: `?lang=en|ja|zh-Hans`, `?seed=7` for a repeatable week.
 | Pause | P | The control at the top | Menu or Options; A goes on |
 | Mute, volume | M, the two keys right of 0 | The control at the top mutes | |
 | Language, on the title screen | L | The language control | |
+| Look: House lights, Loud Slant, Negative; on the title, in the morning and in a night | C | The words with the name of the look | |
 
 ## Files
 

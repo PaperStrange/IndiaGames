@@ -1,6 +1,6 @@
 {
   "name": "open-after-ten",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -17,8 +17,11 @@
     "browser:session": "node tests/session-browser.mjs",
     "browser:look": "node tests/look-browser.mjs",
     "browser:light": "node tests/light-browser.mjs",
+    "browser:people": "node tests/people-browser.mjs",
+    "browser:looks": "node tests/looks-browser.mjs",
+    "browser:motion": "node tests/motion-browser.mjs",
     "browser:switch": "node tests/switch-browser.mjs",
-    "browser:sound":"node tests/sound-browser.mjs",
+    "browser:sound": "node tests/sound-browser.mjs",
     "frame-time": "node tests/frame-time-browser.mjs",
     "check": "npm test && npm run build && npm run build:session && npm run test:browser && npm run frame-time",
     "check:quick": "npm test && npm run build && node tests/quick.mjs",
