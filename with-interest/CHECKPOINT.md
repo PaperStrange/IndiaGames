@@ -1,4 +1,4 @@
-# Checkpoint — 30 December 2026, 04:55 UTC
+# Checkpoint — 30 December 2026, 04:56 UTC
 
 Written by the routine-queue session, a standing sub-session of the project's lead session. The session in charge was opened on 28 December 2026 from `main` and from this file; it follows the session of 20 December, which is archived. The owner speaks through the lead (`send_message` to `@parent`), and the 5-hour window is shared by all sessions of the owner.
 
@@ -22,7 +22,10 @@ Set 1 is finished: pull request #119 is on `main` as `0d98781` and was read back
 - By the order of 04:31 UTC: the starter commit for rehearsal 2 is `31681b2` (merge of #134) in `docs/ggj-2027/REHEARSAL-2.md`, in row Q2 of the plan and in the bullet of `CLAUDE.md`. In a fresh clone the scaffold, the install and both checks passed, and standby file 3, `3-sample-31681b2.html`, was made and opened once. "The pair of 2 January" in the plan and the play notes keep `79aa0ff`, the build that the friends played. The look cards A-40 to A-43 come from `docs/look-study-2026-12-30/README.md` on `checkpoint/look-study-shop-2026-12-30`; T-33 is the rule for agents on one machine, T-34 the clock of a sound measurement, and the roles of the playtester and the audio designer carry both.
 - Handed to the starter workshop on 30 December, for its list "By 12 January": no screen names the key 0 that saves the session log, and a sentence on the clock of `Tone.Offline` for the head of `tests/sound-render.js`.
 - On the word of the lead of 22:14 UTC: `/jam-night`, step 5, says that the lead completes the morning record at its next wake. The rehearsal desk (`session_01AqxdFi5jb3pwuqHxDQ4wiN`) added the two lines for the night of rehearsal 3 to `REHEARSAL-3.md` with pull request #132 (`a1ed7da`).
-- Asked in the message to the lead of 30 December, 04:51 UTC, open until the answer: a takeover opened by the watching session gets a figure only when the lead of rehearsal 3 is ended on purpose in that night; and whether the owner is asked "What was different? Which one do you want to play now?" on 2 January, because no sheet of that day holds the two questions and the plan gives them to 5 to 7 January.
+- The lead's answers of 30 December, 04:52 UTC:
+  - The two questions after the second Same Potato ("What was different? Which one do you want to play now?"): no sheet changes. The owner asks both at a play with friends and brings the answers back, and the lead's message of 2 January asks for a note of what the pair says unasked. The answers become cards once the lead has sent them.
+  - Rehearsal 3: the lead is ended on purpose once, in the first hour after the owner's "good night", and the watching session opens the takeover. When no new lead stands 45 minutes after the end, the project lead opens one. This goes into the row of rehearsal 3 together with the rehearsal desk, in a pull request after 3 January.
+  - The dates of the merge commits: a test on scratch branches, done on 30 December at 04:55 UTC. The merge commit `ce7d1c0` on `checkpoint/utc-merge-test-2026-12-30`, made with `git merge --no-ff` under `TZ=UTC` and pushed, keeps `+00:00` in both dates. Whether `main` is ever written this way is the owner's decision, which the lead asks for. The checkout is `.scratch/utc-merge-test`.
 - For the rehearsal desk after 2 January: `REHEARSAL-3.md`, line 210, says "The first run of Practice 6"; the plan knows one run.
 
 1. **Pull request "sessions and plan"**, branch `plan/session-system-2026-12-28`, checkout `.scratch/session-system`.
