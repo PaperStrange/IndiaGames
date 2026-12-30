@@ -229,7 +229,7 @@ const readFigures = (page) =>
     const imageEntries = images.filter((object) => !isMark(object)).map((object) => ({ object, under: [] }));
     const onPlates = plates.flatMap(({ list }) => list);
     const icons = onPlates.filter(({ type }) => type === 'Image');
-    const others = [...play.children.list, ...onPlates].filter(({ type }) => type === 'Text');
+    const others = [...play.children.list, ...onPlates].filter(({ type, texture }) => type === 'Text' || (type === 'Image' && /^moth-/.test(texture.key)));
     const plateEntries = plates.map((object) => ({ object, under: [] }));
     const figures = window.readEach([...imageEntries, ...plateEntries], [...others, ...icons, ...markEntries.map(({ object }) => object)]);
     const readIcons = window.readEach(icons.map((object) => ({ object, under: [] })), [...others, ...images]);
