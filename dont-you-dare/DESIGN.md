@@ -12,16 +12,12 @@ Every sentence here on fun, laughter or understanding is a hypothesis, the first
 - **Who plays.** Two at one keyboard, or one against the computer in either role. The two change roles after every round.
 - **The verb.** Cat: run and hold to push. Butler: run, stand under, hold to steady.
 - **The loop.** The paw goes to a cup, the cup rocks or drops, the butler runs, and it lands on his tray or in pieces. The next cup already stands within the cat's reach.
-- **What a watcher sees in ten seconds.** A crooked shelf with six things, a cat with her paw on one, and a butler with a tray running along the floor.
 - **Why play, why this one, what is distinctive.** To annoy a friend on purpose; the two hands do different things; the crime happens in slow motion while the other one watches it.
-- **The one strength to remember.** For the owner to name.
 
 ## Goal lines
 
-| Role | Line on the screen | Drawing |
-|---|---|---|
-| Cat | "Break 10!" | A row of 10 cup outlines. Each break fills the next one with shards. |
-| Butler | "Don't let her!" | The clock, with the butler's face at its end. When it is empty, he has won. |
+- Cat: "Break 10!" A row of 10 cup outlines; each break fills the next one with shards.
+- Butler: "Don't let her!" The clock, with the butler's face at its end. When it is empty, he has won.
 
 The clock starts after 3 seconds in which the name of the round and both lines stand on the screen. The tenth break ends the round for the cat; the end of the clock ends it for the butler. There is no draw. The result screen shows the count of the sitting for each player, and each win carries a small paw or tray for the role in which it was won.
 
@@ -92,7 +88,7 @@ It is round 3, 6, 9 and so on. Two fat cushions lie on the floor below the first
 
 The bots see the rival and distant china 0.3 seconds late, misread the rival's place by up to 60, press and release up to 0.25 seconds late, and choose a wrong thing in 25% of cases. The last two errors vary by up to 80% from round to round. Beginners: 0.55 seconds, 140, 0.6 seconds, 40%, and the cat lets go too early in 30% of her pushes.
 
-`goalBroken` 9 has a side effect: a cat who only holds her key then beats a butler who only stands in the middle.
+With `goalBroken` 9 a cat who only holds her key beats a butler who stands in the middle.
 
 ## The seat for the computer
 
@@ -114,13 +110,8 @@ A newcomer as the cat taps the key, the cup slides back, and she thinks that the
 The six gates of `docs/ggj-2027/PLAYBOOK.md`; the owner writes each result. Gates 1 to 6: not tested.
 
 ## Iteration speed
-
 Brief received to first playable: open.
-
 ## Lessons
-
 Open until the first evening with people.
-
 ## Credits and tools
-
 People: PaperStrange (owner). AI tools: Claude, for the design, the model and the code. Third-party assets: none. Libraries: Phaser, Tone.js, i18next, Vite (versions in `package.json`).
