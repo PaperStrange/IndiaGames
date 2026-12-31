@@ -67,6 +67,8 @@ The scripts hold absolute paths of the workshop's container (`/home/user/IndiaGa
 | `look-index/` | `src/looks/index.js` with Slant or House lights as the look of the game |
 | `stage-series/check-everything.sh` | The full series of the stage build; it calls `check-stage-4.sh`, `check-copies.sh`, `scaffold-and-export.sh`, `measure-at-head.sh` and `check-licence-at-head.sh` |
 | `stage-series/check-after-series.sh` | The twelve look checks with an altered drawing order (`check-raised.sh`, `order-hook.mjs`) and the full check on one processor core, about 25 minutes. It runs again when a look, the drawing order or the look check changes |
+| `sound-check/check-head.sh` | The figures of pull request #134: the new sound checks 20 times on the old and on the repaired sounds and two full checks (`check-commit.sh`, `check-live.mjs`), the same checks on one processor beside the other suites (`pause-loaded.sh`, `pause.mjs`), and a clock of the audio device that stops (`stand.mjs`, `stand-page.js`). The old sounds come from a second checkout at `692c394` |
+| `sound-check/race.mjs`, `sound-check/silence.mjs` | Four dashes in a row at 2000 moments chosen by chance (with `race-page.js`), and the measured loudness of silence and of the music |
 
 The series of the stage build also needs a drawing `mote.png`, a recording `over.mp3` and a `README.md` with their lines in the Credits. The commands in `src/assets/README.md` of the stage build make such files from any photo and any recording.
 
@@ -82,4 +84,5 @@ Local on purpose, under `.scratch/`:
 - the logs, build copies and review folders, which are results of checks and can be made again; the verdicts stand as comments on the pull requests;
 - the clones with a scaffolded `probe-game` in one or two commits, made by `scripts/new-game.sh` for a check of the scripts;
 - four checkouts with a deliberate change for one check: `starter-solo` and `starter-duo` (one mode offered), `starter-before` (one added sound call that a check has to find), `lovely-before` (trial forms of the layout check in a copy of a practice game; the finished form is `tests/layout-browser.mjs` of the stage build);
-- `starter-sound` at `1dd02b0`, an earlier state of `7edbb6d`, which is on `main`.
+- `starter-sound` at `1dd02b0`, an earlier state of `7edbb6d`, which is on `main`;
+- five checkouts with copies of test files that were measured on older games or an older starter: `lawn-before-size`, `lawn-measured`, `practice-late`, `starter-old` and `starter-sound-main`. The finished forms of these files are on `main` or in the stage build.
