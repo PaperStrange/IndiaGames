@@ -27,12 +27,12 @@ Both lines stand on the screen at the start of a round, with the number of that 
 
 - **The title.** The cat lies on the shelf with one paw on a cup and looks at the player. She covers 23.5% of the picture, the name 9.2%. Her eyes are the strongest contrast of her face. Below her stand the two seats with the role and the keys of each player as key caps, the choice of one or two players, and the line that starts the game. Beside the name stand 11 words.
 - **Faces stay free.** No text meets a face, nothing covers the cat's mouth, and nothing covers a fifth of a figure, a sign or another text for longer than a second. The words of an event stand below the shelf, in the gap that the piece has left and above the butler's head, so he can run anywhere without meeting them. The tag of each player goes with the figure, and the notice of the last ten seconds leaves the cat free.
-- **A catch and a miss look different.** A piece that the tray cannot reach swings clear of the butler, his gloves and his tray, and the shards lie where it lands. A caught piece slides onto the tray, and the butler tosses it back to the shelf with a kick of the tray. While he steadies a piece with one hand, the other hand holds the tray.
+- **A catch and a miss look different.** A piece that the tray cannot reach swings clear of the butler, his gloves and his tray, and the shards lie where it lands. A falling piece is drawn in front of the butler from its first step; a piece on the cushion lies behind him, as the cushion does. A caught piece slides onto the tray, and the butler tosses it back to the shelf with a kick of the tray. While he steadies a piece with one hand, the other hand holds the tray.
 - **The faces tell the round.** The butler is calm, alarmed while china rocks unheld, falls or has just smashed, and proud after a save. The cat looks at the butler's side; at the end she is glad or she sulks.
 - **The result.** The winner stands large on the floor and the other one small, with the shards or the whole teapot beside the butler. The head of the next role stands beside each player's line.
 - **No note for the team.** The version, the key that saves the log and the key for new guests stand in `README.md`.
 
-`tests/guest-view-browser.mjs` measures the lines on the title, the texts and the notes in every step of three rounds. `tests/browser.mjs` checks that a piece just out of reach shares no pixel with the butler, and that no drawing is cut at the edge of its texture.
+`tests/guest-view-browser.mjs` measures the lines on the title, the texts and the notes in every step of three rounds. `tests/browser.mjs` checks that a piece just out of reach shares no pixel with the butler, that a piece he runs out from under comes down clear of his tray, and that no drawing is cut at the edge of its texture.
 
 ## Keys
 

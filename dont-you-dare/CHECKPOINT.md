@@ -1,41 +1,53 @@
-hour 0:00 stands in `.scratch/site-hours.md`
+# Don't You Dare!: where version 0.1.1 stands
 
-# Don't You Dare!: the note of the day
-
-Written by an agent, the lead of this build session, at hour 1:40.
+Written by an agent, the lead of the session that made version 0.1.1.
 
 ## Now
 
-1. **Playable now:** `a8c746c1` on `dont-you-dare`. Two players at one keyboard or one against the computer, a cat against a butler, the look Bite, the double count in the last ten seconds, Soft Landing in round three, the count across the sitting, and hints that fit the role of each player.
-2. **Last commit that passed the full check:** `a8c746c1`, twice in a row with no agent running, 4 minutes 52 seconds each time. The commits after it change records alone.
-3. **Files for the owner:** `files/dont-you-dare-1-a8c746c1.html` with `files/SHA256SUMS` on branch `checkpoint/genre-demo-file-dont-you-dare-2026-12-30`. The owner has not received it from this session.
-4. **The owner's answers of the day:** none. The project's lead gave the brief with its decisions: keys alone with a tap to start, pause and restart; no agent other than the `art-director` opens a picture; one rule that keeps the end open, with its limits.
-5. **Game id** `dont-you-dare`, folder `dont-you-dare/`, local and remote branch `dont-you-dare`. The pitch ranked next: none.
-6. **Running:** nothing. All agents of this session have reported. Messages to myself: none. Last usage reading, at hour 1:30: 22% of the 5-hour window, 84% of the week.
-7. **May start while an answer is awaited:** no answer is awaited.
-8. **When something fails:** the file and the branch are pushed, so another session goes on from them without this one.
-9. **Next steps** belong to the project's lead and to people:
-   1. A first round with two people who have read nothing. The question to watch: in round 2, does the new butler simply stand under the cat, and does the new cat find an answer or give up?
-   2. The owner's eye on the look: does a newcomer tell standing, rocking, falling and caught china apart, and do the small figures at the top read on a large screen? The owner's ear on the sound, which nobody has heard.
-   3. A fluent reader for the Japanese and Chinese texts.
-10. **Outside git:** `.scratch/site-hours.md` (hour 0:00, from the arrival of the brief); the logs of both full checks in `dont-you-dare/.scratch/full/`, made again by `npm run check`; the scripts and logs of the cold play in `.scratch/cold/`; the checkout of the file in `.scratch/table/`, made again by the commands under "The standby rule" in `docs/ggj-2027/REHEARSAL-2.md`. All of these are lost with the machine, and nothing depends on them.
+1. **Playable now:** version 0.1.1, commit `d94e72b5` on `dont-you-dare`. Two players at one keyboard or one against the computer, a cat against a butler. The rules and the numbers are those of version 0.1.0.
+2. **The file:** `files/dont-you-dare-2-d94e72b5.html` on branch `checkpoint/genre-demo-file-dont-you-dare-2026-12-30`, SHA-256 `63258acc195584c0ba49b64c048d0f94eb81fd37c0bbcb35bf238865426908e9`, with its line in `files/SHA256SUMS`. It opens from its file address without a network.
+3. **Last commit that passed the full check:** `d94e72b5`, twice in a row with no agent running, 299 and 315 seconds. The commits after it change records alone.
+4. **Running:** nothing.
+5. **Game id** `dont-you-dare`, folder `dont-you-dare/`, branch `dont-you-dare`.
 
-## The cold play
+## What the file passed
 
-One cold play by the `playtester` on commit `3e6d2e71`, automated demo QA. Repaired since then, each with a check: quick pressing on the result screen starts the next round once the prompt has shown for 1.5 seconds; the hint of the cat says when she can let go; the title names the goal of the round that comes next; T leaves a paused round; the butler's hint for putting back comes first.
+All of it is automated demo QA. It shows that the build runs and what its screens hold.
 
-Known and open:
+- **What a guest sees** (`tests/guest-view-browser.mjs`, in `npm run check`), on both builds with the same checks:
 
+| Check | 0.1.0, `a8c746c1` | 0.1.1, `d94e72b5` |
+|---|---|---|
+| Texts that meet a face | 20 | 0 |
+| Things on a fifth of a figure, a sign or a text for longer than a second | 76 | 0 |
+| Things on the cat's mouth | 104 | 0 |
+| Words beside the name on the title, at most 12 | 55 | 11 |
+| The largest figure on the title, and the name | 2.3% and 14.8% | the cat with 23.5% and 9.2% |
+| Notes for the team on a screen | 21 | 0 |
+
+- **The route to the end** (`npm run route -- <file>`): one round in each role against the computer, and two rounds with both seats and the change of roles, from the title to the result and back to the title, by real key events, with the network off.
+- **The last look** by an `art-director` who had drawn nothing of this game and had read no record of its look: thirteen points at 1280×680, 1440×780 and 1728×997, motion on, no finding.
+
+## Open, for people
+
+1. Is it funny, and does the cat still look like the pet that a player recognised in version 0.1.0?
+2. Does a miss feel fair at full speed, when the piece swings aside from a butler who leaves late?
+3. In round 2, does the new butler stand under the cat all the time, and does the new cat find an answer?
+4. The sound: nobody has heard it.
+5. The Japanese and Chinese texts are drafts of agents until a fluent person reads them.
+
+## Open, for the team
+
+- Five matters of taste from the last look: the cat's feet are out of sight while she pushes; the shards can appear up to 32 units beside the landing place; the butler's small round mouth can read as a chin beard; his hair is black on the stage and lilac in the top row; two neighbouring "SMASH! ×2" overlap for a third of a second.
+- A butler who leaves in the last four of the 48 steps of a drop is grazed by the piece at the end of his tray for one or two steps.
+- While the cat keeps pushing, the butler's hand does not delay the drop: the piece comes down 64 steps after it starts to rock, with or without it. This is a rule of version 0.1.0.
 - Loading the page again forgets the language, the volume, the mute and the mode.
-- A visitor may not know what "0: Save the log" is for.
-- The title says "Keyboard only", and a tap starts the game as well.
-- Six real keys held at once on one keyboard, a change of the browser tab, and the quality of the Japanese and Chinese texts were not tested.
+- Six real keys held at once on one keyboard, and a change of the browser tab, were not tested.
 
-## Checks of the starter that changed, because the demo is played with keys alone
+## How the suites run
 
-- Play by finger and by gamepad is left out of the suites for the game, the layout and the session file. A tap that takes a seat, pauses, continues, mutes and starts again is checked in its place, and a finger on the field moves nobody.
-- In the measures of a session, keys alone count as steering and acting.
-- `tests/browser.mjs` checks the rules of this game: the states of the china, the marks, the goal of each role, the double count of the last ten seconds, a win of the cat by real keys, and every step of a round of bots against the rules.
-- `tests/sitting-browser.mjs` checks four rounds in a row with the change of roles, the count, Soft Landing, the keys T and N, T from the pause, and a hand that presses all the time on the result screen.
+- The game is played with keys alone. Play by finger and by gamepad is left out of the suites; a tap that takes a seat, pauses, continues, mutes and starts again is checked, and a finger on the field moves nobody.
+- `tests/browser.mjs` checks the rules of this game and the drawing of every step against them, and opens at most three of its parts at once, because `npm run check` starts eight suites side by side.
+- `tests/sitting-browser.mjs` checks four rounds in a row with the change of roles, the count, Soft Landing, and the keys T and N.
 - `tests/look-browser.mjs` measures the moment of a break against a usual second.
 - `tests/sound-browser.mjs` checks the sounds of the china.
