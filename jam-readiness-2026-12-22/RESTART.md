@@ -1,5 +1,36 @@
 # Restart record, 23 December 2026
 
+## Checkpoint of 1 January 2027, 03:55 UTC: the owner's notes on the play of 30 December, and a second step back
+
+Written by an agent, the project lead. A session that continues without this conversation reads this section first, then the owner's notes in `OWNER-NOTES-2026-12-30-play.md` beside this file, then the checkpoint of 31 December below, which still holds for rehearsal 2.
+
+**The owner's notes arrived at 03:52 UTC on 1 January**, with the words: "Here is the playing notes and instructions on the next move, treat it seriously please, we should not sacrifice the experience due to the limit of usage". They stand letter for letter in `OWNER-NOTES-2026-12-30-play.md` (evidence class: a human session told by the owner; four people, one evening, written a day later from the friends' messages and from memory). The reminder for the notes (`trig_01Hs85cwTwp4NGKY1oVKRD8H`) is deleted.
+
+**What four people showed, in the owner's words.**
+- Asked for one more game: A "Game 15" (Don't You Dare!), liked most for "a lovely cat similar with her pet"; B "Game 5" (Same Potato), "easy to win"; C "Game 11" (Open After Ten), "the achievement to run and buy a store"; D "None of them", and on what D disliked: "Nearly most of games".
+- The shop's three looks: A, B and C picked look 3, House lights; D "None of three", with "the creepy facial expression and movement, not cyberpunk at all". "For A , B, C, thing they don't want to lose came as nothing so far, maybe they didn't like it."
+- Lift Your End! 0.2.1: "for C and D who have already played this game, almost no reaction to the change, one complaint said new bugs found like clipping issues happened on turning the glass or crossing the road. As for A and B, they felt difficult to catch the timing and decide whether to move or stop, less than 3 round they gave up the play".
+- Don't You Dare!: "the role change indication acted good for both four and the car got the laugh for most of time", players "mainly focused on how to prevent the damage rather tackling the opponent", and C and D "asked for adding more items or skills".
+- Now YOU Run! 0.2.0: "more obvious to understand the counter relationship this time"; the speed of elephant and mouse "was controversial".
+- Same Potato, second version: "A and B noticed about the price this time and acted more proactively"; "Both pairs stopped at five rounds or earlier".
+- Mind the Neighbours: "nobody made it to the day3 and nearly all of four found it boring to continue even after the day1, there were also obvious bugs like the sum lighting and character uncoordination when moving. The feedback of action was also bad."
+- Briar & Barter: "too many words to read", "acting like a PPT presentation". Small Hours: "same with a note app rather than a game". Keeper's Frame: "too flat". The Thirteenth Bell: "a bad feedback on the map illustration while the story was fun for some of them". Tom's Notebook: "the demo confused them about what an idea it wanted to deliver", and the owner: "the demo was totally irrelevant with the first three version and I cloud not tell the relationship at all".
+- The nine sentences of 28 December: "honestly couldn't remember any of it, or give more clue on the page". The files of the key 0: "not looked yet".
+
+**The owner's instructions**, from the close of the notes: "definitely the bugs like clipping, overlaying of title, creepy art style delivered an awful feeling before starting the game, apart from those,bwe need to step back and ask ourselves: why people want to take time to play? how your game fit in the need for various or specific group? will the game bring player in a loop? otherwise leaving built copies as ai slops again and again to be honest. One more thing, grasped more feedback of games from online trail play platform or communities as much as possible thus more reliable judgements would come out for the next iteration. Be careful of each game you delivered, guarantee the funny and the quality as a masterpiece".
+
+**What the lead decided on it.**
+- No new game and no new version is built until the owner has read the step back. The day of rest of 1 January gives way to the owner's word on usage; the week read 86% and the other weekly figure 54% at 03:52 UTC, and the week starts again on 2 January at 09:00 UTC.
+- The second step back runs as the workflow `step-back-after-four-people-played` (`wf_d4e10065-ce5`, nine agents at the level high, started at 03:57 UTC): the evidence game by game (`EVIDENCE.md`), the defects that people saw while the checks passed, reproduced in the delivered files, with the art director's last look at the frames (`DEFECTS.md`, `LAST-LOOK.md`), where strangers give feedback on a small browser game and what those places allow (`VENUES.md`), what players say about games of the three kinds that got a "one more" (`COMPARABLES.md`), then one report (`REPORT.md`), an independent refutation (`REVIEW.md`) and one picture (`picture/index.html`). Its files lie under `.scratch/step-back-2/`; the lead pushes them to `checkpoint/step-back-2027-01-01` as `docs/step-back-2027-01-01/` and gives the owner the picture as a private page.
+- The owner's reading of "online trail play platform or communities" is taken in both ways: the team studies what players write, now, and a plan for trial play by strangers goes to the owner as a decision, because a page for the public waits for the owner's word each time. No agent posts, signs up or publishes.
+- The cards from the notes are the routine queue's: every remark becomes a card in the owner's words, on a branch that merges after the freeze of rehearsal 2.
+- Rehearsal 2 of Saturday stays. Its second game is open again, because A and B gave up Lift Your End! in fewer than three rounds: the lead's advice to the owner is Don't You Dare!, which A asked for, with Same Potato, which B asked for, as the stand-in that the sheets already name. The session "Rehearsal 2" gets the evening's lessons before the draw.
+
+**Next steps, in their order.**
+1. Read the workflow's result with `python3 .scratch/workflow-read/print-results.py <journal.jsonl of wf_d4e10065-ce5>`, read `REPORT.md` and `REVIEW.md` whole, check the picture's page, push the folder, and give the owner the picture with the decisions that are the owner's: the three games, the trial play by strangers, Saturday's second game.
+2. Send "Rehearsal 2" (`session_01AqxdFhFMztmKyu1Na2RT4R`) the evening's lessons and the owner's answer on the second game, on 1 January or early on 2 January UTC, well before the small call.
+3. The steps of the checkpoint of 31 December for 2 and 3 January stand.
+
 ## Checkpoint of 31 December 2026, 16:17 UTC: the day before the rest, rehearsal 2 prepared
 
 Written by an agent, the project lead, after the lead's reminder of 31 December had fired at 16:05 UTC. A session that continues without this conversation reads this section first, then the checkpoint of 30 December below, whose table of branches still holds: `main` stands at `534d510` and stays there until the pair has played on 2 January. No pull request was merged on 31 December. The owner's notes on the evening of 30 December had not come at 16:17 UTC.
