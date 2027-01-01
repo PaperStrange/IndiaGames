@@ -158,6 +158,8 @@ export const CAT_END_TEXTURES = { won: 'cat-glad', lost: 'cat-sulk' };
 export const BUTLER_TEXTURES = Object.fromEntries(BUTLER_MOODS.map((mood) => [mood, `butler-${mood}`]));
 // 右边的手臂向上伸着的管家
 export const REACHING_TEXTURES = Object.fromEntries(BUTLER_MOODS.map((mood) => [mood, `butler-reach-${mood}`]));
+// 托盘，由两只手握住，或者在右边的手臂向上伸着的时候由左手握住
+export const TRAY_TEXTURES = { bothHands: 'tray', leftHand: 'tray-left-hand' };
 // 走路的每一张图，向右走。向左走时图形左右翻转。猫只有 calm，管家走路的时候也看得出他的心情
 const walkTexturesOf = (name) => Array.from({ length: WALK_FRAMES }, (unused, frame) => `${name}-walk-${frame}`);
 export const WALK_TEXTURES = {
@@ -169,7 +171,7 @@ const SERVING_TEXTURES = Object.fromEntries(BUTLER_MOODS.map((mood) => [mood, `b
 const HEAD_TEXTURES = { cat: 'cat-head', butler: 'butler-head' };
 export const TITLE_TEXTURES = { cat: 'title-cat', cup: 'title-cup' };
 export const MARK_TEXTURES = { whole: 'mark-whole', broken: 'mark-broken' };
-export const CUSHION_SIZE = { width: 156, height: 64 };
+export const CUSHION_SIZE = { width: 164, height: 64 };
 
 // 从手套到肩膀的高度。poseArm 把手臂拉长或者缩短到正好到达肩膀
 const ARM_LENGTH = 160;
@@ -340,9 +342,9 @@ function createFigureTextures(scene) {
 
   const { trayReach } = TUNING.butler;
   const trayTextureWidth = trayWidth(trayReach) + 12;
-  createCanvasTexture(scene, 'tray', { width: trayTextureWidth, height: TRAY_SIZE.height, foot: { x: trayTextureWidth / 2, y: TRAY_SIZE.top } }, (context) =>
-    drawTray(context, butler, trayReach),
-  );
+  const traySize = { width: trayTextureWidth, height: TRAY_SIZE.height, foot: { x: trayTextureWidth / 2, y: TRAY_SIZE.top } };
+  createCanvasTexture(scene, TRAY_TEXTURES.bothHands, traySize, (context) => drawTray(context, butler, trayReach));
+  createCanvasTexture(scene, TRAY_TEXTURES.leftHand, traySize, (context) => drawTray(context, butler, trayReach, [-1]));
   const armSize = { width: ARM_SIZE.width, height: ARM_SIZE.top + ARM_LENGTH, foot: { x: ARM_SIZE.width / 2, y: ARM_SIZE.top } };
   createCanvasTexture(scene, 'arm', armSize, (context) => drawArm(context, butler, ARM_LENGTH));
 

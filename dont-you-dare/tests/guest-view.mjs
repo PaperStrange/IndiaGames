@@ -9,7 +9,7 @@ const SAMPLE_SPACING = 6;
 // 淡到这个透明度以下的文字已经看不见
 const LOWEST_ALPHA = 0.05;
 // 属于图形自己的部分：猫的前爪，管家的托盘与手臂
-const OWN_PARTS = { cat: ['paw'], butler: ['tray', 'arm'] };
+const OWN_PARTS = { cat: ['paw'], butler: ['tray', 'tray-left-hand', 'arm'] };
 
 // 写给团队的字：版本、保存记录的键、换人之后重新计数的键、记录的文件名。返回 words 里有这种字的每一段
 const TEAM_NOTES = [/\bv?\d+\.\d+\.\d+/, /save the log/i, /記録を保存/, /保存记录/, /\bnew\b[^.!]*:/i, /新しい人/, /换人/, /count from 0/i, /\.json/];

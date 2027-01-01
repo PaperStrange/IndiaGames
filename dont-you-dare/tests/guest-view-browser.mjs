@@ -83,6 +83,16 @@ const openingKeys = [
   [1.3, []],
 ];
 
+// 管家来不及：瓷器碎掉的那一刻他还在旁边，然后他从碎片与 "SMASH!" 那里跑过去
+const LATE_DISTANCE = 380;
+async function runPastABreak(page, step) {
+  const { players, tuning, china } = await readRound(page);
+  const walk = (index, keys, x) => [Math.abs(x - players[index].x) / tuning[players[index].role].speed, [x > players[index].x ? keys.right : keys.left]];
+  const placeX = tuning.shelf.left + tuning.shelf.gap * china.findIndex(({ state }) => state === 'standing');
+  await holdKeys(page, step, [walk(0, PLAYER_ONE, placeX), walk(1, PLAYER_TWO, placeX + LATE_DISTANCE)]);
+  await holdKeys(page, step, [[tuning.push.fallSeconds + 0.1, [PLAYER_ONE.act]], [tuning.fallingSeconds + 0.8, [PLAYER_TWO.left]]]);
+}
+
 async function checkLanguage(browser, lang) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   await watch(page, lang);
@@ -118,6 +128,10 @@ async function checkLanguage(browser, lang) {
   await findNotes(page, `pause screen (${lang})`);
   await page.keyboard.press('KeyP');
   await waitForScene('play');
+  const breakCount = async () => (await page.evaluate(() => window.eventKinds)).filter((kind) => kind === 'break').length;
+  const breaksBefore = await breakCount();
+  await runPastABreak(page, step);
+  assert.ok((await breakCount()) > breaksBefore, `${lang}: a piece breaks beside the running butler`);
 
   // 英文的三局从头玩到尾。另外两种语言的文字长短不同，事件相同，所以它们的一局从最后几秒之前开始
   const skipToRush = () =>

@@ -35,14 +35,14 @@ export const EVENTS = {
   // 瓷器在地上碎掉
   smash: {
     sound: 'smash',
-    effects: { burst: { count: 20 }, words: { role: 'gain', size: 34, milliseconds: 650, travel: 40 }, shake: { milliseconds: 170, strength: 0.012 } },
+    effects: { burst: { count: 20 }, words: { role: 'gain', size: 34, milliseconds: 650, travel: 0 }, shake: { milliseconds: 170, strength: 0.012 } },
   },
   // 托盘接住了掉落的瓷器
   catch: { sound: 'catch', effects: { burst: { count: 8 }, words: { role: 'loss', size: 36, milliseconds: 650, travel: 0 } } },
   // 管家把摇晃的瓷器放回原处
   putBack: { sound: 'putBack', effects: { words: { role: 'loss', size: 34, milliseconds: 550, travel: 0 } } },
   // 瓷器掉在垫子上，没有碎
-  cushion: { sound: 'refuse', effects: { words: { role: 'loss', size: 34, milliseconds: 550, travel: 40 } } },
+  cushion: { sound: 'refuse', effects: { words: { role: 'loss', size: 34, milliseconds: 550, travel: 0 } } },
   // 一局结束。停顿一下，让玩家看到最后一刻与谁赢了，然后显示结算画面
   over: { sound: 'over', effects: { notice: { milliseconds: 1200 }, openScene: { key: 'over', delayMilliseconds: 1100 } } },
 };

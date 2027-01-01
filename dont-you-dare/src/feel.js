@@ -17,7 +17,6 @@ const STILL_BURST_COUNT = 8;
 //   x, y      发生的位置，world 像素
 //   words     显示片刻的文字，例如 "+3"
 //   wordsX, wordsBottom  words 开始时底板的中央与下边缘，world 像素
-//   keepClear 一个人站在 x，words 离他的中央至少 halfWidth：{ x, halfWidth }，可以省略
 //   figure    跳起来的图形，一个 image
 //   sign      此刻要看的一个 text：摇晃的瓷器下面的惊叹号、标题画面上准备好了的玩家的名字、暂停画面上怎样继续的一行
 //   shelf     架子的板，一个 graphics
@@ -64,16 +63,11 @@ export const EFFECTS = {
 
   // 文字的底板的下边缘从 wordsBottom 开始，向上移动 travel 并逐渐淡出。wordsBottom 由 scene 决定，
   // 所以文字从头到尾都不碰到任何一张脸。减少动态效果时它保持静止，到时间后消失
-  words(scene, { role, size, milliseconds, travel }, { words, wordsX, wordsBottom, keepClear }) {
+  words(scene, { role, size, milliseconds, travel }, { words, wordsX, wordsBottom }) {
     const text = addText(scene, 0, 0, words, size, role).setOrigin(0.5).setDepth(EFFECT_DEPTH);
     const { width, height } = text.getBounds();
-    let x = wordsX;
-    if (keepClear !== undefined) {
-      const closest = keepClear.halfWidth + width / 2;
-      x = wordsX < keepClear.x ? Math.min(wordsX, keepClear.x - closest) : Math.max(wordsX, keepClear.x + closest);
-    }
     const closestToEdge = EDGE_MARGIN + width / 2;
-    text.setPosition(Math.min(Math.max(x, closestToEdge), scene.cameras.main.width - closestToEdge), wordsBottom - height / 2);
+    text.setPosition(Math.min(Math.max(wordsX, closestToEdge), scene.cameras.main.width - closestToEdge), wordsBottom - height / 2);
     if (prefersReducedMotion()) {
       scene.time.delayedCall(milliseconds, () => text.destroy());
       return;

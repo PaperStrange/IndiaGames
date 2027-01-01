@@ -41,6 +41,7 @@ export const THING_TEXTURES = [
   'mark-broken',
   'paw',
   'arm',
+  'tray-left-hand',
   'cushion',
   'burst',
 ];

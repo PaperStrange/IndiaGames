@@ -1,6 +1,6 @@
 // Bite：一间紫色的房间，上面与下面是一块黑色桌布的圆圆的花边。每碎一件瓷器，花边就更长一点。
 // 标题画面是一面空的墙，猫是上面最大的东西。
-// 青柠色只用来说明此刻要紧的东西：摇晃与掉落的瓷器、猫的眼睛、猫已经打碎的那一排。白色属于管家、完好的瓷器与垫子。
+// 青柠色只用来说明此刻要紧的东西：摇晃与掉落的瓷器、猫的眼睛、猫已经打碎的那一排。白色属于管家与完好的瓷器，垫子是淡紫色的。
 // 猫的嘴与胡须是淡紫色，比眼睛暗。
 // 写法的说明在 src/look.js，这个 look 的来历在 docs/genre-demos-2026-12-29/LOOKS.md（branch checkpoint/genre-demos-direction-2026-12-29）。
 
@@ -84,7 +84,7 @@ export const bite = {
       broken: { fill: 'lime', outline: 'black' },
     },
     shelf: { board: 'black', edge: 'white' },
-    cushion: { fill: 'white', outline: 'black', decor: 'violet' },
+    cushion: { fill: 'lilac', outline: 'black', decor: 'violet' },
   },
 
   grounds: {

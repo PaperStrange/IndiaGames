@@ -56,6 +56,10 @@ const passed = (label) => console.log(`ok   ${label}`);
 const LONGEST_CHINA_SECONDS = Math.ceil(TUNING.rockingSeconds + TUNING.fallingSeconds + TUNING.restockSeconds) + 1;
 // 接住的瓷器在 caught 的最后这么多秒里可以离开托盘
 const RETURNING_SECONDS = 0.35;
+// 从旁边经过管家的瓷器最多离开自己的位置这么远
+const LARGEST_SIDESTEP = 56;
+// 管家抛回去的瓷器最多比它站着的时候高这么多
+const HIGHEST_TOSS = 20;
 
 const secondsToSteps = (seconds) => Math.ceil(seconds * STEPS_PER_SECOND);
 // 推这么多步的瓷器还没有开始摇晃
@@ -117,9 +121,49 @@ function describePicture() {
 }
 const readPicture = (page) => page.evaluate(() => window.describePicture());
 
+// 在页面里执行：slot 的瓷器与管家、他的托盘共有多少个不透明的像素。画在一张 world 大小的 canvas 上数出来
+function countSharedPixels(slot) {
+  const play = window.game.scene.getScene('play');
+  const { width, height } = play.scale;
+  const draw = (objects) => {
+    const canvas = new OffscreenCanvas(width, height);
+    const context = canvas.getContext('2d');
+    for (const { texture, displayOriginX, displayOriginY, flipX, x, y, rotation, scaleX, scaleY } of objects) {
+      const source = texture.getSourceImage();
+      context.setTransform(1, 0, 0, 1, x, y);
+      context.rotate(rotation);
+      context.scale(scaleX, scaleY);
+      context.translate(-displayOriginX, -displayOriginY);
+      // Phaser 在图形自己的矩形里左右翻转
+      if (flipX) context.transform(-1, 0, 0, 1, source.width, 0);
+      context.drawImage(source, 0, 0);
+    }
+    return context.getImageData(0, 0, width, height).data;
+  };
+  const china = draw([play.chinaImages[slot]]);
+  const butler = draw([play.people.butler.figure, play.tray]);
+  let count = 0;
+  for (let index = 3; index < china.length; index += 4) if (china[index] > 127 && butler[index] > 127) count += 1;
+  return count;
+}
+
+// 一张图的边缘上有不透明的像素，说明图形在那里被切断。手臂的下端藏在管家的肩膀里，
+// 圆点、静音控件与标记由 graphics 画满自己的 texture，文字的底板也画满自己的 texture
+const FULL_TEXTURES = ['arm', 'spark', 'burst', 'wait-dot', 'wait-dot-lit', 'sound-on', 'sound-off', 'refused'];
+function listCutDrawings(fullTextures) {
+  const isNamed = (key) => /^[a-z]+(-[a-z0-9]+)*$/.test(key) && !/^[0-9a-f]{8}-/.test(key);
+  return window.game.textures.getTextureKeys().filter((key) => {
+    const source = window.game.textures.get(key).getSourceImage();
+    if (!isNamed(key) || fullTextures.includes(key) || !(source instanceof HTMLCanvasElement)) return false;
+    const { width, height } = source;
+    const context = source.getContext('2d');
+    return [[0, 0, 1, height], [width - 1, 0, 1, height], [0, 0, width, 1], [0, height - 1, width, 1]].some((edge) => context.getImageData(...edge).data.some((value, index) => index % 4 === 3 && value > 0));
+  });
+}
+
 // 打开 build，检查能够用 readPicture 读取场地
 async function openGame(page, parameters, stepsPerDrawing) {
-  await page.addInitScript(`window.describePicture = ${describePicture};`);
+  await page.addInitScript(`window.describePicture = ${describePicture}; window.countSharedPixels = ${countSharedPixels};`);
   return openStepped(page, builtFileUrl('dist', { lang: 'en', ...parameters }), stepsPerDrawing);
 }
 
@@ -157,7 +201,7 @@ function assertShownByRules(round, picture, tuning, restY, label) {
   assert.equal(picture.time, fillText(english.time, { seconds: Math.ceil(round.secondsLeft) }), `${label}: the clock`);
   assert.deepEqual(picture.figureX, { cat: round.cat.x, butler: round.butler.x }, `${label}: the cat and the butler stand where the rules say`);
   assert.equal(picture.paw.visible, round.cat.slot !== null, `${label}: the paw shows while the cat pushes`);
-  assert.deepEqual([picture.arm.visible, picture.tray.visible], [round.butler.slot !== null, round.butler.slot === null], `${label}: the butler shows the arm while holding and the tray otherwise`);
+  assert.deepEqual([picture.arm.visible, picture.tray.visible], [round.butler.slot !== null, true], `${label}: the butler shows the arm while holding, and always the tray`);
   if (round.cat.slot !== null) {
     const distance = Math.abs(picture.paw.x - slotX(round.cat.slot, tuning));
     assert.ok(distance >= CHINA_SIDE.nearest && distance <= CHINA_SIDE.farthest, `${label}: the paw touches the side of the pushed china, ${distance} px from its middle`);
@@ -181,10 +225,14 @@ function assertShownByRules(round, picture, tuning, restY, label) {
     // 接住的瓷器在最后的一段时间里从托盘回到架子上
     if (holder === 'tray') {
       if (secondsLeft > RETURNING_SECONDS) assert.ok(Math.abs(x - round.butler.x) <= tuning.butler.trayReach, `${at}, and it stands on the tray`);
+    } else if (state === 'falling' || holder === 'cushion') {
+      // 管家站在旁边却够不着的时候，掉落的瓷器让到他的托盘的旁边
+      assert.ok(Math.abs(x - slotX(slot, tuning)) <= LARGEST_SIDESTEP, `${at}, near its place`);
     } else assert.equal(x, slotX(slot, tuning), `${at}, and its place`);
     // 滑回去的最后一刻，pushSeconds 只剩下取整的误差，瓷器已经在原来的位置
     const isAtRest = state === 'standing' || (state === 'pushed' && pushSeconds < SECONDS_PER_STEP / 1000);
     if (isAtRest) assert.deepEqual([Math.round(y * 1000) / 1000, angle], [restY, 0], `${at} at rest`);
+    else if (state === 'caught') assert.ok(y > restY - HIGHEST_TOSS, `${at}, and its way back to the shelf passes only a little above it`);
     else assert.ok(y > restY, `${at}, nearer to the edge or lower than at rest`);
   });
 }
@@ -590,6 +638,8 @@ async function checkButler(browser) {
   const place = 2;
   const placeX = slotX(place, TUNING);
   const restY = (await readPicture(page)).china[place].y;
+  assert.deepEqual(await page.evaluate(listCutDrawings, FULL_TEXTURES), [], 'every drawing lies whole inside its texture');
+  passed('no drawing is cut at the edge of its texture');
   await walkTo(0, placeX);
   await walkTo(1, placeX);
 
@@ -633,11 +683,33 @@ async function checkButler(browser) {
   const carried = await view();
   assert.ok(carried.round.butler.x > caught.round.butler.x + 20, 'the butler walks on with the caught piece');
   assertShownByRules(carried.round, carried.picture, TUNING, restY, 'the tray carries the caught piece');
+  assert.ok((await page.evaluate((slot) => window.countSharedPixels(slot), place)) > 0, 'the carried piece stands on the tray');
   await step(secondsToSteps(TUNING.caughtSeconds));
   const returned = await view();
   assert.equal(returned.round.china[place].state, 'standing');
   assertShownByRules(returned.round, returned.picture, TUNING, restY, 'after the catch');
   passed('the butler runs under a piece on its way down, the tray catches and carries it, and it returns to the shelf');
+
+  // 管家站在刚刚够不着的地方：瓷器从上到下都不碰到他的任何一部分，所以它碎掉的时候谁都看得出他没有接到
+  for (const side of [1, -1]) {
+    await walkTo(1, placeX + side * (TUNING.butler.trayReach + 5));
+    await hold(new Set([CAT_KEYS.act]));
+    await untilChina(place, 'falling');
+    await hold(new Set());
+    let fallingSteps = 0;
+    let largestTouch = 0;
+    while ((await readRound(page)).china[place].state === 'falling') {
+      largestTouch = Math.max(largestTouch, await page.evaluate((slot) => window.countSharedPixels(slot), place));
+      fallingSteps += 1;
+      await step();
+    }
+    const missed = await view();
+    assert.equal(missed.round.china[place].state, 'empty', 'a piece out of reach breaks');
+    assert.equal(largestTouch, 0, `a piece out of reach on side ${side} shares no pixel with the butler in ${fallingSteps} steps`);
+    await untilChina(place, 'standing');
+    await step(secondsToSteps(1));
+  }
+  passed('a piece that falls just out of reach passes the butler, his gloves and his tray without a touch');
   await page.close();
 }
 

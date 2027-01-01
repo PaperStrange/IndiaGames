@@ -56,7 +56,7 @@ export const WALK_FRAMES = 8;
 
 // ---- 猫 ----
 
-export const CAT_SIZE = { width: 180, height: 186, foot: { x: 72, y: 176 } };
+export const CAT_SIZE = { width: 180, height: 192, foot: { x: 72, y: 176 } };
 const CAT_OUTLINE = 6;
 // 猫朝管家的方向看：左、正前方、右
 export const GAZES = { left: -1, ahead: 0, right: 1 };
@@ -314,10 +314,10 @@ export function drawPaw(context, inks) {
     for (const [x, y] of [[9, -8], [6, 0], [9, 8]]) addCircle(path, x, y, 6.5);
   };
   // 青柠色的描边外面还有一圈黑色，所以爪子在青柠色的瓷器前面也看得清。
-  // 这一圈从肩膀下面开始，所以前腿的描边与身体的描边连在一起
+  // 这一圈只在脚趾的四周，那里的后面是瓷器与黑色的架子
   context.save();
   context.beginPath();
-  context.rect(-PAW_SIZE.width, PAW_SHOULDER.y + 20, PAW_SIZE.width * 2, PAW_SIZE.height);
+  context.rect(-PAW_SIZE.width, -22, PAW_SIZE.width + 24, PAW_SIZE.height);
   context.clip();
   strokeLeg(inks.body, PAW_LEG_WIDTH + 16);
   paint(context, tracePaw, inks.body, inks.body, 8);
@@ -404,10 +404,6 @@ export function drawButler(context, inks, mood, isReaching = false) {
   if (isReaching) {
     // 伸起的手臂与外衣连在一起，肩膀上没有描边
     paint(context, (path) => addCircle(path, ARM_SHOULDER_X, -124, ARM_WIDTH / 2), inks.coat, inks.coat, 0);
-    // 另一只手垂在袖口的下面：大拇指、手套与白色的袖口
-    paint(context, (path) => addEllipse(path, -49, -62, 5, 8), inks.skin, inks.coat, HEAD_LINE);
-    paint(context, (path) => addEllipse(path, -60, -60, 9, 12), inks.skin, inks.coat, HEAD_LINE);
-    paint(context, (path) => addPolygon(path, [[-67, -82], [-45, -72], [-48, -65], [-70, -75]]), inks.skin, inks.coat, HEAD_LINE);
   }
   drawButlerFront(context, inks, 0, mood);
 }
@@ -542,7 +538,8 @@ export const trayWidth = (reach) => reach * 2;
 // 一个平平的盘子，两端的边稍稍向上。袖口在它的上方，两只手在它的前面握住它
 export const TRAY_SIZE = { height: 60, top: 28 };
 const HAND = { x: 60, halfWidth: 10, top: -3, bottom: 21 };
-export function drawTray(context, inks, reach) {
+// sides 是握住托盘的手：-1 是左边的，1 是右边的
+export function drawTray(context, inks, reach, sides = [-1, 1]) {
   const end = reach - 4;
   paint(
     context,
@@ -551,7 +548,7 @@ export function drawTray(context, inks, reach) {
     inks.coat,
     3,
   );
-  for (const side of [-1, 1]) {
+  for (const side of sides) {
     const x = side * HAND.x;
     const { halfWidth, top, bottom } = HAND;
     paint(context, (path) => path.roundRect(x - halfWidth, top, halfWidth * 2, bottom - top, 9), inks.skin, inks.coat, 3);
@@ -595,7 +592,7 @@ export function drawArm(context, inks, length) {
 
 // 下面的外形按这个比例画出来：站在猫的前面的瓷器盖住她不到五分之一，她的嘴露在外面
 const CHINA_SCALE = 0.86;
-export const CHINA_SIZE = { width: 104, height: 98, foot: { x: 52, y: 90 } };
+export const CHINA_SIZE = { width: 116, height: 98, foot: { x: 58, y: 90 } };
 const CHINA_OUTLINE = 5.5;
 
 // trace 是外形，decor 是上面的花纹
@@ -702,7 +699,7 @@ export function drawTitleCup(context, inks) {
 }
 
 // 地上的一堆碎片，每一种瓷器的排列不同。原点是地面的中央
-export const SHARDS_SIZE = { width: 130, height: 46, foot: { x: 65, y: 40 } };
+export const SHARDS_SIZE = { width: 148, height: 48, foot: { x: 74, y: 40 } };
 const SHARD = [[-9, 0], [-2, -17], [9, -4], [6, 1]];
 const SHARD_PLACES = [[-46, 0.8, 1], [-27, 1.3, -1], [-6, 1.7, 1], [18, 1.2, -1], [36, 1.5, 1], [51, 0.7, -1]];
 export function drawShards(context, inks, kind) {
@@ -718,7 +715,7 @@ export function drawShards(context, inks, kind) {
 }
 
 // 上方一排里的一只小杯子：完整的，或者已经碎成三块。原点是底部的中央
-export const MARK_SIZE = { width: 46, height: 40, foot: { x: 21, y: 35 } };
+export const MARK_SIZE = { width: 54, height: 40, foot: { x: 25, y: 35 } };
 export function drawWholeMark(context, inks) {
   paint(
     context,

@@ -49,7 +49,7 @@ async function playRoute(browser, mode) {
     const start = await readRound(page);
     assert.deepEqual(start.players.map(({ role }) => role), roles, `${label}: the roles of the two players`);
 
-    // 一路上每个玩家走到过的地方，与他是否碰过瓷器
+    // 一路上每个玩家走到过的地方，与他的爪子、手或者托盘是否碰过瓷器
     const places = roles.map(() => new Set());
     const hasTouched = roles.map(() => false);
     const bots = createBots(start);
@@ -63,7 +63,8 @@ async function playRoute(browser, mode) {
       const wanted = new Set();
       roles.forEach((role, index) => {
         places[index].add(Math.round(round.players[index].x / 50));
-        if (round[role].slot !== null) hasTouched[index] = true;
+        const isOnTray = role === 'butler' && round.china.some(({ holder }) => holder === 'tray');
+        if (round[role].slot !== null || isOnTray) hasTouched[index] = true;
         const decisions = Array.from({ length: STEPS_PER_DECISION }, () => bots[index](round));
         const keys = PLAYER_KEYS[mode][index];
         if (keys !== undefined) for (const code of keysOf(keys, decisions.at(-1))) wanted.add(code);

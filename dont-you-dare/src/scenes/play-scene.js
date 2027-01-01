@@ -22,6 +22,7 @@ import {
   ROLE_TEXTS,
   setTextRole,
   SIZES,
+  TRAY_TEXTURES,
 } from '../art.js';
 import { createSeatComputer } from '../bots.js';
 import {
@@ -79,10 +80,8 @@ const ROUND_LINE = { x: 955, y: 530, width: 600 };
 const GOALS = { x: [240, 1040], y: 470, width: 440 };
 // 时钟开始走的时候，GO 出现在名称的右边，猫在它消失之前走不到那里
 const GO = { x: 900, bottom: 222 };
-// 事件的文字开始时的下边缘：打碎的在碎片的上方，落在垫子上的在瓷器的上方，管家做到的在他的头的上方。
-// 地上的文字在管家的旁边，离他的中央至少 halfWidth
-const WORDS_BOTTOM_Y = { smash: 516, cushion: 488, butler: 394 };
-const BUTLER_HALF_WIDTH = 100;
+// 一件瓷器的事件的文字在它的空位的下面，管家的头的上方，所以他跑到哪里都不碰到文字。这是底板的下边缘
+const WORDS_BOTTOM_Y = 394;
 // 胜负已定的时候写着谁赢了，在猫的另一侧
 const WINNER_TEXT = { x: [370, 910], y: 174, size: 60 };
 // 最后几秒的通知使用教学的位置
@@ -107,10 +106,20 @@ const TRAY_OFFSET = 43;
 // 接住的时候，光点从托盘的上面、管家的后面向上散开
 const CATCH_BURST_Y = TRAY_Y - 5;
 const SETTLING_SECONDS = 0.2;
-// 管家来到掉落的瓷器下面或者离开的时候，瓷器落向托盘还是落向地面，在这么多秒里换过来
+// 管家走向掉落的瓷器或者离开的时候，瓷器落向托盘还是落向地面，在这么多秒里换过来
 const AIMING_SECONDS = 0.15;
-// 接住的瓷器在这么多秒里回到架子上
+// 管家够不着的瓷器从他的旁边落下来，离他的头、手套与托盘至少 PASSING_GAP。它的图形从中央向左与向右这么宽，
+// 掉落的时间过了 SIDESTEP_SHARE 的时候，它已经完全让到旁边
+const CHINA_EXTENT = { left: 41, right: 49 };
+const PASSING_GAP = 6;
+const SIDESTEP_SHARE = 0.43;
+// 托盘向上一抬，接住的瓷器在这么多秒里飞回架子上。它先到离管家的中央 TOSS_OFFSET 的外侧，从他的头的旁边经过；
+// TOSS_SPEED 大于 2，所以它飞得比架子高一点再落下来
 const RETURNING_SECONDS = 0.35;
+const TOSS_OFFSET = 85;
+const TOSS_SPEED = 2.7;
+const TOSS_DEGREES = 25;
+const TRAY_KICK = 10;
 
 // missed 是管家够不着的掉落的瓷器：它从管家与托盘的后面经过
 const DEPTHS = { cushion: 0.5, shelf: 2, cat: 2.5, china: 3, paw: 4, sparks: 4.1, missed: 4.2, arm: 4.5, butler: 5, tray: 6, falling: 7, hud: 10 };
@@ -185,10 +194,12 @@ export class PlayScene extends Phaser.Scene {
     this.shadows = this.state.china.map((piece, slot) => addShadow(this, slotX(slot, this.tuning), FLOOR_Y + 8).setVisible(false));
     // 瓷器离开架子时的样子，掉落从这里开始：{ y, angle }
     this.fallStarts = this.state.china.map(() => ({ y: EDGE_Y, angle: 0 }));
-    // 瓷器落下来的时候，它在托盘中央的右边多远，它的高度与角度：{ offset, y, angle }
-    this.landings = this.state.china.map(() => ({ offset: 0, y: FLOOR_Y, angle: 0 }));
+    // 瓷器落下来的时候，它的位置与角度，offset 是它在托盘中央的右边多远：{ x, offset, y, angle }
+    this.landings = this.state.china.map(() => ({ x: 0, offset: 0, y: FLOOR_Y, angle: 0 }));
     // 掉落的瓷器落向哪里：0 是地面，1 是托盘
     this.trayShares = this.state.china.map(() => 0);
+    // 掉落的瓷器为了从管家的旁边经过，向右让开多远，负数是向左
+    this.sidesteps = this.state.china.map(() => 0);
     // 每碎一件，地上多一堆碎片
     this.shards = [];
   }
@@ -307,15 +318,29 @@ export class PlayScene extends Phaser.Scene {
       if (id === 'catch' || id === 'putBack') this.feeling = { mood: 'proud', secondsLeft: FEELING_SECONDS };
       if (id === 'break') this.feeling = { mood: 'alarm', secondsLeft: FEELING_SECONDS };
     }
-    round.china.forEach(({ state }, slot) => {
-      const isAboveTray = Math.abs(round.butler.x - slotX(slot, this.tuning)) <= this.tuning.butler.trayReach;
-      const change = (isAboveTray ? delta : -delta) / (1000 * AIMING_SECONDS);
-      this.trayShares[slot] = state === 'falling' ? clampShare(this.trayShares[slot] + change) : Number(isAboveTray);
-    });
     for (const role of PLAYER_ROLES) {
       const isWalking = round.introSecondsLeft === 0 && round.winner === null && round[role].slot === null;
       this.directions[role] = isWalking ? Math.sign(inputs[role].x) : 0;
     }
+    round.china.forEach(({ state, secondsLeft }, slot) => {
+      // 管家这样走下去，瓷器落下来的时候他站在哪里
+      const landingSeconds = state === 'falling' ? secondsLeft : 0;
+      const butlerX = round.butler.x + this.directions.butler * this.tuning.butler.speed * landingSeconds;
+      const distance = slotX(slot, this.tuning) - butlerX;
+      const { trayReach } = this.tuning.butler;
+      const isAboveTray = Math.abs(distance) <= trayReach;
+      const change = delta / (1000 * AIMING_SECONDS);
+      if (state !== 'falling') {
+        this.trayShares[slot] = Number(isAboveTray);
+        this.sidesteps[slot] = 0;
+        return;
+      }
+      this.trayShares[slot] = clampShare(this.trayShares[slot] + (isAboveTray ? change : -change));
+      const extent = distance < 0 ? CHINA_EXTENT.right : CHINA_EXTENT.left;
+      const wanted = isAboveTray ? 0 : Math.sign(distance) * Math.max(0, trayReach + PASSING_GAP + extent - Math.abs(distance));
+      const largestChange = change * (PASSING_GAP + extent);
+      this.sidesteps[slot] += Phaser.Math.Clamp(wanted - this.sidesteps[slot], -largestChange, largestChange);
+    });
     this.drawRound();
     for (const event of events) this.show(event);
     if (round.introSecondsLeft === 0) this.showRefusals();
@@ -346,8 +371,11 @@ export class PlayScene extends Phaser.Scene {
     else this.drawPerson('cat', 'calm', isPushing ? PUSHING_TEXTURES[gaze] : CAT_TEXTURES[gaze]);
     this.drawPerson('butler', mood, isPuttingBack ? REACHING_TEXTURES[mood] : BUTLER_TEXTURES[mood], isPuttingBack && armSide < 0);
 
-    // 管家跳起来的时候，托盘跟着他
-    this.tray.setPosition(butler.x, TRAY_Y + this.people.butler.figure.y - FEET_Y).setVisible(!isPuttingBack);
+    // 管家跳起来的时候，托盘跟着他。他用一只手扶瓷器的时候，另一只手端着托盘
+    const kick = Math.max(0, ...china.map((piece) => (piece.holder === 'tray' ? Math.sin(Math.PI * clampShare(this.tossShare(piece) / 0.3)) : 0)));
+    const trayTexture = isPuttingBack ? TRAY_TEXTURES.leftHand : TRAY_TEXTURES.bothHands;
+    if (this.tray.texture.key !== trayTexture) this.tray.setTexture(trayTexture);
+    this.tray.setPosition(butler.x, TRAY_Y + this.people.butler.figure.y - FEET_Y - kick * TRAY_KICK).setFlipX(isPuttingBack && armSide < 0);
     china.forEach((piece, slot) => this.drawChina(piece, slot));
     this.paw.setVisible(isPushing);
     this.people.cat.figure.setAngle(isPushing && winner === null ? -pawSide * PUSHING_DEGREES : 0);
@@ -405,13 +433,19 @@ export class PlayScene extends Phaser.Scene {
 
     const { x, y, angle, depth } = this.placeChina(piece, slot);
     image.setPosition(x, y).setAngle(angle).setDepth(depth);
+    this.shadows[slot].setX(x);
+  }
+
+  // 接住的瓷器已经走完了回到架子的路的多少。玩家要求减少动态效果时，它直接出现在架子上
+  tossShare({ state, secondsLeft }) {
+    return state !== 'caught' || this.reducedMotion ? 0 : clampShare(1 - secondsLeft / RETURNING_SECONDS);
   }
 
   // 一件瓷器现在的位置、角度与前后次序：{ x, y, angle, depth }。
   // 站着的在架子的后半边；被推的滑向边缘；摇晃的在边缘左右倾斜；掉落的越来越快；接住的在托盘或者垫子上，然后回到架子上
   placeChina(piece, slot) {
     const { state, pushSeconds, putBackSeconds, secondsLeft, holder } = piece;
-    const { push, fallingSeconds, rockingSeconds, caughtSeconds, butler: { trayReach } } = this.tuning;
+    const { push, fallingSeconds, rockingSeconds, caughtSeconds } = this.tuning;
     const { butler } = this.state;
     const x = slotX(slot, this.tuning);
     const shelfPlace = { x, y: BACK_Y, angle: 0, depth: DEPTHS.china };
@@ -426,24 +460,25 @@ export class PlayScene extends Phaser.Scene {
     if (state === 'falling') {
       const share = 1 - secondsLeft / fallingSeconds;
       const start = this.fallStarts[slot];
-      const isWithinReach = Math.abs(butler.x - x) <= trayReach;
       const angle = mix(start.angle, 0, share) + (slot % 2 === 0 ? 1 : -1) * FALLING_DEGREES * Math.sin(Math.PI * share);
       // 规则说它落下来的那一刻，它正好在托盘上或者地面上
       const y = mix(start.y, mix(FLOOR_Y, TRAY_Y, this.trayShares[slot]), share * share);
-      this.landings[slot] = { offset: Math.min(trayReach, Math.max(-trayReach, x - butler.x)), y, angle };
-      return { x, y, angle, depth: isWithinReach ? DEPTHS.falling : DEPTHS.missed };
+      const passingX = x + this.sidesteps[slot] * easeInOut(clampShare(share / SIDESTEP_SHARE));
+      this.landings[slot] = { x: passingX, offset: passingX - butler.x, y, angle };
+      return { x: passingX, y, angle, depth: this.trayShares[slot] > 0.5 ? DEPTHS.falling : DEPTHS.missed };
     }
     if (state === 'caught') {
       const landing = this.landings[slot];
       const settled = this.reducedMotion ? 1 : clampShare((caughtSeconds - secondsLeft) / SETTLING_SECONDS);
-      const returned = this.reducedMotion ? 0 : easeInOut(clampShare(1 - secondsLeft / RETURNING_SECONDS));
-      const offset = mix(landing.offset, landing.offset < 0 ? -TRAY_OFFSET : TRAY_OFFSET, easeInOut(settled));
-      const held = holder === 'tray' ? { x: butler.x + offset, y: this.tray.y } : { x, y: CUSHION_TOP_Y };
+      const tossed = this.tossShare(piece);
+      const side = landing.offset < 0 ? -1 : 1;
+      const offset = mix(mix(landing.offset, side * TRAY_OFFSET, easeInOut(settled)), side * TOSS_OFFSET, clampShare(tossed / 0.15));
+      const held = holder === 'tray' ? { x: butler.x + offset, y: this.tray.y } : { x: mix(landing.x, x, easeInOut(settled)), y: CUSHION_TOP_Y };
       return {
-        x: mix(held.x, x, returned),
-        y: mix(mix(landing.y, held.y, settled), BACK_Y, returned),
-        angle: mix(landing.angle, 0, settled),
-        depth: returned > 0 ? DEPTHS.china : DEPTHS.falling,
+        x: mix(held.x, x, easeInOut(clampShare((tossed - 0.3) / 0.7))),
+        y: mix(mix(landing.y, held.y, settled), BACK_Y, TOSS_SPEED * tossed - (TOSS_SPEED - 1) * tossed * tossed),
+        angle: mix(landing.angle, 0, settled) + side * TOSS_DEGREES * Math.sin(Math.PI * tossed),
+        depth: DEPTHS.falling,
       };
     }
     return shelfPlace;
@@ -467,20 +502,21 @@ export class PlayScene extends Phaser.Scene {
     const kind = kindOf(slot);
     const strength = Math.min(3, 1 + Math.floor((3 * this.state.broken) / this.tuning.goalBroken));
     const ofCat = { role: 'cat', player: cat.index, kind, strength, x, y: EDGE_Y, shelf: this.shelf, sign: this.warnings[slot] };
-    const ofButler = { ...ofCat, role: 'butler', player: butler.index, y: CATCH_BURST_Y, wordsX: x, wordsBottom: WORDS_BOTTOM_Y.butler };
-    const onFloor = { ...ofCat, wordsX: x, keepClear: { x: this.state.butler.x, halfWidth: BUTLER_HALF_WIDTH } };
+    const wordsPlace = { wordsX: x, wordsBottom: WORDS_BOTTOM_Y };
+    const ofButler = { ...ofCat, ...wordsPlace, role: 'butler', player: butler.index, y: CATCH_BURST_Y };
     if (id === 'push') happen(this, 'push', ofCat);
     if (id === 'rock') {
       happen(this, 'rock', ofCat);
-      // 第一次摇晃表示学会了按住，第二次摇晃之前说明放开之后会怎样
+      // 第一次摇晃表示学会了按住，第二次摇晃之前说明继续按住会怎样
       this.learn('cat', this.rockCount === 0 ? 'push' : 'rock');
       this.rockCount += 1;
     }
     if (id === 'fall') happen(this, 'fall', ofCat);
     if (id === 'break') {
-      this.shards.push(addFigure(this, 'shards', CHINA_TEXTURES[kind].shards, x + this.shardShift(), FLOOR_Y + 6));
+      const landingX = this.landings[slot].x;
+      this.shards.push(addFigure(this, 'shards', CHINA_TEXTURES[kind].shards, landingX + this.shardShift(), FLOOR_Y + 6));
       const value = breakValue(this.state, this.tuning);
-      happen(this, 'smash', { ...onFloor, y: FLOOR_Y, wordsBottom: WORDS_BOTTOM_Y.smash, words: value === 1 ? t('smash') : `${t('smash')} ×${value}` });
+      happen(this, 'smash', { ...ofCat, ...wordsPlace, x: landingX, y: FLOOR_Y, words: value === 1 ? t('smash') : `${t('smash')} ×${value}` });
     }
     if (id === 'catch') {
       happen(this, 'catch', { ...ofButler, words: t('caught') });
@@ -490,7 +526,7 @@ export class PlayScene extends Phaser.Scene {
       happen(this, 'putBack', { ...ofButler, words: t('putBack') });
       this.learn('butler', 'putBack');
     }
-    if (id === 'cushion') happen(this, 'cushion', { ...onFloor, wordsBottom: WORDS_BOTTOM_Y.cushion, words: t('softLanding') });
+    if (id === 'cushion') happen(this, 'cushion', { ...ofCat, ...wordsPlace, words: t('softLanding') });
   }
 
   // 同一个位置下面的几堆碎片左右错开
