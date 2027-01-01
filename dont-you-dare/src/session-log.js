@@ -18,7 +18,7 @@
 import { currentLocale, onLocaleChange } from './i18n.js';
 
 const LONG_FRAME_MILLISECONDS = 50;
-const NOTE_MILLISECONDS = 4000;
+const NOTE_MILLISECONDS = 1000;
 const SAVE_CODES = ['Digit0', 'Numpad0'];
 
 // 在 initI18n 之后调用。keyOwners 见 controls.js 的 KEY_OWNERS；input 是 tuning.js 的 TUNING.input
@@ -52,8 +52,8 @@ export function startSessionLog(game, keyOwners, input) {
     link.href = URL.createObjectURL(new Blob([JSON.stringify(session, null, 1)], { type: 'application/json' }));
     link.download = name;
     link.click();
-    // 文件的名称在左下角显示片刻，按下 0 的人看到记录已经保存
-    note.textContent = name;
+    // 一个记号在左下角显示片刻，按下 0 的人看到记录已经保存，客人读不到写给团队的字
+    note.textContent = '✓';
     setTimeout(() => {
       note.textContent = '';
     }, NOTE_MILLISECONDS);

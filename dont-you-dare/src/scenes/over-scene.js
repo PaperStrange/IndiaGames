@@ -1,24 +1,31 @@
 import * as Phaser from 'phaser';
-import { addGameName, addGround, addPortrait, addText, fitWidth, ROLE_TEXTS, SIZES } from '../art.js';
-import { addMuteControl, addVolumeKeys, MODE_KEYS, onKeyPress, onTap } from '../controls.js';
+import { addFigure, addGameName, addGround, addHead, addPortrait, addText, CHINA_TEXTURES, fitWidth, ROLE_TEXTS, SIZES } from '../art.js';
+import { addMuteControl, addVolumeKeys, MODE_KEYS, onCodePress, onKeyPress, onTap } from '../controls.js';
 import { happen } from '../feel.js';
 import { t } from '../i18n.js';
-import { fullNameOf, isComputer, ROLE_GOAL_KEYS, roleOf } from '../modes.js';
+import { fullNameOf, ROLE_GOAL_KEYS, roleOf } from '../modes.js';
 import { prefersReducedMotion } from '../motion.js';
 import { nextRoundOf, readTally, recordRound, writeTally } from '../tally.js';
 import { TUNING } from '../tuning.js';
 import { tuningOfRound } from './round-tuning.js';
 import { addTally, listenForLeave } from './tally-line.js';
 
-// 开始下一局的键：Phaser 的 key code 名称，与它在 MODE_KEYS 里的物理位置 code
-const ACT_KEYS = { SPACE: 'Space', ENTER: 'Enter' };
+// 开始下一局的键：它在 MODE_KEYS 里的物理位置 code，与 Phaser 的 key code 名称
+const ACT_KEYS = { Space: 'SPACE', Enter: 'ENTER' };
 const WAIT_DOT_COUNT = 3;
 const WAIT_DOT_SPACING = 44;
 
-// 每个玩家的图形站在自己那一侧，赢的更大
+// 每个玩家的图形站在自己那一侧的地面上，赢的更大
 const PORTRAIT_X = [158, 1122];
-const PORTRAIT_Y = 330;
-const PORTRAIT_HEIGHTS = { winner: 300, loser: 170 };
+const FEET_Y = 486;
+const PORTRAIT_HEIGHTS = { won: 300, lost: 180 };
+// 管家的旁边是这一局的瓷器：猫赢了的时候是碎片，管家赢了的时候是完好的茶壶。distance 是它离管家的中央多远
+const CHINA_BESIDE = {
+  cat: { figure: 'shards', texture: CHINA_TEXTURES.teapot.shards, distance: 154, scale: 1.3 },
+  butler: { figure: 'china', texture: CHINA_TEXTURES.teapot.steady, distance: 202, scale: 1.3 },
+};
+// 下一局的角色的头，在每个玩家那一行字的左边
+const NEXT_HEAD = { width: 56, height: 50 };
 
 // 结算画面，最上面是游戏的名称。result 由 play scene 传入，形状见 rules.js 的 roundResult，再加上这一局自己收到的数据：
 // { reason, leader, winnerRole, broken, saved, goalBroken, mode, inputs, roundNumber, catIndex }
@@ -38,29 +45,33 @@ export class OverScene extends Phaser.Scene {
 
     addGround(this, 'over');
     const addLine = (heightFraction, content, size, role) =>
-      fitWidth(addText(this, width / 2, height * heightFraction, content, size, role).setOrigin(0.5), size, width - 2 * 260);
+      fitWidth(addText(this, width / 2, height * heightFraction, content, size, role).setOrigin(0.5).setAngle(0), size, width - 2 * 320);
     addGameName(this, width / 2, height * 0.06, 40);
-    addLine(0.185, t(winnerRole === 'cat' ? 'catWins' : 'butlerWins'), 66, ROLE_TEXTS[winnerRole]);
+    addLine(0.203, t(winnerRole === 'cat' ? 'catWins' : 'butlerWins'), 66, ROLE_TEXTS[winnerRole]);
     addLine(0.34, t('resultLeader', { name: fullNameOf(t, mode, leader) }), 40, ROLE_TEXTS[winnerRole]);
     addLine(0.435, t('resultChina', { broken, goal: goalBroken, saved }), 32);
     this.tallyText = addTally(this, width / 2, height * 0.545, mode, this.tally, 46);
     this.portraits = PORTRAIT_X.map((x, index) => {
-      const size = index === leader ? PORTRAIT_HEIGHTS.winner : PORTRAIT_HEIGHTS.loser;
-      return addPortrait(this, x, PORTRAIT_Y, roleOf(result.catIndex, index), size);
+      const outcome = index === leader ? 'won' : 'lost';
+      return addPortrait(this, x, FEET_Y, roleOf(result.catIndex, index), PORTRAIT_HEIGHTS[outcome], outcome);
     });
+    const { figure, texture, distance, scale } = CHINA_BESIDE[winnerRole];
+    const butlerIndex = 1 - result.catIndex;
+    addFigure(this, figure, texture, PORTRAIT_X[butlerIndex] + (butlerIndex === 0 ? distance : -distance), FEET_Y).setScale(scale);
 
     // 下一局每个玩家的角色与怎样才算赢，写在他自己那一侧
     addText(this, width / 2, height * 0.655, t('swap'), 32).setOrigin(0.5);
     for (const index of [0, 1]) {
       const role = roleOf(nextCatIndex, index);
       const words = `${fullNameOf(t, mode, index)}  ${t(ROLE_GOAL_KEYS[role], { count: nextGoalBroken })}`;
-      const text = addText(this, width * (0.25 + index * 0.5), height * 0.745, words, 32, ROLE_TEXTS[role]).setOrigin(0.5);
-      fitWidth(text, 32, width / 2 - 30);
+      const textX = width * (0.25 + index * 0.5) + NEXT_HEAD.width / 2;
+      const text = addText(this, textX, height * 0.76, words, 32, ROLE_TEXTS[role]).setOrigin(0.5).setAngle(0);
+      fitWidth(text, 32, width / 2 - 12 - NEXT_HEAD.width);
+      addHead(this, textX - (text.displayWidth + NEXT_HEAD.width) / 2, text.y, role, NEXT_HEAD.height);
     }
     // 停留时间里，开始下一局的提示还没有出现，它的位置上是一排圆点
     this.againText = addText(this, width / 2, height * 0.845, t('again'), 34).setOrigin(0.5).setVisible(false);
-    const leaveWords = __SESSION_BUILD__ ? `${t('leave')}   ${t('saveLog')}` : t('leave');
-    this.leaveText = addText(this, width / 2, height * 0.94, leaveWords, SIZES.smallestText, 'quiet').setOrigin(0.5).setVisible(false);
+    this.leaveText = addText(this, width / 2, height * 0.94, t('leave'), SIZES.smallestText, 'quiet').setOrigin(0.5).setVisible(false);
     this.waitDots = Array.from({ length: WAIT_DOT_COUNT }, (unused, index) =>
       this.add.image(width / 2 + (index - (WAIT_DOT_COUNT - 1) / 2) * WAIT_DOT_SPACING, this.againText.y, 'wait-dot'),
     );
@@ -68,33 +79,36 @@ export class OverScene extends Phaser.Scene {
 
     this.muteControl = addMuteControl(this);
     addVolumeKeys(this);
-    // 停留时间里能让自己的图形跳起来的玩家：输的那个人。电脑输的时候是 null
-    this.hopper = isComputer(mode, 1 - leader) ? null : 1 - leader;
     this.starting = false;
     // 前一次按下任何一个动作键的时刻（毫秒）
     this.lastPressAt = -Infinity;
     // 提示出现的时刻（毫秒）
     this.promptAt = Infinity;
-    for (const [keyName, code] of Object.entries(ACT_KEYS)) onKeyPress(this, keyName, () => this.pressAct(code));
+    MODE_KEYS[mode].forEach((sets, index) => {
+      for (const { left, right, dash } of sets) {
+        for (const code of [left, right]) onCodePress(this, code, () => this.hop(index));
+        onKeyPress(this, ACT_KEYS[dash], () => this.pressAct(index));
+      }
+    });
     // 结算画面停留 resultHoldSeconds 之后，新的一次按下才开始下一局
     this.holdTimer = this.time.delayedCall(TUNING.input.resultHoldSeconds * 1000, () => this.acceptRestart());
   }
 
-  // 停留时间里，输的玩家每按一次自己的动作键，他的图形跳一下。提示出现之后，动作键开始下一局。
+  // 提示出现之后，动作键开始下一局；其余的每一次按下让这个玩家自己的图形跳一下。
   // 提示刚刚出现的时候，一直连续按键的手还没有看到它：与前一次按下相隔 pressRestSeconds 的一次按下，
   // 或者提示显示了 promptReadSeconds 之后的任何一次按下才算数
-  pressAct(code) {
+  pressAct(index) {
     const { now } = this.time;
     const { pressRestSeconds, promptReadSeconds } = TUNING.input;
     const isMeant = now - this.lastPressAt >= pressRestSeconds * 1000 || now - this.promptAt >= promptReadSeconds * 1000;
     this.lastPressAt = now;
-    if (this.againText.visible) {
-      if (isMeant) this.startNextRound();
-      return;
-    }
-    if (this.hopper === null || !MODE_KEYS[this.result.mode][this.hopper].some(({ dash }) => dash === code)) return;
-    const role = roleOf(this.result.catIndex, this.hopper);
-    happen(this, 'hop', { player: this.hopper, role, kind: 'cup', strength: 1, y: PORTRAIT_Y, figure: this.portraits[this.hopper] });
+    if (this.againText.visible && isMeant) this.startNextRound();
+    else this.hop(index);
+  }
+
+  hop(index) {
+    const role = roleOf(this.result.catIndex, index);
+    happen(this, 'hop', { player: index, role, kind: 'cup', strength: 1, y: FEET_Y, figure: this.portraits[index] });
   }
 
   // 下一局沿用这一局的 mode 与每个玩家的输入方式，两个玩家交换角色

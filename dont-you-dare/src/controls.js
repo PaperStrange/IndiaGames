@@ -7,7 +7,7 @@ import { TUNING } from './tuning.js';
 
 // 全部 scene 共用的控件：一次性的按键动作，以及屏幕上可以点按的控件。
 // 右上角从右到左依次是暂停、静音，数值是控件中心的 world 坐标。
-const EDGE_MARGIN = 8;
+const EDGE_MARGIN = 0;
 const CONTROL_GAP = 8;
 const cornerX = TUNING.view.width - EDGE_MARGIN - SIZES.touchTarget / 2;
 const cornerY = EDGE_MARGIN + SIZES.touchTarget / 2;
@@ -137,15 +137,18 @@ export function addMuteControl(scene) {
 }
 
 // 音量的按键：主键盘上数字键 0 右边的两个键，左边的降低一级，右边的升高一级，每个 scene 都有。
-// 新的一级写在静音控件的下面，底板靠着画面的右边，片刻之后消失。这个位置的背景每个画面都不同，所以它使用一定有底板的 other
+// 新的一级显示片刻之后消失，position 是它的底板右边的中点。这个位置的背景每个画面都不同，所以它使用一定有底板的 other。
+// underControls 在静音控件的下面，靠着画面的右边；besideMute 在静音控件的左边，一局进行的时候猫的头与名字不经过那里
 const VOLUME_KEYS = { Minus: -1, Equal: 1 };
-const VOLUME_TEXT_POSITION = { x: TUNING.view.width, y: cornerY + SIZES.touchTarget / 2 + 4 };
+export const VOLUME_TEXT_POSITIONS = {
+  underControls: { x: TUNING.view.width, y: cornerY + SIZES.touchTarget / 2 + 28 },
+  besideMute: { x: CONTROL_POSITIONS.mute.x - 38, y: cornerY },
+};
 
-// 这一行画在调用之前创建的对象上面，之后创建的对象下面：play scene 在背景之后、场地上的图形之前调用它，
-// 所以它从不遮住玩家、pad 与 cheese；其他 scene 最后调用它
-export function addVolumeKeys(scene) {
-  const { x, y } = VOLUME_TEXT_POSITION;
-  const text = addText(scene, x, y, '', SIZES.smallestText, 'other').setOrigin(1, 0).setVisible(false);
+// 返回显示音量的 text
+export function addVolumeKeys(scene, position = VOLUME_TEXT_POSITIONS.underControls) {
+  const { x, y } = position;
+  const text = addText(scene, x, y, '', SIZES.smallestText, 'other').setOrigin(1, 0.5).setVisible(false);
   for (const [code, steps] of Object.entries(VOLUME_KEYS)) {
     onCodePress(scene, code, ({ ctrlKey, metaKey }) => {
       // 与 Ctrl 或 Command 一起按下的时候，这两个键是浏览器自己的缩放
@@ -163,4 +166,5 @@ export function addVolumeKeys(scene) {
   const hide = () => text.setVisible(false);
   scene.events.on(Phaser.Scenes.Events.PAUSE, hide);
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.events.off(Phaser.Scenes.Events.PAUSE, hide));
+  return text;
 }

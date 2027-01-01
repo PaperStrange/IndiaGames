@@ -1,4 +1,4 @@
-import { addText, showChoice } from './art.js';
+import { addText, setTextRole, showChoice } from './art.js';
 import { EVENTS } from './events.js';
 import { prefersReducedMotion } from './motion.js';
 import { playSound } from './sounds.js';
@@ -6,17 +6,20 @@ import { playSound } from './sounds.js';
 // 事件的画面。每种 effect 都有两个样子：平时的样子，以及玩家要求减少动态效果时静止的样子
 // 经过 HUD 的文字从 HUD 的下面经过，时间与分数始终看得见
 const EFFECT_DEPTH = 9;
+// 事件的文字与画面的左右边缘之间的距离
+const EDGE_MARGIN = 16;
 const STILL_BURST_MILLISECONDS = 350;
 // 粒子是这么多个的时候，代替它们的静止图形是原来的大小；粒子越多，图形越大
 const STILL_BURST_COUNT = 8;
-const WORDS_TRAVEL = 48;
 
 // 一件事发生了：播放它的声音，显示它的全部画面。id 是 src/events.js 里 EVENTS 的一项。
 // details 是这一次的情况，每种声音与 effect 从里面读取自己需要的部分：
 //   x, y      发生的位置，world 像素
 //   words     显示片刻的文字，例如 "+3"
-//   figure    words 说的那个图形，一个 sprite 或 image，words 出现在它的上方或者下方
-//   sign      摇晃的瓷器下面的惊叹号，一个 text
+//   wordsX, wordsBottom  words 开始时底板的中央与下边缘，world 像素
+//   keepClear 一个人站在 x，words 离他的中央至少 halfWidth：{ x, halfWidth }，可以省略
+//   figure    跳起来的图形，一个 image
+//   sign      此刻要看的一个 text：摇晃的瓷器下面的惊叹号、标题画面上准备好了的玩家的名字、暂停画面上怎样继续的一行
 //   shelf     架子的板，一个 graphics
 //   notice    显示 words 的一个 text，它有自己的位置
 //   player    这件事属于哪个玩家，编号从 0 开始
@@ -57,22 +60,23 @@ export const EFFECTS = {
     scene.sparks.explode(count, x, y);
   },
 
-  // 文字的底板从 figure 的上边缘开始，向上移动并逐渐淡出；上方的空间不够它移动时，它从 figure 的下边缘开始，向下移动。
-  // 所以图形露在外面，文字也一直在画面里。减少动态效果时它保持静止，到时间后消失
-  words(scene, { role, size, milliseconds }, { words, figure }) {
+  // 文字的底板的下边缘从 wordsBottom 开始，向上移动 travel 并逐渐淡出。wordsBottom 由 scene 决定，
+  // 所以文字从头到尾都不碰到任何一张脸。减少动态效果时它保持静止，到时间后消失
+  words(scene, { role, size, milliseconds, travel }, { words, wordsX, wordsBottom, keepClear }) {
     const text = addText(scene, 0, 0, words, size, role).setOrigin(0.5).setDepth(EFFECT_DEPTH);
     const { width, height } = text.getBounds();
-    const { centerX, top, bottom } = figure.getBounds();
-    const rightmostX = scene.cameras.main.width - width / 2;
-    const x = Math.min(Math.max(centerX, width / 2), rightmostX);
-    const isAbove = top >= height + WORDS_TRAVEL;
-    text.setPosition(x, isAbove ? top - height / 2 : bottom + height / 2);
+    let x = wordsX;
+    if (keepClear !== undefined) {
+      const closest = keepClear.halfWidth + width / 2;
+      x = wordsX < keepClear.x ? Math.min(wordsX, keepClear.x - closest) : Math.max(wordsX, keepClear.x + closest);
+    }
+    const closestToEdge = EDGE_MARGIN + width / 2;
+    text.setPosition(Math.min(Math.max(x, closestToEdge), scene.cameras.main.width - closestToEdge), wordsBottom - height / 2);
     if (prefersReducedMotion()) {
       scene.time.delayedCall(milliseconds, () => text.destroy());
       return;
     }
-    const endY = text.y + (isAbove ? -WORDS_TRAVEL : WORDS_TRAVEL);
-    scene.tweens.add({ targets: text, y: endY, duration: milliseconds });
+    scene.tweens.add({ targets: text, y: text.y - travel, duration: milliseconds });
     scene.tweens.add({ targets: text, alpha: 0, duration: milliseconds, ease: 'Cubic.easeIn', onComplete: () => text.destroy() });
   },
 
@@ -84,11 +88,18 @@ export const EFFECTS = {
     scene.tweens.add({ targets: shelf, y: pixels, duration: milliseconds, yoyo: true });
   },
 
-  // 惊叹号 sign 出现时从大变小；减少动态效果时，它保持原来的大小
-  pop(scene, { milliseconds }, { sign }) {
+  // sign 出现时从 from 倍变到原来的大小；减少动态效果时，它一开始就是原来的大小
+  pop(scene, { from, milliseconds }, { sign }) {
     if (prefersReducedMotion()) return;
     scene.tweens.killTweensOf(sign);
-    scene.tweens.add({ targets: sign, scale: { from: 1.7, to: 1 }, duration: milliseconds });
+    scene.tweens.add({ targets: sign, scale: { from, to: 1 }, duration: milliseconds });
+  },
+
+  // sign 从文字的 role from 换成 to，片刻之后换回来
+  light(scene, { from, to, milliseconds }, { sign }) {
+    setTextRole(sign, to);
+    sign.getData('lightTimer')?.remove();
+    sign.setData('lightTimer', scene.time.delayedCall(milliseconds, () => setTextRole(sign, from)));
   },
 
   shake(scene, { milliseconds, strength }) {

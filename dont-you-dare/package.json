@@ -1,6 +1,6 @@
 {
   "name": "dont-you-dare",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,6 +11,7 @@
     "test": "node --test tests/*.test.mjs",
     "test:browser": "run-p --continue-on-error --aggregate-output \"browser:*\"",
     "browser:layout": "node tests/layout-browser.mjs",
+    "browser:guest-view": "node tests/guest-view-browser.mjs",
     "browser:game": "node tests/browser.mjs",
     "browser:sitting": "node tests/sitting-browser.mjs",
     "browser:frames": "node tests/frames-browser.mjs",
@@ -21,6 +22,7 @@
     "check:quick": "npm test && npm run build && node tests/quick.mjs",
     "check:layout": "npm run build && node tests/layout-browser.mjs",
     "check:look": "npm run build && node tests/look-browser.mjs",
+    "route": "node tests/route.mjs",
     "balance": "node model/tables.mjs",
     "read:session": "node tests/read-session-log.mjs",
     "build:engine": "npm ci --prefix engine && npm run build --prefix engine"

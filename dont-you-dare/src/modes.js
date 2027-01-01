@@ -9,14 +9,15 @@ export const DEFAULT_MODE = OFFERED_MODES.reduce((most, mode) => (MODE_PLAYER_CO
 
 // 每个 mode 显示给玩家的文字在 locales.js 里的 key
 export const MODE_LABEL_KEYS = { solo: 'modeSolo', duo: 'modeDuo' };
+// 标题画面上的按钮用更短的一句，开头的数字就是选择它的键
+export const MODE_BUTTON_KEYS = { solo: 'seatsSolo', duo: 'seatsDuo' };
 
 // 每个 mode 里每个人的操作说明，按玩家编号排列，值是 locales.js 里的 key
 export const MODE_CONTROLS_KEYS = { solo: ['controlsSolo'], duo: ['controlsPlayerOne', 'controlsPlayerTwo'] };
 
-// 两个角色，以及每个角色的名称与怎样才算赢，值是 locales.js 里的 key。
-// 赢的方法写在标题画面、一局开始的时候、暂停画面与结算画面上
+// 两个角色，以及每个角色怎样才算赢，值是 locales.js 里的 key。
+// 赢的方法写在一局开始的时候、暂停画面与结算画面上
 export const PLAYER_ROLES = ['cat', 'butler'];
-export const ROLE_NAME_KEYS = { cat: 'roleCat', butler: 'roleButler' };
 export const ROLE_GOAL_KEYS = { cat: 'goalCat', butler: 'goalButler' };
 
 // 玩家 index 在这一局里的角色，catIndex 是做猫的玩家编号

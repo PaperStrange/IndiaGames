@@ -1,28 +1,60 @@
 import * as Phaser from 'phaser';
-import { addButton, addGameName, addGround, addPortrait, addText, fitWidth, ROLE_TEXTS, showChoice, SIZES } from '../art.js';
-import { addMuteControl, addVolumeKeys, KEY_LABEL_KEYS, makeTouchTarget, onKeyPress, sideOfPointer } from '../controls.js';
+import {
+  addButton,
+  addFigure,
+  addGameName,
+  addGround,
+  addKeyCap,
+  addPortrait,
+  addShelf,
+  addText,
+  setTextRole,
+  showChoice,
+  SIZES,
+  TITLE_TEXTURES,
+} from '../art.js';
+import { addMuteControl, addVolumeKeys, CONTROL_POSITIONS, DUO_KEYS, KEY_LABEL_KEYS, makeTouchTarget, onKeyPress, sideOfPointer, trackHeldCodes } from '../controls.js';
 import { happen } from '../feel.js';
+import { TITLE_CAT_PAW_X } from '../figures.js';
 import { currentLocale, switchToNextLocale, t } from '../i18n.js';
 import { LOCALE_NAMES } from '../locales.js';
-import { DEFAULT_MODE, MODE_CONTROLS_KEYS, MODE_LABEL_KEYS, MODE_PLAYER_COUNTS, OFFERED_MODES, PLAYER_ROLES, ROLE_GOAL_KEYS } from '../modes.js';
+import { DEFAULT_MODE, fullNameOf, isComputer, MODE_BUTTON_KEYS, MODE_PLAYER_COUNTS, OFFERED_MODES, PLAYER_ROLES, roleOf, shortNameOf } from '../modes.js';
 import { prefersReducedMotion } from '../motion.js';
-import { nextRoundOf, readTally, roundsOf } from '../tally.js';
+import { nextRoundOf, readTally } from '../tally.js';
 import { TUNING } from '../tuning.js';
-import { tuningOfRound } from './round-tuning.js';
-import { addTally, listenForLeave } from './tally-line.js';
+import { listenForLeave } from './tally-line.js';
 
-// 按 PLAYER_ROLES 的顺序排列：猫在左边，管家在右边
-const PORTRAIT_X = [110, 1170];
-const PORTRAIT_HEIGHT = 200;
-const GOAL_X = [430, 850];
-const GOAL_WIDTH = 400;
+const NAME_Y = 76;
+// 猫趴在架子上，爪子搭着的杯子有一半伸在架子的外面，所以它正要掉下去
+const CAT_X = 636;
+const SHELF = { left: 96, right: 1030, top: 520, bottom: 558, bracketCount: 0 };
+const CUP_X = CAT_X + TITLE_CAT_PAW_X + 62;
+const CUP_DEGREES = 13;
+
+// 架子下面的一行：两个玩家的 seat 在两侧，一个人玩还是两个人玩在中间。
+// 每个 seat 从外侧向内侧是他的角色的图形，然后是上面的名字与下面的键帽
+const SEAT_PORTRAIT = { x: 84, feetY: 700, height: 122 };
+const SEAT_TEXT_X = 158;
+const SEAT_NAME_Y = 610;
+const SEAT_KEYS_Y = 670;
+const KEY_GAP = 8;
+const ACT_KEY_GAP = 22;
+const PRESSED_KEY_DEPTH = 4;
+const MODE_Y = 610;
+const MODE_BUTTON_SPACING = 196;
+const START_Y = 676;
+const CORNER_MARGIN = 24;
+const CORNER_TEXT_GAP = 14;
+// 开始的提示在这两个透明度之间来回，最淡的时候也看得清
+const PROMPT_ALPHA = 0.6;
+
 // 按钮按 OFFERED_MODES 的顺序排列，第 n 个按钮也可以用数字键 n 选择
 const CHOICE_KEYS = ['ONE', 'TWO'];
-const MODE_BUTTON_SPACING = 340;
 
 const emptySeats = (mode) => Array.from({ length: MODE_PLAYER_COUNTS[mode] }, () => ({ ready: false }));
 
-// 标题画面。两个人都按下自己的动作键（或者点按自己那一侧）之后，一局开始；一个人玩的时候，一次按下就开始
+// 标题画面：猫是最大的东西，名称的旁边只有开始一局需要的字。
+// 两个人都按下自己的动作键（或者点按自己那一侧）之后，一局开始；一个人玩的时候，一次按下就开始
 export class TitleScene extends Phaser.Scene {
   constructor() {
     super('title');
@@ -30,49 +62,37 @@ export class TitleScene extends Phaser.Scene {
 
   // data.mode 与 data.seats 是换语言之前的状态，或者是刚刚玩过的 mode。seats[index] 是玩家 index 有没有按下开始
   create(data) {
-    const { width, height } = TUNING.view;
+    const { width } = TUNING.view;
     this.starting = false;
     this.mode = data.mode ?? DEFAULT_MODE;
     this.seats = data.seats ?? emptySeats(this.mode);
 
     addGround(this, 'title');
-    addGameName(this, width / 2, height * 0.17, 116, 'title');
-    // 每个角色与他怎样才算赢，图形站在这一句的外侧。这一句在每一个 build 里都有
-    this.goalTexts = PLAYER_ROLES.map((role, position) => {
-      addPortrait(this, PORTRAIT_X[position], height * 0.44, role, PORTRAIT_HEIGHT);
-      return addText(this, GOAL_X[position], height * 0.325, '', 34, ROLE_TEXTS[role]).setOrigin(0.5);
-    });
-    // session build 能够保存记录，所以版本的左边写着保存用的键
-    const versionWords = __SESSION_BUILD__ ? `${t('saveLog')}   v${__GAME_VERSION__}` : `v${__GAME_VERSION__}`;
-    this.addSmallText(width - 24, height - 24, versionWords).setOrigin(1, 1);
+    addGameName(this, width / 2, NAME_Y, 92, 'name');
+    addShelf(this, SHELF);
+    addFigure(this, 'titleCup', TITLE_TEXTURES.cup, CUP_X, SHELF.top).setAngle(CUP_DEGREES);
+    addFigure(this, 'titleCat', TITLE_TEXTURES.cat, CAT_X, SHELF.top);
 
     this.modeButtons = {};
     OFFERED_MODES.forEach((mode, position) => {
       const x = width / 2 + (position - (OFFERED_MODES.length - 1) / 2) * MODE_BUTTON_SPACING;
-      const button = addButton(this, x, height * 0.45, t(MODE_LABEL_KEYS[mode]), 30).setOrigin(0.5);
+      const button = addButton(this, x, MODE_Y, t(MODE_BUTTON_KEYS[mode]), 30).setOrigin(0.5);
       makeTouchTarget(button).on('pointerup', () => this.chooseMode(mode));
       this.modeButtons[mode] = button;
       onKeyPress(this, CHOICE_KEYS[position], () => this.chooseMode(mode));
     });
     showChoice(this.modeButtons[this.mode], true);
 
-    // startParts[mode] 是选中 mode 时显示的对象，seatButtons[index] 显示玩家 index 要按的键，按下之后显示他已经准备好
-    const duo = this.createDuoSeats();
-    this.seatButtons = duo.buttons;
-    this.startParts = { solo: this.createSoloSeat(), duo: duo.parts };
-    this.addSmallText(width / 2, height * 0.852, t('controlsShared'));
-    // 这行文字用闪烁来提示玩家可以开始；玩家要求减少动态效果时，它保持静止
+    this.seatViews = [0, 1].map((index) => this.createSeat(index));
+    this.promptText = addText(this, width / 2, START_Y, '', 30, 'label').setOrigin(0.5);
+    // 这行文字用变淡再变亮来提示玩家可以开始；玩家要求减少动态效果时，它保持静止
     if (!prefersReducedMotion()) {
-      const startTexts = Object.values(this.startParts).map(([startText]) => startText);
-      this.tweens.add({ targets: startTexts, alpha: 0.35, duration: 700, yoyo: true, repeat: -1 });
+      this.tweens.add({ targets: this.promptText, alpha: PROMPT_ALPHA, duration: 900, yoyo: true, repeat: -1 });
     }
     this.showMode();
 
-    const languageLabel = t('language', { name: LOCALE_NAMES[currentLocale()] });
-    this.languageText = makeTouchTarget(addText(this, 24, height - 24, languageLabel, SIZES.smallestText, 'gain').setOrigin(0, 1));
-    this.languageText.on('pointerup', () => this.changeLanguage());
-    this.muteControl = addMuteControl(this);
-    addVolumeKeys(this);
+    this.createCorners();
+    this.heldCodes = trackHeldCodes(this);
 
     onKeyPress(this, 'L', () => this.changeLanguage());
     onKeyPress(this, 'SPACE', () => this.pressStart(0));
@@ -84,56 +104,76 @@ export class TitleScene extends Phaser.Scene {
     });
   }
 
-  addSmallText(x, y, content) {
-    return addText(this, x, y, content, SIZES.smallestText, 'quiet').setOrigin(0.5).setAlign('center');
+  // 左上角是语言与它的键，右上角是静音控件与它的键
+  createCorners() {
+    const { y } = CONTROL_POSITIONS.mute;
+    const languageKey = addKeyCap(this, CORNER_MARGIN, y, 'L');
+    this.languageText = makeTouchTarget(
+      addText(this, languageKey.getBounds().right + CORNER_TEXT_GAP, y, LOCALE_NAMES[currentLocale()], SIZES.smallestText, 'label').setOrigin(0, 0.5),
+    );
+    this.languageText.on('pointerup', () => this.changeLanguage());
+    const muteKey = addKeyCap(this, CONTROL_POSITIONS.pause.x, y, 'M');
+    muteKey.setX(CONTROL_POSITIONS.pause.x - muteKey.width / 2);
+    this.muteControl = addMuteControl(this);
+    addVolumeKeys(this);
   }
 
-  // 每个玩家的动作键与操作说明在自己那一侧
-  createDuoSeats() {
-    const { width, height } = TUNING.view;
-    const parts = [addText(this, width / 2, height * 0.56, t('startDuo'), 30).setOrigin(0.5)];
-    const buttons = MODE_CONTROLS_KEYS.duo.map((controlsKey, index) => {
-      const x = width * (0.25 + index * 0.5);
-      const button = addButton(this, x, height * 0.67, t('seatPress', { key: t(KEY_LABEL_KEYS.duo[index].dash) }), 34).setOrigin(0.5);
-      parts.push(button, this.addSmallText(x, height * 0.78, t(controlsKey)));
-      return button;
-    });
-    return { parts, buttons };
+  // 玩家 index 的 seat：接下来那一局里他的角色、他的名字与他的键。玩家 2 的一侧是玩家 1 的镜像
+  // 返回 { portraits, nameText, caps }，portraits 是 { 角色: 图形 }，caps 的每一项是 { code, cap, isAct }
+  createSeat(index) {
+    const { width } = TUNING.view;
+    const isLeft = index === 0;
+    const mirror = (x) => (isLeft ? x : width - x);
+    const { x: portraitX, feetY, height } = SEAT_PORTRAIT;
+    const portraits = Object.fromEntries(PLAYER_ROLES.map((role) => [role, addPortrait(this, mirror(portraitX), feetY, role, height)]));
+    const nameText = addText(this, mirror(SEAT_TEXT_X), SEAT_NAME_Y, '', 32, 'label').setPadding(10, 6).setOrigin(isLeft ? 0 : 1, 0.5);
+
+    const { left, right, dash } = DUO_KEYS[index];
+    const [leftLabel, rightLabel] = t(KEY_LABEL_KEYS.duo[index].steer).split(' ');
+    const caps = [
+      { code: left, label: leftLabel, gap: KEY_GAP },
+      { code: right, label: rightLabel, gap: ACT_KEY_GAP },
+      { code: dash, label: t(KEY_LABEL_KEYS.duo[index].dash), gap: 0, isAct: true },
+    ].map(({ code, label, gap, isAct = false }) => ({ code, gap, isAct, cap: addKeyCap(this, 0, SEAT_KEYS_Y, label) }));
+    const rowWidth = caps.reduce((sum, { cap, gap }) => sum + cap.width + gap, 0);
+    let x = isLeft ? SEAT_TEXT_X : width - SEAT_TEXT_X - rowWidth;
+    for (const { cap, gap } of caps) {
+      cap.setX(x);
+      x += cap.width + gap;
+    }
+    return { portraits, nameText, caps };
   }
 
-  createSoloSeat() {
-    const { width, height } = TUNING.view;
-    return [
-      addText(this, width / 2, height * 0.63, t('startSolo'), 34).setOrigin(0.5),
-      this.addSmallText(width / 2, height * 0.78, t(MODE_CONTROLS_KEYS.solo[0])),
-    ];
-  }
-
-  // 显示选中的 mode 的操作说明、两个玩家的准备情况，以及这个 mode 已经玩过的局数
+  // 显示选中的 mode 里谁坐在哪一个 seat、做什么角色，以及开始的提示
   showMode() {
-    const { width, height } = TUNING.view;
-    for (const [mode, parts] of Object.entries(this.startParts)) {
-      for (const part of parts) part.setVisible(mode === this.mode);
+    const { catIndex } = nextRoundOf(readTally(this.registry, this.mode));
+    this.seatViews.forEach(({ portraits, nameText, caps }, index) => {
+      for (const [role, portrait] of Object.entries(portraits)) portrait.setVisible(role === roleOf(catIndex, index));
+      const isTaken = isComputer(this.mode, index);
+      const isReady = !isTaken && this.seats[index].ready;
+      const name = isTaken ? fullNameOf(t, this.mode, index) : shortNameOf(t, this.mode, index);
+      setTextRole(nameText.setText(isReady ? t('seatReady') : name), isReady ? 'chosen' : 'label');
+      for (const { cap } of caps) cap.setVisible(!isTaken);
+    });
+    this.promptText.setText(t(this.mode === 'solo' ? 'startSolo' : 'startDuo'));
+  }
+
+  // 按住一个键的时候，它的键帽陷下去并且亮起。动作键一直亮着：开始一局按的就是它
+  update() {
+    for (const { caps } of this.seatViews) {
+      for (const { code, cap, isAct } of caps) {
+        const isHeld = this.heldCodes.has(code);
+        if (cap.getData('isHeld') === isHeld) continue;
+        cap.setData('isHeld', isHeld).setY(SEAT_KEYS_Y + (isHeld ? PRESSED_KEY_DEPTH : 0));
+        showChoice(cap, isAct || isHeld);
+      }
     }
-    if (this.mode === 'duo') {
-      this.seats.forEach(({ ready }, index) => {
-        if (ready) this.seatButtons[index].setText(t('seatReady'));
-        showChoice(this.seatButtons[index], ready);
-      });
-    }
-    this.tallyText?.destroy();
-    const tally = readTally(this.registry, this.mode);
-    // 猫要打碎的件数属于接下来的那一局
-    const { goalBroken } = tuningOfRound(nextRoundOf(tally).roundNumber);
-    PLAYER_ROLES.forEach((role, position) => fitWidth(this.goalTexts[position].setText(t(ROLE_GOAL_KEYS[role], { count: goalBroken })), 34, GOAL_WIDTH));
-    this.tallyText = roundsOf(tally) > 0 ? addTally(this, width / 2, height * 0.935, this.mode, tally) : null;
   }
 
   chooseMode(mode) {
     if (this.starting || mode === this.mode) return;
     this.mode = mode;
     this.seats = emptySeats(mode);
-    MODE_CONTROLS_KEYS.duo.forEach((controlsKey, index) => this.seatButtons[index].setText(t('seatPress', { key: t(KEY_LABEL_KEYS.duo[index].dash) })));
     this.showMode();
     happen(this, 'choose', { buttons: this.modeButtons, chosen: mode });
   }
@@ -153,7 +193,7 @@ export class TitleScene extends Phaser.Scene {
       happen(this, 'start', { data: { mode: this.mode, inputs, ...nextRoundOf(readTally(this.registry, this.mode)) } });
       return;
     }
-    this.seatButtons[index].setText(t('seatReady'));
-    happen(this, 'ready', { player: index, buttons: this.seatButtons, chosen: String(index) });
+    this.showMode();
+    happen(this, 'ready', { player: index, sign: this.seatViews[index].nameText });
   }
 }

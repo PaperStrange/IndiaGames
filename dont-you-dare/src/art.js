@@ -1,25 +1,48 @@
 import {
   ARM_SHOULDER_X,
   ARM_SIZE,
+  BUTLER_FACE,
+  BUTLER_HEAD_SIZE,
+  BUTLER_MOODS,
   BUTLER_SIZE,
+  BUTLER_STRIDE,
+  BUTLER_WALK_FACE,
+  CAT_FACE,
+  CAT_HEAD_SIZE,
   CAT_SIZE,
+  CAT_STRIDE,
+  CAT_WALK_FACE,
+  CAT_WALK_SIZE,
   CHINA_KINDS,
   CHINA_SIZE,
   drawArm,
   drawBrokenMark,
   drawButler,
+  drawButlerHead,
   drawCat,
+  drawCatHead,
   drawChina,
   drawPaw,
+  drawServingButler,
   drawShards,
+  drawTitleCat,
+  drawTitleCup,
   drawTray,
+  drawWalkingButler,
+  drawWalkingCat,
   drawWholeMark,
   GAZES,
   MARK_SIZE,
+  PAW_SHOULDER,
   PAW_SIZE,
+  SERVING_BUTLER_SIZE,
   SHARDS_SIZE,
+  TITLE_CAT_FACE,
+  TITLE_CAT_SIZE,
+  TITLE_CUP_SIZE,
   TRAY_SIZE,
   trayWidth,
+  WALK_FRAMES,
 } from './figures.js';
 import { t } from './i18n.js';
 import { chooseLook } from './look.js';
@@ -36,8 +59,8 @@ const INK_NUMBERS = Object.fromEntries(Object.entries(look.inks).map(([name, col
 // 每个 role 的颜色，写成 Phaser 使用的数值 0xrrggbb
 export const PALETTE = Object.fromEntries(Object.entries(look.roles).map(([role, ink]) => [role, INK_NUMBERS[ink]]));
 
-// 游戏以外的页面使用的颜色：canvas 四周的底色，与竖着拿设备时的提示文字
-export const PAGE_COLORS = { ground: look.inks[look.roles.ground], words: look.inks.white };
+// 游戏以外的页面使用的颜色：canvas 四周的边框，与竖着拿设备时的提示文字
+export const PAGE_COLORS = { ground: look.inks[look.roles.edge], words: look.inks.white };
 
 // 文字、触摸目标的尺寸下限，单位是 world 像素。
 // 在 844×390 的横屏手机上 canvas 缩放到 0.54 倍：smallestText 显示为 15 CSS 像素，touchTarget 显示为 47 CSS 像素。
@@ -49,18 +72,20 @@ const EDGE_WIDTH = 4;
 const FONT_FAMILY = "system-ui, 'Hiragino Sans', 'Noto Sans JP', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif";
 const BUTTON_PADDING = { x: 28, y: 18 };
 
-// role 是 src/look.js 里 TEXT_ROLES 的一项。上下的 padding 给日文与中文字形留出余量，有底板的文字左右也留出余量
+// role 是 src/look.js 里 TEXT_ROLES 的一项。上下的 padding 给日文与中文字形留出余量，有底板的与有影子的文字左右也留出余量
+const SHADOW_OFFSET = 6;
 export function addText(scene, x, y, content, size, role = 'main') {
-  const { ink, plate, fontStyle = '', angle = 0 } = look.texts[role];
+  const { ink, plate, shadow, fontStyle = '', angle = 0 } = look.texts[role];
   const style = {
     fontFamily: FONT_FAMILY,
     fontSize: `${size}px`,
     fontStyle,
     color: look.inks[ink],
     backgroundColor: plate === undefined ? null : look.inks[plate],
-    padding: plate === undefined ? { top: 8, bottom: 8 } : { x: 14, y: 8 },
+    padding: plate === undefined ? { x: shadow === undefined ? 0 : SHADOW_OFFSET, top: 8, bottom: 8 } : { x: 14, y: 8 },
   };
-  return scene.add.text(x, y, content, style).setAngle(angle);
+  const text = scene.add.text(x, y, content, style).setAngle(angle);
+  return shadow === undefined ? text : text.setShadow(SHADOW_OFFSET, SHADOW_OFFSET, look.inks[shadow], 0);
 }
 
 // 让 text 的宽度不超过 widestWidth。size 是最大的字号，文字更宽的时候字号按比例变小
@@ -72,10 +97,18 @@ export function fitWidth(text, size, widestWidth) {
 }
 
 // 游戏的名称，中心在 x 与 y，size 是最大的字号。
-// NAME_WIDTH 让居中的名称停在右上角的静音控件与它下面那一行音量的左边
-const NAME_WIDTH = 780;
+// NAME_WIDTH 让居中的名称停在左上角的语言与右上角的静音控件之间
+const NAME_WIDTH = 700;
 export function addGameName(scene, x, y, size, role) {
   return fitWidth(addText(scene, x, y, t('title'), size, role).setOrigin(0.5), size, NAME_WIDTH);
+}
+
+// 键盘上的一个键：一块写着键名的底板。(x, y) 是它左边的中点，宽度至少与高度相同。
+// showChoice 让它亮起。isKeyCap 让检查分清键帽与说明的文字
+const KEY_CAP_HEIGHT = 50;
+export function addKeyCap(scene, x, y, label) {
+  const cap = addText(scene, x, y, label, SIZES.smallestText, 'other').setOrigin(0, 0.5).setAlign('center').setPadding(12, 8);
+  return cap.setFixedSize(Math.max(KEY_CAP_HEIGHT, Math.ceil(cap.width)), KEY_CAP_HEIGHT).setData('isKeyCap', true);
 }
 
 // 可以选择的按钮，用 showChoice 显示它有没有被选中
@@ -87,10 +120,14 @@ export function showChoice(button, chosen) {
   setTextRole(button, chosen ? 'chosen' : 'other');
 }
 
-// 让已经创建的 text 换成另一个有底板的 role 的样子
+// 让已经创建的 text 换成另一个 role 的样子
 export function setTextRole(text, role) {
   const { ink, plate, fontStyle = '', angle = 0 } = look.texts[role];
-  text.setColor(look.inks[ink]).setBackgroundColor(look.inks[plate]).setFontStyle(fontStyle).setAngle(angle);
+  text
+    .setColor(look.inks[ink])
+    .setBackgroundColor(plate === undefined ? null : look.inks[plate])
+    .setFontStyle(fontStyle)
+    .setAngle(angle);
 }
 
 // 每个角色自己的文字的 role：猫是青柠色的底板，管家是白色的底板
@@ -108,6 +145,23 @@ export const CHINA_TEXTURES = Object.fromEntries(
   CHINA_KINDS.map((kind) => [kind, Object.fromEntries(CHINA_STATES.map((state) => [state, `china-${kind}-${state}`]))]),
 );
 export const CAT_TEXTURES = Object.fromEntries(Object.keys(GAZES).map((gaze) => [gaze, `cat-${gaze}`]));
+// 正在推瓷器的猫：PUSHING_TEXTURES[gaze][side]，side 是用哪一侧的前爪推，-1 或 1
+export const PUSHING_TEXTURES = Object.fromEntries(Object.keys(GAZES).map((gaze) => [gaze, { [-1]: `cat-${gaze}-push-left`, 1: `cat-${gaze}-push-right` }]));
+// 胜负已定之后的猫
+export const CAT_END_TEXTURES = { won: 'cat-glad', lost: 'cat-sulk' };
+export const BUTLER_TEXTURES = Object.fromEntries(BUTLER_MOODS.map((mood) => [mood, `butler-${mood}`]));
+// 右边的手臂向上伸着的管家
+export const REACHING_TEXTURES = Object.fromEntries(BUTLER_MOODS.map((mood) => [mood, `butler-reach-${mood}`]));
+// 走路的每一张图，向右走。向左走时图形左右翻转。猫只有 calm，管家走路的时候也看得出他的心情
+const walkTexturesOf = (name) => Array.from({ length: WALK_FRAMES }, (unused, frame) => `${name}-walk-${frame}`);
+export const WALK_TEXTURES = {
+  cat: { calm: walkTexturesOf('cat') },
+  butler: Object.fromEntries(BUTLER_MOODS.map((mood) => [mood, walkTexturesOf(BUTLER_TEXTURES[mood])])),
+};
+// 标题与结算画面上端着托盘的管家，HUD 里的两个头
+const SERVING_TEXTURES = Object.fromEntries(BUTLER_MOODS.map((mood) => [mood, `butler-serving-${mood}`]));
+const HEAD_TEXTURES = { cat: 'cat-head', butler: 'butler-head' };
+export const TITLE_TEXTURES = { cat: 'title-cat', cup: 'title-cup' };
 export const MARK_TEXTURES = { whole: 'mark-whole', broken: 'mark-broken' };
 export const CUSHION_SIZE = { width: 156, height: 64 };
 
@@ -121,17 +175,28 @@ export function poseArm(arm, glove, shoulder, side) {
   arm.setPosition(glove.x, glove.y).setFlipX(side < 0).setRotation(ownAngle - wantedAngle);
 }
 
-// 让前爪的末端在 tip，前腿指向猫的 shoulder，两项都是 { x, y }
-export function posePaw(paw, tip, shoulder) {
-  paw.setPosition(tip.x, tip.y).setRotation(Math.atan2(shoulder.x - tip.x, tip.y - shoulder.y));
+// 让脚趾的尖在 tip，前腿指向猫的 shoulder，两项都是 { x, y }。side 是爪子在瓷器的哪一侧：1 是右边，-1 是左边
+export function posePaw(paw, tip, shoulder, side) {
+  const [originX, originY] = ORIGINS.paw;
+  const ownAngle = Math.atan2(side * PAW_SHOULDER.x, -PAW_SHOULDER.y);
+  const wantedAngle = Math.atan2(shoulder.x - tip.x, tip.y - shoulder.y);
+  paw
+    .setPosition(tip.x, tip.y)
+    .setOrigin(side > 0 ? originX : 1 - originX, originY)
+    .setFlipX(side < 0)
+    .setRotation(wantedAngle - ownAngle);
 }
 
 // 每个图形的 texture 与它的原点（占宽度与高度的份额），原点说明见 src/figures.js
 const originOf = ({ width, height, foot }) => [foot.x / width, foot.y / height];
 const ORIGINS = {
   cat: originOf(CAT_SIZE),
+  catWalk: originOf(CAT_WALK_SIZE),
+  titleCat: originOf(TITLE_CAT_SIZE),
+  titleCup: originOf(TITLE_CUP_SIZE),
   paw: originOf(PAW_SIZE),
   butler: originOf(BUTLER_SIZE),
+  servingButler: originOf(SERVING_BUTLER_SIZE),
   tray: [0.5, TRAY_SIZE.top / TRAY_SIZE.height],
   arm: [0.5, ARM_SIZE.top / (ARM_SIZE.top + ARM_LENGTH)],
   china: originOf(CHINA_SIZE),
@@ -143,20 +208,54 @@ const ORIGINS = {
 // figure 是 ORIGINS 的一项，(x, y) 是图形的原点在画面里的位置
 export const addFigure = (scene, figure, texture, x, y) => scene.add.image(x, y, texture).setOrigin(...ORIGINS[figure]);
 
-// 说明一个角色的小图形，高度是 height，用在标题、HUD 与结算画面。(x, y) 是它的中心
-const ROLE_PORTRAITS = { cat: CAT_TEXTURES.ahead, butler: 'butler' };
-export function addPortrait(scene, x, y, role, height) {
-  const portrait = scene.add.image(x, y, ROLE_PORTRAITS[role]);
+// 让 figure 换成走路的一张图。facing 是 1（右）或 -1（左）。图由 x 决定，所以踩在地上的脚不滑动；
+// 左右翻转也翻转原点，脚因此留在 x。mood 是 WALK_TEXTURES[role] 的一项
+const STRIDES = { cat: CAT_STRIDE, butler: BUTLER_STRIDE };
+const WALK_ORIGINS = { cat: ORIGINS.catWalk, butler: ORIGINS.butler };
+export function poseWalk(figure, role, mood, x, facing) {
+  const phase = (facing * x) / STRIDES[role];
+  const frame = Math.floor((phase - Math.floor(phase)) * WALK_FRAMES);
+  const [originX, originY] = WALK_ORIGINS[role];
+  setFigure(figure, WALK_TEXTURES[role][mood][frame], [facing > 0 ? originX : 1 - originX, originY], facing < 0);
+}
+
+// 让 figure 换成停下来的图 texture，isFlipped 表示左右翻转
+export function poseStand(figure, role, texture, isFlipped = false) {
+  const [originX, originY] = ORIGINS[role];
+  setFigure(figure, texture, [isFlipped ? 1 - originX : originX, originY], isFlipped);
+}
+
+function setFigure(figure, texture, origin, isFlipped) {
+  if (figure.texture.key !== texture) figure.setTexture(texture);
+  figure.setOrigin(...origin).setFlipX(isFlipped);
+}
+
+// 说明一个角色的整个图形，高度是 height，两脚站在 (x, feetY)，用在标题与结算画面。
+// outcome 是 'won' 或 'lost'，没有写出时是平时的样子
+const PORTRAITS = {
+  cat: { figure: 'cat', textures: { ...CAT_END_TEXTURES, calm: CAT_TEXTURES.ahead } },
+  butler: { figure: 'servingButler', textures: { won: SERVING_TEXTURES.proud, lost: SERVING_TEXTURES.alarm, calm: SERVING_TEXTURES.calm } },
+};
+export function addPortrait(scene, x, feetY, role, height, outcome = 'calm') {
+  const { figure, textures } = PORTRAITS[role];
+  const portrait = addFigure(scene, figure, textures[outcome], x, feetY);
   return portrait.setScale(height / portrait.height);
 }
 
-// 架子：一块两端斜着切的厚板，下面有几个尖的支架。返回的 graphics 可以上下移动
-export function addShelf(scene, { left, right, top, bottom }) {
+// 一个角色的头，高度是 height，用在 HUD。(x, y) 是它的中心
+export function addHead(scene, x, y, role, height) {
+  const head = scene.add.image(x, y, HEAD_TEXTURES[role]);
+  return head.setScale(height / head.height);
+}
+
+// 架子：一块两端斜着切的厚板。bracketCount 是下面的支架的数量。返回的 graphics 可以上下移动
+export function addShelf(scene, { left, right, top, bottom, bracketCount }) {
   const { board, edge } = look.figures.shelf;
   const graphics = scene.add.graphics();
   const fill = (ink, corners) => graphics.fillStyle(INK_NUMBERS[ink]).fillPoints(corners.map(([x, y]) => ({ x, y })), true);
-  for (const x of [left + 90, (left + right) / 2, right - 90]) {
-    fill(board, [[x - 34, bottom - 4], [x + 34, bottom - 4], [x, bottom + 46]]);
+  for (let index = 0; index < bracketCount; index += 1) {
+    const x = left + 90 + (index * (right - left - 180)) / (bracketCount - 1);
+    fill(board, [[x - 30, bottom - 4], [x + 30, bottom - 4], [x + 12, bottom + 24], [x - 12, bottom + 24]]);
   }
   fill(board, [[left + 18, top], [right - 18, top], [right + 8, bottom], [left - 8, bottom]]);
   fill(edge, [[left - 6, bottom - 8], [right + 6, bottom - 8], [right + 8, bottom], [left - 8, bottom]]);
@@ -178,12 +277,56 @@ function createCanvasTexture(scene, key, { width, height, foot }, draw) {
 // { 部分: ink 的名称 } 换成 { 部分: '#rrggbb' }
 const colorsOf = (parts) => Object.fromEntries(Object.entries(parts).map(([part, ink]) => [part, look.inks[ink]]));
 
+// 脸在 texture 里的位置（texture 的像素），写进 texture 的 customData，检查从那里读取
+const placeFace = (scene, key, { foot }, parts) => {
+  scene.textures.get(key).customData = Object.fromEntries(
+    Object.entries(parts).map(([part, { left, right, top, bottom }]) => [part, { x: foot.x + left, y: foot.y + top, width: right - left, height: bottom - top }]),
+  );
+};
+
 function createFigureTextures(scene) {
   const cat = colorsOf(look.figures.cat);
   const butler = colorsOf(look.figures.butler);
-  for (const [gaze, side] of Object.entries(GAZES)) createCanvasTexture(scene, CAT_TEXTURES[gaze], CAT_SIZE, (context) => drawCat(context, cat, side));
+  for (const [gaze, side] of Object.entries(GAZES)) {
+    createCanvasTexture(scene, CAT_TEXTURES[gaze], CAT_SIZE, (context) => drawCat(context, cat, side));
+    placeFace(scene, CAT_TEXTURES[gaze], CAT_SIZE, CAT_FACE);
+    for (const [pushSide, texture] of Object.entries(PUSHING_TEXTURES[gaze])) {
+      createCanvasTexture(scene, texture, CAT_SIZE, (context) => drawCat(context, cat, side, 'calm', Number(pushSide)));
+      placeFace(scene, texture, CAT_SIZE, CAT_FACE);
+    }
+  }
+  for (const [outcome, mood] of [['won', 'glad'], ['lost', 'sulk']]) {
+    createCanvasTexture(scene, CAT_END_TEXTURES[outcome], CAT_SIZE, (context) => drawCat(context, cat, GAZES.ahead, mood));
+    placeFace(scene, CAT_END_TEXTURES[outcome], CAT_SIZE, CAT_FACE);
+  }
+  createCanvasTexture(scene, HEAD_TEXTURES.cat, CAT_HEAD_SIZE, (context) => drawCatHead(context, cat));
+  placeFace(scene, HEAD_TEXTURES.cat, CAT_HEAD_SIZE, CAT_FACE);
+  createCanvasTexture(scene, HEAD_TEXTURES.butler, BUTLER_HEAD_SIZE, (context) => drawButlerHead(context, butler));
+  placeFace(scene, HEAD_TEXTURES.butler, BUTLER_HEAD_SIZE, BUTLER_FACE);
   createCanvasTexture(scene, 'paw', PAW_SIZE, (context) => drawPaw(context, cat));
-  createCanvasTexture(scene, 'butler', BUTLER_SIZE, (context) => drawButler(context, butler));
+  for (const mood of BUTLER_MOODS) {
+    createCanvasTexture(scene, BUTLER_TEXTURES[mood], BUTLER_SIZE, (context) => drawButler(context, butler, mood));
+    placeFace(scene, BUTLER_TEXTURES[mood], BUTLER_SIZE, BUTLER_FACE);
+    createCanvasTexture(scene, REACHING_TEXTURES[mood], BUTLER_SIZE, (context) => drawButler(context, butler, mood, true));
+    placeFace(scene, REACHING_TEXTURES[mood], BUTLER_SIZE, BUTLER_FACE);
+    createCanvasTexture(scene, SERVING_TEXTURES[mood], SERVING_BUTLER_SIZE, (context) => drawServingButler(context, butler, mood, TUNING.butler.trayReach));
+    placeFace(scene, SERVING_TEXTURES[mood], SERVING_BUTLER_SIZE, BUTLER_FACE);
+  }
+  for (let frame = 0; frame < WALK_FRAMES; frame += 1) {
+    // 一张图画出它的时间的中点，脚离它真正的位置因此不超过半张图
+    const phase = (frame + 0.5) / WALK_FRAMES;
+    const catTexture = WALK_TEXTURES.cat.calm[frame];
+    createCanvasTexture(scene, catTexture, CAT_WALK_SIZE, (context) => drawWalkingCat(context, cat, phase));
+    placeFace(scene, catTexture, CAT_WALK_SIZE, CAT_WALK_FACE);
+    for (const mood of BUTLER_MOODS) {
+      const butlerTexture = WALK_TEXTURES.butler[mood][frame];
+      createCanvasTexture(scene, butlerTexture, BUTLER_SIZE, (context) => drawWalkingButler(context, butler, phase, mood));
+      placeFace(scene, butlerTexture, BUTLER_SIZE, BUTLER_WALK_FACE);
+    }
+  }
+  createCanvasTexture(scene, TITLE_TEXTURES.cat, TITLE_CAT_SIZE, (context) => drawTitleCat(context, cat));
+  placeFace(scene, TITLE_TEXTURES.cat, TITLE_CAT_SIZE, TITLE_CAT_FACE);
+  createCanvasTexture(scene, TITLE_TEXTURES.cup, TITLE_CUP_SIZE, (context) => drawTitleCup(context, colorsOf(look.figures.china.loose)));
 
   const { trayReach } = TUNING.butler;
   const trayTextureWidth = trayWidth(trayReach) + 12;

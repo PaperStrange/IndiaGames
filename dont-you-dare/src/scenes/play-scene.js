@@ -2,16 +2,22 @@ import * as Phaser from 'phaser';
 import {
   addFigure,
   addGround,
-  addPortrait,
+  addHead,
   addShadow,
   addShelf,
   addText,
+  BUTLER_TEXTURES,
+  CAT_END_TEXTURES,
   CAT_TEXTURES,
   CHINA_TEXTURES,
   fitWidth,
   MARK_TEXTURES,
   poseArm,
   posePaw,
+  poseStand,
+  poseWalk,
+  PUSHING_TEXTURES,
+  REACHING_TEXTURES,
   ROLE_TEXTS,
   setTextRole,
   SIZES,
@@ -27,57 +33,86 @@ import {
   onCodePress,
   onKeyPress,
   trackHeldCodes,
+  VOLUME_TEXT_POSITIONS,
 } from '../controls.js';
 import { addSparks, happen } from '../feel.js';
+import { CAT_WALK_HEAD_X, TRAY_HEIGHT } from '../figures.js';
 import { t } from '../i18n.js';
 import { addLessons } from '../lessons.js';
-import { isComputer, PLAYER_ROLES, ROLE_GOAL_KEYS, ROLE_NAME_KEYS, roleOf, shortNameOf } from '../modes.js';
+import { isComputer, PLAYER_ROLES, ROLE_GOAL_KEYS, roleOf, shortNameOf } from '../modes.js';
 import { prefersReducedMotion } from '../motion.js';
 import { breakValue, createRoundState, kindOf, roundResult, slotX, step } from '../rules.js';
 import { roundNameOf, ROUNDS, TUNING } from '../tuning.js';
 import { tuningOfRound } from './round-tuning.js';
 
-// 画面里的高度（world 像素）。猫站在瓷器的后面，管家站在架子前面的地上。
+// 画面里的高度（world 像素），从上到下：一行 HUD、猫的名字、架子上的猫与她前面的瓷器、惊叹号、管家、
+// 管家的名字、教学或者通知。文字有自己的高度，所以它不碰到脸。
 // EDGE_Y 在架子的白边之外，所以摇晃的瓷器伸出边缘
-const BACK_Y = 314;
+const CAT_Y = 300;
+const BACK_Y = 330;
 const EDGE_Y = 356;
-const SHELF = { left: 60, right: 1220, top: 298, bottom: 354 };
-const TRAY_Y = 582;
-const FLOOR_Y = 604;
-const FEET_Y = 624;
-const CAT_TAG_Y = 128;
-// 管家的字在托盘的下面：头的上方留给惊叹号、手套与接住时的文字
-const BUTLER_TAG_Y = 622;
-const WARNING_Y = 400;
-const MARKS_Y = 104;
-const MARK_SPACING = 46;
-// 名称在瓷器的上方，说明在架子的下面，两个目标在管家的两侧
-const ROUND_NAME_Y = 164;
-const ROUND_LINE_Y = 384;
-const GOALS_Y = 480;
-const GOAL_OFFSET_X = 352;
-const GOAL_WIDTH = 520;
-// 爪子与手套在瓷器底部的上方这么远；肩膀的高度从猫与管家的脚算起
-const PAW_LIFT = 34;
-const GLOVE_LIFT = 10;
-const CAT_SHOULDER_HEIGHT = 62;
-const BUTLER_SHOULDER = { x: 28, height: 124 };
-// 接住的瓷器站在托盘的一侧，管家的脸露在外面
-const CAUGHT_OFFSET_X = 46;
-// 时钟的左边是管家，一排杯子的左边是猫：每一个目标的旁边是它属于的角色
-const CLOCK_PORTRAIT = { offsetX: 124, y: 41, height: 62 };
-const MARKS_PORTRAIT = { offsetX: 54, y: 82, height: 52 };
+const SHELF = { left: 60, right: 1220, top: 298, bottom: 354, bracketCount: 3 };
+const FLOOR_Y = 590;
+const CUSHION_TOP_Y = FLOOR_Y - 10;
+const FEET_Y = 610;
+const TRAY_Y = FEET_Y - TRAY_HEIGHT;
+const CAT_TAG_Y = 102;
+const BUTLER_TAG_Y = 641;
+const WARNING_Y = 377;
+const WARNING_SIZE = 28;
 
-const DEPTHS = { cushion: 0.5, cat: 1, shelf: 2, china: 3, paw: 4, arm: 4.5, butler: 5, tray: 6, falling: 7, hud: 10 };
-// 每个玩家的角色牌的左边缘。玩家 2 的一组结束在静音控件的左边
-const HUD_X = [24, 866];
-// 一排杯子的右边，碎一件算几件
-const RUSH_SIGN_OFFSET_X = 60;
-const RUSH_NOTICE_Y = 172;
-const RUSH_NOTICE_WIDTH = 1000;
+// HUD 的一行，从左到右：猫与她的一排杯子，碎一件算几件，管家与时钟，音量，静音与暂停。
+// 每一个目标的旁边是它属于的角色
+const HUD_Y = CONTROL_POSITIONS.mute.y;
+const CAT_HEAD = { x: 38, height: 58 };
+const MARKS = { x: 90, y: 60, spacing: 38, scale: 0.85 };
+const RUSH_SIGN_OFFSET_X = 62;
+const BUTLER_HEAD = { x: 646, height: 62 };
+const TIME_X = 682;
+
+// 一局开始的时候：名称在瓷器的上方，两个目标在管家的两侧，这一局有什么不同写在右边的目标的下面
+const ROUND_NAME = { x: 700, y: 150 };
+const ROUND_LINE = { x: 955, y: 530, width: 600 };
+const GOALS = { x: [240, 1040], y: 470, width: 440 };
+// 时钟开始走的时候，GO 出现在名称的右边，猫在它消失之前走不到那里
+const GO = { x: 900, bottom: 222 };
+// 事件的文字开始时的下边缘：打碎的在碎片的上方，落在垫子上的在瓷器的上方，管家做到的在他的头的上方。
+// 地上的文字在管家的旁边，离他的中央至少 halfWidth
+const WORDS_BOTTOM_Y = { smash: 548, cushion: 488, butler: 402 };
+const BUTLER_HALF_WIDTH = 100;
+// 胜负已定的时候写着谁赢了，在猫的另一侧
+const WINNER_TEXT = { x: [370, 910], y: 174, size: 60 };
+// 最后几秒的通知使用教学的位置
+const RUSH_NOTICE = { y: 690, width: 1000 };
+
+// 爪子在瓷器的侧面，离它的中央 PAW_OFFSET_X；爪子与手套在瓷器底部的上方这么远。肩膀从猫与管家的脚算起
+const PAW_OFFSET_X = 27;
+const PAW_LIFT = 28;
+const GLOVE_LIFT = 10;
+const CAT_SHOULDER = { x: 26, height: 62 };
+// 推的时候，猫向瓷器倾斜
+const PUSHING_DEGREES = 5;
+// 猫站在瓷器的正后方、离它的中央不到这么远的时候，她用左边的前爪推：尾巴在右边
+const BEHIND_DISTANCE = 14;
+// 接住或者放回一件之后管家得意，碎了一件之后他惊慌，都是这么多秒
+const FEELING_SECONDS = 1;
+const BUTLER_SHOULDER = { x: 28, height: 124 };
+// 按下没有作用的标记在猫前面的架子上，在管家的胸前
+const REFUSAL_Y = { cat: 326, butler: 525 };
+// 瓷器落在托盘的哪一侧就滑到那一侧，离中央在这两个距离之间：它整个站在托盘上，管家露在外面
+const TRAY_OFFSET = { nearest: 54, farthest: 62 };
+const SETTLING_SECONDS = 0.2;
+// 管家来到掉落的瓷器下面或者离开的时候，瓷器落向托盘还是落向地面，在这么多秒里换过来
+const AIMING_SECONDS = 0.15;
+// 接住的瓷器在这么多秒里回到架子上
+const RETURNING_SECONDS = 0.35;
+
+// missed 是管家够不着的掉落的瓷器：它从管家与托盘的后面经过
+const DEPTHS = { cushion: 0.5, shelf: 2, cat: 2.5, china: 3, paw: 4, missed: 4.2, arm: 4.5, butler: 5, tray: 6, falling: 7, hud: 10 };
 const ROCKING_DEGREES = 15;
 const ROCKING_SWINGS_PER_SECOND = 2.6;
-const FALLING_DEGREES = 62;
+// 掉落的瓷器在半路上倾斜得最多，落下来的时候底部朝下
+const FALLING_DEGREES = 40;
 // 新的瓷器出现之前的这么多秒里，它从小变大
 const ARRIVING_SECONDS = 0.3;
 // 猫与管家的距离超过它的时候，猫的眼睛转向管家那一侧
@@ -85,6 +120,9 @@ const GAZE_DISTANCE = 70;
 
 const isLoose = ({ state }) => state === 'rocking' || state === 'falling';
 const mix = (from, to, share) => from + (to - from) * share;
+const clampShare = (share) => Math.min(1, Math.max(0, share));
+// 开始与结束都慢
+const easeInOut = (share) => share * share * (3 - 2 * share);
 
 // 一局。规则在 rules.js 里计算，这里读取按键、画出 this.state，并且用 happen 说明发生了什么。
 // 每一件事的声音与画面写在 src/events.js 里。
@@ -107,12 +145,15 @@ export class PlayScene extends Phaser.Scene {
     this.roles = [0, 1].map((index) => roleOf(data.catIndex, index));
     // pressed[index] 表示玩家 index 在上一步之后按下了动作键
     this.pressed = [false, false];
+    // 两个角色想走的方向：-1、0 或 1。走路的图形朝着它
+    this.directions = { cat: 0, butler: 0 };
+    // 刚刚发生的事留给管家的心情，以及它还有多少秒
+    this.feeling = { mood: 'calm', secondsLeft: 0 };
     // 这一局里开始摇晃过几次
     this.rockCount = 0;
     this.reducedMotion = prefersReducedMotion();
 
     this.updateGround = addGround(this, 'play');
-    addVolumeKeys(this);
     this.createRoom();
     this.createChina();
     this.createPeople();
@@ -133,22 +174,26 @@ export class PlayScene extends Phaser.Scene {
     this.chinaImages = this.state.china.map((piece, slot) => addFigure(this, 'china', CHINA_TEXTURES[kindOf(slot)].steady, slotX(slot, this.tuning), BACK_Y));
     // 摇晃的瓷器下面的惊叹号，两个玩家都要看到它
     this.warnings = this.state.china.map((piece, slot) =>
-      addText(this, slotX(slot, this.tuning), WARNING_Y, '!', 40, 'gain').setOrigin(0.5).setDepth(DEPTHS.china).setVisible(false),
+      addText(this, slotX(slot, this.tuning), WARNING_Y, '!', WARNING_SIZE, 'other').setPadding(11, 0).setOrigin(0.5).setAngle(0).setDepth(DEPTHS.china).setVisible(false),
     );
     // 掉落的瓷器落到地上的位置
     this.shadows = this.state.china.map((piece, slot) => addShadow(this, slotX(slot, this.tuning), FLOOR_Y + 8).setVisible(false));
-    // 接住以后站在托盘的哪一侧：1 是右边，-1 是左边，掉落的时候决定
-    this.traySides = this.state.china.map(() => 1);
+    // 瓷器离开架子时的样子，掉落从这里开始：{ y, angle }
+    this.fallStarts = this.state.china.map(() => ({ y: EDGE_Y, angle: 0 }));
+    // 瓷器落下来的时候，它在托盘中央的右边多远，它的高度与角度：{ offset, y, angle }
+    this.landings = this.state.china.map(() => ({ offset: 0, y: FLOOR_Y, angle: 0 }));
+    // 掉落的瓷器落向哪里：0 是地面，1 是托盘
+    this.trayShares = this.state.china.map(() => 0);
     // 每碎一件，地上多一堆碎片
     this.shards = [];
   }
 
-  // people[role] 是 { figure, tag }，tag 写着这个角色现在由谁操作
+  // people[role] 是 { index, figure, tag, refusal }，tag 写着这个角色现在由谁操作
   createPeople() {
     const { cat, butler } = this.state;
     const figures = {
-      cat: addFigure(this, 'cat', CAT_TEXTURES.right, cat.x, BACK_Y).setDepth(DEPTHS.cat),
-      butler: addFigure(this, 'butler', 'butler', butler.x, FEET_Y).setDepth(DEPTHS.butler),
+      cat: addFigure(this, 'cat', CAT_TEXTURES.right, cat.x, CAT_Y).setDepth(DEPTHS.cat),
+      butler: addFigure(this, 'butler', BUTLER_TEXTURES.calm, butler.x, FEET_Y).setDepth(DEPTHS.butler),
     };
     this.paw = addFigure(this, 'paw', 'paw', cat.x, BACK_Y).setDepth(DEPTHS.paw).setVisible(false);
     this.tray = addFigure(this, 'tray', 'tray', butler.x, TRAY_Y).setDepth(DEPTHS.tray);
@@ -158,7 +203,9 @@ export class PlayScene extends Phaser.Scene {
         const index = this.roles.indexOf(role);
         const tagY = role === 'cat' ? CAT_TAG_Y : BUTLER_TAG_Y;
         const tag = addText(this, figures[role].x, tagY, shortNameOf(t, this.round.mode, index), SIZES.smallestText, ROLE_TEXTS[role])
+          .setPadding(12, 2)
           .setOrigin(0.5)
+          .setAngle(0)
           .setDepth(DEPTHS.hud);
         // refusal 在这个角色的按下没有作用时显示片刻
         const refusal = this.add.image(0, 0, 'refused').setDepth(DEPTHS.hud).setVisible(false);
@@ -169,51 +216,48 @@ export class PlayScene extends Phaser.Scene {
 
   createHud() {
     const { width } = TUNING.view;
-    this.timeText = addText(this, width / 2, 8, '', 40).setOrigin(0.5, 0).setDepth(DEPTHS.hud);
-    this.nameTexts = this.roles.map((role, index) =>
-      addText(this, HUD_X[index], 14, `${shortNameOf(t, this.round.mode, index)}  ${t(ROLE_NAME_KEYS[role])}`, 34, ROLE_TEXTS[role]).setDepth(DEPTHS.hud),
+    addHead(this, CAT_HEAD.x, HUD_Y, 'cat', CAT_HEAD.height).setDepth(DEPTHS.hud);
+    // 一排小杯子：猫每打碎一件，最左边的一只完整的杯子碎掉。全部碎掉的时候猫赢
+    this.marks = Array.from({ length: this.tuning.goalBroken }, (unused, index) =>
+      addFigure(this, 'mark', MARK_TEXTURES.whole, MARKS.x + index * MARKS.spacing, MARKS.y).setScale(MARKS.scale).setDepth(DEPTHS.hud),
     );
-    // 上方的一排小杯子：猫每打碎一件，最左边的一只完整的杯子碎掉。全部碎掉的时候猫赢
-    const { goalBroken } = this.tuning;
-    this.marks = Array.from({ length: goalBroken }, (unused, index) =>
-      addFigure(this, 'mark', MARK_TEXTURES.whole, width / 2 + (index - (goalBroken - 1) / 2) * MARK_SPACING, MARKS_Y).setDepth(DEPTHS.hud),
-    );
-    addPortrait(this, width / 2 - CLOCK_PORTRAIT.offsetX, CLOCK_PORTRAIT.y, 'butler', CLOCK_PORTRAIT.height).setDepth(DEPTHS.hud);
-    addPortrait(this, this.marks[0].x - MARKS_PORTRAIT.offsetX, MARKS_PORTRAIT.y, 'cat', MARKS_PORTRAIT.height).setDepth(DEPTHS.hud);
+    addHead(this, BUTLER_HEAD.x, HUD_Y, 'butler', BUTLER_HEAD.height).setDepth(DEPTHS.hud);
+    this.timeText = addText(this, TIME_X, HUD_Y, '', 40).setOrigin(0, 0.5).setDepth(DEPTHS.hud);
     // 最后几秒里碎一件算几件。开始的时候说一遍，标记留到一局结束
     const { seconds, breakValue: value } = this.tuning.rush;
-    this.rushSign = addText(this, this.marks.at(-1).x + RUSH_SIGN_OFFSET_X, MARKS_Y, `×${value}`, 32, 'gain').setOrigin(0.5).setDepth(DEPTHS.hud).setVisible(false);
-    this.rushNotice = addText(this, width / 2, RUSH_NOTICE_Y, t('rush', { seconds, value }), 34, 'gain').setOrigin(0.5).setDepth(DEPTHS.hud).setVisible(false);
-    fitWidth(this.rushNotice, 34, RUSH_NOTICE_WIDTH);
+    this.rushSign = addText(this, this.marks.at(-1).x + RUSH_SIGN_OFFSET_X, HUD_Y, `×${value}`, 32, 'gain').setOrigin(0.5).setAngle(0).setDepth(DEPTHS.hud).setVisible(false);
+    this.rushNotice = addText(this, width / 2, RUSH_NOTICE.y, t('rush', { seconds, value }), 34, 'gain').setOrigin(0.5).setAngle(0).setDepth(DEPTHS.hud).setVisible(false);
+    fitWidth(this.rushNotice, 34, RUSH_NOTICE.width);
+    this.winnerText = addText(this, 0, WINNER_TEXT.y, '', WINNER_TEXT.size, 'gain').setOrigin(0.5).setDepth(DEPTHS.hud).setVisible(false);
     // 点按这个控件也能暂停
     const { x, y } = CONTROL_POSITIONS.pause;
     this.pauseControl = makeTouchTarget(addText(this, x, y, 'II', 36).setOrigin(0.5).setDepth(DEPTHS.hud));
     this.pauseControl.on('pointerup', () => this.pauseRound());
     this.muteControl = addMuteControl(this).setDepth(DEPTHS.hud);
+    this.volumeText = addVolumeKeys(this, VOLUME_TEXT_POSITIONS.besideMute);
   }
 
   // 时钟开始之前：这一局的名称，这一局有什么不同，以及每个玩家怎样才算赢
   createIntro() {
-    const { width } = TUNING.view;
     const { nameKey, lineKey } = ROUNDS[this.roundName];
     const goals = this.roles.map((role, index) => {
       const words = `${shortNameOf(t, this.round.mode, index)}  ${t(ROLE_GOAL_KEYS[role], { count: this.tuning.goalBroken })}`;
-      const text = addText(this, width / 2 + (index === 0 ? -1 : 1) * GOAL_OFFSET_X, GOALS_Y, words, 38, ROLE_TEXTS[role]).setOrigin(0.5);
-      return fitWidth(text, 38, GOAL_WIDTH);
+      return fitWidth(addText(this, GOALS.x[index], GOALS.y, words, 38, ROLE_TEXTS[role]), 38, GOALS.width);
     });
-    const name = addText(this, width / 2, ROUND_NAME_Y, t(nameKey), 60, 'title').setOrigin(0.5);
-    const line = lineKey === null ? [] : [addText(this, width / 2, ROUND_LINE_Y, t(lineKey), 34).setOrigin(0.5)];
-    this.introTexts = [name, ...line, ...goals].map((text) => text.setDepth(DEPTHS.hud));
+    const name = addText(this, ROUND_NAME.x, ROUND_NAME.y, t(nameKey), 60, 'title');
+    const line = lineKey === null ? [] : [fitWidth(addText(this, ROUND_LINE.x, ROUND_LINE.y, t(lineKey), 34), 34, ROUND_LINE.width)];
+    this.introTexts = [name, ...line, ...goals].map((text) => text.setOrigin(0.5).setAngle(0).setDepth(DEPTHS.hud));
   }
 
   // 每个玩家用 MODE_KEYS 里自己的键，computers[index] 操作没有人的 seat
   createInput() {
     this.heldCodes = trackHeldCodes(this);
     MODE_KEYS[this.round.mode].forEach((sets, index) => {
-      for (const { dash } of sets) {
+      for (const { left, right, dash } of sets) {
         onCodePress(this, dash, () => {
           this.pressed[index] = true;
         });
+        for (const code of [left, right, dash]) onCodePress(this, code, () => this.hopWhileClockRests(index));
       }
     });
     this.computers = this.roles.map((role, index) =>
@@ -228,6 +272,14 @@ export class PlayScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.game.events.off(Phaser.Core.Events.BLUR, pauseOnBlur));
   }
 
+  // 一局的名称显示的时候，以及胜负已定之后，时钟没有走：玩家按下自己的键，他的图形跳一下
+  hopWhileClockRests(index) {
+    const { introSecondsLeft, winner } = this.state;
+    if (introSecondsLeft === 0 && winner === null) return;
+    const role = this.roles[index];
+    happen(this, 'hop', { player: index, role, kind: 'cup', strength: 1, y: role === 'cat' ? CAT_Y : FEET_Y, figure: this.people[role].figure });
+  }
+
   readInput(index) {
     if (this.computers[index] !== null) return this.computers[index](this.state);
     const sets = MODE_KEYS[this.round.mode][index];
@@ -238,13 +290,32 @@ export class PlayScene extends Phaser.Scene {
 
   update(time, delta) {
     // delta 是 0 的一步只重新画出同样的画面，按下的键留给下一步
-    if (this.state.winner !== null || delta === 0) return;
+    if (delta === 0) return;
+    if (this.state.winner !== null) {
+      this.drawRound();
+      return;
+    }
     const inputs = Object.fromEntries(PLAYER_ROLES.map((role) => [role, this.readInput(this.people[role].index)]));
     const { round, events } = step(this.state, inputs, delta / 1000, this.tuning);
     this.state = round;
+    this.feeling.secondsLeft -= delta / 1000;
+    for (const { id } of events) {
+      if (id === 'catch' || id === 'putBack') this.feeling = { mood: 'proud', secondsLeft: FEELING_SECONDS };
+      if (id === 'break') this.feeling = { mood: 'alarm', secondsLeft: FEELING_SECONDS };
+    }
+    round.china.forEach(({ state }, slot) => {
+      const isAboveTray = Math.abs(round.butler.x - slotX(slot, this.tuning)) <= this.tuning.butler.trayReach;
+      const change = (isAboveTray ? delta : -delta) / (1000 * AIMING_SECONDS);
+      this.trayShares[slot] = state === 'falling' ? clampShare(this.trayShares[slot] + change) : Number(isAboveTray);
+    });
+    for (const role of PLAYER_ROLES) {
+      const isWalking = round.introSecondsLeft === 0 && round.winner === null && round[role].slot === null;
+      this.directions[role] = isWalking ? Math.sign(inputs[role].x) : 0;
+    }
     this.drawRound();
     for (const event of events) this.show(event);
     if (round.introSecondsLeft === 0) this.showRefusals();
+    this.lessons.setHidden(this.rushNotice.visible);
     this.pressed.fill(false);
     if (round.winner !== null) this.finish();
   }
@@ -254,34 +325,37 @@ export class PlayScene extends Phaser.Scene {
     for (const role of PLAYER_ROLES) {
       const { index, figure, refusal } = this.people[role];
       if (!this.pressed[index] || this.state[role].slot !== null) continue;
-      happen(this, 'refused', { player: index, x: figure.x, y: figure.getBounds().centerY, mark: refusal });
+      happen(this, 'refused', { player: index, x: figure.x, y: REFUSAL_Y[role], mark: refusal });
     }
   }
 
   drawRound() {
     const { cat, butler, china, broken, introSecondsLeft, secondsLeft, winner } = this.state;
     const gaze = Math.abs(butler.x - cat.x) < GAZE_DISTANCE ? 'ahead' : butler.x < cat.x ? 'left' : 'right';
-    const { cat: catPerson, butler: butlerPerson } = this.people;
-    if (catPerson.figure.texture.key !== CAT_TEXTURES[gaze]) catPerson.figure.setTexture(CAT_TEXTURES[gaze]);
-    catPerson.figure.setX(cat.x);
-    butlerPerson.figure.setX(butler.x);
-    catPerson.tag.setX(cat.x);
-    butlerPerson.tag.setX(butler.x);
+    const isPushing = cat.slot !== null;
+    const isPuttingBack = butler.slot !== null;
+    // 爪子从猫所在的一侧碰到瓷器，管家的手臂从瓷器所在的一侧伸上去：1 是右边，-1 是左边
+    const pawSide = isPushing && cat.x - slotX(cat.slot, this.tuning) > BEHIND_DISTANCE ? 1 : -1;
+    const armSide = isPuttingBack && slotX(butler.slot, this.tuning) < butler.x ? -1 : 1;
+    const mood = this.butlerMood();
+    if (winner !== null) this.drawPerson('cat', 'calm', CAT_END_TEXTURES[winner === 'cat' ? 'won' : 'lost']);
+    else this.drawPerson('cat', 'calm', isPushing ? PUSHING_TEXTURES[gaze][pawSide] : CAT_TEXTURES[gaze]);
+    this.drawPerson('butler', mood, isPuttingBack ? REACHING_TEXTURES[mood] : BUTLER_TEXTURES[mood], isPuttingBack && armSide < 0);
 
+    // 管家跳起来的时候，托盘跟着他
+    this.tray.setPosition(butler.x, TRAY_Y + this.people.butler.figure.y - FEET_Y).setVisible(!isPuttingBack);
     china.forEach((piece, slot) => this.drawChina(piece, slot));
-    this.paw.setVisible(cat.slot !== null);
-    if (cat.slot !== null) {
-      const tip = { x: slotX(cat.slot, this.tuning), y: this.chinaImages[cat.slot].y - PAW_LIFT };
-      posePaw(this.paw, tip, { x: cat.x, y: BACK_Y - CAT_SHOULDER_HEIGHT });
+    this.paw.setVisible(isPushing);
+    this.people.cat.figure.setAngle(isPushing && winner === null ? -pawSide * PUSHING_DEGREES : 0);
+    if (isPushing) {
+      const tip = { x: slotX(cat.slot, this.tuning) + pawSide * PAW_OFFSET_X, y: this.chinaImages[cat.slot].y - PAW_LIFT };
+      posePaw(this.paw, tip, { x: cat.x + pawSide * CAT_SHOULDER.x, y: CAT_Y - CAT_SHOULDER.height }, pawSide);
     }
 
-    const isPuttingBack = butler.slot !== null;
-    this.tray.setX(butler.x).setVisible(!isPuttingBack);
     this.arm.setVisible(isPuttingBack);
     if (isPuttingBack) {
       const glove = { x: slotX(butler.slot, this.tuning), y: this.chinaImages[butler.slot].y - GLOVE_LIFT };
-      const side = glove.x < butler.x ? -1 : 1;
-      poseArm(this.arm, glove, { x: butler.x + side * BUTLER_SHOULDER.x, y: FEET_Y - BUTLER_SHOULDER.height }, side);
+      poseArm(this.arm, glove, { x: butler.x + armSide * BUTLER_SHOULDER.x, y: FEET_Y - BUTLER_SHOULDER.height }, armSide);
     }
 
     this.marks.forEach((mark, index) => {
@@ -290,15 +364,31 @@ export class PlayScene extends Phaser.Scene {
     });
     for (const text of this.introTexts) text.setVisible(introSecondsLeft > 0);
     this.timeText.setText(t('time', { seconds: Math.ceil(secondsLeft) }));
-    this.updateGround({ brokenShare: broken / this.tuning.goalBroken, isDecided: winner !== null });
+    this.updateGround({ brokenShare: broken / this.tuning.goalBroken });
   }
 
-  // 站着的在架子的后半边；被推的滑向边缘；摇晃的在边缘左右倾斜；掉落的越来越快；接住的在托盘或者垫子上
+  // 管家的心情，见 figures.js 的 BUTLER_MOODS
+  butlerMood() {
+    const { winner, china } = this.state;
+    if (winner !== null) return winner === 'butler' ? 'proud' : 'alarm';
+    if (this.feeling.secondsLeft > 0) return this.feeling.mood;
+    return china.some(isLoose) ? 'alarm' : 'calm';
+  }
+
+  // 想走的人朝着他的方向走，架子的尽头也一样；其余的时候他停下来，standing 是停下来的图。名字在头的上方或者脚的下方
+  drawPerson(role, mood, standing, isFlipped = false) {
+    const { x } = this.state[role];
+    const { figure, tag } = this.people[role];
+    const direction = this.directions[role];
+    if (direction === 0) poseStand(figure, role, standing, isFlipped);
+    else poseWalk(figure, role, mood, x, direction);
+    figure.setX(x);
+    tag.setX(role === 'cat' ? x + direction * CAT_WALK_HEAD_X : x);
+  }
+
   drawChina(piece, slot) {
     const image = this.chinaImages[slot];
-    const { state, pushSeconds, putBackSeconds, secondsLeft } = piece;
-    const { push, fallingSeconds, rockingSeconds } = this.tuning;
-    const x = slotX(slot, this.tuning);
+    const { state, secondsLeft } = piece;
     // 新的瓷器在自己的位置上长大；玩家要求减少动态效果时，它直接出现
     const isArriving = !this.reducedMotion && state === 'empty' && secondsLeft < ARRIVING_SECONDS;
     const textures = CHINA_TEXTURES[kindOf(slot)];
@@ -307,36 +397,65 @@ export class PlayScene extends Phaser.Scene {
     image.setVisible(state !== 'empty' || isArriving).setScale(isArriving ? 1 - secondsLeft / ARRIVING_SECONDS : 1);
     // 管家的手套扶住它的时候，惊叹号消失
     this.warnings[slot].setVisible(state === 'rocking' && this.state.butler.slot !== slot);
-    this.shadows[slot].setVisible(state === 'falling').setScale(1.4 - secondsLeft / fallingSeconds);
+    this.shadows[slot].setVisible(state === 'falling').setScale(1.4 - secondsLeft / this.tuning.fallingSeconds);
 
-    let place = { x, y: BACK_Y, angle: 0, depth: DEPTHS.china };
-    if (state === 'pushed') place.y = mix(BACK_Y, EDGE_Y, pushSeconds / push.rockSeconds);
+    const { x, y, angle, depth } = this.placeChina(piece, slot);
+    image.setPosition(x, y).setAngle(angle).setDepth(depth);
+  }
+
+  // 一件瓷器现在的位置、角度与前后次序：{ x, y, angle, depth }。
+  // 站着的在架子的后半边；被推的滑向边缘；摇晃的在边缘左右倾斜；掉落的越来越快；接住的在托盘或者垫子上，然后回到架子上
+  placeChina(piece, slot) {
+    const { state, pushSeconds, putBackSeconds, secondsLeft, holder } = piece;
+    const { push, fallingSeconds, rockingSeconds, caughtSeconds, butler: { trayReach } } = this.tuning;
+    const { butler } = this.state;
+    const x = slotX(slot, this.tuning);
+    const shelfPlace = { x, y: BACK_Y, angle: 0, depth: DEPTHS.china };
+    if (state === 'pushed') return { ...shelfPlace, y: mix(BACK_Y, EDGE_Y, pushSeconds / push.rockSeconds) };
     if (state === 'rocking') {
       const swing = this.reducedMotion ? 1 : Math.sin((rockingSeconds - secondsLeft) * ROCKING_SWINGS_PER_SECOND * Math.PI * 2);
       const lift = putBackSeconds / this.tuning.putBackSeconds;
-      place = { ...place, y: mix(EDGE_Y, BACK_Y, lift), angle: swing * ROCKING_DEGREES * (1 - lift) };
+      const start = { y: mix(EDGE_Y, BACK_Y, lift), angle: swing * ROCKING_DEGREES * (1 - lift) };
+      this.fallStarts[slot] = start;
+      return { ...shelfPlace, ...start };
     }
     if (state === 'falling') {
       const share = 1 - secondsLeft / fallingSeconds;
-      place = { x, y: mix(EDGE_Y, FLOOR_Y, share * share), angle: (slot % 2 === 0 ? 1 : -1) * FALLING_DEGREES * share, depth: DEPTHS.falling };
-      this.traySides[slot] = x < this.state.butler.x ? -1 : 1;
+      const start = this.fallStarts[slot];
+      const isWithinReach = Math.abs(butler.x - x) <= trayReach;
+      const angle = mix(start.angle, 0, share) + (slot % 2 === 0 ? 1 : -1) * FALLING_DEGREES * Math.sin(Math.PI * share);
+      // 规则说它落下来的那一刻，它正好在托盘上或者地面上
+      const y = mix(start.y, mix(FLOOR_Y, TRAY_Y, this.trayShares[slot]), share * share);
+      this.landings[slot] = { offset: Math.min(trayReach, Math.max(-trayReach, x - butler.x)), y, angle };
+      return { x, y, angle, depth: isWithinReach ? DEPTHS.falling : DEPTHS.missed };
     }
     if (state === 'caught') {
-      const isOnCushion = piece.holder === 'cushion';
-      place = { x: isOnCushion ? x : this.state.butler.x + this.traySides[slot] * CAUGHT_OFFSET_X, y: isOnCushion ? FLOOR_Y - 10 : TRAY_Y, angle: 0, depth: DEPTHS.falling };
+      const landing = this.landings[slot];
+      const settled = this.reducedMotion ? 1 : clampShare((caughtSeconds - secondsLeft) / SETTLING_SECONDS);
+      const returned = this.reducedMotion ? 0 : easeInOut(clampShare(1 - secondsLeft / RETURNING_SECONDS));
+      const distance = Math.min(TRAY_OFFSET.farthest, Math.max(TRAY_OFFSET.nearest, Math.abs(landing.offset)));
+      const offset = mix(landing.offset, landing.offset < 0 ? -distance : distance, easeInOut(settled));
+      const held = holder === 'tray' ? { x: butler.x + offset, y: this.tray.y } : { x, y: CUSHION_TOP_Y };
+      return {
+        x: mix(held.x, x, returned),
+        y: mix(mix(landing.y, held.y, settled), BACK_Y, returned),
+        angle: mix(landing.angle, 0, settled),
+        depth: returned > 0 ? DEPTHS.china : DEPTHS.falling,
+      };
     }
-    image.setPosition(place.x, place.y).setAngle(place.angle).setDepth(place.depth);
+    return shelfPlace;
   }
 
   // 把规则报告的一件事交给 happen，details 是这件事的声音与画面需要的内容。事件的说明见 rules.js 的 step
   show({ id, slot }) {
     const { cat, butler } = this.people;
     if (id === 'go') {
-      happen(this, 'go', { words: t('go'), figure: butler.figure });
+      happen(this, 'go', { words: t('go'), wordsX: GO.x, wordsBottom: GO.bottom });
       return;
     }
     if (id === 'rush') {
       setTextRole(this.timeText, 'gain');
+      this.timeText.setAngle(0);
       this.rushSign.setVisible(true);
       happen(this, 'rush', { notice: this.rushNotice, words: this.rushNotice.text });
       return;
@@ -345,7 +464,8 @@ export class PlayScene extends Phaser.Scene {
     const kind = kindOf(slot);
     const strength = Math.min(3, 1 + Math.floor((3 * this.state.broken) / this.tuning.goalBroken));
     const ofCat = { role: 'cat', player: cat.index, kind, strength, x, y: EDGE_Y, shelf: this.shelf, sign: this.warnings[slot] };
-    const ofButler = { ...ofCat, role: 'butler', player: butler.index, y: TRAY_Y, figure: butler.figure };
+    const ofButler = { ...ofCat, role: 'butler', player: butler.index, y: TRAY_Y, wordsX: x, wordsBottom: WORDS_BOTTOM_Y.butler };
+    const onFloor = { ...ofCat, wordsX: x, keepClear: { x: this.state.butler.x, halfWidth: BUTLER_HALF_WIDTH } };
     if (id === 'push') happen(this, 'push', ofCat);
     if (id === 'rock') {
       happen(this, 'rock', ofCat);
@@ -355,10 +475,9 @@ export class PlayScene extends Phaser.Scene {
     }
     if (id === 'fall') happen(this, 'fall', ofCat);
     if (id === 'break') {
-      const shards = addFigure(this, 'shards', CHINA_TEXTURES[kind].shards, x + this.shardShift(), FLOOR_Y + 6);
-      this.shards.push(shards);
+      this.shards.push(addFigure(this, 'shards', CHINA_TEXTURES[kind].shards, x + this.shardShift(), FLOOR_Y + 6));
       const value = breakValue(this.state, this.tuning);
-      happen(this, 'smash', { ...ofCat, y: FLOOR_Y, words: value === 1 ? t('smash') : `${t('smash')} ×${value}`, figure: shards });
+      happen(this, 'smash', { ...onFloor, y: FLOOR_Y, wordsBottom: WORDS_BOTTOM_Y.smash, words: value === 1 ? t('smash') : `${t('smash')} ×${value}` });
     }
     if (id === 'catch') {
       happen(this, 'catch', { ...ofButler, words: t('caught') });
@@ -368,7 +487,7 @@ export class PlayScene extends Phaser.Scene {
       happen(this, 'putBack', { ...ofButler, words: t('putBack') });
       this.learn('butler', 'putBack');
     }
-    if (id === 'cushion') happen(this, 'cushion', { ...ofCat, words: t('softLanding'), figure: this.chinaImages[slot] });
+    if (id === 'cushion') happen(this, 'cushion', { ...onFloor, wordsBottom: WORDS_BOTTOM_Y.cushion, words: t('softLanding') });
   }
 
   // 同一个位置下面的几堆碎片左右错开
@@ -387,8 +506,13 @@ export class PlayScene extends Phaser.Scene {
     this.scene.launch('pause', { mode: this.round.mode, catIndex: this.round.catIndex, goalBroken: this.tuning.goalBroken });
   }
 
-  // 胜负已定，结算画面随后出现。round 是标题画面或结算画面交给这一局的数据，结算画面用它开始下一局
+  // 胜负已定：写出谁赢了，结算画面随后出现。round 是标题画面或结算画面交给这一局的数据，结算画面用它开始下一局
   finish() {
-    happen(this, 'over', { data: { ...roundResult(this.state, this.round.catIndex), goalBroken: this.tuning.goalBroken, ...this.round } });
+    const { winner, cat } = this.state;
+    this.rushNotice.setVisible(false);
+    this.lessons.setHidden(true);
+    setTextRole(this.winnerText, ROLE_TEXTS[winner]);
+    this.winnerText.setAngle(0).setX(WINNER_TEXT.x[cat.x < TUNING.view.width / 2 ? 1 : 0]);
+    happen(this, 'over', { notice: this.winnerText, words: t(winner === 'cat' ? 'catWins' : 'butlerWins'), data: { ...roundResult(this.state, this.round.catIndex), goalBroken: this.tuning.goalBroken, ...this.round } });
   }
 }
