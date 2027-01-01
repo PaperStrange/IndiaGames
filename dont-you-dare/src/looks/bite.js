@@ -72,7 +72,7 @@ export const bite = {
 
   figures: {
     cat: { body: 'black', outline: 'lime', eye: 'lime', mark: 'lilac', ear: 'plum' },
-    butler: { coat: 'black', outline: 'white', skin: 'white', accent: 'lime', tray: 'white' },
+    butler: { coat: 'black', outline: 'white', skin: 'white', accent: 'lime', tray: 'white', hair: 'lilac' },
     // steady 是站着、被推动与接住的瓷器，loose 是摇晃与掉落的，shards 是地上的碎片
     china: {
       steady: { fill: 'white', outline: 'black', decor: 'violet' },

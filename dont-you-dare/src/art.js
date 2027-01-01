@@ -96,6 +96,12 @@ export function fitWidth(text, size, widestWidth) {
   return widthRatio < 1 ? text.setFontSize(Math.floor(size * widthRatio)) : text;
 }
 
+// 让一行文字的底板正好是 height 高，字号不变，字在底板的中间
+export function fitHeight(text, height) {
+  const padding = (height - (text.height - text.padding.top - text.padding.bottom)) / 2;
+  return text.setPadding({ left: text.padding.left, right: text.padding.right, top: padding, bottom: padding });
+}
+
 // 游戏的名称，中心在 x 与 y，size 是最大的字号。
 // NAME_WIDTH 让居中的名称停在左上角的语言与右上角的静音控件之间
 const NAME_WIDTH = 700;
@@ -145,8 +151,8 @@ export const CHINA_TEXTURES = Object.fromEntries(
   CHINA_KINDS.map((kind) => [kind, Object.fromEntries(CHINA_STATES.map((state) => [state, `china-${kind}-${state}`]))]),
 );
 export const CAT_TEXTURES = Object.fromEntries(Object.keys(GAZES).map((gaze) => [gaze, `cat-${gaze}`]));
-// 正在推瓷器的猫：PUSHING_TEXTURES[gaze][side]，side 是用哪一侧的前爪推，-1 或 1
-export const PUSHING_TEXTURES = Object.fromEntries(Object.keys(GAZES).map((gaze) => [gaze, { [-1]: `cat-${gaze}-push-left`, 1: `cat-${gaze}-push-right` }]));
+// 正在推瓷器的猫
+export const PUSHING_TEXTURES = Object.fromEntries(Object.keys(GAZES).map((gaze) => [gaze, `cat-${gaze}-push`]));
 // 胜负已定之后的猫
 export const CAT_END_TEXTURES = { won: 'cat-glad', lost: 'cat-sulk' };
 export const BUTLER_TEXTURES = Object.fromEntries(BUTLER_MOODS.map((mood) => [mood, `butler-${mood}`]));
@@ -165,14 +171,20 @@ export const TITLE_TEXTURES = { cat: 'title-cat', cup: 'title-cup' };
 export const MARK_TEXTURES = { whole: 'mark-whole', broken: 'mark-broken' };
 export const CUSHION_SIZE = { width: 156, height: 64 };
 
-// 从手套到肩膀的长度，瓷器被扶到最高的位置时手臂也够得着外衣
-const ARM_LENGTH = 200;
+// 从手套到肩膀的高度。poseArm 把手臂拉长或者缩短到正好到达肩膀
+const ARM_LENGTH = 160;
 
-// 让手臂从 glove 指向 shoulder，两项都是 { x, y }。side 是手臂绕过头的那一侧：1 是右边，-1 是左边
+// 让手臂从 glove 伸到 shoulder，两项都是 { x, y }。side 是手臂绕过头的那一侧：1 是右边，-1 是左边
 export function poseArm(arm, glove, shoulder, side) {
-  const ownAngle = Math.atan2(side * ARM_SHOULDER_X, ARM_LENGTH);
+  const distance = Math.hypot(shoulder.x - glove.x, shoulder.y - glove.y);
+  const height = Math.sqrt(distance ** 2 - ARM_SHOULDER_X ** 2);
+  const ownAngle = Math.atan2(side * ARM_SHOULDER_X, height);
   const wantedAngle = Math.atan2(shoulder.x - glove.x, shoulder.y - glove.y);
-  arm.setPosition(glove.x, glove.y).setFlipX(side < 0).setRotation(ownAngle - wantedAngle);
+  arm
+    .setPosition(glove.x, glove.y)
+    .setScale(1, height / ARM_LENGTH)
+    .setFlipX(side < 0)
+    .setRotation(ownAngle - wantedAngle);
 }
 
 // 让脚趾的尖在 tip，前腿指向猫的 shoulder，两项都是 { x, y }。side 是爪子在瓷器的哪一侧：1 是右边，-1 是左边
@@ -290,10 +302,8 @@ function createFigureTextures(scene) {
   for (const [gaze, side] of Object.entries(GAZES)) {
     createCanvasTexture(scene, CAT_TEXTURES[gaze], CAT_SIZE, (context) => drawCat(context, cat, side));
     placeFace(scene, CAT_TEXTURES[gaze], CAT_SIZE, CAT_FACE);
-    for (const [pushSide, texture] of Object.entries(PUSHING_TEXTURES[gaze])) {
-      createCanvasTexture(scene, texture, CAT_SIZE, (context) => drawCat(context, cat, side, 'calm', Number(pushSide)));
-      placeFace(scene, texture, CAT_SIZE, CAT_FACE);
-    }
+    createCanvasTexture(scene, PUSHING_TEXTURES[gaze], CAT_SIZE, (context) => drawCat(context, cat, side, 'calm', true));
+    placeFace(scene, PUSHING_TEXTURES[gaze], CAT_SIZE, CAT_FACE);
   }
   for (const [outcome, mood] of [['won', 'glad'], ['lost', 'sulk']]) {
     createCanvasTexture(scene, CAT_END_TEXTURES[outcome], CAT_SIZE, (context) => drawCat(context, cat, GAZES.ahead, mood));

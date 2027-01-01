@@ -127,19 +127,24 @@ function drawCatFace(context, inks, headX, turn, mood = 'calm') {
 }
 
 // 坐着的猫。gaze 是 GAZES 的一个值，mood 见 drawCatFace。
-// pushSide 是她用哪一侧的前爪推瓷器：-1 或 1，那一侧的脚不在地上；0 表示两只脚都在
-export function drawCat(context, inks, gaze, mood, pushSide = 0) {
+// isPushing 表示她正在推瓷器：身体的下边缘是一条平滑的曲线，脚藏在身体下面，前爪由 drawPaw 画出
+export function drawCat(context, inks, gaze, mood, isPushing = false) {
+  const lowest = isPushing ? -12 : -6;
   const trace = (path) => {
     path.moveTo(30, -34);
     path.quadraticCurveTo(66, -40, 62, -74);
     path.quadraticCurveTo(64, -94, 80, -88);
-    path.quadraticCurveTo(92, -20, 36, -6);
+    path.quadraticCurveTo(92, -20, 36, lowest);
     path.closePath();
-    addEllipse(path, 0, -42, 42, 40);
     traceCatHead(path, 0);
-    for (const side of [-1, 1]) if (side !== pushSide) addEllipse(path, side * 22, -6, 20, 10);
+    if (isPushing) addEllipse(path, 0, -47, 42, 36);
+    else {
+      addEllipse(path, 0, -42, 42, 40);
+      addEllipse(path, -22, -6, 20, 10);
+      addEllipse(path, 22, -6, 20, 10);
+    }
     // 身体、尾巴与后脚之间也是身体
-    addEllipse(path, 30, -20, 18, 14);
+    addEllipse(path, 28, lowest - 14, 18, 14);
   };
   paint(context, trace, inks.body, inks.outline, CAT_OUTLINE);
   drawCatFace(context, inks, 0, gaze, mood);
@@ -211,6 +216,12 @@ export function drawTitleCat(context, inks) {
     path.moveTo(42, -278);
     path.quadraticCurveTo(96, -344, 166, -374);
     path.quadraticCurveTo(194, -300, 186, -160);
+    path.closePath();
+    // 右边的脸颊与肩膀之间是一条平滑的曲线
+    path.moveTo(100, -196);
+    path.lineTo(187, -196);
+    path.quadraticCurveTo(200, -142, 226, -104);
+    path.lineTo(100, -104);
     path.closePath();
   };
   const traceTail = (path) => {
@@ -302,8 +313,16 @@ export function drawPaw(context, inks) {
     addEllipse(path, 19, 0, 17, 13);
     for (const [x, y] of [[9, -8], [6, 0], [9, 8]]) addCircle(path, x, y, 6.5);
   };
-  // 青柠色的描边外面还有一圈黑色，所以爪子在青柠色的瓷器前面也看得清
-  for (const [ink, growth] of [[inks.body, 8], [inks.outline, 5], [inks.body, 0]]) {
+  // 青柠色的描边外面还有一圈黑色，所以爪子在青柠色的瓷器前面也看得清。
+  // 这一圈从肩膀下面开始，所以前腿的描边与身体的描边连在一起
+  context.save();
+  context.beginPath();
+  context.rect(-PAW_SIZE.width, PAW_SHOULDER.y + 20, PAW_SIZE.width * 2, PAW_SIZE.height);
+  context.clip();
+  strokeLeg(inks.body, PAW_LEG_WIDTH + 16);
+  paint(context, tracePaw, inks.body, inks.body, 8);
+  context.restore();
+  for (const [ink, growth] of [[inks.outline, 5], [inks.body, 0]]) {
     strokeLeg(ink, PAW_LEG_WIDTH + growth * 2);
     paint(context, tracePaw, ink, ink, growth);
   }
@@ -332,19 +351,44 @@ const BUTLER_MOUTH = { left: -12, right: 12, top: -154, bottom: -136 };
 export const BUTLER_FACE = faceAround(0, BUTLER_HEAD, BUTLER_MOUTH);
 export const BUTLER_WALK_FACE = faceAround(LEANING_HEAD_X, BUTLER_HEAD, BUTLER_MOUTH);
 
-// 头发从一只耳朵绕过头顶到另一只耳朵。它的四周有外衣的描边，所以在黑色的背景前面也看得到
-const EAR_Y = -163;
-const traceHair = (path) => {
-  path.moveTo(-31, EAR_Y);
-  path.bezierCurveTo(-36, -214, 36, -214, 31, EAR_Y);
+const EAR = { x: 29, y: -160, radius: 6 };
+const HEAD_LINE = 2.5;
+// 头发从一只耳朵绕过头顶到另一只耳朵
+const traceHairTop = (path) => {
+  path.moveTo(-31, EAR.y - 3);
+  path.bezierCurveTo(-36, -214, 36, -214, 31, EAR.y - 3);
+};
+// 整个头的外形：头发、耳朵与脸。它的描边不间断地绕过耳朵，一直到衣领
+const HEAD_OUTLINE = 3;
+const traceHead = (path) => {
+  traceHairTop(path);
   path.closePath();
+  for (const side of [-1, 1]) addCircle(path, side * EAR.x, EAR.y, EAR.radius + HEAD_LINE);
+  addEllipse(path, 0, BUTLER_HEAD.y, BUTLER_HEAD.radiusX + HEAD_LINE, BUTLER_HEAD.radiusY + HEAD_LINE);
 };
 
-// isReaching 表示右边的手臂向上伸着，由 drawArm 画出，所以右边没有袖子
+// 外衣：圆圆的肩膀，下边缘在托盘的后面。isReaching 表示右边的手臂向上伸着，由 drawArm 画出，所以右边没有袖子
 function traceTorso(path, isReaching = false) {
-  addPolygon(path, [[-34, -132], [34, -132], [46, -50], [14, -58], [-14, -58], [-46, -50]]);
-  addPolygon(path, [[-34, -130], [-22, -122], [-40, -74], [-58, -84]]);
-  if (!isReaching) addPolygon(path, [[22, -122], [34, -130], [58, -84], [40, -74]]);
+  path.moveTo(-20, -132);
+  path.lineTo(20, -132);
+  path.quadraticCurveTo(35, -132, 37, -116);
+  path.lineTo(42, -68);
+  path.lineTo(-42, -68);
+  path.lineTo(-37, -116);
+  path.quadraticCurveTo(-35, -132, -20, -132);
+  path.closePath();
+  addPolygon(path, [[-36, -120], [-22, -122], [-46, -70], [-66, -79]]);
+  if (!isReaching) addPolygon(path, [[22, -122], [36, -120], [66, -79], [46, -70]]);
+}
+
+// 袖子与身体之间的线，从腋下到外衣的下边缘
+function drawSleeveLines(context, inks, isReaching = false) {
+  strokeLine(context, inks.outline, 3, (path) => {
+    for (const side of isReaching ? [-1] : [-1, 1]) {
+      path.moveTo(side * 29, -107);
+      path.lineTo(side * 42, -79);
+    }
+  });
 }
 
 // inks 是 { coat, outline, skin, accent }，mood 是 BUTLER_MOODS 的一项
@@ -352,16 +396,18 @@ export function drawButler(context, inks, mood, isReaching = false) {
   const traceCoat = (path) => {
     addPolygon(path, [[-26, -70], [26, -70], [48, -4], [28, -4], [2, -50], [-2, -50], [-28, -4], [-48, -4]]);
     traceTorso(path, isReaching);
-    traceHair(path);
     addEllipse(path, -44, -5, 17, 7);
     addEllipse(path, 44, -5, 17, 7);
   };
   paint(context, traceCoat, inks.coat, inks.outline, BUTLER_OUTLINE);
-  // 另一只手垂在袖口的下面：大拇指、手套与白色的袖口
+  drawSleeveLines(context, inks, isReaching);
   if (isReaching) {
-    paint(context, (path) => addEllipse(path, -46, -66, 4, 7), inks.skin, inks.coat, 2.5);
-    paint(context, (path) => addEllipse(path, -55, -64, 8, 11), inks.skin, inks.coat, 2.5);
-    paint(context, (path) => addPolygon(path, [[-60, -83], [-41, -74], [-44, -69], [-63, -78]]), inks.skin, inks.coat, 2.5);
+    // 伸起的手臂与外衣连在一起，肩膀上没有描边
+    paint(context, (path) => addCircle(path, ARM_SHOULDER_X, -124, ARM_WIDTH / 2), inks.coat, inks.coat, 0);
+    // 另一只手垂在袖口的下面：大拇指、手套与白色的袖口
+    paint(context, (path) => addEllipse(path, -49, -62, 5, 8), inks.skin, inks.coat, HEAD_LINE);
+    paint(context, (path) => addEllipse(path, -60, -60, 9, 12), inks.skin, inks.coat, HEAD_LINE);
+    paint(context, (path) => addPolygon(path, [[-67, -82], [-45, -72], [-48, -65], [-70, -75]]), inks.skin, inks.coat, HEAD_LINE);
   }
   drawButlerFront(context, inks, 0, mood);
 }
@@ -377,67 +423,80 @@ export function drawServingButler(context, inks, mood, reach) {
   context.restore();
 }
 
-// HUD 里的管家只有头。画的时候原点仍然是他的脚
+// HUD 里的管家只有头，背景是黑色的，所以他的头发是 inks.hair，四周没有描边。画的时候原点仍然是他的脚
 export const BUTLER_HEAD_SIZE = { width: 80, height: 88, foot: { x: 40, y: 210 } };
 export function drawButlerHead(context, inks) {
-  paint(context, traceHair, inks.coat, inks.outline, BUTLER_OUTLINE);
-  drawButlerFace(context, inks, 0, 'calm');
+  drawButlerFace(context, inks, 0, 'calm', inks.hair);
 }
 
 // 向右走的管家，向左走时 scene 把它左右翻转：两条腿交替向前，鞋尖与脸朝着他走的方向。phase 见 stepOf
-const BUTLER_SWING = 24;
+const BUTLER_SWING = 32;
 export const BUTLER_STRIDE = BUTLER_SWING * 4;
 export function drawWalkingButler(context, inks, phase, mood) {
   // LEAN_FROM_Y 以上的部分越高越向前
   const lean = () => context.transform(1, 0, -BUTLER_LEAN, 1, BUTLER_LEAN * LEAN_FROM_Y, 0);
-  const traceCoat = (path) => {
-    for (const [hipX, shift] of [[-8, 0], [8, 0.5]]) {
-      const { x, lift } = stepOf(phase + shift, BUTLER_SWING, 14);
-      const footX = hipX + x;
-      addPolygon(path, [[hipX - 15, -70], [hipX + 15, -70], [footX + 9, -6 - lift], [footX - 9, -6 - lift]]);
-      addEllipse(path, footX + 6, -5 - lift, 17, 7);
-    }
+  // 每一张图在两步的中间，所以两只鞋在每一张图里都左右分开
+  const traceLeg = (shift) => (path) => {
+    const { x, lift } = stepOf(phase + 0.5 / WALK_FRAMES + shift, BUTLER_SWING, 14);
+    addPolygon(path, [[-18, -70], [18, -70], [x + 9, -6 - lift], [x - 9, -6 - lift]]);
+    addEllipse(path, x + 6, -5 - lift, 17, 7);
+  };
+  const [traceFrontLeg, traceBackLeg] = [traceLeg(0), traceLeg(0.5)];
+  const traceLeaningTorso = (path) => {
     context.save();
     lean();
     traceTorso(path);
-    traceHair(path);
     context.restore();
   };
+  const traceCoat = (path) => {
+    traceFrontLeg(path);
+    traceBackLeg(path);
+    traceLeaningTorso(path);
+  };
   paint(context, traceCoat, inks.coat, inks.outline, BUTLER_OUTLINE);
+  // 前面的腿有自己的线，它从后面的腿前面经过
+  paint(context, traceFrontLeg, inks.coat, inks.outline, 3);
+  paint(context, traceLeaningTorso, inks.coat, inks.coat, 0);
   context.save();
   lean();
+  drawSleeveLines(context, inks);
   drawButlerFront(context, inks, 1, mood);
   context.restore();
 }
 
-// 白色的衬衫、领结与脸。turn 是脸转向哪一侧：0 或 1
+// 白色的衬衫、脸与领结。turn 是脸转向哪一侧：0 或 1
 function drawButlerFront(context, inks, turn, mood) {
   paint(context, (path) => addPolygon(path, [[-14, -132], [14, -132], [0, -78]]), inks.skin, inks.skin, 0);
-  paint(context, (path) => addPolygon(path, [[-15, -134], [0, -126], [15, -134], [15, -114], [0, -122], [-15, -114]]), inks.accent, inks.coat, 2);
-  drawButlerFace(context, inks, turn, mood);
+  paint(context, traceHead, inks.coat, inks.outline, HEAD_OUTLINE);
+  drawButlerFace(context, inks, turn, mood, inks.coat);
+  paint(context, (path) => addPolygon(path, [[-15, -130], [0, -123], [15, -130], [15, -110], [0, -118], [-15, -110]]), inks.accent, inks.coat, 2);
 }
 
-// 眼睛是脸上最大的部分。八字胡的两端向上翘，嘴在它的下面
-function drawButlerFace(context, inks, turn, mood) {
-  for (const side of [-1, 1]) paint(context, (path) => addCircle(path, side * 29, EAR_Y + 3, 6), inks.skin, inks.coat, 2.5);
-  paint(context, (path) => addEllipse(path, 0, BUTLER_HEAD.y, BUTLER_HEAD.radiusX, BUTLER_HEAD.radiusY), inks.skin, inks.coat, 2.5);
+// 眼睛是脸上最大的部分。八字胡的两端向上翘，嘴在它的下面。hair 是头发的颜色
+function drawButlerFace(context, inks, turn, mood, hair) {
+  for (const side of [-1, 1]) paint(context, (path) => addCircle(path, side * EAR.x, EAR.y, EAR.radius), inks.skin, inks.coat, HEAD_LINE);
+  paint(context, (path) => addEllipse(path, 0, BUTLER_HEAD.y, BUTLER_HEAD.radiusX, BUTLER_HEAD.radiusY), inks.skin, inks.coat, HEAD_LINE);
   // 头发盖住额头的上面，分在左边，两侧到耳朵为止
   paint(
     context,
     (path) => {
-      path.moveTo(-31, EAR_Y);
-      path.bezierCurveTo(-36, -214, 36, -214, 31, EAR_Y);
-      path.lineTo(26, EAR_Y - 2);
+      traceHairTop(path);
+      path.lineTo(26, EAR.y - 5);
       path.quadraticCurveTo(27, -180, 16, -184);
       path.quadraticCurveTo(0, -186, -9, -194);
       path.quadraticCurveTo(-12, -184, -22, -182);
-      path.quadraticCurveTo(-27, -178, -26, EAR_Y - 2);
+      path.quadraticCurveTo(-27, -178, -26, EAR.y - 5);
       path.closePath();
     },
-    inks.coat,
-    inks.coat,
+    hair,
+    hair,
     0,
   );
+  // 头发的颜色比外衣浅的时候，分开头发的线也看得出
+  strokeLine(context, inks.coat, HEAD_LINE, (path) => {
+    path.moveTo(-9, -193);
+    path.quadraticCurveTo(-8, -198, -11, -201);
+  });
   const faceX = turn * 5;
   for (const side of [-1, 1]) {
     const eyeX = faceX + side * 11;
@@ -480,43 +539,46 @@ function drawButlerFace(context, inks, turn, mood) {
 
 // 托盘的宽度等于规则里接得住的范围，原点是托盘上面的中央
 export const trayWidth = (reach) => reach * 2;
-// 袖口在托盘的上方，手从下面托着它，大拇指在盘边的上面。盘边从手的外侧继续向外，两端向上弯
+// 一个平平的盘子，两端的边稍稍向上。袖口在它的上方，两只手在它的前面握住它
 export const TRAY_SIZE = { height: 60, top: 28 };
-const HAND_X = 60;
+const HAND = { x: 60, halfWidth: 10, top: -3, bottom: 21 };
 export function drawTray(context, inks, reach) {
-  for (const side of [-1, 1]) paint(context, (path) => addEllipse(path, side * HAND_X, 12, 11, 8), inks.skin, inks.coat, 3);
+  const end = reach - 4;
   paint(
     context,
-    (path) => {
-      path.moveTo(-reach + 2, -9);
-      path.quadraticCurveTo(-reach + 12, 0, -HAND_X, 0);
-      path.lineTo(HAND_X, 0);
-      path.quadraticCurveTo(reach - 12, 0, reach - 2, -9);
-      path.quadraticCurveTo(reach - 6, 9, HAND_X, 9);
-      path.lineTo(-HAND_X, 9);
-      path.quadraticCurveTo(-reach + 6, 9, -reach + 2, -9);
-      path.closePath();
-    },
+    (path) => addPolygon(path, [[-end, -5], [-end + 4, -5], [-end + 9, 0], [end - 9, 0], [end - 4, -5], [end, -5], [end, 3], [end - 7, 9], [-end + 7, 9], [-end, 3]]),
     inks.tray,
     inks.coat,
     3,
   );
-  for (const side of [-1, 1]) paint(context, (path) => addEllipse(path, side * HAND_X, 0, 6, 4.5), inks.skin, inks.coat, 2.5);
+  for (const side of [-1, 1]) {
+    const x = side * HAND.x;
+    const { halfWidth, top, bottom } = HAND;
+    paint(context, (path) => path.roundRect(x - halfWidth, top, halfWidth * 2, bottom - top, 9), inks.skin, inks.coat, 3);
+    strokeLine(context, inks.coat, 2, (path) => {
+      for (const shift of [-3.5, 3.5]) {
+        path.moveTo(x + shift, top + 3);
+        path.lineTo(x + shift, top + 11);
+      }
+    });
+  }
 }
 
 // 把瓷器放回去时向上伸的手臂，原点是手套。手臂从头的右边绕过去，脸因此露在外面。
-// 肩膀在手套下面，向右 ARM_SHOULDER_X。手臂画在管家的后面，下端由外衣遮住
+// 肩膀在手套下面 length，向右 ARM_SHOULDER_X。手臂画在管家的后面，下端在他的肩膀里
 export const ARM_SIZE = { width: 132, top: 34 };
-export const ARM_SHOULDER_X = 28;
+export const ARM_SHOULDER_X = 26;
+const ARM_WIDTH = 26;
 export function drawArm(context, inks, length) {
-  const traceSleeve = (path) => {
-    path.moveTo(9, 8);
-    path.quadraticCurveTo(62, length / 2, ARM_SHOULDER_X + 14, length - 6);
-    path.lineTo(ARM_SHOULDER_X - 14, length - 6);
-    path.quadraticCurveTo(34, length / 2, -9, 8);
-    path.closePath();
-  };
-  paint(context, traceSleeve, inks.coat, inks.outline, 4);
+  for (const [ink, width] of [[inks.outline, ARM_WIDTH + 8], [inks.coat, ARM_WIDTH]]) {
+    context.beginPath();
+    context.moveTo(0, 8);
+    context.quadraticCurveTo(52, length / 2, ARM_SHOULDER_X, length);
+    context.strokeStyle = ink;
+    context.lineWidth = width;
+    context.lineCap = 'butt';
+    context.stroke();
+  }
   paint(
     context,
     (path) => {

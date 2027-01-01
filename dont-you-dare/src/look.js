@@ -24,7 +24,7 @@ export const TEXT_ROLES = ['name', 'label', 'title', 'main', 'quiet', 'gain', 'l
 const FIGURE_PARTS = {
   // mark 是嘴、胡须与脚趾，ear 是耳朵里面。两项都比 eye 暗，眼睛因此是脸上最亮的
   cat: ['body', 'outline', 'eye', 'mark', 'ear'],
-  butler: ['coat', 'outline', 'skin', 'accent', 'tray'],
+  butler: ['coat', 'outline', 'skin', 'accent', 'tray', 'hair'],
   shelf: ['board', 'edge'],
   cushion: ['fill', 'outline', 'decor'],
 };

@@ -38,6 +38,8 @@ export function happen(scene, id, details = {}) {
 // burst 使用的粒子。显示 burst 的 scene 在 create 里执行 this.sparks = addSparks(this)
 export function addSparks(scene) {
   return scene.add.particles(0, 0, 'spark', {
+    // 只向上面的半边散开
+    angle: { min: 195, max: 345 },
     speed: { min: 80, max: 360 },
     lifespan: 350,
     scale: { start: 1, end: 0 },
