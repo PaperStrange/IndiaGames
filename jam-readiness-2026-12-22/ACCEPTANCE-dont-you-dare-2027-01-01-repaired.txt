@@ -1,0 +1,308 @@
+=== look in real time ===
+{
+ "recordings": "File 17-dont-you-dare-3-f0a53653.html, SHA-256 64b7c010... confirmed before the start. Window 1280 by 680, motion on, real key events, 23:11 to 23:24 UTC, no other browser running. No page error and no console error in any run. My script read positions from the page on every second drawn frame, and steered the keys by them; it called nothing in the game.\n\nAll frames are under /home/user/IndiaGames/.scratch/dyd-accept/look-3/frames/. Lengths are in screen pixels unless 'units' is written (720 units = 680 px).\n\n1. title (device scale 2): stills at second 1, 5 and 10, a lone Space and 3.5 s after it, then key 1. 35 frames/s.\n2. solo: round 1 as the cat and round 2 as the butler against the computer, both to the end of the clock. 6685 frames in 130 s, 51 frames/s, median gap 17 ms.\n3. duo: rounds 1, 2 and 3 with both seats, all to the end of the clock. 10557 frames in 196 s, 54 frames/s.\n4. Beyond the order: one Japanese round (51 frames/s), one Chinese round (47), one English round in which neighbouring pieces fall together, two rounds that end with a piece on the tray or flying back, and one round the cat wins (45).\n\nIn all nine rounds that ended on the clock: 125 to 176 frames in the last 3 s (42 to 59 a second), and 85 to 112 frames in the first 2 s of the result (42 to 56 a second).",
+ "repairs": [
+  {
+   "repair": "1. The round mark is a closed black disc clear of every sign",
+   "state": "the fault is gone",
+   "what_the_frames_show": "I see a closed black disc with a lime ring and a bar at the cat's feet, and the sign SMASH!, SMASH! ×2 or CAUGHT! complete below it. No disc touches a sign, in any of the presses. For the butler the disc sits on his chest, below his face.",
+   "measured": "Solo round as the cat: 20 marks in 10 falls, pressed again right after the fall and again right after the landing (7 SMASH!, 1 SMASH! ×2, 2 CAUGHT!). Two-seat rounds: 54 marks. Smallest gap between disc and sign 6 to 9 units (5.7 to 8.5 px), also at the largest size of the disc (82 units). No mark shares area with a sign in the recordings checked for it: solo, duo, Japanese, Chinese and the round the cat wins. The disc stands for 178 to 308 ms.",
+   "frames": [
+    "look-3/marks-solo.png",
+    "look-3/marks-duo-catwin.png",
+    "look-3/frames/solo/c011522.jpg",
+    "look-3/frames/solo/c054104.jpg"
+   ]
+  },
+  {
+   "repair": "2. At the end of the clock pieces leave in 0.15 s, then the winner with a free face",
+   "state": "the fault is gone",
+   "what_the_frames_show": "Nine ends on the clock. Pieces in flight shrink and are gone before the winner's words appear. A wobbling piece loses its '!' and its tilt and stands on the shelf. A jug on the tray slides outward and stays beside the butler's head. Every winning butler stands with a free, smiling face for the whole second before the result.",
+   "measured": "Hardest case, solo round 2: a teapot over the butler's forehead at the end (t = 127103 ms). Face covered 25 % at the last step, 16 % as the clock ends, 0 % at 127251 ms, so 148 ms. The words 'The butler wins!' come at 127273 ms. Duo round 1: 8 % to 0 % within about 100 ms. Duo round 2: 8 % to 0 % within about 110 ms. Jug on the tray at the end: 0 % of the face covered. Two pieces in flight at once (solo round 1): both gone by 62220 ms, 146 ms after the end.",
+   "frames": [
+    "look-3/sheet-solo-126800-128600-60.png",
+    "look-3/sheet-solo-61500-63500-60-crop.png",
+    "look-3/sheet-duo-60600-63000-80.png",
+    "look-3/sheet-duo-126300-128300-110.png",
+    "look-3/sheet-duo-191300-194000-110.png",
+    "look-3/sheet-duo-caught-61750-63500-90.png",
+    "look-3/sheet-duo-caught-126850-128500-80.png",
+    "look-3/crop-jug.png"
+   ]
+  },
+  {
+   "repair": "3. Neighbouring signs fit side by side",
+   "state": "the fault is gone",
+   "what_the_frames_show": "I made neighbouring pieces land almost together in all three languages. The two signs stand side by side with clear ground between them. The Japanese word is now ガシャン！. GO! rises and stops below the clock's box.",
+   "measured": "Smallest gaps in units: CAUGHT! beside SMASH! ×2: 10. SMASH! beside CAUGHT!: 22. SMASH! beside SMASH!: 32. ガシャン！×2 beside キャッチ！: 10. ガシャン！ beside キャッチ！: 12. 哗啦！ beside 接住了！: 52. Shared area 0 in every pair. Words for GO to the clock's box: 7 units (6.6 px) in all three languages. Two SMASH! ×2 side by side did not occur in my rounds.",
+   "frames": [
+    "look-3/signs-duo-pairs.png",
+    "look-3/signs-duo-language-1.png",
+    "look-3/frames/duo-pairs/c057597.jpg",
+    "look-3/frames/solo/c006089.jpg"
+   ]
+  },
+  {
+   "repair": "4. On the title the choices carry keys 1 and 2, and 'Alone? Press 1' comes 0.7 s after a lone press",
+   "state": "the fault is gone",
+   "what_the_frames_show": "White key caps 1 and 2 stand left of the two choices. After a lone Space, P1 turns into the lime plate Ready and the line changes to 'Alone? Press 1'. Key 1 then lights '1 player', shows Computer on the right and 'Press Space to start'. The same holds in Japanese and Chinese.",
+   "measured": "Space went down at 10668 ms, Ready stood by 10848 ms, 'Alone? Press 1' stood at 11432 ms: 0.76 s after the key went down. It stayed until key 1 was pressed, 2.9 s later. The line fades between contrast 2.94 and 5.77 to 1 at a text size of 30 units.",
+   "frames": [
+    "look-3/frames/title/alone.png",
+    "look-3/frames/title/solo.png",
+    "look-3/frames/duo-language-1/alone.png",
+    "look-3/frames/duo-language-2/alone.png"
+   ]
+  },
+  {
+   "repair": "5. On the result the next-round line is large and never fades",
+   "state": "the fault is gone",
+   "what_the_frames_show": "'Press Space or Enter for the next round' is a lime plate, the largest text below the winner's name. It grows and shrinks slightly and keeps its colour. 'Back to the title: T' stands free above the scalloped edge.",
+   "measured": "Contrast 16.51 to 1, opacity 1 in all 138 logged steps of the solo results and all 193 of the two-seat results. Width 885 to 929 units, height 60 to 63. It appears 2 s after the result opens; three dots stand there until then. Lower edge of the back plate at y 635, highest tip of the scallop at about y 648: 12 px free.",
+   "frames": [
+    "look-3/frames/solo/result-1.png",
+    "look-3/frames/solo/result-2.png",
+    "look-3/frames/duo-language-1/result-1.png",
+    "look-3/frames/duo-language-2/result-1.png"
+   ]
+  },
+  {
+   "repair": "6. Alone as butler only the catch line shows",
+   "state": "the fault is gone",
+   "what_the_frames_show": "In the round as butler against the computer the one line at the bottom is 'A D or ← →: stand under it and catch!'. It gives way to 'LAST 10 SECONDS: EVERY BREAK COUNTS ×2!' and comes back.",
+   "measured": "The catch line stood for 57.1 s of the round, including the opening. The line about saving stood for 0 s. The round ended with 1 broken and 14 saved by standing under the pieces.",
+   "frames": [
+    "look-3/sheet-solo-66500-78500-600.png",
+    "look-3/sheet-solo-92000-126000-1500.png"
+   ]
+  }
+ ],
+ "title_now_and_before": "Compared pixel by pixel at second 1, device scale 2: new /home/user/IndiaGames/.scratch/dyd-accept/look-3/frames/title/s01.png against cold-look/frames/first/s01.png.\n\nWhat changed: 1.57 % of the pixels, all in the middle of the bottom row (x 835 to 1722, y 1082 to 1222 at scale 2). Name, cat, cup, shelf and corners are the same. Two key caps, 1 and 2, now stand left of '1 player' and '2 players', and the row of choices grew from 713 to 886 px at scale 2.\n\nArrangement: I see it as still calm. The cat stays by far the largest thing, and the bottom row stays one row of plates on one ground. The middle is fuller than before.\n\nWords beside the name: 11 (English, player, players, Both press to start, Space, Enter, P1, P2). Single letters, numbers and arrows are not counted. After a lone press it is 10.\n\nLegibility: the figure on a key cap is 37 px high at scale 2, black on white, 19.56 to 1. '2 players' has 16.51 to 1. The line for a person alone has 2.94 to 5.77 to 1 while it fades, as the start line did before.\n\nNothing touches. Free space in screen pixels:\n- cap 1 to its button: 6\n- cap 1 to the plate Space: 7 sideways and 9 in height\n- '2 players' to the arrow cap: 19\n- Ready to the caps A and D below it: 9\n\nOne thing reads twice: '1' beside '1 player' and '2' beside '2 players'.",
+ "findings": [
+  {
+   "where": "Two-seat round, the butler's line at the bottom right (bottom left when player 1 is the butler)",
+   "what": "The line 'Hold Enter under a wobble: save it!' tells the second person something that fails as long as the cat's player follows the cat's own line 'Wobbling? Hold Space: it drops!'. The line about standing under the piece and catching comes only after a first save, so a butler who only catches never reads it. This is the same kind of misleading line that repair 6 removed for the round against the computer.",
+   "measured": "While the cat kept pushing, 0 of 7 holds by the butler saved the piece. The save needs 1.2 s and the piece drops 1.05 s after it begins to wobble. When the cat let go, 13 of 18 holds worked. The save line stood for 57.4 s of one round and 57.1 s of the next, with 10 catches in each. The order of the lines is the same in the earlier file.",
+   "frame": "look-3/sheet-duo-36000-60000-1300.png; look-3/frames/duo/c045085.jpg",
+   "new_with_this_file": false,
+   "severity": "a guest may see it and it reads as a rough edge"
+  },
+  {
+   "where": "At the cat's feet, directly after a piece has left the shelf",
+   "what": "When the cat's player presses again at once after the fall, the closed black disc covers the top of the falling piece: the lid of the teapot, the rim of the jug. The piece looks cut for a moment. The disc hides it fully now because it is closed.",
+   "measured": "Disc 64 px wide (77 px in its first moment), about 20 px of the piece's top covered, for at most 207 to 276 ms per press. Seen for teapot, jug, plate and bowl.",
+   "frame": "look-3/marks-solo.png; look-3/frames/solo/c019372.jpg",
+   "new_with_this_file": true,
+   "severity": "only on a close look"
+  },
+  {
+   "where": "On the butler's chest, when his player presses the action key with nothing to save",
+   "what": "The closed disc with a bar sits over shirt, lower bow tie and the middle of the tray. I see a badge on his belly more than a sign for 'nothing to do here'. His face stays free.",
+   "measured": "Disc 64 by 64 px on a figure about 150 px wide, 189 to 308 ms, 54 units above his name plate. Seen 25 times in one round with a press every 1.4 s.",
+   "frame": "look-3/marks-duo-catwin.png",
+   "new_with_this_file": true,
+   "severity": "only on a close look"
+  },
+  {
+   "where": "Title, middle of the bottom row",
+   "what": "The number stands twice side by side: '1' then '1 player', '2' then '2 players'. I expect it to be read as '1, 1 player' at first sight. The use is clear once 'Alone? Press 1' shows.",
+   "measured": "Cap 1 ends 6 px before its button. Cap 47 px, button 69 px high. The same in Japanese (1 | 1人) and Chinese (1 | 1个人).",
+   "frame": "look-3/frames/title/s01.png",
+   "new_with_this_file": true,
+   "severity": "only on a close look"
+  },
+  {
+   "where": "The butler's face while a second piece falls on him right after a save or a catch",
+   "what": "He goes on smiling with closed eyes while the next piece already drops onto his head. The mood does not fit what happens.",
+   "measured": "Bowl over his head from about 61470 to 61702 ms in two-seat round 1, face still 'proud'. The mood is held for 1 s after a save.",
+   "frame": "look-3/sheet-duo-60600-63000-80.png (61551 and 61635)",
+   "new_with_this_file": false,
+   "severity": "only on a close look"
+  }
+ ],
+ "verdict": "put it in front of the guest",
+ "reason": "All six repairs hold in real-time recordings at about 50 frames a second, and I looked for the worst case of each:\n- A teapot right on the winner's forehead at the end of the clock: his face is free after 148 ms.\n- Two pieces in flight, a wobbling piece, a piece on the tray and a piece flying back at the end: each clears or settles before or as the winner's words appear.\n- Neighbouring signs in three languages: at least 10 units apart.\n- 74 presses after a fall in the solo and two-seat rounds: the mark never touches a sign.\n\nIn the ten rounds I recorded no text lay on another text or on a face, nothing stayed hanging in the air, no movement jumped, and no note for the makers appeared. Of the three things that are new with this file, each shows only on a close look.\n\nThe one rough edge above that is the butler's save line in a two-seat round. It was in the earlier file, it breaks nothing in the picture, and it does not touch a person who plays alone. I would put it first on the list for the next step, because it is the same fault that repair 6 removed for the solo round.\n\nI measured the known open points only where they crossed my recordings. The jug covers about half of the butler's face for roughly 300 ms at a catch in the middle, which fits the description on the list.\n\nI expect the first screen to read as finished. Whether the game is funny, and whether the look pleases, only the owner's eye and the guest can settle.",
+ "not_looked_at": [
+  "Sound: nothing was heard or measured.",
+  "A real computer with a graphics card, a dense display, full screen, and any window other than 1280 by 680.",
+  "Phone, tablet, touch and mouse.",
+  "The pause screen, the volume keys and the mute control in use.",
+  "The way back to the title with T, and the title after a finished round.",
+  "The third round against the computer (the round with the cushion was seen with two seats only), and a piece that lands on the cushion.",
+  "Two signs SMASH! ×2 side by side: the case did not occur in my rounds.",
+  "The cat winning in the last ten seconds or against the computer (one cat win was seen, with two seats and 18 s left).",
+  "The Japanese and Chinese wording: I checked place and overlap only, a fluent reader has to judge the text.",
+  "The reduced-motion setting.",
+  "Human play: my rounds were played by a script with real keys, so they say nothing about fun or difficulty."
+ ]
+}
+=== count over many rounds ===
+{
+ "method": "I opened the exact new file (SHA-256 64b7c010..., the same before and after) from its file address in Chromium at 1280x720 with motion on. Scripted players saw every step of 1/60 s and Playwright sent their keys as real keyboard events, two pages at a time from 23:24 UTC; the game's loop was driven step by step, faster than real time. After every step a recorder that only reads the game measured the boxes of all texts, the opaque pixels of marks and pieces, and the face ellipse stored in the game's own textures; as a control the same recorder ran on the earlier file (252 rounds) and found every former fault of (a) to (e) there. Evidence class: automated engineering evidence. Scripts and records: /home/user/IndiaGames/.scratch/dyd-accept/count-3/ (main.jsonl, main-analysis.txt, old-analysis.txt).",
+ "rounds_measured": 1158,
+ "signs_on_each_other": "New file: two event signs share pixels of their boxes in 0 of 1158 rounds: English 0 of 438, Japanese 0 of 360, Simplified Chinese 0 of 360. Each language includes 72 rounds with the cat that works neighbouring pieces (0 of 72 each). The case did occur: with that cat two signs stood at once in 54 of 72 rounds per language, 398 pairs each. Smallest gap between two signs: English 7.8 px, Japanese 6.8 px, Chinese 19.8 px. Earlier file, counted two hours ago: English 11 of 597 and 29 of 102 with that cat; Japanese 14 of 85 and 34 of 44; Chinese 0 of 42. My control on the earlier file: 3 of 6 English rounds with that cat (up to 32.4 px wide, 350 ms) and 2 of 204 with usual play (up to 21.5 px, 600 ms). No event sign shares its box with any other text of the play picture, the \"!\" of a wobble included: 0 of 1158.",
+ "marks_on_a_sign": "New file: 0 breaks with a mark on a sign. In the 81 rounds where my player was the cat who presses again after every fall (27 per language) there were 563 breaks. The push key was refused within 0.3 s after 537 of them, and the round mark and the SMASH! sign were up together in all 563: shared pixels 0. Over all 216 rounds with repeated pressing (two players who keep tapping included), 1656 signs had the cat's mark up at the same time and 0 shared a pixel; the smallest distance from a mark's box to a sign was 6.4 px. Control on the earlier file with the same cat: 83 of 83 breaks with the mark on the sign, mostly about 1,900 px.",
+ "end_on_the_clock": "New file, 594 rounds ended on the clock; 193 had a piece in flight at that moment and 227 a wobbling one. At the step where the winner's sign appears (step 11, 183 ms after the end, in every round): a piece in flight drawn in 0 of 594, a wobble mark in 0 of 594, a tilted piece in 0 of 594. The last piece in flight is drawn for the last time at step 8 and is gone at step 9 (150 ms) in all 193. The \"!\" is gone at once in all 227. \nThe winner's face: after the sign, 5 of 594 rounds share exactly 1 px with a caught jug on the tray, which is an edge pixel. Before the sign, in the 183 ms of clearing, a piece shares pixels with the butler's face in 80 of 594 rounds, for 1 to 11 steps (at most 183 ms), up to 2,511 px while it shrinks away. No text and no mark touches the winner's face in any of the 1158 rounds. \nControl on the earlier file, 128 rounds on the clock: a piece in flight at the winner's sign in 41, a wobble mark in 47, a piece on the winner's face until the result (1,133 ms) in 20, up to 2,533 px. \nWhen the cat wins (564 rounds): also 0 pieces in flight, 0 wobble marks and 0 tilted pieces at the sign, and no piece on her face.",
+ "go_and_the_clock": "New file: \"GO!\" shares the box of the clock's text in 0 of 1158 rounds, for 0 ms: English 0 of 438, Japanese 0 of 360, Chinese 0 of 360. It rises to a top edge at y 83.2 to 83.4 and is shown for 617 ms. Earlier file: in every round for its last 117 ms; my control gives the same, 252 of 252 rounds, 117 ms, 53.3 x 8.5 px.",
+ "alone_as_butler": "New file, 282 rounds with a person as butler against the computer (English 111, Japanese 81, Chinese 90): the glove's line is drawn at 0 steps. The catch line is there from the first step of the round, before the clock starts. It makes way for the notice of the last ten seconds, comes back 1.8 s later if the round still runs, and goes at the end of the round. Control on the earlier file: the glove's line in 63 of 63 such rounds from the first step, the catch line in 1 of 63. With two players the butler still gets the glove's line first, as the source intends.",
+ "rules_and_numbers": "No changed line touches a rule or a number of play. rules.js, tuning.js, bots.js, controls.js, china.js, modes.js, steps.js, tally.js and events.js are identical in d94e72b5 and f0a53653. The new times are all outside play: play-scene.js lines 89-90 (CLEARING_SECONDS 0.15 and WINNER_SECONDS 0.18, used at lines 323 and 580 once the winner is known), so the winner's sign and the result screen come 183 ms later than before; and title-scene.js lines 51 and 181 (ALONE_SECONDS 0.7, which changes only the text of the prompt). lessons.js lines 26 and 31 change only which help line is shown. Measured proof: 595 of my rounds were also played on the earlier file two hours ago with the same players and seeds, and all 595 have the same winner, the same number of breaks, the same number of catches and the same clock length to the step.",
+ "wins_and_length": "New file: the cat won 564 of 1158 rounds (48.7%), against 288 of 597 (48.2%) before. On the 595 rounds played on both files: 322 then and 322 now. Against the computer, English: a person as cat won 79 of 111, and the computer's cat won 28 of 111 against a person as butler. A round that runs to the clock's end lasts 60.3 s with its opening and its end, before the result screen (60.2 s in the earlier file); the mean over all rounds is 55.8 s and the shortest clock was 22.5 s. My mix holds more rounds with the two special cats than the earlier 597, so the paired figure is the fair comparison.",
+ "errors": "Page errors 0, console errors 0, failed requests 0 in 1158 rounds (193 sessions). Console warnings: \"The AudioContext was not allowed to start\" 386 times, because my runs hold the sound back; the same warning came on the earlier file. \"Max polyphony exceeded. Note dropped.\" 32 times, all in the single session of 6 rounds with sound on; there the game ran many times faster than the sound, so this says nothing about real play. A few graphics driver messages came from my own pixel reading.",
+ "anything_new_or_worse": [
+  "Nothing that I measured is a reason to send the file back: the faults of (a) to (e) that the recorder finds in the earlier file are gone in this one, and play is unchanged.",
+  "Slightly worse: the cat's round mark now sits 34 px higher and is a closed disc, so when someone taps the push key beside a piece it covers more of that upright piece. Largest shared area 3,616 px on a standing piece (2,056 before) and 4,554 px on a half-pushed piece (2,348 before), for about 0.3 s per press. It happened in 81 of 216 rounds with repeated pressing (18 of 42 in the control) and in none with usual play. The butler's disc likewise covers up to 3,411 px of a caught piece on his tray (2,875 before).",
+  "Small and not new: the winner's sign touches the edge of the cat's figure when she ends near the middle of the shelf, in 27 of 1158 rounds, 48 to 245 px, never her face as winner. The earlier file was worse: 20 of 252 rounds, up to 3,983 px.",
+  "New: the winner's sign and the result screen come 183 ms after the end of the round; before, the sign came at once.",
+  "New: for up to 183 ms after the clock's end a shrinking piece can still cross the butler's face (80 of 594 rounds); before, it stayed there for 1,133 ms.",
+  "No text lies on another text and none leaves the picture on the title and result screens that my sessions passed, in all three languages, with one and with two players."
+ ],
+ "not_measured": [
+  "Motion and smoothness in real time, and how anything looks to an eye: I opened no picture, and the game was driven step by step.",
+  "The sound: 1152 of the 1158 rounds ran with the sound held back.",
+  "The result screen's contrast and its plate against the scalloped edge (repair 5), and the look of the key caps and the exact 0.7 s of 'Alone? Press 1' (repair 4): I checked only that no text overlaps another or leaves the picture there.",
+  "Pause, reduced motion, touch, the mouse, other window sizes, and sessions longer than 6 rounds.",
+  "How people play: all players are scripts. The 1158 rounds hold 972 different plays, because some seeds were played in more than one language.",
+  "Whether the smaller event signs (SMASH! x2 is 184 px wide, before 224 px) read well from the distance of a table.",
+  "A slip against the rules of this task: I used sed to print source files, and one command held a stray 'sed -i' on /dev/null, which changed nothing. All edits were made with the Edit and Write tools, and no file of the game or of the repository outside my folder was changed."
+ ]
+}
+=== cold play ===
+{
+ "alone_at_the_title": "Automated demo QA by an agent; scripted play with real key and mouse events, window 1280x680, page opened from its file address, hash 64b7c010... checked before the run.\n\nThe title was readable 1.0 s after opening. It pulsed \"Both press to start\".\n1. Space: P1 changed to \"Ready\" after 0.25 s, and after 0.80 s the prompt changed to \"Alone? Press 1\" (1.3 s in another run).\n2. Key 1: the right seat became \"Computer\" within 0.05 s, and the prompt became \"Press Space to start\".\n3. Space: the round screen stood 0.16 s later, and \"GO!\" came at 3.03 s.\n\nThat is three keys (Space, 1, Space), all found from the screen. The waits of the game add up to about 1 s before the count and 3 s of count; a person's reading time comes on top. A mouse click on \"1 player\" also worked, and Enter starts as well as Space. A, X and the up arrow did nothing on the title.",
+ "started_a_round_without_help": true,
+ "what_the_title_told_me": "From the words alone, before any input: the name \"Don't You Dare!\"; P1 has A, D, Space; P2 has left arrow, right arrow, Enter; 1 = 1 player, 2 = 2 players; L = language (English); M = sound.\n\nWhat the game is: unknown from the words. What wins: unknown. Who is cat and who is butler: no word says it; a portrait of each stands beside its seat, and I opened no picture.\n\nWhat wins was first stated 0.16 s after the third key and stayed about 3 s: \"P1 CAT: break 12 to win!\" and \"PC BUTLER: outlast the clock!\". After the first round I would say the same: the cat breaks the stated number of pieces before 56 s run out, otherwise the butler wins.",
+ "rounds": [
+  {
+   "my_role": "Cat (P1), first round: idle for about 30 s, then the push key tapped again and again on the start place",
+   "other_seat": "Computer, butler",
+   "result": "The butler wins! Computer takes the round. Broken 1 of 12, Saved 2. P1 0 : 1 PC",
+   "seconds": 56,
+   "notes": "Advice shown: 'Hold Space or Enter at the china: push!', then 'Wobbling? Hold Space or Enter: it drops!'. Both worked; tapping fast worked like holding. Saved 2 matches one CAUGHT! and one SAVED! that I logged."
+  },
+  {
+   "my_role": "Butler (P1), disturbed by my own script, which also pressed the arrow keys for the other seat",
+   "other_seat": "Computer, cat",
+   "result": "The cat wins! Computer takes the round. Broken 12 of 12, Saved 3. P1 0 : 2 PC",
+   "seconds": 41,
+   "notes": "Not a fair round: in one-player mode both key sets move the same figure, so my two sets fought each other. It shows that the computer's cat can win."
+  },
+  {
+   "my_role": "Cat (P1), leaving each piece before it wobbled (mistake in my script)",
+   "other_seat": "Computer, butler",
+   "result": "The butler wins! Computer takes the round. Broken 0 of 10, Saved 0. P1 0 : 3 PC",
+   "seconds": 56,
+   "notes": "Round 'Soft Landing' with 'A cushion! Nothing breaks on it'. The advice 'Hold Space or Enter at the china: push!' stayed up all round, which is the right answer to this mistake."
+  },
+  {
+   "my_role": "Butler (P1), reaction 0.25 s",
+   "other_seat": "Computer, cat",
+   "result": "The butler wins! Player 1 takes the round. Broken 0 of 12, Saved 17. P1 1 : 3 PC",
+   "seconds": 56,
+   "notes": "Every line of advice shown: 'A D or ← →: stand under it and catch!' (from the count to the end, hidden about 1.8 s by the next line) and 'LAST 10 SECONDS: EVERY BREAK COUNTS ×2!'. Following the first worked: 16 catches. One piece was also put back by holding Space under the wobble ('SAVED!'); no line in the one-player butler round tells of that."
+  },
+  {
+   "my_role": "Cat (P1), reaction 0.25 s, next piece as soon as one wobbles",
+   "other_seat": "Computer, butler",
+   "result": "The cat wins! Player 1 takes the round. Broken 12 of 12, Saved 6. P1 2 : 3 PC",
+   "seconds": 33,
+   "notes": "The second line of advice came at the first wobble and was gone after 1.4 s, once my cat had moved on."
+  },
+  {
+   "my_role": "Two seats by script: P1 cat",
+   "other_seat": "P2 butler, reaction 0.3 s",
+   "result": "The butler wins! Player 2 takes the round. Broken 0 of 12, Saved 22. P1 0 : 1 P2",
+   "seconds": 56,
+   "notes": "The butler's advice here is another one: 'Hold Enter under a wobble: save it!'. All 22 saves were catches by standing under the falling piece; no put-back happened."
+  },
+  {
+   "my_role": "Two seats by script, roles changed: P1 butler, reaction 0.55 s, never pressed the push key",
+   "other_seat": "P2 cat",
+   "result": "The butler wins! Player 1 takes the round. Broken 0 of 12, Saved 21. P1 1 : 1 P2",
+   "seconds": 56,
+   "notes": "'Now you swap!' on the result, and the next count named the new roles and the right keys for each side. 21 catches without one press of the key that the advice names."
+  },
+  {
+   "my_role": "Two seats, third round of the pair: P1 cat, pause and key tests, one push at the very end",
+   "other_seat": "P2 butler, idle",
+   "result": "The butler wins! Player 2 takes the round. Broken 0 of 10, Saved 0. P1 1 : 2 P2",
+   "seconds": 56,
+   "notes": "A piece was falling when the clock reached 0. It was gone by the next sample about 0.11 s later and did not stay in the air or under the winner's words."
+  },
+  {
+   "my_role": "Cat (P1), Space tapped 305 times from the count to the result",
+   "other_seat": "Computer, butler",
+   "result": "The butler wins! Computer takes the round. Broken 0 of 12, Saved 7. P1 0 : 1 PC",
+   "seconds": 56,
+   "notes": "Standing on the start place and tapping loses. Tapping on through the result started the next round 3.4 s after the result screen appeared."
+  },
+  {
+   "my_role": "Butler (P1), reaction 0.65 s, only stood below and caught",
+   "other_seat": "Computer, cat",
+   "result": "The butler wins! Player 1 takes the round. Broken 0 of 12, Saved 16. P1 1 : 1 PC",
+   "seconds": 56,
+   "notes": "Same two lines of advice. The line about catching was still up after the 16th catch."
+  },
+  {
+   "my_role": "Two seats in Simplified Chinese, both tapping all the time: P1 cat, 5 s at each place",
+   "other_seat": "P2 butler, following the cat",
+   "result": "管家赢了！ 玩家2赢下这一局. 打碎 11 / 12, 救下 1. 玩家1 0 : 1 玩家2",
+   "seconds": 56,
+   "notes": "Nine pieces broke; two of them in the last 10 s counted double, as the screen had said, which gives 11. No refusal mark crossed a word in this round."
+  },
+  {
+   "my_role": "Cat (P1), idle, then key tests and one push at the very end",
+   "other_seat": "Computer, butler",
+   "result": "The butler wins! Computer takes the round. Broken 0 of 12, Saved 3. P1 0 : 1 PC",
+   "seconds": 56,
+   "notes": "Score restarted after a return to the title. The piece that fell at clock 0 shrank to nothing within about 0.2 s."
+  },
+  {
+   "my_role": "Butler (P1), mostly idle, key and click tests",
+   "other_seat": "Computer, cat",
+   "result": "The cat wins! Computer takes the round. Broken 12 of 12, Saved 4. P1 0 : 2 PC",
+   "seconds": 36,
+   "notes": "Seconds are approximate. Pressing Space under a piece that does not wobble showed the refusal mark each time, without words."
+  },
+  {
+   "my_role": "Cat (P1), 5 s at each place, tapping",
+   "other_seat": "Computer, butler",
+   "result": "The butler wins! Computer takes the round. Broken 3 of 10, Saved 7. P1 0 : 3 PC",
+   "seconds": 56,
+   "notes": "'Soft Landing' again. 'SOFT!' appeared twice, each time at the far right place; neither was counted as broken or saved. The 56 s of the clock took about 62 s on this machine."
+  }
+ ],
+ "from_result_to_next_round": "The winner's words appear about 0.2 s after the end, the result screen about 1.2 s after it. It names the winner, who takes the round, Broken and Saved, the score, \"Now you swap!\" and both next roles with their goals. Another 2.0 s later come \"Press Space or Enter for the next round\" and \"Back to the title: T\". So about 3.3 s and one key, then 3 s of count. Keys pressed earlier do not skip the result: with Space tapped all the time it stayed 3.4 s. T returned to the title; the roles stayed as announced and the score restarted at 0.",
+ "blocks": [],
+ "confusions": [
+  "The butler gets half of the rules in each mode. One player: 'A D or ← →: stand under it and catch!' and no line that holding Space under a wobble puts the piece back, although it works and shows 'SAVED!'. Two players: 'Hold Enter under a wobble: save it!' and no line that standing under a falling piece catches it, although all 43 saves of my two rounds for two came that way. To see it: start each mode and read the line at the bottom of the butler's side.",
+  "The butler's line of advice never goes away: it was still up after 16, 21 and 22 catches. The cat's lines go away once they are followed.",
+  "No word on the title says what the game is, what wins, or who is cat and who is butler. The goal appears only after the round has been started.",
+  "A person alone follows 'Both press to start', presses Space, sees 'Ready' and waits about 1 s until 'Alone? Press 1' appears. It solves itself.",
+  "The goal changes from 'break 12' to 'break 10' on the result screen without a reason; the cushion is named only in the next count.",
+  "The count of the cushion round shows five texts in 3 s: two roles with goals, the round's name, the cushion and the advice.",
+  "With one player the title shows only A, D and Space for P1, while the round also names the arrows and Enter. Both sets work.",
+  "The same seat is 'Computer' on the title and result and 'PC' in the round and the score; likewise 'Player 1' and 'P1'. In Simplified Chinese the key is 'Enter 键' on the title and in the round and '回车键' on the result.",
+  "A mouse click in the middle of the title, on the cat, made P2 'Ready', not the person who clicked."
+ ],
+ "looks_or_acts_broken": [
+  "Nothing stopped, hung or threw an error: no page error and no network request in any log. No two texts crossed and no text left the window on any screen that I logged, in three languages. My check of text against pictures ran only in the rounds from the first round for two onward.",
+  "The two faults of the earlier file did not appear. Big words (SMASH!, CAUGHT!, SAVED!) are drawn above china, paw and arm; the boxes of china and paw reached at most 17 px into a word's box from behind, and the box of the butler's arm covered SAVED! in one sample, also behind it. No refusal mark crossed a word. In two rounds ended on purpose with a falling piece, the piece was gone within about 0.2 s.",
+  "Small: that falling piece shrinks away in the air without landing, a word or a count. Steps: as the cat, start holding Space on a piece at about 2.4 s on the clock.",
+  "Small: Escape does nothing, neither in the round nor in the pause. The pause is P or the II sign, and the pause screen says 'Press P or tap to continue'. Tab also opens the pause.",
+  "Small: language and sound are forgotten on a reload. Steps: M, L (Japanese), reload; the title is English again with sound on."
+ ],
+ "verdict": "a newcomer can play it as it is",
+ "reason": "From the screen alone a round against the computer started with three keys, both sides' goals were stated before \"GO!\", the advice shown worked when my scripts followed it, every result matched what I had logged, and the next round was one key away. Leaving in the middle and coming back, both players' keys at once, held keys, clicks, a round begun in each language and constant tapping left nothing stuck. I found no block and neither fault of the earlier file.\n\nThe thing I would repair first is the butler's advice, because each mode leaves out one of his two ways to save. It does not stop a newcomer: in one-player mode the line shown is enough to win, and in two-player mode standing under the wobble, as the line says, also catches the piece.\n\nOne measurement for a person to judge: in the two fair rounds as butler the computer's cat broke 0 of 12 against a script that always knew which piece would fall, even at 0.65 s reaction. My scripts read the game's state, so this says nothing certain about how hard it is for a person.",
+ "not_checked": [
+  "Look, style, fun, feel and sound: I opened no picture and heard nothing. Clipping or ugly overlaps inside pictures can only be seen by eye; my overlap figures are boxes, sampled every 50 ms, so a shorter overlap can be missed.",
+  "How cold this was: the title notes were written from the words alone. From then on I read the state that the page exposes, including its tuning numbers, and the playing scripts used it. They are informed players, not newcomers.",
+  "Smoothness in real time: this machine has no graphics card, and I did not measure pictures per second.",
+  "A full round in Japanese; ja and zh-Hans wording by a fluent reader; the round in Chinese against the computer was left after a few seconds.",
+  "Touch, phone and tablet sizes, other window sizes, 200% text, reduced motion, blocked storage, screen reader, other browsers, and the double click itself.",
+  "Whether the sound switch silences the sound: I only saw its sign change. Volume: I saw 'Volume 7 / 10' after one key.",
+  "Rounds after the third of a session, and a real pair of people.",
+  "The comparison with the design record: the task told me to read nothing about the game.",
+  "Two slips against the rules of this task: once I printed part of my own result file with sed (read only), and once a command held a one-line here-string to /dev/null. No file was changed by either.",
+  "My browser driver (process 21364) is stopped. Scripts, logs and captures for the owner: /home/user/IndiaGames/.scratch/dyd-accept/cold-play-3/ (captures in /home/user/IndiaGames/.scratch/dyd-accept/cold-play-3/shots/)."
+ ]
+}
