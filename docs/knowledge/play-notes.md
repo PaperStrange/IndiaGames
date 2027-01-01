@@ -167,6 +167,8 @@ The nine sentences of the second pitch drill (row Q6 of the [plan in force](../j
 
 The owner's closing words, evidence class Owner's direction: "In conclusion, definitely the bugs like clipping, overlaying of title, creepy art style delivered an awful feeling before starting the game, apart from those,bwe need to step back and ask ourselves: why people want to take time to play? how your game fit in the need for various or specific group? will the game bring player in a loop? otherwise leaving built copies as ai slops again and again to be honest. One more thing, grasped more feedback of games from online trail play platform or communities as much as possible thus more reliable judgements would come out for the next iteration. Be careful of each game you delivered, guarantee the funny and the quality as a masterpiece". The words that came with the notes: "Here is the playing notes and instructions on the next move, treat it seriously please, we should not sacrifice the experience due to the limit of usage". Which title is overlaid in which game stays open.
 
+Cards from this evening: G-60 to G-69 in [`game-design.md`](game-design.md), A-46 to A-52 in [`art-direction.md`](art-direction.md), M-10 to M-13 in [`market.md`](market.md), and T-37 to T-40 in [`team-craft.md`](team-craft.md).
+
 ## Rule tricks by genre
 
 Owner's direction, 22 December 2026: "c for S (the day and night could represent different playing mode like creator and simulated store operation), a for R, d for J (rouge-like with a well designed progression and finincial system)". S is sandbox, R is RTS, J is JRPG. The game-jam chat wrote the lettered options. The column "Jam-size reading" is the game master's, a hypothesis until a person plays.
