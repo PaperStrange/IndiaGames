@@ -10,7 +10,7 @@ Evidence class: human session, told by the owner. One session, written down a da
 
 The log stands in [`play-notes.md`](../knowledge/play-notes.md#the-evening-of-30-december-2026), the lessons in cards G-61 ([`game-design.md`](../knowledge/game-design.md)), A-51 ([`art-direction.md`](../knowledge/art-direction.md)) and M-13 ([`market.md`](../knowledge/market.md)).
 
-**Next:** the observation that the next gameplay change waited for has come, and the choice is the owner's. None is made. Card SH-29 stays `blocked_human`: it also asks for the first action, the language, the device and the reason to stop, which these notes do not hold in full.
+**Next:** the observation that the next gameplay change waited for has come. At the owner's decision of January 1, 2027 the game rests, and nothing is built for it until the owner takes it up again. Card SH-29 stays `blocked_human`: it also asks for the first action, the language, the device and the reason to stop, which these notes do not hold in full.
 
 ## A proposed card for the next version · December 28, 2026
 

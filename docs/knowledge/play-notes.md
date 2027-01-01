@@ -177,6 +177,7 @@ On 1 January 2027 agents answered the owner's three questions in a step back (`d
 
 | Question | The owner's words | What follows | What stays open |
 |---|---|---|---|
+| 1. Which game takes the five minutes of a second game on 2 January? | "The cat game", given in another chat of the owner and passed on to the lead | Don't You Dare! (the lead's reading), as an exception to the gate of T-41. The file is 0.1.0 at `a8c746c`; version 0.1.1 takes its place when it has passed the gate and the owner has said yes | Nothing |
 | 2. In which order does the team work on the three games that the report names? | "confused on why we are so stick to same photo cause this game seems too simple to gain a higher retention. Okay for the two left" | "same photo" reads as Same Potato (the lead's reading). Two games go on, Don't You Dare! first and Open After Ten second. Same Potato rests (G-70) | Nothing |
 | 3. May rehearsal 3 run on Don't You Dare!? | "keep for a while, I think more notes should be brought into consideration and I would bring a new friend who haven't played any game of me into trial tonight (1.1)" | The words of that friend come first. In public files this friend is E (T-42) | The game of rehearsal 3 |
 | 4. May Don't You Dare! go to the public site on 10 January? | "hold on for the same reason of 3" | No public page is prepared for it | The public page |
