@@ -1,4 +1,4 @@
-# Checkpoint — 31 December 2026, 10:13 UTC
+# Checkpoint — 1 January 2027, 04:40 UTC
 
 Written by the routine-queue session, a standing sub-session of the project's lead session. The session in charge was opened on 28 December 2026 from `main` and from this file; it follows the session of 20 December, which is archived. The owner speaks through the lead (`send_message` to `@parent`), and the 5-hour window is shared by all sessions of the owner.
 
@@ -8,14 +8,21 @@ The plan in force is `docs/jam-readiness-2026-12-23/PLAN.md` on `main`. The tabl
 
 ## Next steps, in order
 
+**In work: the play of 30 December 2026**, the lead's order of 1 January 2027, 03:58 UTC. Branch `research/play-of-30-december-2027-01-01` from `534d510`, checkout `.scratch/play-30`, work folder `.scratch/play-30-work/` (`run-checks.sh` runs all checks of `main` there, `quotes.mjs` compares quoted passages with the owner's text).
+- The owner's complete words: `jam-readiness-2026-12-22/OWNER-NOTES-2026-12-30-play.md` at `8fb6670` on `ccr-b5f9f96b-8jmijd`. They hold the answer on the nine sentences as well, so the card of point 4 below is written (G-68).
+- Done and pushed, one commit each: the play log in `play-notes.md` (`d1a7d7f`), the craft cards T-37 to T-40 (`9d92510`), the design cards G-60 to G-69 (`402dce4`), the plan and `CLAUDE.md` (`2d2c5b2`), the look cards A-46 to A-52 (`b179681`).
+- To do, in this order: the market cards from M-10 on (`market-scout`, level high); all checks; `/pr-review` at level `tools`; the pull request as a draft with its verdict; its number to the lead in ten lines at most. It stays a draft until the lead asks for the merge on 3 January. `main` is frozen since 31 December, 20:00 UTC.
+- **Hours: the last call of this session ends before 2 January, 08:00 UTC, and none follows on that day.** The reminder of 3 January, 13:00 UTC, covers the merge and the readback.
+- A second step back runs in the lead's chat. Its report comes to this session after the owner has read it, and its conclusions are no part of these cards.
+- The lead's message of 1 January also carries the owner's words on usage: "we should not sacrifice the experience due to the limit of usage". Keepers that write cards of this evening run at the level high.
+
 Set 1 is finished: pull request #119 is on `main` as `0d98781` and was read back on 28 December at 19:07 UTC, 6 of 6 files. The rule on the hours of the run is finished as well: pull request #125 is on `main` as `3d6b060`, directly after #120 of the rehearsal desk (`d21cd67`), and was read back at 19:27 UTC, 6 of 6 files. `templates/game-starter/WAVES.md`, lines 5 and 40, still asks for UTC; it changes with the stage build on 3 January and belongs to the starter workshop.
 
 **Set 2 is finished: #124 and #128 are on `main` and read back.** Practice 6 ended on 29 December at hour 17:44, so `main` takes merges until the freeze for rehearsal 2, which begins on 31 December at 20:00 UTC. Each pull request has its own `/pr-review` and one message to the lead that asks for the merge. The lead merges. This session launches one agent at a time (the lead's word of 29 December, 17:51 UTC).
 
 **The findings of Practice 6 are finished**, the lead's order of 29 December, 17:51 UTC: pull request #130 is on `main` as `692c394` and was read back on 29 December at 18:26 UTC, 15 of 15 files. Branch `plan/practice-6-findings-2026-12-29`, checkout `.scratch/practice-6-findings`.
 
-**The pull request before the freeze is finished**, the lead's orders of 29 December, 22:07, 22:10 and 22:14 UTC, and of 30 December, 03:25 and 04:31 UTC: #135 is on `main` as `f350896` and was read back on 30 December at 04:53 UTC, 15 of 15 files. Branch `plan/people-in-place-of-second-run-2026-12-30`, checkout `.scratch/before-freeze`. **The next step waits for the owner's words, which come through the lead** ("The next pull request" below). At 10:12 UTC on 31 December none had come, `main` stood at `534d510`, and no pull request of this session was open except #97. From 31 December, 20:00 UTC, `main` takes no merge until the lead opens it again.
-- It holds, by the order of 03:25 UTC: the owner's remarks and the step back as cards (G-51 to G-55, A-39, T-28 to T-32, with G-47 and A-6 brought up to date); the art director looks at screenshots of the team's own demos (`.claude/agents/art-director.md`, `CLAUDE.md`, the knowledge base); the lines "The feeling" and "The best plan" and the words of gate 4 in `/jam-kickoff` and in `PLAYBOOK.md`; the second version of Same Potato and the first round of each game in "The pair of 2 January" of the plan.
+**The pull request before the freeze is finished**, the lead's orders of 29 December, 22:07, 22:10 and 22:14 UTC, and of 30 December, 03:25 and 04:31 UTC: #135 is on `main` as `f350896` and was read back on 30 December at 04:53 UTC, 15 of 15 files. Branch `plan/people-in-place-of-second-run-2026-12-30`, checkout `.scratch/before-freeze`.- It holds, by the order of 03:25 UTC: the owner's remarks and the step back as cards (G-51 to G-55, A-39, T-28 to T-32, with G-47 and A-6 brought up to date); the art director looks at screenshots of the team's own demos (`.claude/agents/art-director.md`, `CLAUDE.md`, the knowledge base); the lines "The feeling" and "The best plan" and the words of gate 4 in `/jam-kickoff` and in `PLAYBOOK.md`; the second version of Same Potato and the first round of each game in "The pair of 2 January" of the plan.
 - The rehearsal desk carries the same set for its own files in pull request #133 (on `main` as `37a3655`): the pitch sheet, the session sheet, the message of the day and `REHEARSAL-2.md`, with file 5 `5-same-potato-2-f8097c2.html`.
 - The description, both verdicts and the scope files stand in `.scratch/practice-6/` (`description-freeze.md`, `verdict-freeze-1.md`, `verdict-freeze-2.md`, `scope-final-2.json`), and `run-main-checks.sh` beside them runs all checks of `main` in one call. `tests/test_change_scope.py` needs the history back to 16 December: in a new clone run `git fetch --deepen=300 origin main` first.
 - By the orders of 29 December: 5 to 7 January go to turns with people, which the owner arranges; a summary in a night and a second rest get their figures at rehearsal 3; the seven proposals as the lead accepted them; row F-20 with the repair of #131; the sound of both recordings of Practice 6 as not checked; the rule "A watching session watches the lead at night" in `SWARM.md`; the sentence on the values directly after a summary (F-7); the bullet "Jam, the plan" in `CLAUDE.md`.
@@ -35,9 +42,8 @@ Set 1 is finished: pull request #119 is on `main` as `0d98781` and was read back
   - The five minutes for a second game on 2 January go to Lift Your End! in version 0.2.1. Row Q14 and "The pair of 2 January" of the plan and `CLAUDE.md` say so, by the session sheet of #138. `docs/ggj-2027/REHEARSAL-2.md` holds the file, the commit and the hash.
   - The rule of `AGENTS.md` that a file is changed with the editing tools alone stands where the lead of a build reads it before the first edit: step 1 of "How work flows" in `CLAUDE.md`, the head of `/jam-wave`, step 2 of `/jam-kickoff` and rule 3 of "Sessions, pages and levels" in `SWARM.md`. Card T-35 holds the case of `mind-the-neighbours`.
   - The evidence that a round can be won is a route played in the real file to its end, with the acts that the screen teaches, once for each kind of round: card T-36, with the case of Truck Street in Lift Your End! 0.2.0 (`FINDINGS.md`, F-13 and F-14, and `TRIES-TRUCK-STREET.md` on `lift-your-end`). A lead of a build reads it in step 3 of `/jam-kickoff` (the engineer's brief and the exit test) and in step 5 of `/jam-wave`; step 4 of `/playtest` holds it for a kind of round that nobody won. The next card on craft is T-37.
-- **The next pull request, for 31 December before the freeze at 20:00 UTC**, on a new branch `research/owner-words-2026-12-31` from `main`: the owner's notes on the play of 30 December in the evening (people who had played none of the team's games, eleven games), and the card from the nine sentences (point 4 below), each once the lead has sent the owner's words. It changes documents alone, so its review has the level `records`. Words that arrive after about 17:00 UTC wait until `main` is open again after 2 January.
 - For later work: the next design study of the indie watch takes a recent game of building or tending that players praise for what they keep, and `RV There Yet?` comes after it (item 17 of the study list in `game-design.md`).
-- Usage on 31 December, 10:12 UTC: 0% of the 5-hour window, 85% of the week. New work stops at 86%, and the week starts again on 2 January at 09:00 UTC. The pull request with the owner's words is the one piece of work that the lead keeps for 31 December.
+- Usage on 1 January, 03:58 UTC: 2% of the 5-hour window, 87% of the week, which starts again on 2 January at 09:00 UTC.
 - For the rehearsal desk after 2 January: `REHEARSAL-3.md`, line 210, says "The first run of Practice 6"; the plan knows one run.
 
 1. **Pull request "sessions and plan"**, branch `plan/session-system-2026-12-28`, checkout `.scratch/session-system`.
@@ -57,8 +63,8 @@ Set 1 is finished: pull request #119 is on `main` as `0d98781` and was read back
    - Also for the rehearsal desk, after 2 January: `REHEARSAL-2.md` line 247 says of Same Potato that nobody has played it. Line 137 says that gate 3 stays testable with the sample; for the pair of 2 January the plan's line holds ahead of it.
    - The files of 2 January stay as they are. After that day, for package Q19: the changes that G-46, G-47 and M-9 name for `/jam-kickoff` and `sheets/submission.md`.
    - 4 to 8 January: the starter workshop builds the count board. 5 January: the rehearsal desk writes the video call into its sheets.
-4. **The card from the nine sentences**, once the lead has sent the owner's words. The lead asks the owner on 31 December after 16:05 UTC. The titles and states of the nine stand in `WORDS.md` in `docs/ggj-2027/practice-2026-12-26/` on `checkpoint/pitch-drill-2-2026-12-26`. The plan records whether a sentence that was out was remembered.
-5. **1 January**: nothing runs.
+4. **The card from the nine sentences** is G-68, and the plan records the answer in row Q6: none was remembered. The lead gives the card to the designer of 2 January before the seeds.
+5. **For the routines, 18 to 20 January (package Q19)**: the cards of 28 to 30 December that name a change of a routine, found with `grep -n "Q19" docs/knowledge/*.md` on `research/play-of-30-december-2027-01-01`.
 6. **3 January**: pull request #97 (rule 10 of the playbook) is merged by the lead directly after the stage build (#105) and #95, once "Credits" and step 3 of `src/assets/README.md` name the maker's licence. This session then reads one file back. The starter workshop's verdicts on the three are due by 12:00 UTC of that day, and the reminder of this session for 3 January, 13:00 UTC (`trig_01LqjcbjXjeWeUMA9z5rxRpk`), holds the list of the day.
 7. **The indie watch**, from the owner's remark of 28 December, until 22 January: two studies a week, on Tuesday and Friday, each of one recent indie or jam game that players praised. The keeper changes in turn: game design, look, market. At most five cards, each tied to a change in the pitch step, the look files or the gates. The first study (PEAK) is done. The next ones follow a reminder of this session at 11:23 UTC: 5 January `art-director`, 8 January `market-scout`, 12 January `game-master`, 15 January `art-director`, 19 January `market-scout`. After the last one the reminder is deleted.
 8. **After the rehearsals**: the pair's words as cards by 6 January, the visitors' words as cards two days after the visitors' part of rehearsal 3 (10 or 17 January), the lessons into the routines from 18 to 20 January. Nothing changes after 22 January.
@@ -79,7 +85,8 @@ Rules of the lead for this session, in force since 28 December, 18:58 UTC: no ag
 
 | Branch | Remote commit | State |
 |---|---|---|
-| `main` | `f350896` | Holds every pull request up to #135 except the open ones: #95, #97 and #105. #117 merged as `79aa0ff`, #118 as `9544599` on 27 December, both read back by the lead. |
+| `main` | `534d510` | Holds every pull request up to #139 except the open ones: #95, #97 and #105. Frozen from 31 December, 20:00 UTC, until the lead opens it again on 3 January. |
+| `research/play-of-30-december-2027-01-01` | `b179681` and later | The play of 30 December: the log, its cards, and the lines of the plan and of `CLAUDE.md`. In work, see "Next steps". |
 | `with-interest` | the commit that holds this file | The borrow rule, the tuning in force, the feel pass, and records that agree with `src/tuning.js`. |
 | `research/first-play-with-friends-2026-12-29` | `44e25e6` | The play log of 28 December, the owner's own round of 29 December, their cards and the plan's lines. Pull request #129, merged on 29 December as `3e72fd5`. |
 | `plan/people-in-place-of-second-run-2026-12-30` | `26c1e27` | The pull request before the freeze, #135, merged on 30 December as `f350896`. |
@@ -133,7 +140,10 @@ The starter of rehearsal 2 is `79aa0ff` (pull request #117).
 - 29 December 2026, on Tom's Notebook 0.3.1 and on the sound of Same Potato: the complete words stand in the same place.
 - 29 December 2026: yes to one friend from afar who watches both demos of rehearsal 3 through a video call.
 
-The words of 28 and 29 December reached this session through the lead's records and messages.
+- 30 December 2026, merges: "Keep merging with GitHub".
+- 1 January 2027, on the play of 30 December: the complete words stand in `docs/knowledge/play-notes.md`, "The evening of 30 December 2026", on `research/play-of-30-december-2027-01-01`. Two of them stand as lines of `CLAUDE.md` there: the three questions for every pitch and every keep, and the quality of what a player meets.
+
+The words from 28 December on reached this session through the lead's records and messages.
 
 Everything the owner paused stays paused: the legacy candidate URL repair, the Briar & Barter preview server, inviting an additional code owner.
 
