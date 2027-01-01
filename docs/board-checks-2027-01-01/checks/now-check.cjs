@@ -174,6 +174,20 @@ async function runOnce(browser, data, viewport, colorScheme) {
     const advised = card.locator('.choice.advised')
     expect(await advised.count() === 1 && await advised.textContent() === decision.options.find((option) => option.key === decision.advised).text, `[9] decision ${decision.id} marks another option`)
     expect(await advised.locator('svg.sign:not(.picked)').isVisible(), `[9] the advice of decision ${decision.id} has no sign`)
+    const headText = await card.locator('.decision-head').textContent()
+    if (decision.held !== undefined) expect(headText === `${decision.id}Held by you` && await card.locator('.held svg.sign').isVisible(), `[9] decision ${decision.id} is held and shows "${headText}"`)
+    else expect(!headText.includes('Held'), `[9] decision ${decision.id} shows "${headText}"`)
+    const noteLines = await card.locator('.note-line').allTextContents()
+    expect(noteLines.join() === (decision.note === undefined ? '' : `Your note: ${decision.note.line}`), `[9] decision ${decision.id} shows another note: "${noteLines.join()}"`)
+  }
+
+  // [9] 回答过的 decision：一行短句，在所有 card 的下面
+  const answered = data.DECISIONS.filter((decision) => decision.answer !== null)
+  expect(await page.locator('#answered details').count() === answered.length, '[9] the number of answered decisions differs from the data')
+  for (const { id, answer } of answered) {
+    const line = page.locator(`#answered-${id} summary`)
+    expect(await line.textContent() === `${id}. ${answer.text}` && await line.locator('.answered-sign').isVisible(), `[9] the answered decision ${id} shows another line`)
+    expect((await line.boundingBox()).y >= lowestCard, `[9] the answered decision ${id} stands above an open one`)
   }
 
   // [8] 每个 option：点一下选中，回答出现在下端的一行里，card 不移动
@@ -234,6 +248,14 @@ async function runOnce(browser, data, viewport, colorScheme) {
   const unfolded = await page.evaluate(measure, { ...limits, mostWordsInBlock: Infinity })
   problems.push(...unfolded.problems.map((problem) => `${problem} (all folds open)`))
   for (const decision of open_) expect((await page.locator(`#decide-${decision.id} .fold`).textContent()).includes(decision.why), `[9] decision ${decision.id} shows another reason`)
+  for (const decision of open_) {
+    const spoken = decision.held ?? decision.note
+    if (spoken !== undefined) expect((await page.locator(`#decide-${decision.id} .fold`).textContent()).includes(`“${spoken.words}”`), `[9] decision ${decision.id}: the owner's words are missing`)
+  }
+  for (const { id, question, answer } of answered) {
+    const text = await page.locator(`#answered-${id}`).textContent()
+    for (const part of [question, `“${answer.words}”`, answer.follows]) expect(text.includes(part), `[9] the answered decision ${id} misses "${part.slice(0, 40)}"`)
+  }
   for (const text of data.SMALL_QUESTIONS) expect((await page.locator('#decide-folds').textContent()).includes(text), `[9] the small question "${text}" is missing`)
   for (const game of data.GAMES) expect((await page.locator('#games-folds').textContent()).includes(game.said), `[9] ${game.name}: the words of the friends are missing`)
   for (let index = 0; index < await folds.count(); index += 1) await press(folds.nth(index).locator('summary'))
