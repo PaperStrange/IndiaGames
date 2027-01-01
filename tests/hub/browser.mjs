@@ -14,10 +14,13 @@ const root = resolve(process.env.HUB_ROOT || resolve(dirname(fileURLToPath(impor
 const observedAt = new Date().toISOString();
 const out = resolve(process.env.HUB_EVIDENCE_DIR || join(tmpdir(), 'indiagames-hub-' + observedAt.replaceAll(':', '-')));
 const githubRoot = 'https://github.com/PaperStrange/IndiaGames/';
+const publicSite = 'https://paperstrange.github.io/IndiaGames/';
 const siteName = 'the Dream Of a Quantum';
 const laneIds = ['memorable', 'vivid', 'bell', 'notebook'];
 const gameIds = { memorable: 'small-hours', vivid: 'keepers-frame', bell: 'thirteenth-bell', notebook: 'toms-notebook' };
 const previewVersions = { memorable: '0.4.0', vivid: '0.4.0', bell: '0.5.0', notebook: '0.3.1' };
+const restingSince = { utc: '2027-01-01', text: '1 January 2027' };
+const restingSentence = `The four games have been resting since ${restingSince.text}.`;
 const gameFolders = ['small-hours', 'keepers-frame', 'thirteenth-bell', 'toms-notebook'];
 const git = args => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const blob = object => execFileSync('git', ['show', object], { cwd: root, maxBuffer: 16 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -113,10 +116,11 @@ async function verifyIdentity(tasks, manifest, presentation, releases) {
   const previousPreviews = ['development/small-hours/0.3.0', 'development/keepers-frame/0.3.0', 'development/thirteenth-bell/0.3.0', 'development/toms-notebook/0.2.0'];
   git(['diff', '--exit-code', 'd2d8ce7d9b24eb281456d6014e1c8e237b843387', '--', ...previousPreviews, 'docs/next-iteration-2026-12-02/session-pack', 'docs/next-iteration-2026-12-02/human-session-pack.zip']);
   pass('preserved-comparison-builds-and-session-packet', 'All four previous development previews and the earlier human packet remain byte-identical to PR37 main.');
-  assert.deepEqual(manifest.sources.filter(source => source.development_preview_path).map(source => source.lane), laneIds, 'The four-preview milestone requires all four playable routes');
+  assert.deepEqual(manifest.sources.filter(source => source.development_preview_path).map(source => source.lane), laneIds, 'Every game keeps the record of its archived build');
   report.development_previews = [];
   for (const source of manifest.sources.filter(source => source.development_preview_path)) {
-    assert.equal(source.development_version, previewVersions[source.lane], 'Current published development version required');
+    assert.equal(source.resting_since_utc, restingSince.utc, source.lane + ' rests since the day of the decision');
+    assert.equal(source.development_version, previewVersions[source.lane], 'Last published development version required');
     const prefix = 'development/' + gameIds[source.lane] + '/';
     assert.ok(source.development_preview_path.startsWith(prefix));
     assert.match(source.development_preview_path.slice(prefix.length), /^\d+\.\d+\.\d+\/$/);
@@ -154,7 +158,32 @@ async function verifyIdentity(tasks, manifest, presentation, releases) {
     }
     report.development_previews.push({ path: source.development_preview_path, source_commit: source.development_source_commit, reviewed_head: source.reviewed_head, files: names.length, build_sha256: source.development_build_sha256 });
   }
-  pass('development-preview-identity', `${report.development_previews.length} linked previews match complete inventories, hashes and game catalogs; official registry remains separate.`);
+  pass('development-preview-identity', `${report.development_previews.length} archived builds of resting games match complete inventories, hashes and game catalogs; official registry remains separate.`);
+}
+
+const leadsToBuild = url => url.pathname.includes('/development/');
+
+// 从 dashboard 出发访问同源的每个 link。publicSite 提供与本地 mount 相同的文件，所以指向它的 link 换成本地地址访问
+async function walkSite(page, start, { javaScript = true } = {}) {
+  const visited = new Set();
+  const queue = [start];
+  while (queue.length) {
+    const address = queue.shift();
+    if (visited.has(address)) continue;
+    visited.add(address);
+    const response = await page.goto(address, { waitUntil: 'networkidle' });
+    assert.equal(response.status(), 200, address);
+    if (javaScript && address === start) await ready(page);
+    const hrefs = await page.locator('a[href]').evaluateAll(anchors => anchors.map(anchor => anchor.href));
+    for (const href of hrefs) {
+      const target = new URL(href.startsWith(publicSite) ? start + href.slice(publicSite.length) : href);
+      if (target.origin !== new URL(start).origin) continue;
+      assert.ok(!leadsToBuild(target), `${address} leads to the playable build ${href}`);
+      target.hash = '';
+      queue.push(target.href);
+    }
+  }
+  return [...visited];
 }
 
 async function collectLinks(page) {
@@ -167,6 +196,7 @@ async function collectLinks(page) {
 async function verifyLinks(base) {
   for (const entry of allLinks.values()) {
     const url = new URL(entry.url);
+    assert.ok(!leadsToBuild(url), 'A rendered link leads to a playable build: ' + entry.url);
     if (url.origin === new URL(base).origin) {
       let pathname = decodeURIComponent(url.pathname);
       if (pathname.startsWith('/IndiaGames/')) pathname = pathname.slice('/IndiaGames'.length);
@@ -240,6 +270,40 @@ function contrastRatio(color, background) {
 
 const wordCount = text => text.split(/\s+/).filter(Boolean).length;
 
+// background 取自最近一个有背景色的祖先元素，也就是文字实际所在的底色
+const paintedStyles = elements => elements.evaluateAll(nodes => nodes.map(node => {
+  let painted = node;
+  while (getComputedStyle(painted).backgroundColor === 'rgba(0, 0, 0, 0)') painted = painted.parentElement;
+  const style = getComputedStyle(node);
+  return { color: style.color, background: getComputedStyle(painted).backgroundColor, fontSizePx: parseFloat(style.fontSize), heightPx: node.getBoundingClientRect().height };
+}));
+
+async function checkProjectLinks(page) {
+  for (const named of await page.locator('.project-links a[aria-label]').all()) {
+    assert.ok((await named.getAttribute('aria-label')).toLowerCase().includes((await named.innerText()).trim().toLowerCase()), 'Accessible project-link name includes its visible label');
+  }
+  for (const style of await paintedStyles(page.locator('#project-grid .project-links a'))) {
+    assert.ok(contrastRatio(style.color, style.background) >= 4.5, 'Project-link text needs readable contrast against its background');
+    assert.ok(style.heightPx >= 44, 'Project link must retain a usable target height');
+  }
+}
+
+async function checkRestingCard(page, source, display) {
+  const card = page.locator('#project-grid .project-card.' + source.lane);
+  assert.equal(await card.locator('.project-kicker span').last().innerText(), `Resting since ${restingSince.text} · version ${previewVersions[source.lane]}`);
+  assert.equal(await card.locator('.play-link').count(), 0, source.lane + ' rests and has no play link');
+  assert.equal(await card.locator('.project-promise').innerText(), display.promise);
+  assert.equal(await card.locator('.project-next').innerText(), display.next_action);
+  const links = card.locator('.project-links a');
+  const hrefs = await links.evaluateAll(anchors => anchors.map(anchor => anchor.href));
+  assert.deepEqual(hrefs, [githubRoot + 'tree/' + source.reviewed_head, source.current_readiness_document], source.lane + ': the two links of a resting card are its source and its readiness notes');
+  await card.locator('.project-image-link').focus();
+  for (const stop of [links.first(), links.last(), card.locator('summary')]) {
+    await page.keyboard.press('Tab');
+    assert.equal(await stop.evaluate(node => node === document.activeElement), true, source.lane + ' card: the Tab key reaches picture, source, notes and provenance in this order');
+  }
+}
+
 async function checkOriginStatement(page) {
   const section = page.locator('#origin');
   assert.equal(await section.isVisible(), true);
@@ -257,12 +321,7 @@ async function checkOriginStatement(page) {
   await page.locator('#project-grid summary').last().focus();
   await page.keyboard.press('Tab');
   assert.equal(await recordLink.evaluate(link => link === document.activeElement), true, 'The Tab key leads from the last game card to the link of the statement');
-  const styles = await section.locator(':scope > p, a').evaluateAll(elements => elements.map(element => {
-    let painted = element;
-    while (getComputedStyle(painted).backgroundColor === 'rgba(0, 0, 0, 0)') painted = painted.parentElement;
-    const style = getComputedStyle(element);
-    return { color: style.color, background: getComputedStyle(painted).backgroundColor, fontSizePx: parseFloat(style.fontSize) };
-  }));
+  const styles = await paintedStyles(section.locator(':scope > p, a'));
   const bodyFontSizePx = await page.evaluate(() => parseFloat(getComputedStyle(document.body).fontSize));
   for (const style of styles) {
     assert.ok(style.fontSizePx >= bodyFontSizePx, 'The statement has at least the size of the body text');
@@ -329,7 +388,7 @@ async function openDetails(page) {
 }
 
 async function checkJourney(base, tasks, manifest, presentation, releases) {
-  const sourceByLane = Object.fromEntries(manifest.sources.map(source => [source.lane, source]));
+  const displayByLane = Object.fromEntries(presentation.projects.map(display => [display.lane, display]));
   const expectedIds = tasks.tasks.map(task => task.id).sort();
   for (const [mountName, mount] of [['root', '/'], ['project', '/IndiaGames/']]) {
     for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844 }]) {
@@ -350,15 +409,11 @@ async function checkJourney(base, tasks, manifest, presentation, releases) {
       assert.equal(await page.locator('#tasks').isVisible(), false);
       assert.equal(await page.locator('#project-grid .project-card').count(), laneIds.length);
       assert.equal(await page.locator('#project-grid .project-image').count(), presentation.projects.filter(project => project.image).length);
-      for (const setup of await page.locator('.project-links a[aria-label]').all()) {
-        assert.ok((await setup.getAttribute('aria-label')).toLowerCase().includes((await setup.innerText()).trim().toLowerCase()), 'Accessible project-link name includes its visible label');
-      }
-      const playStyles = await page.locator('.project-links a.play-link').evaluateAll(links => links.map(link => ({ color: getComputedStyle(link).color, background: getComputedStyle(link).backgroundColor, height: link.getBoundingClientRect().height })));
-      assert.equal(playStyles.length, 4);
-      for (const style of playStyles) {
-        assert.ok(contrastRatio(style.color, style.background) >= 4.5, 'Play-link text needs readable contrast against its computed background');
-        assert.ok(style.height >= 44, 'Play link must retain a usable target height');
-      }
+      await checkProjectLinks(page);
+      assert.equal(await page.locator('#preview-count').innerText(), restingSentence);
+      assert.equal(await page.locator('#resting-note').innerText(), 'Resting means no work for now and no play link on this site.');
+      assert.ok((await page.locator('meta[name="description"]').getAttribute('content')).includes('resting since ' + restingSince.text));
+      for (const source of manifest.sources) await checkRestingCard(page, source, displayByLane[source.lane]);
       assert.equal(await page.locator('#localization-rows tr').count(), laneIds.length);
       for (const progress of manifest.release_preparation.engineering) {
         const row = page.locator(`#localization-rows tr[data-lane="${progress.lane}"]`);
@@ -408,17 +463,12 @@ async function checkJourney(base, tasks, manifest, presentation, releases) {
       assert.ok(await page.locator('#timeline li').count() >= 5);
       const served = await page.evaluate(async () => Object.fromEntries(await Promise.all(['tasks', 'source-manifest', 'releases', 'hub-presentation'].map(async name => [name, await (await fetch('./data/' + name + '.json')).json()]))));
       assert.deepEqual(served, { tasks, 'source-manifest': manifest, releases, 'hub-presentation': presentation });
-      for (const source of manifest.sources) {
-        const hrefs = await page.locator('#project-grid a').evaluateAll(nodes => nodes.map(node => node.href));
-        assert.ok(hrefs.includes(source.development_playtest_packet || source.human_playtest_packet), source.lane + ' current playtest packet link');
-        if (source.development_preview_path) assert.ok(hrefs.includes(base + mount + source.development_preview_path + (source.development_preview_query || '')), source.lane + ' playable development link');
-      }
       await collectLinks(page);
       await revealImages(page);
       const overviewShot = id + '-overview.jpg';
       await page.screenshot({ path: join(out, overviewShot), type: 'jpeg', quality: 78, fullPage: true });
       report.screenshots.push(overviewShot);
-      group.checks.push('Default overview has four projects with genuine loaded images or explicit pending capture states, correct human denominators, empty release registry, launch timeline, exact served data, the approved origin statement with its link, and <=650 visible words beside that block with its heading.');
+      group.checks.push('Default overview marks four projects as resting, without a play link or a request for feedback, with genuine loaded images or explicit pending capture states, correct human denominators, empty release registry, launch timeline, exact served data, the approved origin statement with its link, and <=650 visible words beside that block with its heading.');
 
       await page.locator('#board-link').click();
       await page.locator('#tasks').waitFor({ state: 'visible' });
@@ -527,6 +577,60 @@ async function checkJourney(base, tasks, manifest, presentation, releases) {
     }
   }
 
+  for (const [id, mount] of [['site-walk-root', '/'], ['site-walk-project', '/IndiaGames/']]) {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
+    const page = await context.newPage(); activePage = page; watch(page, id);
+    const visited = await walkSite(page, base + mount);
+    assert.ok(visited.includes(base + mount + 'projects/shopkeeper-wilderness-rpg/'), 'The walk includes the overview page of Briar & Barter');
+    report.extra_scenarios.push({ id, status: 'pass', visited, result: 'Every same-origin page, picture and data file linked from the dashboard opens, and no link on the way leads into development/.' });
+    await context.close(); activePage = null;
+  }
+
+  {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
+    const page = await context.newPage(); activePage = page; watch(page, 'no-javascript');
+    const visited = await walkSite(page, base + '/IndiaGames/', { javaScript: false });
+    await page.goto(base + '/IndiaGames/', { waitUntil: 'networkidle' });
+    const notice = page.locator('noscript p');
+    assert.equal(await notice.isVisible(), true);
+    assert.ok((await notice.innerText()).includes(restingSentence));
+    assert.equal(await page.locator('#resting-note').isVisible(), true);
+    await noOverflow(page, 'overview without JavaScript');
+    report.extra_scenarios.push({ id: 'no-javascript', status: 'pass', visited, result: 'The page without JavaScript states that the four games rest, and no link on the way leads into development/.' });
+    await context.close(); activePage = null;
+  }
+
+  // 不在 resting 状态的游戏保留 play link；数据是改动后的副本，仓库中的记录保持原样
+  for (const [id, activeLanes, status] of [
+    ['one-game-not-resting', ['bell'], '1/4 development previews, 3/4 games resting.'],
+    ['no-game-resting', laneIds, '4/4 development previews.']
+  ]) {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+    const page = await context.newPage(); activePage = page; watch(page, id);
+    const fixture = structuredClone(manifest);
+    for (const source of fixture.sources) if (activeLanes.includes(source.lane)) delete source.resting_since_utc;
+    await page.route('**/data/source-manifest.json', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(fixture) }));
+    await page.goto(base + '/IndiaGames/', { waitUntil: 'networkidle' }); await ready(page);
+    assert.equal(await page.locator('#preview-count').innerText(), status);
+    assert.equal(await page.locator('.play-link').count(), activeLanes.length);
+    await checkProjectLinks(page);
+    for (const source of fixture.sources) {
+      const display = displayByLane[source.lane];
+      if (!activeLanes.includes(source.lane)) { await checkRestingCard(page, source, display); continue; }
+      const card = page.locator('#project-grid .project-card.' + source.lane);
+      const playAddress = base + '/IndiaGames/' + source.development_preview_path + (source.development_preview_query || '');
+      assert.equal(await card.locator('.play-link').evaluate(link => link.href), playAddress, source.lane + ' playable development link');
+      assert.equal((await page.request.get(playAddress)).status(), 200);
+      assert.ok((await card.locator('.project-links a').evaluateAll(links => links.map(link => link.href))).includes(source.development_playtest_packet), source.lane + ' current playtest packet link');
+      assert.equal(await card.locator('.project-kicker span').last().innerText(), source.development_status_label);
+      assert.equal(await card.locator('.project-next').innerText(), 'Next: ' + display.next_action);
+    }
+    await noOverflow(page, id);
+    await assert.rejects(walkSite(page, base + '/IndiaGames/'), /leads to the playable build/, 'The walk over the site notices a play link');
+    report.extra_scenarios.push({ id, status: 'pass', result: 'Changed copy of the manifest: a game without resting_since_utc shows its play link, its feedback link and its next step; the walk over the site notices the play link.' });
+    await context.close(); activePage = null;
+  }
+
   // Exercise the historical spelling without changing source data. A different
   // UX discipline must not be swallowed by punctuation-wide normalization.
   {
@@ -570,7 +674,7 @@ async function checkJourney(base, tasks, manifest, presentation, releases) {
   }
 
   // Invalid new-lane metadata must fail visibly before links or coverage are rendered.
-  for (const fault of ['missing-notebook-language-row', 'unsafe-preview-path', 'wrong-game-preview', 'unsafe-preview-query']) {
+  for (const fault of ['missing-notebook-language-row', 'unsafe-preview-path', 'wrong-game-preview', 'unsafe-preview-query', 'bad-resting-date', 'resting-without-version']) {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
     const page = await context.newPage(); activePage = page; watch(page, fault);
     let malformed = true;
@@ -580,6 +684,8 @@ async function checkJourney(base, tasks, manifest, presentation, releases) {
       if (fault === 'missing-notebook-language-row') broken.release_preparation.engineering = broken.release_preparation.engineering.filter(row => row.lane !== 'notebook');
       else if (fault === 'wrong-game-preview') broken.sources.find(source => source.lane === 'vivid').development_preview_path = 'development/small-hours/0.3.0/';
       else if (fault === 'unsafe-preview-query') broken.sources.find(source => source.lane === 'bell').development_preview_query = '?redirect=https://example.com';
+      else if (fault === 'bad-resting-date') broken.sources.find(source => source.lane === 'memorable').resting_since_utc = '2027-02-30';
+      else if (fault === 'resting-without-version') delete broken.sources.find(source => source.lane === 'memorable').development_version;
       else {
         const notebook = broken.sources.find(source => source.lane === 'notebook');
         notebook.development_preview_path = 'development/toms-notebook/../../other/';
@@ -596,7 +702,7 @@ async function checkJourney(base, tasks, manifest, presentation, releases) {
     await ready(page);
     assert.equal(await page.locator('#project-grid .project-card').count(), laneIds.length);
     assert.equal(await page.locator('#localization-rows tr').count(), laneIds.length);
-    report.extra_scenarios.push({ id: fault, status: 'pass', result: 'Invalid language or preview metadata was rejected before rendering; retry restored all four lanes.' });
+    report.extra_scenarios.push({ id: fault, status: 'pass', result: 'Invalid language, preview or resting metadata was rejected before rendering; retry restored all four lanes.' });
     await context.close(); activePage = null;
   }
 
