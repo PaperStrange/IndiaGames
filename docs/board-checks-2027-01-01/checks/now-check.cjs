@@ -176,7 +176,8 @@ async function runOnce(browser, data, viewport, colorScheme) {
     expect(await advised.locator('svg.sign:not(.picked)').isVisible(), `[9] the advice of decision ${decision.id} has no sign`)
     const headText = await card.locator('.decision-head').textContent()
     if (decision.held !== undefined) expect(headText === `${decision.id}Held by you` && await card.locator('.held svg.sign').isVisible(), `[9] decision ${decision.id} is held and shows "${headText}"`)
-    else expect(!headText.includes('Held'), `[9] decision ${decision.id} shows "${headText}"`)
+    else if (decision.due === null) expect(headText === `${decision.id}${decision.dueText}`, `[9] decision ${decision.id} shows "${headText}"`)
+    else expect(headText.startsWith(`${decision.id}${Number(decision.due.slice(-2))} `), `[9] decision ${decision.id} shows "${headText}"`)
     const noteLines = await card.locator('.note-line').allTextContents()
     expect(noteLines.join() === (decision.note === undefined ? '' : `Your note: ${decision.note.line}`), `[9] decision ${decision.id} shows another note: "${noteLines.join()}"`)
   }
