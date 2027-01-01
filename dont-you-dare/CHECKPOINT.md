@@ -40,7 +40,7 @@ All of it is automated demo QA. It shows that the build runs and what its screen
 
 - **The route to the end** (`npm run route -- <file>`): one round in each role against the computer, and two rounds with both seats and the change of roles, from the title to the result and back to the title, by real key events, with the network off. 128.9 seconds.
 - **Two rounds in real time** against the computer, one in each role, with keys held and pressed again at once. Both ended on the clock; the piece in flight was out of the picture after 9 steps, and the winner's sign came after 11.
-- **The last look** by an `art-director` who had drawn nothing of this game and had read no record of its look, motion on, no finding. On this file it looked again at the repaired places, at every stored frame of both rounds in real time, and at eight of the thirteen points. The name, our own notes, the brightness, the place beside the other titles and the sweeps of contacts and movements are carried over from the looks at the two files before it.
+- **The last look** by an `art-director` who had drawn nothing of this game and had read no record of its look, motion on, no finding. On this file it looked again at the repaired places, at every stored frame of both rounds in real time, and at nine of the thirteen points. The name, our own notes, the brightness, the place beside the other titles and the sweeps of contacts and movements are carried over from the looks at the two files before it.
 - **What that look left out:** the result in six of the nine pairs of language and window, a whole round alone in Japanese or Chinese, Soft Landing with one player, touch, the sound and a physical screen.
 
 ## Open, for people
