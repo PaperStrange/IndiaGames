@@ -118,10 +118,6 @@ const SIDESTEP_SHARE = 0.43;
 const TRAY_SHARE = 0.84;
 const SIDESTEP_SPEED = { slowest: 390, fastest: 960 };
 const LARGEST_SIDESTEP_ON_CUSHION = 56;
-// 掉落的瓷器倾斜的时候，离它的中央最远的一点，以及它低于底部中央的部分
-const TILTED_CHINA = { halfWidth: 58, below: 14 };
-// 管家的头与身体、他的手与托盘从他的中央向两侧多宽，从哪个高度开始
-const BUTLER_PARTS = [{ halfWidth: 50, top: 397 }, { halfWidth: 92, top: 525 }];
 // 托盘向上一抬，接住的瓷器在这么多秒里飞回架子上。它先到离管家的中央 TOSS_OFFSET 的外侧，从他的头的旁边经过；
 // TOSS_SPEED 大于 2，所以它飞得比架子高一点再落下来
 const RETURNING_SECONDS = 0.35;
@@ -130,8 +126,8 @@ const TOSS_SPEED = 2.7;
 const TOSS_DEGREES = 25;
 const TRAY_KICK = 10;
 
-// missed 是管家够不着的掉落的瓷器：它从管家与托盘的后面经过
-const DEPTHS = { cushion: 0.5, shelf: 2, cat: 2.5, china: 3, paw: 4, sparks: 4.1, missed: 4.2, arm: 4.5, butler: 5, tray: 6, falling: 7, hud: 10 };
+// 掉落的与托盘上的瓷器在管家的前面，onCushion 是垫子上的瓷器：它与垫子都在他的后面
+const DEPTHS = { cushion: 0.5, shelf: 2, cat: 2.5, china: 3, paw: 4, sparks: 4.1, onCushion: 4.2, arm: 4.5, butler: 5, tray: 6, falling: 7, hud: 10 };
 const ROCKING_DEGREES = 15;
 const ROCKING_SWINGS_PER_SECOND = 2.6;
 // 掉落的瓷器在半路上倾斜得最多，落下来的时候底部朝下
@@ -209,8 +205,6 @@ export class PlayScene extends Phaser.Scene {
     this.trayShares = this.state.china.map(() => 0);
     // 掉落的瓷器为了从管家的旁边经过，向右让开多远，负数是向左
     this.sidesteps = this.state.china.map(() => 0);
-    // 掉落的瓷器从管家的前面还是后面经过
-    this.isInFront = this.state.china.map(() => false);
     // 每碎一件，地上多一堆碎片
     this.shards = [];
   }
@@ -483,10 +477,7 @@ export class PlayScene extends Phaser.Scene {
       const y = mix(start.y, mix(FLOOR_Y, TRAY_Y, this.trayShares[slot]), share * share);
       const passingX = x + this.sidesteps[slot] * easeInOut(clampShare(share / SIDESTEP_SHARE));
       this.landings[slot] = { x: passingX, offset: passingX - butler.x, y, angle };
-      // 瓷器只在不碰到管家的时候换到他的前面或者后面
-      const isClear = BUTLER_PARTS.every(({ halfWidth, top }) => y + TILTED_CHINA.below < top || Math.abs(passingX - butler.x) > halfWidth + TILTED_CHINA.halfWidth);
-      if (isClear) this.isInFront[slot] = this.trayShares[slot] > 0.5;
-      return { x: passingX, y, angle, depth: this.isInFront[slot] ? DEPTHS.falling : DEPTHS.missed };
+      return { x: passingX, y, angle, depth: DEPTHS.falling };
     }
     if (state === 'caught') {
       const landing = this.landings[slot];
@@ -499,7 +490,7 @@ export class PlayScene extends Phaser.Scene {
         x: mix(held.x, x, easeInOut(clampShare((tossed - 0.3) / 0.7))),
         y: mix(mix(landing.y, held.y, settled), BACK_Y, TOSS_SPEED * tossed - (TOSS_SPEED - 1) * tossed * tossed),
         angle: mix(landing.angle, 0, settled) + side * TOSS_DEGREES * Math.sin(Math.PI * tossed),
-        depth: DEPTHS.falling,
+        depth: holder === 'tray' ? DEPTHS.falling : DEPTHS.onCushion,
       };
     }
     return shelfPlace;

@@ -106,7 +106,15 @@ function describePicture() {
   const play = window.game.scene.getScene('play');
   const placeOf = ({ x, y, visible }) => ({ x, y, visible });
   return {
-    china: play.chinaImages.map(({ x, y, angle, scaleX, visible, texture }) => ({ x, y, angle, scale: scaleX, visible, texture: texture.key })),
+    china: play.chinaImages.map(({ x, y, depth, angle, scaleX, visible, texture }) => ({
+      x,
+      y,
+      angle,
+      scale: scaleX,
+      visible,
+      texture: texture.key,
+      isBeforeButler: depth > play.tray.depth && depth > play.people.butler.figure.depth,
+    })),
     warnings: play.warnings.map(({ visible, scaleX }) => ({ visible, scale: scaleX })),
     shadows: play.shadows.map(({ visible }) => visible),
     marks: play.marks.map(({ texture }) => texture.key),
@@ -212,7 +220,7 @@ function assertShownByRules(round, picture, tuning, restY, label) {
 
   round.china.forEach(({ state, pushSeconds, secondsLeft, holder }, slot) => {
     const at = `${label}: the china at place ${slot + 1} is ${state}`;
-    const { x, y, angle, visible, texture } = picture.china[slot];
+    const { x, y, angle, visible, texture, isBeforeButler } = picture.china[slot];
     const isLoose = state === 'rocking' || state === 'falling';
     const isAlarming = state === 'rocking' && round.butler.slot !== slot;
     assert.equal(picture.warnings[slot].visible, isAlarming, `${at}${round.butler.slot === slot ? ' and held' : ''}, so its warning ${isAlarming ? 'shows' : 'is hidden'}`);
@@ -224,6 +232,8 @@ function assertShownByRules(round, picture, tuning, restY, label) {
     }
     assert.equal(visible, true, `${at} and visible`);
     assert.equal(texture, CHINA_TEXTURES[kindOf(slot)][isLoose ? 'loose' : 'steady'], at);
+    // 掉落的与接住的瓷器从头到尾在管家的前面，垫子上的瓷器与垫子一样在他的后面
+    assert.equal(isBeforeButler, state === 'falling' || holder === 'tray', `${at}${holder === null ? '' : ` by the ${holder}`}, so it is drawn on its side of the butler`);
     // 接住的瓷器在最后的一段时间里从托盘回到架子上
     if (holder === 'tray') {
       if (secondsLeft > RETURNING_SECONDS) assert.ok(Math.abs(x - round.butler.x) <= tuning.butler.trayReach, `${at}, and it stands on the tray`);
@@ -716,7 +726,7 @@ async function checkButler(browser) {
 }
 
 // 管家站在掉落的瓷器的旁边 offset 远，过了 leaveAfter 步才向外跑开，所以它碎掉。
-// 瓷器只在不碰到他的时候换到他的前面或者后面；从托盘的高度到地面，它不碰到他。
+// 瓷器从头到尾在他的前面；从托盘的高度到地面，它不碰到他。
 // 掉落一共 48 步。最后几步里瓷器已经到了托盘的边上，那时才离开的时候它擦过托盘，所以这里最晚的是第 40 步
 const LATE_EXITS = [
   { offset: 0, leaveAfter: [14, 18, 22, 26] },
@@ -747,11 +757,10 @@ async function checkLateExits(browser, { offset, leaveAfter: exits }) {
     const at = `the butler leaves from ${offset} beside the piece after ${leaveAfter} steps`;
     let now = await readPiece();
     while (now.state === 'falling') {
-      const before = now;
       await step();
       now = await readPiece();
       if (now.state !== 'falling') break;
-      if (now.isInFront !== before.isInFront) assert.equal(now.sharedPixels, 0, `${at}: the piece changes between front and behind while it touches him, at y ${now.y.toFixed(0)}`);
+      assert.ok(now.isInFront, `${at}: the piece falls in front of him, at y ${now.y.toFixed(0)}`);
       if (now.y > TRAY_TOUCH_Y) lateTouches.push(now.sharedPixels);
     }
     assert.equal(now.state, 'empty', `${at}: it breaks`);
@@ -1299,7 +1308,7 @@ const STEPPED_PARTS = {
   butler: checkButler,
   exits: async (browser) => {
     await Promise.all(LATE_EXITS.map((exits) => checkLateExits(browser, exits)));
-    passed('the butler runs out from under a falling piece at twelve moments: it keeps its side of him while they touch, and it lands clear of his tray');
+    passed('the butler runs out from under a falling piece at twelve moments: it stays in front of him, and it lands clear of his tray');
   },
   pause: checkPause,
   sound: checkSound,

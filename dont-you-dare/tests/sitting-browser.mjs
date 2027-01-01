@@ -101,6 +101,11 @@ async function checkSitting(browser) {
       const softened = await readRound(page);
       assert.deepEqual([softened.broken, softened.saved], [0, 0], 'a cushion breaks nothing and counts for nobody');
       assertShows(await shownTexts(page, 'play'), texts.softLanding, label);
+      const depths = await page.evaluate((slot) => {
+        const { cushions, chinaImages, people } = window.game.scene.getScene('play');
+        return [cushions[0], chinaImages[slot], people.butler.figure].map(({ depth }) => depth);
+      }, cushionSlot);
+      assert.ok(depths[0] < depths[1] && depths[1] < depths[2], `${label}: the piece lies on the cushion, and both are behind the butler (${depths.join(', ')})`);
     }
 
     await page.evaluate((endReason) => window.endRound(endReason), reason);
