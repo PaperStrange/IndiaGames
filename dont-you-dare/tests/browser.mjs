@@ -6,6 +6,7 @@
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
+import pLimit from 'p-limit';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { CHINA_TEXTURES, MARK_TEXTURES } from '../src/art.js';
@@ -1298,7 +1299,9 @@ async function checkFrame(browser, baseUrl, variant) {
   await host.close();
 }
 
-// 由检查推进时间的部分同时进行
+// 由检查推进时间的部分，同时进行的最多有 STEPPED_PARTS_AT_ONCE 个：
+// npm run check 让每个 suite 同时运行，同时打开的页面越多，每个页面载入得越慢
+const STEPPED_PARTS_AT_ONCE = 3;
 const STEPPED_PARTS = {
   title: checkTitle,
   keys: checkKeys,
@@ -1331,7 +1334,7 @@ for (const name of partNames) assert.ok(name in STEPPED_PARTS || name in REAL_TI
 const browser = await chromium.launch();
 const server = await preview({ root: fileURLToPath(new URL('..', import.meta.url)), preview: { host: '127.0.0.1', port: 8201 } });
 try {
-  await Promise.all(partNames.filter((name) => name in STEPPED_PARTS).map((name) => STEPPED_PARTS[name](browser)));
+  await pLimit(STEPPED_PARTS_AT_ONCE).map(partNames.filter((name) => name in STEPPED_PARTS), (name) => STEPPED_PARTS[name](browser));
   await Promise.all(partNames.filter((name) => name in REAL_TIME_PARTS).map((name) => REAL_TIME_PARTS[name](browser, server.resolvedUrls.local[0])));
   console.log(`\nbrowser checks of ${partNames.join(', ')} passed in ${((performance.now() - startedAt) / 1000).toFixed(1)} seconds: no page errors, console errors or failed requests along the way`);
 } finally {
