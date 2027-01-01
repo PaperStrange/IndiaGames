@@ -163,11 +163,28 @@ The notes leave open for every game: the exact number of rounds, the order of th
 
 The fields for what put a friend off in a look and for the friend's own words are blank in all four. "maybe just to be polite" is the owner's reading of C's answer.
 
-The nine sentences of the second pitch drill (row Q6 of the [plan in force](../jam-readiness-2026-12-23/PLAN.md)), the owner's own answer: "honestly couldn't remember any of it, or give more clue on the page".
+The nine sentences of the second pitch drill (row Q6 of the [plan in force](../jam-readiness-2026-12-23/PLAN.md)), the owner's own answer: "honestly couldn't remember any of it, or give more clue on the page". Their page is deleted at the owner's word of 1 January 2027, and the nine sentences stand in `docs/ggj-2027/practice-2026-12-26/SENTENCES.md` on branch `checkpoint/pitch-drill-2-2026-12-26`.
 
 The owner's closing words, evidence class Owner's direction: "In conclusion, definitely the bugs like clipping, overlaying of title, creepy art style delivered an awful feeling before starting the game, apart from those,bwe need to step back and ask ourselves: why people want to take time to play? how your game fit in the need for various or specific group? will the game bring player in a loop? otherwise leaving built copies as ai slops again and again to be honest. One more thing, grasped more feedback of games from online trail play platform or communities as much as possible thus more reliable judgements would come out for the next iteration. Be careful of each game you delivered, guarantee the funny and the quality as a masterpiece". The words that came with the notes: "Here is the playing notes and instructions on the next move, treat it seriously please, we should not sacrifice the experience due to the limit of usage". Which title is overlaid in which game stays open.
 
-Cards from this evening: G-60 to G-69 in [`game-design.md`](game-design.md), A-46 to A-52 in [`art-direction.md`](art-direction.md), M-10 to M-13 in [`market.md`](market.md), and T-37 to T-40 in [`team-craft.md`](team-craft.md).
+Later on 1 January 2027 the owner said of this evening, evidence class Owner's direction: "I hope you have learned enough from the last night's playing notes which is really a disaster and a shameful experience for me". The team reads "last night's playing notes" as the notes above and the evening that they tell of.
+
+Cards from this evening: G-60 to G-71 in [`game-design.md`](game-design.md), A-46 to A-52 in [`art-direction.md`](art-direction.md), M-10 to M-14 in [`market.md`](market.md), and T-37 to T-42 in [`team-craft.md`](team-craft.md).
+
+#### The owner's answers of 1 January 2027
+
+On 1 January 2027 agents answered the owner's three questions in a step back (`docs/step-back-2027-01-01/REPORT.md` at `b3732769` on branch `checkpoint/step-back-2027-01-01`). Its part 6 puts questions to the owner, each with its options and its reason. Evidence class of the answers: Owner's direction. The numbers are those of the report.
+
+| Question | The owner's words | What follows | What stays open |
+|---|---|---|---|
+| 2. In which order does the team work on the three games that the report names? | "confused on why we are so stick to same photo cause this game seems too simple to gain a higher retention. Okay for the two left" | "same photo" reads as Same Potato (the lead's reading). Two games go on, Don't You Dare! first and Open After Ten second. Same Potato rests (G-70) | Nothing |
+| 3. May rehearsal 3 run on Don't You Dare!? | "keep for a while, I think more notes should be brought into consideration and I would bring a new friend who haven't played any game of me into trial tonight (1.1)" | The words of that friend come first. In public files this friend is E (T-42) | The game of rehearsal 3 |
+| 4. May Don't You Dare! go to the public site on 10 January? | "hold on for the same reason of 3" | No public page is prepared for it | The public page |
+| 5. May the team order recorded strangers, free and paid, between 11 and 17 January? | "free player for the first three rounds, we need to confirm the performance and then decide on whether to pay and who to associate with for a long period cause he or she may become our game's fan finally" | Testers without pay first (M-14) | "three rounds" reads as three rounds of testing, each with a build and its answers (the team's reading). What the performance has to be |
+| 6. Which of the five things that the shop shares with the game that the owner named leave, when the shop can be bought? | "one thing to mention, the player did say they wanted the store but, the games' core system and art design could not support enough playing rounds before the buying point comes, which is the unique personality the probably stolen owns while we don't have from the first build." | The core of a night and a look of its own come before the purchase (G-71) | Which of the five shared things leave, and whether the shop can be bought |
+| 7. May the cardboard box enter Don't You Dare!? | "good to try" | The box is one of the things that the one who lost can choose (G-63) | Whether it is fun |
+| 8. May the public front page mark the four older games as resting? | "yes, apart from that, remove all four from the public link and update the related documents" | Small Hours, Keeper's Frame, The Thirteenth Bell and Tom's Notebook rest, and the site gives no link to play them (M-13) | Nothing |
+| 9. May the owner's words about the friends stand in the public repository? | "yes but with anonymous name and call" | Labels alone (T-42) | Nothing |
 
 ## Rule tricks by genre
 

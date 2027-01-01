@@ -10,7 +10,7 @@ Evidence class: human session, told by the owner. One session, written down a da
 
 The log stands in [`play-notes.md`](../knowledge/play-notes.md#the-evening-of-30-december-2026), the lessons in cards G-61 ([`game-design.md`](../knowledge/game-design.md)) and A-51 ([`art-direction.md`](../knowledge/art-direction.md)).
 
-**Next:** the observation has come, and the choice of a next change is the owner's. None is made. The private preview waits for the owner's renewed direction, and a public version of the game waits for a plan for hosting and three languages, as the section below says.
+**Next:** the observation has come, and no change is made. Since January 1, 2027 two other games of the team go on, one after the other, and this one rests until the owner takes it up again. The private preview waits for the owner's renewed direction, and a public version of the game waits for a plan for hosting and three languages, as the section below says.
 
 ## Identity and open work · December 3, 2026
 

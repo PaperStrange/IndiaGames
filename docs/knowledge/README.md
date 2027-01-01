@@ -49,5 +49,6 @@ The owner, 16 December 2026: "I don't want you rely on my art sense and judgemen
 - A card cites a source only when an agent read all of it. A page that cannot be read is left out.
 - Lessons are structures and measures. Characters, levels and looks of a specific existing game stay with that game.
 - Agents do not hear, and one role sees: since the owner's yes of 29 December 2026 `art-director` looks at screenshots of the team's own demos (card A-6). For a look study agents may open screenshots of trending indie games (the owner, 22 December 2026). Another picture or another role needs the owner's own word. Lessons about look and sound are written as things an agent can measure, and people's eyes and ears judge: the owner's and those of players.
+- A person who plays stands here under a label alone, such as A or E, and the team's own sentences about them use "they" (the owner, 1 January 2027; card T-42).
 - A statement about fun or understanding is a hypothesis until a person plays.
 - An agent reads the knowledge file that the lead names in its brief and the knowledge files that its role in `.claude/agents/` names. The other knowledge files stay closed.
