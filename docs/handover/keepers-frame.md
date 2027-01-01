@@ -2,11 +2,11 @@
 
 ## Four friends of the owner play version 0.4.0 · December 30, 2026
 
-The game is unchanged: development 0.4.0 is current. Four friends of the owner opened it on a phone on the evening of December 30, 2026, among eleven games. The owner wrote: "the same with small hour, too flat to keep going on reading or playing. It promised as a 3D style while n actually not." Asked what they gave up on, two of the four named "The last four games on the phone", of which this is one, one "Nearly most of games" and one "None of them".
+The game is unchanged: development 0.4.0 is current. Four friends of the owner opened it on a phone on the evening of December 30, 2026, among eleven games. The owner wrote: "the same with small hour, too flat to keep going on reading or playing. It promised as a 3D style while n actually not." Asked what they gave up on, two of the four named "The last four games on the phone", of which this is one, one "Nearly most of games" and one "None of them", to which the owner adds "maybe just to be polite".
 
 Evidence class: human session, told by the owner. One session, written down a day later from the friends' messages and from memory, not recorded and not watched by the team. It is the first observation on record of this version by people other than the owner.
 
-**What the notes do not tell:** which of the two stories they opened, how far each came and where they stopped, where they read the promise of 3D, whether the drawn scene or the flat illustration was on, the language, the phone, and how late in the evening it was. The notes name no version; 0.4.0 is the one that the public site offered on that day. The words of the game on this point are the label `world3d` in `vivid-2.5d-photo-game/play/src/i18n/ui.js`, "A little world in 3D", above a story once its scene is drawn.
+**What the notes do not tell:** which of the two stories they opened, how far each came and where they stopped, where they read the promise of 3D, whether the drawn scene or the flat illustration was on, the language, the phone, and how late in the evening it was. The notes name no version; 0.4.0 is the one that the public site offered as current on that day. The words of the game on this point are the label `world3d` in `vivid-2.5d-photo-game/play/src/i18n/ui.js`, "A little world in 3D", above a story once its scene is drawn.
 
 The log stands in [`play-notes.md`](../knowledge/play-notes.md#the-evening-of-30-december-2026), the lessons in cards A-50 ([`art-direction.md`](../knowledge/art-direction.md)), G-61 ([`game-design.md`](../knowledge/game-design.md)) and M-13 ([`market.md`](../knowledge/market.md)).
 

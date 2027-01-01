@@ -2,11 +2,11 @@
 
 ## Four friends of the owner play version 0.5.0 · December 30, 2026
 
-The game is unchanged: development 0.5.0 is current. Four friends of the owner opened it on a phone on the evening of December 30, 2026, among eleven games. The owner wrote: "the original and contrast both got a bad feedback on the map illustration while the story was fun for some of them. The interaction with reading materials and button choice were not attractive enough to keep all four finishing the story though". Asked what they gave up on, two of the four named "The last four games on the phone", of which this is one, one "Nearly most of games" and one "None of them".
+The game is unchanged: development 0.5.0 is current. Four friends of the owner opened it on a phone on the evening of December 30, 2026, among eleven games. The owner wrote: "the original and contrast both got a bad feedback on the map illustration while the story was fun for some of them. The interaction with reading materials and button choice were not attractive enough to keep all four finishing the story though". Asked what they gave up on, two of the four named "The last four games on the phone", of which this is one, one "Nearly most of games" and one "None of them", to which the owner adds "maybe just to be polite".
 
 Evidence class: human session, told by the owner. One session, written down a day later from the friends' messages and from memory, not recorded and not watched by the team. It is the first observation on record of this version by people other than the owner. The team reads "the original and contrast" as the two views Original and Contrast.
 
-**What the notes do not tell:** for whom the story was fun, whether one of the four finished it, where the others stopped, what was bad about the map (its drawing, its size on the phone or its use), the language, the phone, and how late in the evening it was. The notes name no version; 0.5.0 is the one that the public site offered on that day.
+**What the notes do not tell:** for whom the story was fun, whether one of the four finished it, where the others stopped, what was bad about the map (its drawing, its size on the phone or its use), the language, the phone, and how late in the evening it was. The notes name no version; 0.5.0 is the one that the public site offered as current on that day, and the site also links 0.4.0.
 
 The log stands in [`play-notes.md`](../knowledge/play-notes.md#the-evening-of-30-december-2026), the lessons in cards A-49 ([`art-direction.md`](../knowledge/art-direction.md)), G-61 ([`game-design.md`](../knowledge/game-design.md)) and M-13 ([`market.md`](../knowledge/market.md)).
 
