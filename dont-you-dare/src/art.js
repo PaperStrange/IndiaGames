@@ -428,15 +428,12 @@ export function createTextures(scene) {
   graphics.generateTexture('sound-off', 64, 64);
   graphics.clear();
 
-  // 'refused' 显示在玩家身上，表示这次按下没有作用：一个圆环，里面一条横线
-  // growth 是这一层向外扩大的宽度：描边一层是 EDGE_WIDTH，图形自己是 0
+  // 'refused' 显示在玩家身上，表示这次按下没有作用：一块圆的底板，上面一个圆环与一条横线。
+  // 底板不透明，玩家身上的线条不会在圆环里面露出来
   const refusedCentre = 30 + EDGE_WIDTH;
-  const drawRefused = (color, growth) => {
-    graphics.lineStyle(5 + growth * 2, color).strokeCircle(refusedCentre, refusedCentre, 27.5);
-    graphics.lineBetween(refusedCentre - 14 - growth, refusedCentre, refusedCentre + 14 + growth, refusedCentre);
-  };
-  drawRefused(PALETTE.edge, EDGE_WIDTH);
-  drawRefused(PALETTE.control, 0);
+  graphics.fillStyle(PALETTE.edge).fillCircle(refusedCentre, refusedCentre, refusedCentre);
+  graphics.lineStyle(5, PALETTE.control).strokeCircle(refusedCentre, refusedCentre, 27.5);
+  graphics.lineBetween(refusedCentre - 14, refusedCentre, refusedCentre + 14, refusedCentre);
   graphics.generateTexture('refused', refusedCentre * 2, refusedCentre * 2);
   graphics.clear();
 
