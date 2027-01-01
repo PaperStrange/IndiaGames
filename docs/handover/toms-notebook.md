@@ -1,5 +1,17 @@
 # Continue Tom’s Notebook: The Margin Garden
 
+## Four friends of the owner play version 0.3.1 · December 30, 2026
+
+The game is unchanged: development 0.3.1 is current. Four friends of the owner opened it on a phone on the evening of December 30, 2026, among eleven games. The owner wrote: "the demo confused them about what an idea it wanted to deliver", and as the owner's own view: "as for me, the demo was totally irrelevant with the first three version and I cloud not tell the relationship at all". Asked what they gave up on, two of the four named "The last four games on the phone", of which this is one, one "Nearly most of games" and one "None of them".
+
+Evidence class: human session, told by the owner, for the friends; owner's direction for the owner's own view. One session, written down a day later from the friends' messages and from memory, not recorded and not watched by the team. It is the first observation on record of this version by people other than the owner. The team reads "the first three version" as 0.1.0 to 0.3.0.
+
+**What the notes do not tell:** whether somebody drew a line, how many pages each came through and where each stopped, what the owner misses from the first three versions, the language, the phone, and how late in the evening it was. The notes name no version; 0.3.1 is the one that the public site offered on that day.
+
+The log stands in [`play-notes.md`](../knowledge/play-notes.md#the-evening-of-30-december-2026), the lessons in cards G-50 and G-61 ([`game-design.md`](../knowledge/game-design.md)) and M-13 ([`market.md`](../knowledge/market.md)).
+
+**Next:** the observation that the next gameplay change waited for has come, and the choice is the owner's. None is made, and no package of this game runs before the jam. Card TN-17 stays `blocked_human`: it also asks for the first action, the language, the device and the reason to stop, which these notes do not hold in full. One person who has not seen the game and plays 0.3.1 cold at the owner's table is still awaited.
+
 ## The owner's own round of version 0.3.1 · December 29, 2026
 
 The game is unchanged: development 0.3.1 is current. The owner played the public version alone and wrote on December 29, 2026: "The demo of toms notebook seem more like a scientific experiment rather than a game demo for me, not understand what's the funny part sadly". Evidence class: owner's direction, the owner's own round. How far the owner played, for how long and on which device is open. The message stands in [`play-notes.md`](../knowledge/play-notes.md#play-logs), "Play logs", and the lesson in card G-50 of [`game-design.md`](../knowledge/game-design.md).

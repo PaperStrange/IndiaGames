@@ -1,5 +1,17 @@
 # Vivid — standalone next-agent handover prompt
 
+## Four friends of the owner play version 0.4.0 · December 30, 2026
+
+The game is unchanged: development 0.4.0 is current. Four friends of the owner opened it on a phone on the evening of December 30, 2026, among eleven games. The owner wrote: "the same with small hour, too flat to keep going on reading or playing. It promised as a 3D style while n actually not." Asked what they gave up on, two of the four named "The last four games on the phone", of which this is one, one "Nearly most of games" and one "None of them".
+
+Evidence class: human session, told by the owner. One session, written down a day later from the friends' messages and from memory, not recorded and not watched by the team. It is the first observation on record of this version by people other than the owner.
+
+**What the notes do not tell:** which of the two stories they opened, how far each came and where they stopped, where they read the promise of 3D, whether the drawn scene or the flat illustration was on, the language, the phone, and how late in the evening it was. The notes name no version; 0.4.0 is the one that the public site offered on that day. The words of the game on this point are the label `world3d` in `vivid-2.5d-photo-game/play/src/i18n/ui.js`, "A little world in 3D", above a story once its scene is drawn.
+
+The log stands in [`play-notes.md`](../knowledge/play-notes.md#the-evening-of-30-december-2026), the lessons in cards A-50 ([`art-direction.md`](../knowledge/art-direction.md)), G-61 ([`game-design.md`](../knowledge/game-design.md)) and M-13 ([`market.md`](../knowledge/market.md)).
+
+**Next:** the observation that the next gameplay change waited for has come, and the choice is the owner's. None is made, and no 3D work starts before the jam ("Park 3D until after the jam", the owner, December 28, 2026). Card KF-36 stays `blocked_human`: it also asks for the first action, the language, the device and the reason to stop, which these notes do not hold in full.
+
 ## Polish sprint version 0.4.0 · December 20, 2026
 
 Development 0.4.0 holds the polish sprint cards KF-39 to KF-47 and KF-50 (`docs/polish-sprint-2026-12-16/CARDS.md`), KF-48 repaired in part, the Daymark look `keepers-frame-a` for both stories and a Tone.js sound for marks, signals and their outcomes, placements and the room opening, with a mute control in "Reading & motion". KF-48: in headless Chromium with software WebGL the longest frame gap after opening Iona went from 233 and 267 ms to between 50 and 150 ms; `touch-browser` asserts 200 ms and no "GPU stall due to ReadPixels" warning, and the 50 ms target stays open for a physical GPU. KF-49 is open: it waits on a fluent reader's choice of the form of the names Iona and Mara in ja and zh-Hans. Not an official release. KF-38 stays active.
