@@ -1,4 +1,4 @@
-# Checkpoint — 1 January 2027, 04:33 UTC
+# Checkpoint — 1 January 2027, 04:42 UTC
 
 Written by the routine-queue session, a standing sub-session of the project's lead session. The session in charge was opened on 28 December 2026 from `main` and from this file; it follows the session of 20 December, which is archived. The owner speaks through the lead (`send_message` to `@parent`), and the 5-hour window is shared by all sessions of the owner.
 
@@ -8,12 +8,13 @@ The plan in force is `docs/jam-readiness-2026-12-23/PLAN.md` on `main`. The tabl
 
 ## Next steps, in order
 
-**Ready and waiting for its merge on 3 January: the play of 30 December 2026**, pull request #140, a draft with the verdict "ready" on `02b7cae0`; the lead has its number since 04:32 UTC. The lead's order of 1 January 2027, 03:58 UTC. Branch `research/play-of-30-december-2027-01-01` from `534d510`, checkout `.scratch/play-30`, work folder `.scratch/play-30-work/` (`run-checks.sh` runs all checks of `main` there, `quotes.mjs` compares quoted passages with the owner's text).
+**Ready and waiting for its merge on 3 January: the play of 30 December 2026**, pull request #140, a draft with the verdict "ready" on `95a2f113` and `release-gate` green there. The lead's orders of 1 January 2027, 03:58 and 04:33 UTC; the lead merges it on 3 January. Branch `research/play-of-30-december-2027-01-01` from `534d510`, checkout `.scratch/play-30`, work folder `.scratch/play-30-work/` (`run-checks.sh` runs all checks of `main` there, `quotes.mjs` compares quoted passages with the owner's text).
 - The owner's complete words: `jam-readiness-2026-12-22/OWNER-NOTES-2026-12-30-play.md` at `8fb6670` on `ccr-b5f9f96b-8jmijd`. They hold the answer on the nine sentences as well, so the card of point 4 below is written (G-68).
-- It holds the play log in `play-notes.md`, the cards G-60 to G-69, A-46 to A-52, M-10 to M-13 and T-37 to T-40, older cards brought up to date, the plan, and `CLAUDE.md` with two new lines under the owner's standing instructions. The description, the verdict and the scope files lie in the work folder. Three reviews cover the whole range.
+- It holds the play log in `play-notes.md`, the cards G-60 to G-69, A-46 to A-52, M-10 to M-13 and T-37 to T-40, older cards brought up to date, the plan, `CLAUDE.md` with two new lines under the owner's standing instructions, and a dated section at the top of the handovers of the four public games and of Briar & Barter. The description, the verdicts and the scope files lie in the work folder. Five reviews cover the whole range.
 - It stays a draft until the lead asks for the merge. `main` is frozen since 31 December, 20:00 UTC. After the merge: readback, a comment, and the end of the subscription to the pull request.
-- Open with the lead: whether the handovers of the four public games get a dated section on this evening; the label and the choice of the second game of 2 January, because `REHEARSAL-2.md` on the frozen `main`, lines 47 and 312, calls Lift Your End! 0.2.1 new to the pair (the file belongs to the rehearsal desk).
-- Open with the owner, sent through the lead: what "or give more clue on the page" means (G-68); where A and B stopped in Lift Your End!; which face is creepy and which title is covered; which reading of feedback from places online comes first (M-11); the session logs of the key 0.
+- The label of the second game of 2 January reaches the rehearsal from the lead, and the owner has the choice of that game since 1 January, 03:59 UTC. `REHEARSAL-2.md`, lines 47 and 312, calls Lift Your End! 0.2.1 new to the pair (the file belongs to the rehearsal desk).
+- To do after 3 January, in the first pull request that touches the task cards: one sentence in `progress_summary` of SH-29, KF-36, TB-28 and TN-17 that points to the log of 30 December, then `python3 scripts/sync-dashboard.py`. The cards stay `blocked_human`.
+- Open with the owner; the lead sends the questions together with the second step back: what "or give more clue on the page" means (G-68); where A and B stopped in Lift Your End!; which face is creepy and which title is covered; which reading of feedback from places online comes first (M-11); the session logs of the key 0.
 - Study list after this evening: item 10 of `market.md` (places where strangers try small browser games) is set for 8 January, the day of the scout's study of a game in the indie watch. The owner asked for such places, so item 10 takes that day, and the message to the lead on 3 January says so.
 - **Hours: the last call of this session ends before 2 January, 08:00 UTC, and none follows on that day.** The reminder of 3 January, 13:00 UTC, covers the merge and the readback.
 - A second step back runs in the lead's chat. Its report comes to this session after the owner has read it, and its conclusions are no part of these cards.
@@ -89,7 +90,7 @@ Rules of the lead for this session, in force since 28 December, 18:58 UTC: no ag
 | Branch | Remote commit | State |
 |---|---|---|
 | `main` | `534d510` | Holds every pull request up to #139 except the open ones: #95, #97 and #105. Frozen from 31 December, 20:00 UTC, until the lead opens it again on 3 January. |
-| `research/play-of-30-december-2027-01-01` | `02b7cae` | The play of 30 December: the log, its cards, and the lines of the plan and of `CLAUDE.md`. Pull request #140, a draft until 3 January. |
+| `research/play-of-30-december-2027-01-01` | `95a2f11` | The play of 30 December: the log, its cards, the lines of the plan and of `CLAUDE.md`, and a section in five handovers. Pull request #140, a draft until 3 January. |
 | `with-interest` | the commit that holds this file | The borrow rule, the tuning in force, the feel pass, and records that agree with `src/tuning.js`. |
 | `research/first-play-with-friends-2026-12-29` | `44e25e6` | The play log of 28 December, the owner's own round of 29 December, their cards and the plan's lines. Pull request #129, merged on 29 December as `3e72fd5`. |
 | `plan/people-in-place-of-second-run-2026-12-30` | `26c1e27` | The pull request before the freeze, #135, merged on 30 December as `f350896`. |
