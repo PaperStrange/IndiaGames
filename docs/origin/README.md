@@ -4,6 +4,8 @@ Who built each game of this project, with which tools, and which files came from
 
 **Status of the wording:** the owner approved the statements below on 28 December 2026. The words on the Muse app in them follow the owner's answer of the same day.
 
+**At rest:** since 1 January 2027 Small Hours, Keeper's Frame, The Thirteenth Bell and Tom's Notebook rest at the owner's decision, and the site gives no link to play them. The word "public version" in the table names the last published one. Its files stay in this repository byte for byte.
+
 Evidence class: records, commits and files of this repository, read by an agent, and the owner's word where a sentence says so. No person has confirmed the parts that the section "What the records leave open" names. "Generator" means a tool that makes a picture, a sound or a model from a description. Drawings and sounds that program code produces are named as such.
 
 ## The games

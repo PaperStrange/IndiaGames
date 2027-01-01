@@ -1,5 +1,9 @@
 # Tom’s Notebook — ink redesign and preserved baseline
 
+## The game rests · January 1
+
+Since 1 January 2027 no work goes into this game, at the owner's decision, and the public site gives no link to play it. Every card below keeps its status until the owner takes the game up again ([handover](../../handover/toms-notebook.md)).
+
 ## The build tool of the next version · December 28
 
 **TN-33: proposed.** `npm audit` in `game/` names one package, the build tool `vite` 8.0.13, with the severity critical: its development server can be attacked when it is open to a network. The scripts of the game open that server on `127.0.0.1` only, and the built game does not contain it. The next version of the game is built with vite 8.4.6 or later. Its number also goes into lines 35 and 36 of `.github/workflows/notebook-game.yml` on `toms_notebook`, for which the owner gives the word.

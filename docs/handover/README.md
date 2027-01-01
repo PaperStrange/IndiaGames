@@ -1,5 +1,7 @@
 # Standalone game handover prompts
 
+**January 1, 2027, the four games rest:** At the owner's decision no work goes into Small Hours, Keeper's Frame, The Thirteenth Bell and Tom's Notebook, and the public site gives no link to play them. Each handover opens with a section on it. Work on one of them starts at the owner's word. Links to play in the dated sections describe the site of their own day.
+
 **December 14, Global Game Jam preparation:** The owner's current goal is Global Game Jam 2027 (25–31 January 2027). [Preparation notes](../ggj-2027/README.md), a [study of the jam](../ggj-2027/RESEARCH.md) with site award winners, entry statistics and demos to play, the [48-hour playbook](../ggj-2027/PLAYBOOK.md) and the [first rehearsal's pitches](../ggj-2027/REHEARSAL-1.md) are in `docs/ggj-2027/`. The study is desk research by an agent. The owner picked the pitch "With Interest" for the first rehearsal.
 
 **December 4, takeover:** A Claude agent took the project over from the previous agent team. [Takeover record](takeover-2026-12-04.md): what was read, which suites were run again in the new environment, what was added, and what stayed unchecked. The prompts below are unchanged and remain the source of truth for each game. `CLAUDE.md` at the repository root is the project map that points here, and `AGENTS.md` holds the owner's rules for every agent.

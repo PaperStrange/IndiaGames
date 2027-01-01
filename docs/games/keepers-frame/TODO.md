@@ -1,5 +1,9 @@
 # Vivid — implemented stories and remaining release work
 
+## The game rests · January 1
+
+Since 1 January 2027 no work goes into this game, at the owner's decision, and the public site gives no link to play it. Every card below keeps its status until the owner takes the game up again ([handover](../../handover/keepers-frame.md)).
+
 ## Polish sprint · December 20
 
 **KF-39 to KF-47 and KF-50: done in development 0.4.0. KF-48: repaired in part. KF-49: open.** The twelve cards the owner kept on 20 December 2026 from the [polish sprint](../../polish-sprint-2026-12-16/CARDS.md) are on `vivid-2.5d-photo-game`, and ten of them are done in the export `development/keepers-frame/0.4.0/`. KF-48: in headless Chromium with software WebGL the longest frame gap after opening Iona went from 233 and 267 ms to between 50 and 150 ms; its check asserts 200 ms and no "GPU stall" warning, and the 50 ms target stays open for a physical GPU. KF-49 waits on a fluent reader's choice of the form of the names Iona and Mara in ja and zh-Hans. Evidence class: automated demo QA in Chromium on emulated sizes; no person played, listened or looked. What each card leaves for a person stays open: the owner's ear on the sounds (the listening list is `SOUNDS` in `play/src/sounds.js`), the owner's eye on the Daymark look (the look record is `play/docs/LOOK-KF-50.md`) and the motion, a fluent reader for the new ja and zh-Hans lines, a person with a screen reader, and a physical phone. KF-38 stays active. [Handover](../../handover/keepers-frame.md).

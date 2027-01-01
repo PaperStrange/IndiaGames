@@ -1,5 +1,11 @@
 # Continue Tom’s Notebook: The Margin Garden
 
+## The game rests · January 1, 2027
+
+At the owner's decision of January 1, 2027 no work goes into this game. The owner on the four older games: "yes, apart from that, remove all four from the public link and update the related documents". The dashboard marks the game as resting since that day and gives no link to play it. Version 0.3.1 is the last one. Its files keep their bytes under `development/toms-notebook/0.3.1/`, the source stays in `game/` on `toms_notebook`, and no task card changes its status.
+
+**When the owner takes the game up again**, at the earliest after the jam, when the question of 3D comes back to the owner: begin with what four people did with 0.3.1, in the section below, and answer the owner's three questions in card G-67 ([`game-design.md`](../knowledge/game-design.md)) before anything is built. The cold play by one person who has not seen the game waits for that day too. Links to play in the older sections describe the site of their own day.
+
 ## Four friends of the owner play version 0.3.1 · December 30, 2026
 
 The game is unchanged: development 0.3.1 is current. Four friends of the owner opened it on a phone on the evening of December 30, 2026, among eleven games. The owner wrote: "the demo confused them about what an idea it wanted to deliver", and as the owner's own view: "as for me, the demo was totally irrelevant with the first three version and I cloud not tell the relationship at all". Asked what they gave up on, two of the four named "The last four games on the phone", of which this is one, one "Nearly most of games" and one "None of them", to which the owner adds "maybe just to be polite".
@@ -10,7 +16,7 @@ Evidence class: human session, told by the owner, for the friends; owner's direc
 
 The log stands in [`play-notes.md`](../knowledge/play-notes.md#the-evening-of-30-december-2026), the lessons in cards G-50 and G-61 ([`game-design.md`](../knowledge/game-design.md)) and M-13 ([`market.md`](../knowledge/market.md)).
 
-**Next:** the observation that the next gameplay change waited for has come, and the choice is the owner's. None is made, and no package of this game runs before the jam. Card TN-17 stays `blocked_human`: it also asks for the first action, the language, the device and the reason to stop, which these notes do not hold in full. One person who has not seen the game and plays 0.3.1 cold at the owner's table is still awaited.
+**Next:** the observation that the next gameplay change waited for has come, and the choice is the owner's. None is made, and no package of this game runs before the jam. Card TN-17 stays `blocked_human`: it also asks for the first action, the language, the device and the reason to stop, which these notes do not hold in full.
 
 ## The owner's own round of version 0.3.1 · December 29, 2026
 

@@ -1,5 +1,9 @@
 # Small Hours — unchanged-baseline pilot
 
+## The game rests · January 1
+
+Since 1 January 2027 no work goes into this game, at the owner's decision, and the public site gives no link to play it. Every card below keeps its status until the owner takes the game up again ([handover](../../handover/small-hours.md)).
+
 ## The text for the opening picture · December 28
 
 **SH-46: proposed.** In development 0.4.0 the picture of the opening screen shows a lit amber screen with two puppets on rods and a visitor. The text that a screen reader speaks for it, `hero.art` in `messages.js`, names a table under an evening window with two cups and a keepsake card, in all three languages. The next version of the game takes a text that names the picture; its Japanese and Chinese are drafts until a fluent person reads them. Evidence class: source code read by an agent.

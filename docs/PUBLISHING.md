@@ -1,6 +1,14 @@
 # GitHub Pages publication
 
-**The hub, the online playable demo site "the Dream Of a Quantum", is live at [paperstrange.github.io/IndiaGames](https://paperstrange.github.io/IndiaGames/), served from `main` / root. The repository owner manually made that Pages switch.** A dashboard deployment is separate from an official game release; the release registry remains empty.
+**The hub, the public site "the Dream Of a Quantum", is live at [paperstrange.github.io/IndiaGames](https://paperstrange.github.io/IndiaGames/), served from `main` / root. The repository owner manually made that Pages switch.** A dashboard deployment is separate from an official game release; the release registry remains empty.
+
+## The four games rest · January 1, 2027
+
+On 1 January 2027 the owner decided on Small Hours, Keeper's Frame (Vivid), The Thirteenth Bell and Tom's Notebook: "yes, apart from that, remove all four from the public link and update the related documents". The dashboard marks each of the four as resting since that day, and no page that it links to on the site leads to a build of them. The dashboard names the design studies of December 3 by their records on GitHub, because the pages of both study packets link to builds of the same four games. The repository's front page and the handovers say the same. The reason stands in the [play log of 30 December 2026](knowledge/play-notes.md#the-evening-of-30-december-2026).
+
+Every published game build and both design-study packets keep their bytes and their addresses, and `data/source-manifest.json` goes on naming the files and hashes of each build. This is a governed change. The pull request from the branch `hub/rest-four-games-2027-01-01` records the independent review and the CI result, and the readback of the deployed files is added there after the merge.
+
+The sections below are the dated record of earlier publications. Links to play in them, and in the documents that they name, describe the site of their own day.
 
 ## Pictures of the current versions and the statement on who made the games · December 28
 
