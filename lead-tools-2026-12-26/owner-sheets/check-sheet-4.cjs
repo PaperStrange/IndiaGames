@@ -65,7 +65,7 @@ async function checkScreen(browser, width, scheme) {
   const filledText = await page.locator('#answersText').inputValue()
   assert.ok(filledText.startsWith('The evening of 1 January with one new friend, E\n\nBefore E sits down\n'), `${label}: the head of the text`)
   assert.ok(filledText.includes("- The cat game's file of this evening: Wednesday's file 15"), `${label}: the choice`)
-  assert.ok(filledText.includes("1. Ten seconds with the title of Don't You Dare!\n- What is this: A cat that breaks cups\n- Who is in it: (left blank)"), `${label}: a one-line field, and an empty field stays named`)
+  assert.ok(filledText.includes("1. Ten seconds with the title of Don't You Dare!\n- What is this: A cat that breaks cups\n- Who is in it: (left blank)"), `${label}: a one-line field, and a field left blank stays named`)
   assert.ok(filledText.includes('At the end\n- One more game: none'), `${label}: the field for one more game`)
   assert.ok(filledText.includes("- E's own words: 再来一局\nThe cat looked at me and I laughed."), `${label}: the field of several lines`)
   assert.ok(filledText.includes('- Files that the key 0 saved: (left blank)'), `${label}: an untouched choice stays named`)
