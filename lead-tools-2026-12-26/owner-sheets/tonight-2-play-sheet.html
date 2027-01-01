@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tonight's play, 30 December: eleven games</title>
+<style>
+  :root { color-scheme: light dark; --ink: #1b1b1f; --paper: #fbfaf7; --line: #cfcbc2; --soft: #5b5a63; --mark: #f1ead6; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #eceaf1; --paper: #17171b; --line: #44434d; --soft: #b0aebb; --mark: #2c2a22; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px 16px 48px; background: var(--paper); color: var(--ink); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; }
+  h1 { font-size: 1.7rem; line-height: 1.2; margin: 0 0 4px; text-wrap: balance; }
+  h2 { font-size: 1.15rem; margin: 32px 0 8px; }
+  h3 { font-size: 1rem; margin: 20px 0 6px; }
+  p { margin: 6px 0; max-width: 76ch; }
+  .first { background: var(--mark); border-left: 4px solid var(--ink); padding: 12px 16px; margin: 20px 0; }
+  .writing-line { display: block; border-bottom: 1px solid var(--ink); height: 2em; }
+  .answers { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 10px; }
+  .answers span { border-bottom: 1px solid var(--ink); padding-top: 0.6em; }
+  code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+  kbd { font: 0.9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+  ul { margin: 6px 0; padding-left: 22px; }
+  li { margin: 4px 0; max-width: 76ch; }
+  .small { color: var(--soft); font-size: 0.92rem; }
+
+  .game { border: 1px solid var(--line); padding: 10px 12px; margin: 0 0 -1px; }
+  .game p { margin: 0 0 4px; }
+  .game .name { font-size: 1.08em; font-weight: 700; }
+  .ask { font-weight: 600; }
+  .label { color: var(--soft); font-weight: 400; }
+  .phone-games { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .phone-games .game { margin: 0; }
+  .qr { display: block; width: 200px; height: 200px; margin: 0 auto 8px; background: #ffffff; }
+
+  table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; overflow-wrap: break-word; }
+  th { font-weight: 600; background: var(--mark); }
+  .route th:first-child, .route td:first-child { width: 17%; font-variant-numeric: tabular-nums; }
+  .cards td { height: 44px; }
+  .cards td:first-child { font-weight: 600; }
+
+  @media (max-width: 599px) {
+    th, td { padding: 6px; font-size: 15px; line-height: 1.4; }
+    .route th:first-child, .route td:first-child { width: 21%; }
+    /* 手机上每款游戏的卡片竖排，页面不横向滚动 */
+    .cards thead { display: none; }
+    .cards, .cards tbody, .cards tr, .cards td { display: block; width: 100%; }
+    .cards tr { margin-bottom: 12px; }
+    .cards td { height: auto; min-height: 36px; margin-bottom: -1px; }
+    .cards td[data-label]::before { content: attr(data-label) ": "; color: var(--soft); }
+  }
+  @media (min-width: 600px) {
+    .phone-games { grid-template-columns: 1fr 1fr; }
+    .laptop-game { display: grid; grid-template-columns: 36% 1fr 1fr; column-gap: 16px; }
+    .cards th:nth-child(1) { width: 21%; }
+    .cards th:nth-child(2) { width: 14%; }
+    .cards th:nth-child(3) { width: 16%; }
+    .cards th:nth-child(4) { width: 14%; }
+  }
+  @media screen and (min-width: 1000px) { .phone-games { grid-template-columns: repeat(4, 1fr); } }
+
+  @page { size: A4; margin: 9mm 10mm; }
+  @media print {
+    :root { color-scheme: light; --ink: #000000; --paper: #ffffff; --line: #9a968d; --soft: #3d3c44; --mark: #f1ead6; }
+    body { padding: 0; font-size: 8.4pt; line-height: 1.25; }
+    main { max-width: none; }
+    h1 { font-size: 14pt; }
+    h2 { font-size: 10pt; margin: 5pt 0 2pt; break-after: avoid; }
+    h3 { font-size: 9pt; margin: 4pt 0 1.5pt; break-after: avoid; }
+    p, li { max-width: none; margin: 1pt 0; }
+    ul { margin: 1pt 0; padding-left: 12pt; }
+    .small { font-size: 8.2pt; }
+    .first { border-left-width: 3px; padding: 3pt 7pt; margin: 4pt 0; }
+    .writing-line { height: 15pt; }
+    .game { padding: 2pt 5pt 1.5pt; break-inside: avoid; }
+    .game p { margin: 0 0 1pt; }
+    /* 打印时左列放游戏与文件名，右列上下放观察与提问，省下纸面高度 */
+    .laptop-game { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; column-gap: 8pt; }
+    .laptop-game > div:first-child { grid-row: 1 / span 2; }
+    .laptop-game > div:first-child > p:nth-child(-n+2) { display: inline; }
+    .phone-games { grid-template-columns: 1fr 1fr; gap: 3pt; }
+    .phone-games .game { display: grid; grid-template-columns: 35mm 1fr; column-gap: 3pt; padding: 1.5pt 2pt 1.5pt 1pt; }
+    .phone-games code { font-size: 7.3pt; }
+    .qr { width: 35mm; height: 35mm; margin: 0; }
+    .two-routes { display: grid; grid-template-columns: 1fr 1.2fr; column-gap: 8pt; }
+    .two-routes .route th:first-child, .two-routes .route td:first-child { width: 14.5mm; white-space: nowrap; }
+    .second-side { break-before: page; }
+    .second-side > h2:first-child { margin-top: 0; }
+    th, td { padding: 1.3pt 4pt; font-size: 8.4pt; line-height: 1.22; }
+    .cards td { height: 15.5pt; vertical-align: middle; }
+    .answers span { padding-top: 2pt; }
+    .closing { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14pt; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Tonight's play, 30 December: eleven games</h1>
+
+  <div class="first">
+    <strong>Before they arrive, write one line for yourself:</strong> which game will they ask to play again?
+    <span class="writing-line"></span>
+  </div>
+
+  <h2>At the laptop, for two people</h2>
+
+  <article class="game laptop-game" data-game="Lift Your End!">
+    <div>
+      <p><span class="name">Lift Your End!</span> <span class="label">10 min.</span></p>
+      <p>Two people on the same side carry a pane of glass across a busy street.</p>
+      <p>File: <code>12-lift-your-end-3-8f5f9f11.html</code></p>
+      <p>First hold <kbd>W</kbd> <kbd>D</kbd> <kbd>Space</kbd> <kbd>Up</kbd> <kbd>Right</kbd> <kbd>Enter</kbd> together once: some keyboards lose a key. If the glass feels too light, <kbd>8</kbd> on the title makes it heavier.</p>
+    </div>
+    <div>
+      <p><span class="label">Watch:</span> what they say at the first pulls. On Truck Street, do they turn the glass or wait? After the trucks, do they turn it back for the cars, and does it break there?</p>
+    </div>
+    <div>
+      <p class="ask"><span class="label">Ask:</span> "When your partner pulls, do you feel pulled, or does the game feel broken?"</p>
+    </div>
+  </article>
+
+  <article class="game laptop-game" data-game="Don't You Dare!">
+    <div>
+      <p><span class="name">Don't You Dare!</span> <span class="label">10 min.</span></p>
+      <p>One is a cat who pushes china off a shelf, the other a butler who saves it.</p>
+      <p>File: <code>15-dont-you-dare-a8c746c1.html</code></p>
+    </div>
+    <div>
+      <p><span class="label">Watch:</span> does each know who they are when the roles change? Which role gets the laugh? In round 2, does the butler just stand under the cat, and does the cat find an answer or give up?</p>
+    </div>
+    <div>
+      <p class="ask"><span class="label">Ask:</span> "What were you trying to do?"</p>
+    </div>
+  </article>
+
+  <article class="game laptop-game" data-game="Now YOU Run!">
+    <div>
+      <p><span class="name">Now YOU Run!</span> <span class="label">10 min.</span></p>
+      <p>Two people chase each other as elephant, mouse or cat, and each animal fears one other.</p>
+      <p>File: <code>13-now-you-run-2-c6e4a5e9.html</code></p>
+    </div>
+    <div>
+      <p><span class="label">Watch:</span> do both know at once who hunts? Does anybody call one animal too fast?</p>
+    </div>
+    <div>
+      <p class="ask"><span class="label">Ask a person who only watches, at second 10:</span> "What wins, and who is ahead?"</p>
+    </div>
+  </article>
+
+  <article class="game laptop-game" data-game="Same Potato">
+    <div>
+      <p><span class="name">Same Potato</span> <span class="label">5 min.</span></p>
+      <p>Two people sell each other one potato for more and more money until it bursts.</p>
+      <p>File: <code>5-same-potato-2-f8097c2.html</code></p>
+    </div>
+    <div>
+      <p><span class="label">Watch:</span> do they read the price before they press? Does anybody speak about the sound unasked?</p>
+    </div>
+    <div>
+      <p class="ask"><span class="label">Ask:</span> "What were you trying to do?"</p>
+    </div>
+  </article>
+
+  <h2>At the laptop, for one person</h2>
+
+  <article class="game laptop-game" data-game="Open After Ten">
+    <div>
+      <p><span class="name">Open After Ten</span> <span class="label">6 to 9 min.</span></p>
+      <p>You keep a night shop and cut glowing fruit for neighbours whose light is running out.</p>
+      <p>File: <code>11-open-after-ten-4-359eb9a3.html</code></p>
+      <p>The key <kbd>C</kbd> switches three looks. Show it after the first night.</p>
+    </div>
+    <div>
+      <p><span class="label">Watch:</span> do they open the next night without being asked?</p>
+    </div>
+    <div>
+      <p class="ask"><span class="label">Ask:</span> "Was there anything you did not want to lose?"</p>
+      <p class="ask"><span class="label">After the key C:</span> "Which of the three looks do you like, and which one puts you off?"</p>
+    </div>
+  </article>
+
+  <article class="game laptop-game" data-game="Mind the Neighbours">
+    <div>
+      <p><span class="name">Mind the Neighbours</span> <span class="label">5 to 8 min.</span></p>
+      <p>You chip at a swaying wall and bring it down before it hits the house next door.</p>
+      <p>File: <code>14-mind-the-neighbours-7aec4f6.html</code></p>
+    </div>
+    <div>
+      <p><span class="label">Watch:</span> does the body move with the wall? Do they start day 4 without being asked?</p>
+    </div>
+    <div>
+      <p class="ask"><span class="label">Ask:</span> "What were you trying to do?"</p>
+    </div>
+  </article>
+
+  <article class="game laptop-game" data-game="Briar &amp; Barter">
+    <div>
+      <p><span class="name">Briar &amp; Barter</span> <span class="label">10 min, English only.</span></p>
+      <p>You gather or fight in the forest, bring goods home and sell them in your village shop.</p>
+      <p>File: <code>briar-and-barter-0.1.0-f563311e.html</code></p>
+      <p>If they look for a button, say "scroll". Stop at "The shutters close." For the next player press "Begin a new story", then "Start again".</p>
+    </div>
+    <div>
+      <p><span class="label">Watch:</span> can they say how a choice in the forest changed what they could sell?</p>
+    </div>
+    <div>
+      <p class="ask"><span class="label">Ask:</span> "What would you do differently on the next trip?"</p>
+    </div>
+  </article>
+
+  <h2>On the guests' phones, with a network: Small Hours for two at one phone, the others for one person each</h2>
+  <div class="phone-games">
+    <article class="game" data-game="Small Hours">
+      <svg class="qr" role="img" aria-label="Code to scan for Small Hours" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h45v45H0z"/><path stroke="#000000" d="M4 4.5h7m2 0h2m1 0h4m8 0h1m3 0h1m1 0h7M4 5.5h1m5 0h1m5 0h2m1 0h2m3 0h2m1 0h1m1 0h1m1 0h1m2 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m3 0h2m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h4m1 0h1m1 0h1m1 0h1m4 0h5m1 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m2 0h2m4 0h4m1 0h2m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m1 0h3m4 0h1m4 0h1m1 0h1m1 0h2m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h2m4 0h1m1 0h5m1 0h1m4 0h2M4 12.5h1m1 0h5m3 0h3m1 0h1m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m2 0h5M6 13.5h2m3 0h1m1 0h5m1 0h1m1 0h2m1 0h2m1 0h2m3 0h1m2 0h1m3 0h1M4 14.5h1m1 0h2m1 0h4m2 0h1m1 0h4m1 0h2m1 0h2m1 0h1m2 0h2m1 0h2m1 0h4M7 15.5h1m1 0h1m2 0h2m4 0h2m3 0h4m1 0h1m1 0h2m2 0h2m4 0h1M7 16.5h2m1 0h1m1 0h1m4 0h3m1 0h1m1 0h1m2 0h1m2 0h12M5 17.5h3m8 0h1m1 0h1m3 0h3m2 0h1m1 0h1m2 0h1m2 0h1m3 0h1M4 18.5h1m2 0h7m1 0h2m1 0h3m1 0h1m1 0h3m3 0h4m1 0h3m1 0h2M4 19.5h1m2 0h2m5 0h5m9 0h1m1 0h1m4 0h2m2 0h2M7 20.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h10m1 0h2m1 0h1m1 0h3M4 21.5h3m2 0h1m1 0h1m5 0h4m4 0h5m2 0h2m1 0h1m3 0h1M4 22.5h1m2 0h6m2 0h3m4 0h1m1 0h1m4 0h4m1 0h2m3 0h2M5 23.5h1m1 0h1m1 0h1m3 0h2m1 0h3m1 0h1m4 0h1m1 0h2m2 0h6m3 0h1M4 24.5h2m1 0h1m2 0h2m1 0h1m4 0h1m1 0h1m7 0h3m1 0h3m1 0h3M5 25.5h1m5 0h3m1 0h1m2 0h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h2m3 0h1M4 26.5h2m3 0h7m2 0h4m2 0h3m4 0h1m1 0h5m1 0h2M5 27.5h1m2 0h1m3 0h2m1 0h2m1 0h7m1 0h2m6 0h3m3 0h1M4 28.5h4m2 0h3m2 0h2m1 0h3m2 0h1m1 0h1m3 0h3m2 0h1m1 0h1m1 0h3M4 29.5h1m6 0h2m1 0h4m1 0h1m2 0h1m1 0h1m2 0h1m4 0h1m2 0h1m2 0h1M4 30.5h1m3 0h3m2 0h1m5 0h3m1 0h1m2 0h1m1 0h5m1 0h1m2 0h1m1 0h2M4 31.5h1m2 0h1m3 0h9m3 0h3m1 0h2m1 0h1m3 0h1m4 0h2M4 32.5h1m1 0h1m3 0h2m1 0h1m2 0h4m1 0h1m1 0h1m2 0h1m1 0h11m1 0h1M12 33.5h2m2 0h1m3 0h1m1 0h2m3 0h1m1 0h1m2 0h1m3 0h2M4 34.5h7m3 0h7m1 0h1m1 0h1m3 0h3m1 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h3m2 0h2m2 0h1m2 0h1m1 0h1m3 0h2m1 0h1M4 36.5h1m1 0h3m1 0h1m1 0h2m8 0h2m3 0h1m1 0h8m1 0h2M4 37.5h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h2m5 0h2m2 0h1m2 0h2m1 0h1m1 0h1m1 0h1M4 38.5h1m1 0h3m1 0h1m1 0h1m3 0h1m5 0h1m2 0h1m4 0h1m7 0h3M4 39.5h1m5 0h1m2 0h1m1 0h1m1 0h2m1 0h1m4 0h2m3 0h1m1 0h2m2 0h1m3 0h1M4 40.5h7m1 0h1m2 0h1m5 0h1m4 0h1m1 0h2m3 0h1m2 0h1m1 0h3"/></svg>
+      <div>
+        <p><span class="name">Small Hours</span> <span class="label">5 min, two people.</span></p>
+        <p><code>paperstrange.github.io/IndiaGames/<wbr>development/small-hours/0.4.0/</code></p>
+        <p>Two people join two ordinary objects into an odd invention and act it out.</p>
+        <p>If they look for a button, say "scroll".</p>
+        <p><span class="label">Watch:</span> do both shape the invention?</p>
+        <p class="ask"><span class="label">Ask:</span> "Is there anything here you would want to keep, or would you prefer to leave it?"</p>
+      </div>
+    </article>
+
+    <article class="game" data-game="Keeper's Frame">
+      <svg class="qr" role="img" aria-label="Code to scan for Keeper's Frame" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h45v45H0z"/><path stroke="#000000" d="M4 4.5h7m4 0h3m1 0h2m6 0h2m3 0h1m1 0h7M4 5.5h1m5 0h1m2 0h1m3 0h3m4 0h2m3 0h1m1 0h1m2 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h1m1 0h1m2 0h1m5 0h1m2 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h3m5 0h2m4 0h1m1 0h5m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h5m1 0h1m1 0h8m4 0h1m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h2m1 0h2m3 0h2m3 0h1m2 0h1m1 0h2m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m1 0h2m3 0h1m1 0h5m4 0h3M4 12.5h1m1 0h5m4 0h1m4 0h1m2 0h1m4 0h5m1 0h5M4 13.5h4m9 0h3m1 0h2m1 0h4m2 0h1m1 0h1m2 0h1m3 0h1M4 14.5h1m1 0h2m1 0h2m2 0h2m3 0h3m1 0h2m1 0h2m4 0h2m1 0h2m1 0h4M8 15.5h1m3 0h3m1 0h1m2 0h1m3 0h4m3 0h3m1 0h2m4 0h1M5 16.5h2m1 0h3m1 0h1m2 0h2m2 0h1m1 0h1m1 0h1m2 0h2m1 0h12M5 17.5h3m3 0h5m6 0h3m2 0h1m4 0h1m2 0h1m3 0h1M5 18.5h1m1 0h1m2 0h1m3 0h1m3 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h3m1 0h2M5 19.5h4m2 0h1m1 0h1m1 0h1m1 0h1m8 0h1m1 0h1m6 0h2m2 0h2M6 20.5h1m2 0h4m2 0h3m1 0h1m2 0h2m1 0h1m1 0h5m1 0h2m1 0h1m1 0h3M4 21.5h2m1 0h3m4 0h4m1 0h2m4 0h1m1 0h1m1 0h2m1 0h2m1 0h1m3 0h1M5 22.5h9m4 0h1m3 0h1m6 0h4m1 0h2m3 0h2M6 23.5h1m4 0h1m1 0h1m1 0h1m1 0h1m2 0h1m4 0h1m2 0h1m2 0h6m3 0h1M5 24.5h1m1 0h2m1 0h1m5 0h3m1 0h1m7 0h7m1 0h3M5 25.5h1m1 0h3m2 0h1m1 0h1m2 0h1m2 0h3m1 0h1m2 0h1m4 0h2m3 0h1M6 26.5h1m1 0h1m1 0h7m2 0h3m2 0h1m1 0h1m2 0h1m1 0h1m1 0h5m1 0h2M5 27.5h1m2 0h1m7 0h2m1 0h6m1 0h2m2 0h1m3 0h3m3 0h1M5 28.5h1m3 0h2m6 0h4m2 0h2m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h3M4 29.5h2m3 0h1m2 0h2m1 0h2m1 0h2m2 0h2m3 0h1m4 0h1m2 0h1m2 0h1M4 30.5h1m1 0h1m2 0h4m1 0h1m4 0h3m1 0h1m2 0h1m1 0h5m1 0h1m2 0h1m1 0h2M4 31.5h1m3 0h1m2 0h3m1 0h2m1 0h2m3 0h1m1 0h1m1 0h2m1 0h1m3 0h1m4 0h1M4 32.5h1m1 0h1m1 0h6m5 0h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h7m1 0h1M12 33.5h3m1 0h1m3 0h1m1 0h2m3 0h1m1 0h1m2 0h1m3 0h2M4 34.5h7m3 0h1m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h1m1 0h1m2 0h4m2 0h2m2 0h1m2 0h1m1 0h1m3 0h2m1 0h1M4 36.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m4 0h2m1 0h3m1 0h8m1 0h2M4 37.5h1m1 0h3m1 0h1m1 0h2m4 0h3m5 0h2m5 0h2m1 0h1m1 0h1m1 0h1M4 38.5h1m1 0h3m1 0h1m1 0h6m4 0h4m2 0h1m1 0h1m7 0h3M4 39.5h1m5 0h1m3 0h4m2 0h1m3 0h4m2 0h4m2 0h1m3 0h1M4 40.5h7m1 0h2m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m1 0h2m3 0h1m2 0h1m1 0h3"/></svg>
+      <div>
+        <p><span class="name">Keeper's Frame</span> <span class="label">8 min.</span></p>
+        <p><code>paperstrange.github.io/IndiaGames/<wbr>development/keepers-frame/0.4.0/</code></p>
+        <p>You read clues in a picture story to guide a ferry home or arrange a workshop.</p>
+        <p>The screen says "Vivid". If "Send the signal" seems to do nothing, say "scroll up".</p>
+        <p><span class="label">Watch:</span> after a surprise, do they go on without help?</p>
+        <p class="ask"><span class="label">Ask:</span> "Which action felt most or least worthwhile?"</p>
+      </div>
+    </article>
+
+    <article class="game" data-game="The Thirteenth Bell">
+      <svg class="qr" role="img" aria-label="Code to scan for The Thirteenth Bell" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h45v45H0z"/><path stroke="#000000" d="M4 4.5h7m1 0h4m2 0h2m2 0h1m4 0h1m2 0h1m1 0h1m1 0h7M4 5.5h1m5 0h1m1 0h1m1 0h3m1 0h2m1 0h2m1 0h1m2 0h4m3 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h3m1 0h1m5 0h1m2 0h1m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m2 0h1m4 0h1m1 0h5m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m3 0h1m3 0h1m4 0h1m1 0h2m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m2 0h3m2 0h1m1 0h4m5 0h2m1 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h4m1 0h1m5 0h1m3 0h2m1 0h1m1 0h1M4 12.5h1m1 0h2m1 0h3m2 0h2m6 0h1m1 0h2m4 0h1m3 0h1m2 0h1m1 0h2M9 13.5h1m1 0h2m3 0h2m1 0h1m1 0h3m1 0h1m1 0h1m4 0h1m2 0h1m3 0h1M7 14.5h2m1 0h3m1 0h2m2 0h1m1 0h2m1 0h2m1 0h2m2 0h1m1 0h2m1 0h2m1 0h1M4 15.5h1m1 0h1m4 0h3m1 0h1m2 0h1m1 0h1m1 0h1m4 0h1m1 0h2m1 0h1m4 0h2M5 16.5h2m1 0h1m1 0h1m1 0h3m4 0h1m1 0h1m1 0h1m2 0h1m2 0h2m1 0h9M6 17.5h4m3 0h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h8m2 0h1M5 18.5h3m2 0h2m2 0h1m1 0h3m4 0h2m3 0h3m2 0h2m1 0h1m1 0h2M4 19.5h1m3 0h1m2 0h2m3 0h2m7 0h1m2 0h1m1 0h1m4 0h2m2 0h2M5 20.5h4m1 0h2m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m3 0h1m7 0h2M4 21.5h1m2 0h3m1 0h4m1 0h3m3 0h2m2 0h3m2 0h1m1 0h2m2 0h4M5 22.5h2m2 0h3m1 0h3m2 0h1m3 0h3m4 0h3m2 0h2m3 0h2M4 23.5h2m2 0h2m4 0h1m1 0h2m1 0h4m4 0h2m1 0h1m4 0h1m1 0h1m1 0h1M5 24.5h1m1 0h1m2 0h4m5 0h1m2 0h1m2 0h3m2 0h2m1 0h1m1 0h2m3 0h1M4 25.5h2m1 0h1m1 0h1m1 0h2m4 0h2m1 0h3m1 0h2m1 0h1m4 0h2m3 0h1M6 26.5h5m1 0h2m1 0h1m4 0h1m1 0h1m4 0h2m6 0h1M5 27.5h1m1 0h3m1 0h2m1 0h1m1 0h2m3 0h1m2 0h1m1 0h7m3 0h3M4 28.5h1m1 0h1m3 0h1m2 0h3m1 0h4m2 0h2m3 0h4m2 0h1m1 0h1m1 0h3M7 29.5h1m7 0h4m2 0h1m1 0h1m1 0h2m3 0h11M5 30.5h2m3 0h1m2 0h1m2 0h2m3 0h2m2 0h1m4 0h1m1 0h1m2 0h1m2 0h2M4 31.5h1m2 0h3m2 0h1m4 0h3m4 0h2m2 0h1m1 0h3m1 0h1m4 0h2M7 32.5h1m2 0h1m1 0h3m2 0h1m4 0h5m2 0h1m2 0h5m1 0h1M12 33.5h1m2 0h1m1 0h3m5 0h4m2 0h2m3 0h1m1 0h1m1 0h1M4 34.5h7m1 0h4m1 0h4m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h4m4 0h4m1 0h2m1 0h1m1 0h3m3 0h1m3 0h1M4 36.5h1m1 0h3m1 0h1m4 0h1m2 0h3m5 0h2m2 0h1m1 0h6m1 0h2M4 37.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h3m2 0h2m2 0h1m2 0h1m2 0h2m1 0h1m1 0h1m1 0h1M4 38.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m3 0h1m1 0h2m1 0h3M4 39.5h1m5 0h1m5 0h4m2 0h1m1 0h1m3 0h4m1 0h6M4 40.5h7m1 0h4m2 0h1m2 0h1m1 0h1m2 0h1m1 0h2m3 0h1m2 0h1m1 0h3"/></svg>
+      <div>
+        <p><span class="name">The Thirteenth Bell</span> <span class="label">10 min.</span></p>
+        <p><code>paperstrange.github.io/IndiaGames/<wbr>development/thirteenth-bell/0.5.0/</code></p>
+        <p>You live one day again and again and use what you saw to help a flower seller.</p>
+        <p>Have them press "Try Contrast: plan first" at the start. If they look for a choice, say "scroll".</p>
+        <p><span class="label">Watch:</span> on the second morning, do they use what they saw?</p>
+        <p class="ask"><span class="label">Ask:</span> "What would you do next, if anything?"</p>
+      </div>
+    </article>
+
+    <article class="game" data-game="Tom's Notebook">
+      <svg class="qr" role="img" aria-label="Code to scan for Tom's Notebook" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h45v45H0z"/><path stroke="#000000" d="M4 4.5h7m1 0h1m1 0h2m3 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m1 0h7M4 5.5h1m5 0h1m5 0h4m2 0h1m1 0h1m3 0h2m2 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m2 0h6m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m3 0h3m3 0h3m2 0h3m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m2 0h1m2 0h2m4 0h1m2 0h1m4 0h1m3 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m2 0h1m1 0h6m7 0h1m3 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M13 11.5h1m1 0h2m4 0h1m1 0h2m3 0h1m1 0h1m1 0h1M4 12.5h1m1 0h1m3 0h2m1 0h1m7 0h1m2 0h1m1 0h3m2 0h1m3 0h1m2 0h1m1 0h1M9 13.5h1m1 0h1m1 0h5m3 0h1m2 0h1m1 0h3m2 0h2m1 0h2m1 0h1m1 0h2M4 14.5h2m1 0h2m1 0h1m1 0h2m2 0h2m1 0h1m1 0h2m1 0h2m1 0h1m1 0h3m1 0h2m1 0h2m2 0h1M4 15.5h1m1 0h3m2 0h2m1 0h3m5 0h3m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1M10 16.5h1m3 0h7m3 0h1m9 0h1m2 0h1m2 0h1M4 17.5h3m4 0h6m2 0h1m3 0h3m1 0h3m1 0h2m1 0h2m1 0h1m1 0h2M5 18.5h4m1 0h3m1 0h2m3 0h1m1 0h3m3 0h1m3 0h1m5 0h2m1 0h1M4 19.5h3m2 0h1m1 0h1m1 0h1m1 0h5m2 0h1m2 0h2m4 0h1m2 0h4m1 0h1M4 20.5h2m1 0h4m1 0h1m1 0h1m1 0h7m1 0h3m1 0h1m2 0h2m1 0h2m4 0h1M6 21.5h1m1 0h1m2 0h1m1 0h2m2 0h1m2 0h1m1 0h1m4 0h3m1 0h5m1 0h1m1 0h2M7 22.5h1m2 0h2m1 0h5m2 0h5m1 0h2m3 0h1m1 0h2m1 0h1m1 0h1m1 0h1M4 23.5h1m10 0h1m1 0h1m1 0h2m1 0h1m4 0h2m2 0h3m1 0h3M7 24.5h1m1 0h2m1 0h1m1 0h1m1 0h1m4 0h1m1 0h2m1 0h1m1 0h1m5 0h2m1 0h1m1 0h1M5 25.5h1m3 0h1m2 0h1m1 0h1m1 0h1m2 0h3m2 0h2m1 0h3m1 0h4m5 0h1M5 26.5h1m3 0h2m2 0h1m2 0h2m1 0h1m3 0h1m3 0h1m3 0h2m1 0h1m2 0h2m1 0h1M7 27.5h1m1 0h1m4 0h1m2 0h1m2 0h2m1 0h6m1 0h2m3 0h3M5 28.5h3m2 0h3m1 0h6m1 0h1m5 0h2m2 0h5m4 0h1M6 29.5h1m2 0h1m13 0h1m1 0h1m1 0h2m1 0h3m1 0h2m1 0h2m1 0h1M4 30.5h3m1 0h1m1 0h1m1 0h1m4 0h3m4 0h1m2 0h2m2 0h8m1 0h1M7 31.5h2m2 0h2m2 0h2m1 0h1m3 0h3m2 0h1m2 0h1m1 0h1m4 0h1m1 0h2M4 32.5h2m4 0h2m1 0h2m2 0h4m3 0h1m2 0h2m2 0h7m1 0h2M12 33.5h1m1 0h1m4 0h2m2 0h1m1 0h1m1 0h2m2 0h2m3 0h1m3 0h1M4 34.5h7m1 0h6m1 0h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h1m1 0h1m3 0h1M4 35.5h1m5 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h4m1 0h2m2 0h2m3 0h1m2 0h2M4 36.5h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h6M4 37.5h1m1 0h3m1 0h1m3 0h2m2 0h1m1 0h1m1 0h1m2 0h4m2 0h1m1 0h1m2 0h3M4 38.5h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m1 0h3m2 0h3m1 0h1m2 0h2m1 0h2m3 0h1M4 39.5h1m5 0h1m2 0h2m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h5m1 0h2M4 40.5h7m1 0h4m4 0h1m3 0h1m2 0h2m1 0h1m1 0h1m2 0h1m4 0h1"/></svg>
+      <div>
+        <p><span class="name">Tom's Notebook</span> <span class="label">10 min.</span></p>
+        <p><code>paperstrange.github.io/IndiaGames/<wbr>development/toms-notebook/0.3.1/</code></p>
+        <p>You draw and erase ink lines to water a seed, shelter two shoots and free a moth.</p>
+        <p>If the paper is cut off, have them scroll from the text above it.</p>
+        <p><span class="label">Watch:</span> after a page succeeds, do they try an idea of their own?</p>
+        <p class="ask"><span class="label">Ask:</span> "Did the page let you do what you wanted? What, if anything, did you change?"</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="second-side">
+    <h2>A way through the evening for your four</h2>
+    <p>The first pair played on 28 December: the sample and Same Potato. The second pair played on 29 December: Lift Your End!, Same Potato twice, Now YOU Run! and Open After Ten. Any game can take the place of another in its group, Briar &amp; Barter for Open After Ten for example.</p>
+
+    <table class="route" data-route="four">
+      <thead><tr><th>Minutes</th><th>At the laptop</th><th>On the phones</th><th>Ask or note</th></tr></thead>
+      <tbody>
+        <tr><td>0 to 10</td><td>Second pair: Lift Your End!</td><td>First pair, each on one phone game</td><td>"What is different from last time? Does your partner's pull still distract you?"</td></tr>
+        <tr><td>10 to 25</td><td>First pair: Same Potato, then Don't You Dare!</td><td>Second pair, each on one phone game</td><td>After Same Potato: "What was different from the last time you played it?" Then Don't You Dare!, with no word from you.</td></tr>
+        <tr><td>25 to 35</td><td>Second pair: Now YOU Run! The first pair watches.</td><td></td><td>At second 10, ask a watcher: "What wins, and who is ahead?" Afterwards, ask the second pair: "What is different from last time?"</td></tr>
+        <tr><td>35 to 50</td><td>Open After Ten: one of the first pair plays the first night as the file opens, with no word from you. Then the key C through the three looks, and a second night in the look they pick.</td><td>The others</td><td>Each of the four: "Which look do you like, and which one puts you off?" Note the look that the player picks.</td></tr>
+        <tr><td>50 to 60</td><td>One of each pair together: Don't You Dare!</td><td></td><td>Write down the first sentence that the one who knows it says to the other.</td></tr>
+        <tr><td>60 to 70</td><td>Mind the Neighbours, three walls each</td><td>The others</td><td>"What were you trying to do?"</td></tr>
+        <tr><td>70 to 75</td><td colspan="3">Each person alone: "There is time for one more game. Which one?" Then the cards.</td></tr>
+      </tbody>
+    </table>
+    <p>Same Potato comes in its second version, and the first pair knows the first one. If the first pair plays Lift Your End! this evening, their five minutes with it on 2 January are a second meeting; this table keeps it from them. Small Hours needs two people at one phone. A second computer of yours can run Open After Ten in the place of a phone game.</p>
+
+    <h2>One card for each game, four things</h2>
+    <table class="cards">
+      <thead><tr><th>Game</th><th>Rounds or minutes</th><th>Who asked for more</th><th>Second of the first laugh or shout</th><th>One sentence of a player, exact words</th></tr></thead>
+      <tbody>
+        <tr><td>Lift Your End!</td><td data-label="Rounds or minutes"></td><td data-label="Who asked for more"></td><td data-label="Second of the first laugh or shout"></td><td data-label="One sentence, exact words"></td></tr>
+        <tr><td>Don't You Dare!</td><td data-label="Rounds or minutes"></td><td data-label="Who asked for more"></td><td data-label="Second of the first laugh or shout"></td><td data-label="One sentence, exact words"></td></tr>
+        <tr><td>Now YOU Run!</td><td data-label="Rounds or minutes"></td><td data-label="Who asked for more"></td><td data-label="Second of the first laugh or shout"></td><td data-label="One sentence, exact words"></td></tr>
+        <tr><td>Same Potato</td><td data-label="Rounds or minutes"></td><td data-label="Who asked for more"></td><td data-label="Second of the first laugh or shout"></td><td data-label="One sentence, exact words"></td></tr>
+        <tr><td>Open After Ten</td><td data-label="Rounds or minutes"></td><td data-label="Who asked for more"></td><td data-label="Second of the first laugh or shout"></td><td data-label="One sentence, exact words"></td></tr>
+        <tr><td>Mind the Neighbours</td><td data-label="Rounds or minutes"></td><td data-label="Who asked for more"></td><td data-label="Second of the first laugh or shout"></td><td data-label="One sentence, exact words"></td></tr>
+        <tr><td>Briar &amp; Barter</td><td data-label="Rounds or minutes"></td><td data-label="Who asked for more"></td><td data-label="Second of the first laugh or shout"></td><td data-label="One sentence, exact words"></td></tr>
+        <tr><td>Small Hours</td><td data-label="Rounds or minutes"></td><td data-label="Who asked for more"></td><td data-label="Second of the first laugh or shout"></td><td data-label="One sentence, exact words"></td></tr>
+        <tr><td>Keeper's Frame</td><td data-label="Rounds or minutes"></td><td data-label="Who asked for more"></td><td data-label="Second of the first laugh or shout"></td><td data-label="One sentence, exact words"></td></tr>
+        <tr><td>The Thirteenth Bell</td><td data-label="Rounds or minutes"></td><td data-label="Who asked for more"></td><td data-label="Second of the first laugh or shout"></td><td data-label="One sentence, exact words"></td></tr>
+        <tr><td>Tom's Notebook</td><td data-label="Rounds or minutes"></td><td data-label="Who asked for more"></td><td data-label="Second of the first laugh or shout"></td><td data-label="One sentence, exact words"></td></tr>
+      </tbody>
+    </table>
+
+    <div class="closing">
+      <div>
+        <h2>At the end, and the next day</h2>
+        <ul>
+          <li>Ask each person alone: "There is time for one more game. Which one?" Compare the answers with your line.
+            <span class="answers"><span>A:</span><span>B:</span><span>C:</span><span>D:</span><span>E:</span><span>F:</span></span></li>
+          <li>The next day: "Which of the games do you remember?"</li>
+        </ul>
+        <h2>Two rules for you</h2>
+        <ul>
+          <li>Explain no rule.</li>
+          <li>Leave out whether they liked it, except for the three looks.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>To bring back</h2>
+        <ul>
+          <li>The session logs: press <kbd>0</kbd> at the end of each of the six new laptop games, each time the players change.</li>
+          <li>Briar &amp; Barter saves no log: photograph its evening screen before the next player starts.</li>
+          <li>On the phones only Small Hours saves something to send: the picture card of "Save our keepsake".</li>
+          <li>The cards, your line, and the answers to "one more game".</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="small">Every measured figure on these games so far comes from play by agents, and the minutes are plans or the games' own words. By the records, this evening is the first play of the first five games by people other than you.</p>
+  </div>
+</main>
+</body>
+</html>

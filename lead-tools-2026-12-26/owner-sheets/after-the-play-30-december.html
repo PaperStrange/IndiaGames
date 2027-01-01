@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After the play of 30 December: what your four friends said</title>
+<style>
+  :root { color-scheme: light dark; --ink: #1c1b22; --paper: #fbfaf7; --line: #8d897e; --soft: #55535c; --mark: #efe7d2; --field: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #f1efe9; --paper: #17161b; --line: #77747f; --soft: #bdbac4; --mark: #2c2a22; --field: #201f26; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px 16px 48px; background: var(--paper); color: var(--ink); font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; }
+  h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+  h2 { font-size: 1.1rem; margin: 0 0 8px; }
+  p { margin: 6px 0; max-width: 78ch; }
+  .small { color: var(--soft); font-size: 0.92rem; }
+  .block { border: 1px solid var(--line); padding: 12px 14px; margin: 14px 0 0; }
+  .first { background: var(--mark); border-left: 4px solid var(--ink); }
+  .friends { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
+  .friends .block { margin: 0; }
+  label, .question { display: block; margin: 10px 0 0; font-weight: 600; }
+  label .hint, .question .hint { font-weight: 400; color: var(--soft); }
+  input[type="text"], textarea { display: block; width: 100%; margin-top: 4px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--field); color: var(--ink); font: inherit; }
+  textarea { min-height: 5.4em; resize: vertical; }
+  .choices { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 6px; }
+  .choices label { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-weight: 400; min-height: 44px; }
+  .choices input { width: 22px; height: 22px; margin: 0; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+  .games { margin-top: 14px; }
+  .answers textarea { min-height: 14em; font: 15px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  button { margin-top: 8px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--ink); border-radius: 4px; background: var(--ink); color: var(--paper); font: inherit; font-weight: 600; cursor: pointer; }
+  @media (min-width: 760px) { .friends { grid-template-columns: 1fr 1fr; } }
+
+  @page { margin: 8mm 9mm; }
+  @media print {
+    :root { color-scheme: light; --ink: #000000; --paper: #ffffff; --line: #777777; --soft: #333333; --mark: #f1ead6; --field: #ffffff; }
+    body { padding: 0; font-size: 8.6pt; line-height: 1.22; }
+    main { max-width: none; }
+    h1 { font-size: 13pt; margin-bottom: 2pt; }
+    h2 { font-size: 9.6pt; margin-bottom: 1pt; }
+    p { margin: 1pt 0; max-width: none; }
+    .small { font-size: 8pt; }
+    .screen-only { display: none; }
+    .block { padding: 3pt 6pt 5pt; margin-top: 5pt; break-inside: avoid; }
+    .friends { grid-template-columns: 1fr 1fr; gap: 5pt; margin-top: 5pt; }
+    label, .question { margin-top: 3pt; }
+    /* 打印时每个字段是一条可以手写的横线，多行字段是一个空框 */
+    input[type="text"] { margin-top: 0; padding: 0 2pt; height: 15pt; border: 0; border-bottom: 0.7pt solid #000; border-radius: 0; }
+    textarea { margin-top: 2pt; padding: 2pt; min-height: 0; height: 43pt; border: 0.7pt solid #000; border-radius: 0; resize: none; overflow: hidden; }
+    .wide textarea { height: 50pt; }
+    .choices { gap: 0 14pt; margin-top: 1pt; }
+    .choices label { min-height: 0; gap: 4pt; }
+    .choices input { width: 9pt; height: 9pt; }
+    .games { margin-top: 4pt; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>After the play of 30 December: what your four friends said</h1>
+  <p>Fill in what you have. An empty field is an answer too. Copy their words as they wrote them, in any language. Use the labels A to D in the place of names: A and B are the pair of 28 December, C and D the two friends of 29 December.</p>
+
+  <section class="block first" data-section="The evening">
+    <h2>The evening</h2>
+    <div class="question" data-choice="Saturday's two friends (A and B) played Lift Your End! that evening">One answer is needed before Saturday: did A and B play Lift Your End! that evening?
+      <div class="choices">
+        <label><input type="radio" name="lift" value="yes"> yes</label>
+        <label><input type="radio" name="lift" value="no"> no</label>
+        <label><input type="radio" name="lift" value="not sure"> not sure</label>
+      </div>
+    </div>
+    <label>Anybody missing, or somebody extra? <input type="text" data-label="Missing or extra"></label>
+    <label>Games that nobody opened <input type="text" data-label="Games that nobody opened"></label>
+  </section>
+
+  <div class="friends">
+    <section class="block" data-section="Friend A (pair of 28 December)">
+      <h2>Friend A <span class="small">pair of 28 December</span></h2>
+      <label>"There is time for one more game." Which one? <input type="text" data-label="One more game"></label>
+      <label>Liked most, and why <input type="text" data-label="Liked most, and why"></label>
+      <label>Gave up on or disliked, and why <input type="text" data-label="Gave up on or disliked, and why"></label>
+      <div class="pair">
+        <label>Shop's three looks: likes <input type="text" data-label="Shop's looks, likes"></label>
+        <label>put off by <input type="text" data-label="Shop's looks, put off by"></label>
+      </div>
+      <label>In their own words <textarea data-label="Their own words"></textarea></label>
+    </section>
+
+    <section class="block" data-section="Friend B (pair of 28 December)">
+      <h2>Friend B <span class="small">pair of 28 December</span></h2>
+      <label>"There is time for one more game." Which one? <input type="text" data-label="One more game"></label>
+      <label>Liked most, and why <input type="text" data-label="Liked most, and why"></label>
+      <label>Gave up on or disliked, and why <input type="text" data-label="Gave up on or disliked, and why"></label>
+      <div class="pair">
+        <label>Shop's three looks: likes <input type="text" data-label="Shop's looks, likes"></label>
+        <label>put off by <input type="text" data-label="Shop's looks, put off by"></label>
+      </div>
+      <label>In their own words <textarea data-label="Their own words"></textarea></label>
+    </section>
+
+    <section class="block" data-section="Friend C (friends of 29 December)">
+      <h2>Friend C <span class="small">friends of 29 December</span></h2>
+      <label>"There is time for one more game." Which one? <input type="text" data-label="One more game"></label>
+      <label>Liked most, and why <input type="text" data-label="Liked most, and why"></label>
+      <label>Gave up on or disliked, and why <input type="text" data-label="Gave up on or disliked, and why"></label>
+      <div class="pair">
+        <label>Shop's three looks: likes <input type="text" data-label="Shop's looks, likes"></label>
+        <label>put off by <input type="text" data-label="Shop's looks, put off by"></label>
+      </div>
+      <label>In their own words <textarea data-label="Their own words"></textarea></label>
+    </section>
+
+    <section class="block" data-section="Friend D (friends of 29 December)">
+      <h2>Friend D <span class="small">friends of 29 December</span></h2>
+      <label>"There is time for one more game." Which one? <input type="text" data-label="One more game"></label>
+      <label>Liked most, and why <input type="text" data-label="Liked most, and why"></label>
+      <label>Gave up on or disliked, and why <input type="text" data-label="Gave up on or disliked, and why"></label>
+      <div class="pair">
+        <label>Shop's three looks: likes <input type="text" data-label="Shop's looks, likes"></label>
+        <label>put off by <input type="text" data-label="Shop's looks, put off by"></label>
+      </div>
+      <label>In their own words <textarea data-label="Their own words"></textarea></label>
+    </section>
+  </div>
+
+  <section class="block wide" data-section="The games and the evening as a whole">
+    <h2>The games and the evening as a whole</h2>
+    <label>About one game in particular <span class="hint">(name the game first)</span> <textarea data-label="About one game in particular"></textarea></label>
+    <label>What failed: a file, a key, a phone or the sound <input type="text" data-label="What failed"></label>
+    <div class="question" data-choice="Files that the key 0 saved">Files that the key 0 saved <span class="hint">(their names start with "session-", in the download folder of the browser)</span>
+      <div class="choices">
+        <label><input type="radio" name="logs" value="attached to my message"> attached to my message</label>
+        <label><input type="radio" name="logs" value="none were saved"> none were saved</label>
+        <label><input type="radio" name="logs" value="not looked yet"> not looked yet</label>
+      </div>
+    </div>
+    <p class="small games">The eleven games: Lift Your End! · Same Potato · Don't You Dare! · Now YOU Run! · Open After Ten (looks: Loud Slant, Negative, House lights) · Mind the Neighbours · Briar &amp; Barter · Small Hours · Keeper's Frame · The Thirteenth Bell · Tom's Notebook.</p>
+  </section>
+
+  <section class="block answers screen-only">
+    <h2>Your answers as text</h2>
+    <p>This box holds everything you typed above. Select it, copy it, and paste it into the chat with the lead. The page saves nothing, so keep it open until you have pasted.</p>
+    <textarea id="answersText" readonly aria-label="Your answers as text"></textarea>
+    <button type="button" id="selectAnswers">Select the text</button>
+  </section>
+</main>
+<script>
+// 把所有字段汇成一段纯文本，方便粘贴到 chat。页面不向任何地方发送内容，也不保存内容。
+const BLANK = '(left blank)';
+const answersText = document.getElementById('answersText');
+
+function valueOfChoice(question) {
+  const checked = question.querySelector('input[type="radio"]:checked');
+  return checked === null ? BLANK : checked.value;
+}
+
+function linesOfSection(section) {
+  // data-choice 是单选题，data-label 是文字字段；两者按页面上的顺序写出
+  const entries = Array.from(section.querySelectorAll('[data-choice], [data-label]'));
+  return entries.map((entry) => {
+    if (entry.dataset.choice !== undefined) {
+      return `- ${entry.dataset.choice}: ${valueOfChoice(entry)}`;
+    }
+    const text = entry.value.trim();
+    return `- ${entry.dataset.label}: ${text === '' ? BLANK : text}`;
+  });
+}
+
+function collectText() {
+  const sections = Array.from(document.querySelectorAll('[data-section]'));
+  const parts = sections.map((section) => [section.dataset.section, ...linesOfSection(section)].join('\n'));
+  return ['After the play of 30 December', ...parts].join('\n\n');
+}
+
+function hasAnswer() {
+  const typed = Array.from(document.querySelectorAll('[data-label]')).some((field) => field.value.trim() !== '');
+  return typed || document.querySelector('input[type="radio"]:checked') !== null;
+}
+
+function showText() {
+  answersText.value = collectText();
+}
+
+document.querySelector('main').addEventListener('input', showText);
+document.getElementById('selectAnswers').addEventListener('click', () => {
+  answersText.focus();
+  answersText.select();
+});
+// 已经填了内容时，关闭或重新加载页面之前浏览器先问一次
+window.addEventListener('beforeunload', (event) => {
+  if (hasAnswer()) {
+    event.preventDefault();
+  }
+});
+showText();
+</script>
+</body>
+</html>
