@@ -47,10 +47,10 @@ T1, T4 and T5 are scored on the set of look options of 22 December 2026, in the 
 
 ### The three inputs
 
-| Input | State on 29 December 2026 |
+| Input | State on 1 January 2027 |
 |---|---|
 | Point | Open: five works whose look the owner loves and three whose look the owner dislikes, each named by the owner. The owner's answers to options that the game-jam chat wrote are on record in "Looks the owner named". |
-| Play | Begun: play logs are on record since 29 December 2026 ("Play logs" below). The three sentences per game of the play list are open. |
+| Play | Begun: the owner's logs of three evenings with friends, 28, 29 and 30 December 2026, and of one play alone are on record ("Play logs" below). The three sentences per game of the play list are open. |
 | Tricks | Given: one trick each for sandbox, RTS and JRPG, on record in "Rule tricks by genre". |
 
 ## Tests of the role
