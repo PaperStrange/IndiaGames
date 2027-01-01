@@ -17,7 +17,7 @@ const WAIT_DOT_SPACING = 44;
 
 // 每个玩家的图形站在自己那一侧的地面上，赢的更大
 const PORTRAIT_X = [158, 1122];
-const FEET_Y = 472;
+const FEET_Y = 465;
 const PORTRAIT_HEIGHTS = { won: 300, lost: 180 };
 // 管家的旁边是这一局的瓷器：猫赢了的时候是碎片，管家赢了的时候是完好的茶壶。distance 是它离管家的中央多远
 const CHINA_BESIDE = {
@@ -27,7 +27,7 @@ const CHINA_BESIDE = {
 // 下一局的角色的头，在每个玩家那一行字的左边
 const NEXT_HEAD = { width: 56, height: 50 };
 // 每一行的中央离画面的上边缘多远，world 像素
-const LINES_Y = { name: 43, winner: 146, leader: 245, china: 313, tally: 384, swap: 452, goals: 528, again: 591, leave: 651 };
+const LINES_Y = { name: 43, winner: 146, leader: 245, china: 313, tally: 384, swap: 452, goals: 522, again: 592, leave: 652 };
 // 开始下一局的提示是结算画面上谁赢了以下最大的文字，它变大变小，颜色不变，所以一直看得清
 const AGAIN = { size: 44, height: 60, largestScale: 1.05 };
 // 回到标题画面的一行在下面的花边的上方

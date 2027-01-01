@@ -42,11 +42,13 @@ const ACT_KEY_GAP = 22;
 const PRESSED_KEY_DEPTH = 4;
 const MODE_Y = 610;
 // 一个人玩还是两个人玩：每个选择是它的键帽与按钮，两个选择之间隔开 MODE_GAP
+// 按钮的左右留得少，所以这一排离两个 seat 的键帽也有空处
 const MODE_KEY_GAP = 6;
-const MODE_GAP = 30;
+const MODE_GAP = 26;
+const MODE_PADDING = { x: 20, y: 18 };
 const START_Y = 676;
 // 两个人玩的时候只有一个人按下了，这么多秒之后提示说明一个人怎样开始
-const ALONE_SECONDS = 1.2;
+const ALONE_SECONDS = 0.7;
 const CORNER_MARGIN = 24;
 const CORNER_TEXT_GAP = 14;
 // 开始的提示在这两个透明度之间来回，最淡的时候也看得清
@@ -105,7 +107,7 @@ export class TitleScene extends Phaser.Scene {
     const choices = OFFERED_MODES.map((mode, position) => ({
       mode,
       cap: addKeyCap(this, 0, MODE_Y, String(position + 1)),
-      button: addButton(this, 0, MODE_Y, t(MODE_BUTTON_KEYS[mode]), 30).setOrigin(0, 0.5),
+      button: addButton(this, 0, MODE_Y, t(MODE_BUTTON_KEYS[mode]), 30).setPadding(MODE_PADDING.x, MODE_PADDING.y).setOrigin(0, 0.5),
     }));
     this.modeButtons = Object.fromEntries(choices.map(({ mode, button }) => [mode, button]));
     showChoice(this.modeButtons[this.mode], true);
