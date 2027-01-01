@@ -1,0 +1,7 @@
+server process 24354
+== lift: 80 windows, errors 0, canvas enlarged 0.9 to 2.7, page longer than the window in 0, smallest text Infinity
+== dare: 80 windows, errors 0, canvas enlarged 0.9 to 2.7, page longer than the window in 0, smallest text Infinity
+== run: 80 windows, errors 0, canvas enlarged 0.9 to 2.7, page longer than the window in 0, smallest text Infinity
+== potato: 80 windows, errors 0, canvas enlarged 0.9 to 2.7, page longer than the window in 0, smallest text Infinity
+== ten: 80 windows, errors 0, canvas enlarged 0.9 to 2.7, page longer than the window in 0, smallest text Infinity
+== neighbours: 80 windows, errors 0, canvas enlarged 0.9 to 2.7, page longer than the window in 0, smallest text Infinity

@@ -1,0 +1,125 @@
+[
+ {
+  "offset": -0.3,
+  "way": "wild",
+  "cuts": 1,
+  "distance": 57,
+  "glowWidth": 18,
+  "outcome": "missed",
+  "answer": [
+   "Missed"
+  ],
+  "lessonBefore": "Space: cut when the glow is under the knife",
+  "lessonAfter": "Space: cut when the glow is under the knife"
+ },
+ {
+  "offset": -0.2,
+  "way": "wild",
+  "cuts": 1,
+  "distance": 38,
+  "glowWidth": 18,
+  "outcome": "missed",
+  "answer": [
+   "Missed"
+  ],
+  "lessonBefore": "Space: cut when the glow is under the knife",
+  "lessonAfter": "Space: cut when the glow is under the knife"
+ },
+ {
+  "offset": -0.16,
+  "way": "wild",
+  "cuts": 1,
+  "distance": 28,
+  "glowWidth": 30,
+  "outcome": "cut",
+  "answer": [
+   "+5",
+   "Coins 15",
+   "← →: turn, before their light goes out"
+  ],
+  "lessonBefore": "Space: cut when the glow is under the knife",
+  "lessonAfter": "← →: turn, before their light goes out"
+ },
+ {
+  "offset": -0.14,
+  "way": "wild",
+  "cuts": 1,
+  "distance": 25,
+  "glowWidth": 30,
+  "outcome": "cut",
+  "answer": [
+   "+5",
+   "Coins 15",
+   "← →: turn, before their light goes out"
+  ],
+  "lessonBefore": "Space: cut when the glow is under the knife",
+  "lessonAfter": "← →: turn, before their light goes out"
+ },
+ {
+  "offset": 0,
+  "way": "wild",
+  "cuts": 1,
+  "distance": 0,
+  "glowWidth": 30,
+  "outcome": "cut",
+  "answer": [
+   "+5",
+   "Coins 15",
+   "← →: turn, before their light goes out"
+  ],
+  "lessonBefore": "Space: cut when the glow is under the knife",
+  "lessonAfter": "← →: turn, before their light goes out"
+ },
+ {
+  "offset": 0.14,
+  "way": "wild",
+  "cuts": 1,
+  "distance": 161,
+  "glowWidth": 18,
+  "outcome": "missed",
+  "answer": [
+   "Missed"
+  ],
+  "lessonBefore": "Space: cut when the glow is under the knife",
+  "lessonAfter": "Space: cut when the glow is under the knife"
+ },
+ {
+  "offset": 0.16,
+  "way": "wild",
+  "cuts": 1,
+  "distance": 158,
+  "glowWidth": 18,
+  "outcome": "missed",
+  "answer": [
+   "Missed"
+  ],
+  "lessonBefore": "Space: cut when the glow is under the knife",
+  "lessonAfter": "Space: cut when the glow is under the knife"
+ },
+ {
+  "offset": 0.2,
+  "way": "wild",
+  "cuts": 1,
+  "distance": 152,
+  "glowWidth": 18,
+  "outcome": "missed",
+  "answer": [
+   "Missed"
+  ],
+  "lessonBefore": "Space: cut when the glow is under the knife",
+  "lessonAfter": "Space: cut when the glow is under the knife"
+ },
+ {
+  "offset": 0.3,
+  "way": "wild",
+  "cuts": 1,
+  "distance": 133,
+  "glowWidth": 18,
+  "outcome": "missed",
+  "answer": [
+   "Missed"
+  ],
+  "lessonBefore": "Space: cut when the glow is under the knife",
+  "lessonAfter": "Space: cut when the glow is under the knife"
+ }
+]

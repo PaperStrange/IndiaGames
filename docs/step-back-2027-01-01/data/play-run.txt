@@ -1,0 +1,155 @@
+round 1: 59.5 s; result screen: Now YOU Run! | Time! | Player 2 wins | Player 1   Points 18   Catches 1   Cheese 15 | Player 2   Points 34   Catches 8   Cheese 10 | Rounds won   P1: 0   P2: 1   Ties: 0 | Catch = 3, cheese = 1. Most points win! | Player 1 hunts first in the next round | Press Space or tap to play again | Title: T   New guests, count from 0: N   Save the session log: key 0
+round 2: 59.5 s; result screen: Now YOU Run! | Time! | Player 2 wins | Player 1   Points 22   Catches 2   Cheese 16 | Player 2   Points 34   Catches 7   Cheese 13 | Rounds won   P1: 0   P2: 2   Ties: 0 | Catch = 3, cheese = 1. Most points win! | Player 1 hunts first in the next round | Press Space or tap to play again | Title: T   New guests, count from 0: N   Save the session log: key 0
+round 3: 59.5 s; result screen: Now YOU Run! | Time! | Player 2 wins | Player 1   Points 28   Catches 1   Cheese 25 | Player 2   Points 39   Catches 9   Cheese 12 | Rounds won   P1: 0   P2: 3   Ties: 0 | Catch = 3, cheese = 1. Most points win! | Player 1 hunts first in the next round | Press Space or tap to play again | Title: T   New guests, count from 0: N   Save the session log: key 0
+textOnText: 51 of 360 moments (14%); round 1, second 7.5: "+1" on "RUN!" 54% ; round 1, second 8.0: "+1" on "RUN!" 59% ; round 1, second 8.5: "+3" on "Now YOU run!" 37% ; round 1, second 12.0: "+3" on "CATCH!" 61% ; round 1, second 16.0: "+3" on "CATCH!" 58% ; round 1, second 16.5: "+3" on "CATCH!" 21%
+textOnPeople: 19 of 360 moments (5%); round 1, second 33.5: "Now YOU run!" on player-two-elephant 46% ; round 1, second 34.0: "Now YOU run!" on player-two-elephant-cooling 31% ; round 1, second 49.0: "Now YOU run!" on player-elephant 53% ; round 1, second 50.0: "CATCH!" on player-elephant-cooling 54% ; round 2, second 11.0: "CATCH!" on player-two-mouse-cooling 74% ; round 2, second 11.5: "CATCH!" on player-two-mouse-cooling 49%
+thingOnText: 2 of 360 moments (1%); round 2, second 45.0: star-hunter on "Catch = 3, cheese = 1. Most points win!" 25% ; round 2, second 45.5: star-hunter on "Catch = 3, cheese = 1. Most points win!" 20%
+run: 208 frames, 366 samples, problems: none
+  22155 px (0.071 of lower, 0.776 of upper), 43 of 366 samples, play, round 1, second 45.5: "Catch = 3, cheese = 1. Most points win!" OVER #3:Graphics
+  21086 px (0.24 of lower, 0.796 of upper), 12 of 366 samples, over, result 1, early: "Player 2 wins" OVER #3:Graphics
+  20887 px (0.09 of lower, 0.739 of upper), 65 of 366 samples, play, round 1, second 11.0: "W A S D: run into the other one" OVER #2:Graphics
+  18284 px (0.208 of lower, 1 of upper), 6 of 366 samples, over, result 1, early: "Time!" OVER #3:Graphics
+  17939 px (0.072 of lower, 0.987 of upper), 84 of 366 samples, play, round 3, second 57.0: "Now YOU run!" OVER #2:Graphics
+  17189 px (0.107 of lower, 0.578 of upper), 3 of 366 samples, over, result 1: "Press Space or tap to play again" OVER #0:Graphics
+  15521 px (0.097 of lower, 0.589 of upper), 6 of 366 samples, over, result 1, early: "Player 1 hunts first in the next round" OVER #0:Graphics
+  13421 px (0.084 of lower, 0.463 of upper), 61 of 366 samples, play, round 1, second 0.0: "W A S D: step on the floor star to hunt" OVER #1:Graphics
+  13240 px (0.331 of lower, 0.728 of upper), 24 of 366 samples, play, round 2, second 41.0: "Now YOU run!" OVER hunterStar <star-hunter>
+  9976 px (0.14 of lower, 1 of upper), 729 of 366 samples, play, round 1, second 41.0: "P2  20" OVER #6:Graphics
+  8874 px (0.097 of lower, 0.991 of upper), 163 of 366 samples, play, round 3, second 29.0: "+3" OVER #5:Graphics
+  8714 px (0.524 of lower, 0.479 of upper), 16 of 366 samples, play, round 3, second 57.0: "Now YOU run!" OVER pads.3.star <star-pad>
+  8556 px (0.097 of lower, 0.415 of upper), 6 of 366 samples, over, result 1, early: "Now YOU Run!" OVER #3:Graphics
+  7617 px (0.526 of lower, 0.418 of upper), 1 of 366 samples, play, round 1, second 49.0: "Now YOU run!" OVER playerSprites.0 <player-elephant>
+  6994 px (0.245 of lower, 0.202 of upper), 13 of 366 samples, play, round 2, second 45.0: hunterStar <star-hunter> OVER "Catch = 3, cheese = 1. Most points win!"
+  6880 px (0.043 of lower, 0.971 of upper), 393 of 366 samples, play, round 1, second 21.5: "CATCH!" OVER #1:Graphics
+  6649 px (0.499 of lower, 0.938 of upper), 1 of 366 samples, play, round 2, second 41.0: "CATCH!" OVER playerSprites.0 <player-cat>
+  6641 px (0.365 of lower, 0.741 of upper), 10 of 366 samples, play, round 1, second 8.5: "+3" OVER "Now YOU run!"
+  6330 px (0.392 of lower, 0.894 of upper), 28 of 366 samples, play, round 3, second 10.5: "CATCH!" OVER pads.2.star <star-pad>
+  5738 px (0.751 of lower, 0.316 of upper), 10 of 366 samples, play, round 2, second 41.0: "Now YOU run!" OVER pads.2.image <pad-elephant>
+  5507 px (0.721 of lower, 0.615 of upper), 4 of 366 samples, play, round 3, second 38.0: "+3" OVER pads.2.image <pad-elephant>
+  5377 px (0.759 of lower, 0.6 of upper), 40 of 366 samples, play, round 1, second 25.5: "+3" OVER "CATCH!"
+  5371 px (0.703 of lower, 0.295 of upper), 10 of 366 samples, play, round 3, second 57.0: "Now YOU run!" OVER pads.3.image <pad-empty>
+  5290 px (0.033 of lower, 0.113 of upper), 3 of 366 samples, over, result 1: "Title: T   New guests, count from 0: N   Save the session log: key 0" OVER #0:Graphics
+  5286 px (0.457 of lower, 0.291 of upper), 3 of 366 samples, play, round 1, second 33.5: "Now YOU run!" OVER playerSprites.1 <player-two-elephant>
+  5092 px (0.178 of lower, 0.568 of upper), 15 of 366 samples, play, round 3, second 29.5: "+3" OVER "Catch = 3, cheese = 1. Most points win!"
+  5022 px (0.056 of lower, 1 of upper), 133 of 366 samples, play, round 1, second 25.5: "RUN!" OVER #5:Graphics
+  5019 px (0.207 of lower, 1 of upper), 38 of 366 samples, play, round 2, second 52.5: "RUN!" OVER hunterStar <star-hunter>
+  5013 px (0.274 of lower, 1 of upper), 6 of 366 samples, play, round 1, second 36.5: "RUN!" OVER pads.2.star <star-pad>
+  5011 px (0.542 of lower, 0.708 of upper), 4 of 366 samples, play, round 1, second 50.0: "CATCH!" OVER playerSprites.0 <player-elephant-cooling>
+  4968 px (0.791 of lower, 0.273 of upper), 1 of 366 samples, play, round 3, second 28.5: "Now YOU run!" OVER playerSprites.1 <player-two-mouse-cooling>
+  4735 px (0.62 of lower, 0.669 of upper), 17 of 366 samples, play, round 3, second 44.5: "CATCH!" OVER pads.2.image <pad-elephant>
+  4715 px (0.749 of lower, 0.665 of upper), 3 of 366 samples, play, round 3, second 54.5: "CATCH!" OVER playerSprites.1 <player-two-mouse-cooling>
+  4705 px (0.062 of lower, 0.997 of upper), 39 of 366 samples, play, round 3, second 59.0: "EAT!" OVER #2:Graphics
+  4506 px (0.59 of lower, 0.635 of upper), 3 of 366 samples, play, round 3, second 54.5: "CATCH!" OVER pads.3.image <pad-mouse>
+  4481 px (0.246 of lower, 0.632 of upper), 1 of 366 samples, play, round 1, second 35.0: "CATCH!" OVER "Now YOU run!"
+  4323 px (0.566 of lower, 0.862 of upper), 3 of 366 samples, play, round 1, second 36.5: "RUN!" OVER pads.2.image <pad-empty>
+  4240 px (0.428 of lower, 0.233 of upper), 2 of 366 samples, play, round 3, second 14.5: "Now YOU run!" OVER playerSprites.1 <player-two-cat>
+  4008 px (0.54 of lower, 0.22 of upper), 6 of 366 samples, play, round 3, second 23.5: "Now YOU run!" OVER playerSprites.1 <player-two-elephant-cooling>
+  3801 px (0.498 of lower, 0.536 of upper), 15 of 366 samples, play, round 3, second 14.5: "CATCH!" OVER pads.2.image <pad-empty>
+  3637 px (0.902 of lower, 0.2 of upper), 5 of 366 samples, play, round 3, second 56.0: "Now YOU run!" OVER pads.2.figure <player-elephant>
+  3566 px (0.572 of lower, 0.71 of upper), 2 of 366 samples, play, round 1, second 50.0: "RUN!" OVER playerSprites.1 <player-two-mouse-cooling>
+  3214 px (0.192 of lower, 0.684 of upper), 5 of 366 samples, play, round 1, second 28.0: "EAT!" OVER pads.2.star <star-pad>
+  3138 px (0.129 of lower, 0.998 of upper), 46 of 366 samples, play, round 1, second 7.5: "+1" OVER hunterStar <star-hunter>
+  3096 px (0.268 of lower, 0.99 of upper), 1 of 366 samples, play, round 1, second 33.5: "+1" OVER playerSprites.1 <player-two-elephant>
+  3026 px (0.044 of lower, 1 of upper), 432 of 366 samples, play, round 2, second 48.5: "II" OVER #6:Graphics
+  2954 px (0.072 of lower, 0.105 of upper), 2 of 366 samples, play, round 1, second 4.0: "W A S D: run into the other one" OVER hunterStar <star-hunter>
+  2941 px (0.587 of lower, 0.938 of upper), 49 of 366 samples, play, round 1, second 8.0: "+1" OVER "RUN!"
+  2927 px (0.315 of lower, 0.585 of upper), 2 of 366 samples, play, round 2, second 56.5: "RUN!" OVER playerSprites.0 <player-elephant-cooling>
+  2905 px (0.72 of lower, 0.579 of upper), 1 of 366 samples, play, round 1, second 36.5: "RUN!" OVER pads.2.figure <player-elephant>
+  2820 px (0.33 of lower, 0.598 of upper), 1 of 366 samples, play, round 2, second 21.0: "EAT!" OVER playerSprites.0 <player-cat-cooling>
+  2806 px (0.378 of lower, 0.559 of upper), 7 of 366 samples, play, round 2, second 52.5: "RUN!" OVER playerSprites.1 <player-two-elephant-cooling>
+  2789 px (0.326 of lower, 0.887 of upper), 4 of 366 samples, play, round 3, second 21.5: "+1" OVER playerSprites.0 <player-cat>
+  2784 px (0.69 of lower, 0.392 of upper), 10 of 366 samples, play, round 3, second 14.5: "CATCH!" OVER pads.2.figure <player-elephant>
+  2741 px (0.096 of lower, 0.151 of upper), 5 of 366 samples, play, round 1, second 23.5: "Now YOU run!" OVER "Catch = 3, cheese = 1. Most points win!"
+  2521 px (0.063 of lower, 0.356 of upper), 76 of 366 samples, play, round 2, second 41.0: "CATCH!" OVER hunterStar <star-hunter>
+  2302 px (0.248 of lower, 0.127 of upper), 1 of 366 samples, play, round 3, second 57.0: "Now YOU run!" OVER playerSprites.0 <player-elephant-cooling>
+  2287 px (0.299 of lower, 0.126 of upper), 2 of 366 samples, play, round 2, second 30.5: "Now YOU run!" OVER pads.3.image <pad-mouse>
+  2285 px (0.299 of lower, 0.487 of upper), 5 of 366 samples, play, round 3, second 55.0: "EAT!" OVER pads.2.image <pad-elephant>
+  2255 px (0.72 of lower, 0.252 of upper), 10 of 366 samples, play, round 3, second 29.5: "+3" OVER "+1"
+  2218 px (0.29 of lower, 0.709 of upper), 2 of 366 samples, play, round 3, second 55.5: "+1" OVER pads.3.image <pad-mouse>
+  2185 px (0.465 of lower, 0.697 of upper), 14 of 366 samples, play, round 2, second 39.0: "+1" OVER "EAT!"
+  2111 px (0.954 of lower, 0.073 of upper), 4 of 366 samples, play, round 3, second 23.5: "W A S D: step on the floor star to hunt" OVER runnerDrops <runner-drops>
+  2078 px (0.762 of lower, 0.114 of upper), 1 of 366 samples, play, round 3, second 57.0: "Now YOU run!" OVER pads.3.figure <player-two-mouse>
+  1832 px (0.295 of lower, 0.389 of upper), 1 of 366 samples, play, round 3, second 55.0: "EAT!" OVER playerSprites.1 <player-two-mouse-cooling>
+  1710 px (0.233 of lower, 0.546 of upper), 3 of 366 samples, play, round 1, second 6.5: "+1" OVER playerSprites.1 <player-two-elephant-cooling>
+  1692 px (0.199 of lower, 0.36 of upper), 2 of 366 samples, play, round 1, second 28.5: "EAT!" OVER playerSprites.0 <player-cat>
+  1680 px (0.22 of lower, 0.045 of upper), 8 of 366 samples, play, round 1, second 0.0: "Who runs from whom?" OVER pads.2.image <pad-elephant>
+  1675 px (0.219 of lower, 0.072 of upper), 4 of 366 samples, play, round 3, second 0.0: "Cheese Party" OVER pads.2.image <pad-elephant>
+  1634 px (0.48 of lower, 0.326 of upper), 1 of 366 samples, play, round 3, second 24.0: "RUN!" OVER pads.3.figure <player-mouse>
+  1601 px (0.172 of lower, 0.179 of upper), 3 of 366 samples, play, round 3, second 29.0: "+3" OVER playerSprites.0 <player-elephant-cooling>
+  1589 px (0.01 of lower, 0.056 of upper), 6 of 366 samples, over, result 1, early: "Catch = 3, cheese = 1. Most points win!" OVER #0:Graphics
+  1570 px (1 of lower, 0.086 of upper), 8 of 366 samples, play, round 1, second 13.0: "Now YOU run!" OVER cheeseImages.0 <cheese-one>
+  1558 px (0.2 of lower, 0.499 of upper), 2 of 366 samples, play, round 3, second 9.5: "+1" OVER playerSprites.0 <player-mouse>
+  1542 px (0.99 of lower, 0.217 of upper), 14 of 366 samples, play, round 1, second 41.5: "CATCH!" OVER cheeseImages.0 <cheese-two>
+  1539 px (1 of lower, 0.085 of upper), 21 of 366 samples, play, round 3, second 38.0: "Now YOU run!" OVER cheeseImages.1 <cheese-two>
+  1474 px (0.052 of lower, 0.159 of upper), 1 of 366 samples, play, round 2, second 45.5: playerSprites.0 <player-elephant> OVER "Catch = 3, cheese = 1. Most points win!"
+  1400 px (0.889 of lower, 0.297 of upper), 11 of 366 samples, play, round 3, second 26.5: "EAT!" OVER cheeseImages.2 <cheese-both>
+  1307 px (0.384 of lower, 0.072 of upper), 1 of 366 samples, play, round 3, second 23.5: "Now YOU run!" OVER pads.3.figure <player-mouse>
+  1258 px (0.811 of lower, 0.177 of upper), 7 of 366 samples, play, round 3, second 7.5: "CATCH!" OVER cheeseImages.2 <cheese-one>
+  1096 px (0.699 of lower, 0.033 of upper), 4 of 366 samples, play, round 3, second 0.0: "More cheese, and it comes back sooner" OVER cheeseImages.0 <cheese-two>
+  1065 px (0.136 of lower, 0.119 of upper), 2 of 366 samples, play, round 2, second 37.5: "+3" OVER playerSprites.0 <player-mouse-cooling>
+  1050 px (0.124 of lower, 0.209 of upper), 3 of 366 samples, play, round 2, second 12.0: "RUN!" OVER playerSprites.0 <player-cat-cooling>
+  1013 px (0.159 of lower, 0.215 of upper), 2 of 366 samples, play, round 1, second 28.5: "EAT!" OVER playerSprites.1 <player-two-cat>
+  977 px (0.034 of lower, 0.084 of upper), 360 of 366 samples, play, round 2, second 42.0: scoreBar OVER "Catch = 3, cheese = 1. Most points win!"
+  976 px (0.034 of lower, 0.138 of upper), 5 of 366 samples, play, round 1, second 19.5: "CATCH!" OVER "Catch = 3, cheese = 1. Most points win!"
+  921 px (0.42 of lower, 0.294 of upper), 8 of 366 samples, play, round 2, second 29.0: "+1" OVER runnerDrops <runner-drops>
+  898 px (0.405 of lower, 0.032 of upper), 1 of 366 samples, play, round 1, second 6.0: "Arrows: run into the other one" OVER runnerDrops <runner-drops>
+  898 px (0.58 of lower, 0.179 of upper), 4 of 366 samples, play, round 3, second 7.0: "RUN!" OVER cheeseImages.2 <cheese-two>
+  878 px (0.031 of lower, 0.186 of upper), 5 of 366 samples, play, round 3, second 19.5: "EAT!" OVER "Catch = 3, cheese = 1. Most points win!"
+  777 px (0.063 of lower, 0.067 of upper), 360 of 366 samples, play, round 3, second 29.0: scoreBar OVER "Time 30"
+  775 px (0.123 of lower, 0.247 of upper), 11 of 366 samples, play, round 3, second 18.5: "+1" OVER playerSprites.1 <player-two-cat>
+  718 px (0.223 of lower, 0.101 of upper), 2 of 366 samples, play, round 2, second 44.5: "CATCH!" OVER pads.2.figure <player-two-elephant>
+  674 px (0.107 of lower, 0.075 of upper), 1 of 366 samples, play, round 2, second 12.5: "+3" OVER playerSprites.1 <player-two-mouse>
+  658 px (0.296 of lower, 0.093 of upper), 1 of 366 samples, play, round 2, second 12.0: "CATCH!" OVER runnerDrops <runner-drops>
+  655 px (0.039 of lower, 0.209 of upper), 3 of 366 samples, play, round 1, second 28.0: "+1" OVER pads.2.star <star-pad>
+  522 px (0.018 of lower, 0.235 of upper), 4 of 366 samples, play, round 2, second 12.0: runnerDrops <runner-drops> OVER "Catch = 3, cheese = 1. Most points win!"
+  423 px (0.05 of lower, 0.015 of upper), 1 of 366 samples, play, round 1, second 6.0: "Arrows: run into the other one" OVER playerSprites.0 <player-cat-cooling>
+  301 px (0.229 of lower, 0.017 of upper), 8 of 366 samples, play, round 1, second 33.5: "Now YOU run!" OVER sparks
+  276 px (0.032 of lower, 0.055 of upper), 1 of 366 samples, play, round 2, second 12.5: "RUN!" OVER playerSprites.0 <player-cat>
+  265 px (0.041 of lower, 0.053 of upper), 2 of 366 samples, play, round 1, second 20.0: "RUN!" OVER playerSprites.1 <player-two-cat-cooling>
+  240 px (0.003 of lower, 0.007 of upper), 6 of 366 samples, over, result 1, early: "Player 1   Points 18   Catches 1   Cheese 15" OVER #3:Graphics
+  222 px (0.499 of lower, 0.031 of upper), 7 of 366 samples, play, round 3, second 54.5: "CATCH!" OVER sparks
+  199 px (0.126 of lower, 0.04 of upper), 1 of 366 samples, play, round 1, second 6.5: "RUN!" OVER cheeseImages.2 <cheese-one>
+  196 px (0.002 of lower, 0.016 of upper), 1 of 366 samples, play, round 2, second 12.5: "Time 47" OVER #5:Graphics
+  192 px (0.211 of lower, 0.038 of upper), 5 of 366 samples, play, round 2, second 48.0: "RUN!" OVER sparks
+  153 px (0.069 of lower, 0.008 of upper), 5 of 366 samples, play, round 1, second 49.5: "Now YOU run!" OVER runnerDrops <runner-drops>
+  151 px (0.005 of lower, 0.024 of upper), 2 of 366 samples, play, round 2, second 45.5: playerSprites.1 <player-two-mouse-cooling> OVER "Catch = 3, cheese = 1. Most points win!"
+  150 px (0.048 of lower, 0.013 of upper), 2 of 366 samples, play, round 3, second 29.5: scoreBar OVER "+1"
+  149 px (0.015 of lower, 0.03 of upper), 1 of 366 samples, play, round 2, second 48.0: "RUN!" OVER playerSprites.1 <player-two-mouse>
+  147 px (0.023 of lower, 0.021 of upper), 1 of 366 samples, play, round 2, second 12.0: "CATCH!" OVER playerSprites.1 <player-two-mouse>
+  130 px (0.084 of lower, 0.014 of upper), 1 of 366 samples, play, round 2, second 42.0: "+3" OVER cheeseImages.3 <cheese-one>
+  126 px (0.096 of lower, 0.04 of upper), 2 of 366 samples, play, round 1, second 33.5: "+1" OVER sparks
+  120 px (0.016 of lower, 0.025 of upper), 2 of 366 samples, play, round 3, second 13.5: "EAT!" OVER pads.3.image <pad-mouse>
+  110 px (0.11 of lower, 0.023 of upper), 1 of 366 samples, play, round 2, second 22.0: "EAT!" OVER sparks
+  94 px (0.003 of lower, 0.011 of upper), 1 of 366 samples, play, round 3, second 27.5: playerSprites.0 <player-cat> OVER "Catch = 3, cheese = 1. Most points win!"
+  88 px (0.01 of lower, 0.003 of upper), 1 of 366 samples, play, round 3, second 24.0: "W A S D: step on the floor star to hunt" OVER playerSprites.0 <player-cat-cooling>
+  73 px (0.003 of lower, 0.003 of upper), 2 of 366 samples, play, round 2, second 6.5: "W A S D: step on the floor star to hunt" OVER hunterStar <star-hunter>
+  66 px (0.002 of lower, 0.002 of upper), 1 of 366 samples, play, round 3, second 0.0: "More cheese, and it comes back sooner" OVER hunterStar <star-hunter>
+  jump signTexts.0: 233 times, at most 961 px in one step
+  jump hunterStar: 59 times, at most 897 px in one step
+  jump runnerDrops: 61 times, at most 995 px in one step
+  jump leadCrown: 4 times, at most 596 px in one step
+  jump #0:Graphics: 54 times, at most 982 px in one step
+  jump playerSprites.0: 54 times, at most 982 px in one step
+  jump #0:Text: 2 times, at most 45 px in one step
+  texture pads.0.image: changed 39 times
+  texture pads.1.image: changed 39 times
+  texture pads.2.image: changed 48 times
+  texture cheeseImages.0: changed 58 times
+  texture cheeseImages.1: changed 51 times
+  texture cheeseImages.2: changed 65 times
+  texture playerSprites.0: changed 128 times
+  texture scoreMarks.0: changed 55 times
+  texture #47:Image: changed 7 times
+  texture pads.3.image: changed 58 times
+  texture playerSprites.1: changed 134 times
+  texture scoreMarks.1: changed 59 times
+  texture #48:Image: changed 7 times
+  texture pads.3.figure: changed 3 times
+  texture cheeseImages.3: changed 50 times
+  texture pads.2.figure: changed 4 times
+  texture pads.0.figure: changed 3 times
+  texture pads.1.figure: changed 3 times
+  texture #46:Image: changed 2 times
+  texture cheeseImages.4: changed 12 times
+  texture #49:Image: changed 2 times
+  texture #50:Image: changed 1 times

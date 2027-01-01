@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step back: eleven games, four people</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --ground: #edf0f4;
+    --sheet: #ffffff;
+    --ink: #14161c;
+    --quiet: #4a5060;
+    --line: #b9c0cc;
+    --band: #14161c;
+    --on-band: #f4f6fa;
+    --more: #0a654a;
+    --quit: #ab2317;
+    --bug: #5a2da3;
+    --on-mark: #ffffff;
+    --wash: #dcf0e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101218;
+      --sheet: #1a1d26;
+      --ink: #eef1f6;
+      --quiet: #b4bccb;
+      --line: #434a5a;
+      --band: #2a2f3c;
+      --on-band: #f4f6fa;
+      --more: #63d9ab;
+      --quit: #ff978c;
+      --bug: #c7adff;
+      --on-mark: #101218;
+      --wash: #17362c;
+    }
+  }
+  /* 打印总是浅色，省去大块的深色 */
+  @media print {
+    :root {
+      color-scheme: light;
+      --ground: #ffffff;
+      --sheet: #ffffff;
+      --ink: #14161c;
+      --quiet: #4a5060;
+      --line: #b9c0cc;
+      --band: #14161c;
+      --on-band: #f4f6fa;
+      --more: #0a654a;
+      --quit: #ab2317;
+      --bug: #5a2da3;
+      --on-mark: #ffffff;
+      --wash: #dcf0e7;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.4;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  h1, h2, h3, .big { font-family: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif; font-weight: 800; line-height: 1.1; text-wrap: balance; }
+  main, .top > * { max-width: 1200px; margin-inline: auto; }
+  main { padding: 0 1rem 2.5rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .small { font-size: .9rem; color: var(--quiet); }
+  .tag { font-size: .875rem; color: var(--quiet); white-space: nowrap; }
+  svg { display: block; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+  .top { background: var(--band); color: var(--on-band); padding: 1.4rem 1rem 1.5rem; }
+  .top h1 { font-size: clamp(1.9rem, 5vw, 3.1rem); }
+  .top .class { font-size: 1rem; margin-top: .5rem; }
+  .answers { display: grid; gap: .9rem; margin-top: 1.1rem; }
+  .answers dt { font-size: .95rem; }
+  .answers dd { font-weight: 700; }
+
+  section { margin-top: 1.9rem; }
+  h2 { font-size: 1.6rem; margin-bottom: .3rem; }
+
+  /* 十一个游戏与四个人 */
+  .legend { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; list-style: none; margin: .5rem 0 .8rem; font-size: .95rem; }
+  .legend li { display: flex; align-items: center; gap: .4rem; }
+  .mark { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; color: var(--on-mark); flex: none; }
+  .mark svg { width: 1.2rem; height: 1.2rem; }
+  .mark.more { background: var(--more); font-weight: 800; font-size: 1rem; }
+  .mark.liked { background: var(--more); border-radius: 50%; }
+  .mark.liked svg { fill: currentColor; stroke: none; }
+  .mark.quit { background: var(--quit); }
+  .mark.bug { background: var(--bug); border-radius: .5rem; }
+
+  .games { width: 100%; border-collapse: collapse; background: var(--sheet); }
+  .games tr { display: grid; grid-template-columns: 1fr repeat(4, 2.45rem); align-items: center; border-bottom: 1px solid var(--line); padding: .45rem .5rem; }
+  .games th, .games td { text-align: left; font-weight: 400; }
+  .games thead th { font-weight: 800; }
+  .games .person { text-align: center; }
+  .games .marks { display: flex; flex-direction: column; align-items: center; gap: .2rem; }
+  .games .pair { grid-column: span 2; flex-direction: row; justify-content: center; font-size: .875rem; }
+  .games .note { grid-column: 1 / -1; font-size: .92rem; padding-top: .2rem; }
+  .games thead .note { display: none; }
+  .games .name b { display: block; font-size: 1.05rem; line-height: 1.2; }
+  .games .kept { background: var(--wash); }
+  .verdict { display: inline-block; font-size: .875rem; font-weight: 700; padding: .05rem .45rem; margin-top: .2rem; border: 2px solid var(--quiet); color: var(--quiet); }
+  .kept .verdict { background: var(--more); border-color: var(--more); color: var(--on-mark); }
+
+  .three { display: grid; gap: 1rem; margin-top: .7rem; }
+  .three article { background: var(--sheet); border-top: .5rem solid var(--more); padding: .8rem 1rem 1rem; }
+  .three h3 { font-size: 1.35rem; margin-bottom: .5rem; }
+  .three dt { font-size: .875rem; font-weight: 700; color: var(--more); }
+  .three dd { margin-bottom: .5rem; }
+
+  .faults { width: 100%; border-collapse: collapse; background: var(--sheet); margin-top: .7rem; }
+  .faults tr { display: block; padding: .7rem; border-bottom: 1px solid var(--line); }
+  .faults thead { display: none; }
+  .faults th, .faults td { display: block; text-align: left; font-weight: 400; vertical-align: top; }
+  .faults tbody th { font-weight: 700; }
+  .faults td { margin-top: .3rem; }
+  .faults .lead { font-size: .875rem; font-weight: 700; color: var(--quit); }
+  .faults .lead.ok { color: var(--more); }
+
+  .gate { list-style: none; counter-reset: step; display: grid; gap: .5rem; margin-top: .7rem; }
+  .gate li { counter-increment: step; background: var(--sheet); border-left: .4rem solid var(--ink); padding: .5rem .7rem; }
+  .gate li::before { content: counter(step) ". "; font-weight: 800; }
+  .gate li.you { border-color: var(--more); background: var(--wash); }
+  .gate .who { display: block; font-size: .875rem; color: var(--quiet); }
+
+  .decisions { display: grid; gap: .8rem; margin-top: .7rem; }
+  .decisions article { background: var(--sheet); padding: .75rem .9rem .9rem; border: 1px solid var(--line); }
+  .decisions h3 { font-size: 1.15rem; }
+  .decisions .by { font-size: .875rem; font-weight: 700; color: var(--quit); }
+  .decisions p { margin-top: .25rem; font-size: .95rem; }
+  .options { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+  .options li { border: 2px solid var(--ink); padding: .15rem .55rem; font-size: .95rem; }
+  .options .advice { background: var(--more); border-color: var(--more); color: var(--on-mark); font-weight: 700; }
+
+  @media (min-width: 700px) {
+    main { padding-inline: 1.5rem; }
+    .top { padding-inline: 1.5rem; }
+    .answers { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .games tr { grid-template-columns: 14rem repeat(4, 4rem) 1fr; column-gap: .2rem; }
+    .games .marks { flex-direction: row; justify-content: center; }
+    .games .note { grid-column: auto; padding: 0 0 0 .8rem; }
+    .games thead .note { display: block; }
+    .faults { display: table; }
+    .faults thead { display: table-header-group; }
+    .faults tr { display: table-row; }
+    .faults th, .faults td { display: table-cell; padding: .5rem .8rem; border-bottom: 1px solid var(--line); }
+    .faults thead th { font-weight: 800; }
+    .faults .lead { display: none; }
+    .faults th:first-child { width: 30%; }
+    .faults th:nth-child(2) { width: 38%; }
+    .decisions { grid-template-columns: repeat(2, 1fr); }
+    .gate { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1000px) {
+    .three { grid-template-columns: repeat(3, 1fr); }
+    .decisions { grid-template-columns: repeat(3, 1fr); }
+    .gate { grid-template-columns: repeat(7, 1fr); gap: .4rem; }
+    .gate li { border-left: 0; border-top: .4rem solid var(--ink); }
+  }
+
+  /* 一张纸的两面：第一面是人与游戏，第二面是缺陷、关口与决定 */
+  @page { margin: 8mm; }
+  @media print {
+    html { font-size: 11.5px; }
+    body { line-height: 1.22; }
+    main { padding: 0; max-width: none; }
+    section { margin-top: .8rem; }
+    h2 { font-size: 1.45rem; margin-bottom: .15rem; }
+    .top { padding: .6rem 1rem .7rem; }
+    .top h1 { font-size: 2.1rem; }
+    .top .class { margin-top: .25rem; }
+    .answers { grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: .5rem; }
+    .legend { margin: .2rem 0 .4rem; }
+    .mark { width: 1.45rem; height: 1.45rem; }
+    .mark svg { width: 1rem; height: 1rem; }
+    .games tr { grid-template-columns: 16rem repeat(4, 3.4rem) 1fr; column-gap: .2rem; padding: .22rem .5rem; }
+    .games .name b { display: inline; margin-right: .35rem; }
+    .games .verdict { margin-top: 0; border-width: 1px; padding: 0 .3rem; }
+    .three article { padding: .5rem .7rem; }
+    .three h3 { margin-bottom: .25rem; }
+    .three dd { margin-bottom: .25rem; }
+    .three, .faults, .gate, .decisions { margin-top: .35rem; }
+    .options { margin-top: .3rem; gap: .25rem; }
+    .options li { border-width: 1px; padding: .05rem .4rem; }
+    .games .marks { flex-direction: row; justify-content: center; }
+    .games .note { grid-column: auto; padding: 0 0 0 .8rem; }
+    .games thead .note { display: block; }
+    .three { grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+    .second { break-before: page; margin-top: 0; }
+    .faults thead { display: table-header-group; }
+    .faults tr { display: table-row; }
+    .faults th, .faults td { display: table-cell; padding: .3rem .6rem; border-bottom: 1px solid var(--line); }
+    .faults thead th { font-weight: 800; }
+    .faults .lead { display: none; }
+    .gate { grid-template-columns: repeat(7, 1fr); gap: .4rem; }
+    .gate li { border-left: 0; border-top: .4rem solid var(--ink); padding: .4rem; }
+    .decisions { grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+    .decisions article { padding: .4rem .6rem; }
+    article, tr, li { break-inside: avoid; }
+    .three article { border: 1px solid var(--line); border-top: .5rem solid var(--more); }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.6 12.6a5.4 5.4 0 0 1 7.6-7.7l.8.8.8-.8a5.4 5.4 0 0 1 7.6 7.7z"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+  <symbol id="bug" viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="5" ry="6.5"/><path d="M9.5 7.5 7 4M14.5 7.5 17 4M7 12H2.5M17 12h4.500M7.500 17 4 20M16.500 17 20 20M12 9v10"/></symbol>
+</svg>
+
+<header class="top">
+  <h1>Eleven games, four people: three got one vote each</h1>
+  <p class="class">Four people, one evening, told by the owner. 30 December 2026, notes put together a day later.</p>
+  <dl class="answers">
+    <div>
+      <dt>"why people want to take time to play?"</dt>
+      <dd>Our first screens show no reason. Three people found one each after starting: a cat, an easy win, a store to run and buy.</dd>
+    </div>
+    <div>
+      <dt>"how your game fit in the need for various or specific group?"</dt>
+      <dd>Five of our six design records name no kind of person, and none shows that we asked anybody before building.</dd>
+    </div>
+    <div>
+      <dt>"will the game bring player in a loop?"</dt>
+      <dd>Not as they are. That is our guess; no note says that somebody began a next round unasked.</dd>
+    </div>
+  </dl>
+</header>
+
+<main>
+  <section>
+    <h2>Who wanted what</h2>
+    <ul class="legend">
+      <li><span class="mark more">+1</span> one more game</li>
+      <li><span class="mark liked"><svg><use href="#heart"/></svg></span> liked most</li>
+      <li><span class="mark quit"><svg><use href="#cross"/></svg></span> gave up or disliked</li>
+      <li><span class="mark bug"><svg><use href="#bug"/></svg></span> saw a bug</li>
+      <li>No mark: the notes name nobody</li>
+    </ul>
+    <table class="games" role="table">
+      <thead role="rowgroup">
+        <tr role="row"><th role="columnheader">Game, and what we do</th><th role="columnheader" class="person">A</th><th role="columnheader" class="person">B</th><th role="columnheader" class="person">C</th><th role="columnheader" class="person">D</th><th role="columnheader" class="note">What you told us</th></tr>
+      </thead>
+      <tbody role="rowgroup">
+        <tr role="row" class="kept">
+          <th role="rowheader" class="name"><b>Don't You Dare!</b><span class="verdict">Keep, first</span></th>
+          <td role="cell"><div class="marks"><span class="mark more">+1</span><span class="mark liked"><svg><use href="#heart"/></svg></span><span class="sr">One more, liked most</span></div></td>
+          <td role="cell"></td><td role="cell"></td><td role="cell"></td>
+          <td role="cell" class="note">"a lovely cat similar with her pet". The cat got the laugh. C and D asked for "more items or skills".</td>
+        </tr>
+        <tr role="row" class="kept">
+          <th role="rowheader" class="name"><b>Open After Ten</b><span class="verdict">Keep, second</span></th>
+          <td role="cell"></td><td role="cell"></td>
+          <td role="cell"><div class="marks"><span class="mark more">+1</span><span class="mark liked"><svg><use href="#heart"/></svg></span><span class="sr">One more, liked most</span></div></td>
+          <td role="cell"></td>
+          <td role="cell" class="note">"the achievement to run and buy a store". D liked none of the three looks: "creepy facial expression and movement".</td>
+        </tr>
+        <tr role="row" class="kept">
+          <th role="rowheader" class="name"><b>Same Potato</b><span class="verdict">Repair, third</span></th>
+          <td role="cell"></td>
+          <td role="cell"><div class="marks"><span class="mark more">+1</span><span class="mark liked"><svg><use href="#heart"/></svg></span><span class="sr">One more, liked most</span></div></td>
+          <td role="cell"></td><td role="cell"></td>
+          <td role="cell" class="note">"easy to win". "Both pairs stopped at five rounds or earlier".</td>
+        </tr>
+        <tr role="row">
+          <th role="rowheader" class="name"><b>Lift Your End!</b><span class="verdict">Park, first to return</span></th>
+          <td role="cell"><div class="marks"><span class="mark quit"><svg><use href="#cross"/></svg></span><span class="sr">Gave up</span></div></td>
+          <td role="cell"><div class="marks"><span class="mark quit"><svg><use href="#cross"/></svg></span><span class="sr">Gave up</span></div></td>
+          <td role="cell" colspan="2" class="marks pair"><span class="mark bug"><svg><use href="#bug"/></svg></span><span>C or D<span class="sr"> saw a bug</span></span></td>
+          <td role="cell" class="note">A and B left before round 3. C and D: "almost no reaction to the change".</td>
+        </tr>
+        <tr role="row">
+          <th role="rowheader" class="name"><b>Now YOU Run!</b><span class="verdict">Park</span></th>
+          <td role="cell"></td><td role="cell"></td><td role="cell"></td><td role="cell"></td>
+          <td role="cell" class="note">"more obvious to understand". The speeds: "controversial".</td>
+        </tr>
+        <tr role="row">
+          <th role="rowheader" class="name"><b>Mind the Neighbours</b><span class="verdict">Park</span></th>
+          <td role="cell"></td>
+          <td role="cell"><div class="marks"><span class="mark quit"><svg><use href="#cross"/></svg></span><span class="sr">Disliked</span></div></td>
+          <td role="cell"></td><td role="cell"></td>
+          <td role="cell" class="note">Nearly all found it "boring to continue even after the day1". "obvious bugs", and the notes do not say who saw them.</td>
+        </tr>
+        <tr role="row">
+          <th role="rowheader" class="name"><b>Briar &amp; Barter</b><span class="verdict">Park, private</span></th>
+          <td role="cell"><div class="marks"><span class="mark quit"><svg><use href="#cross"/></svg></span><span class="sr">Gave up</span></div></td>
+          <td role="cell"><div class="marks"><span class="mark quit"><svg><use href="#cross"/></svg></span><span class="sr">Gave up</span></div></td>
+          <td role="cell"><div class="marks"><span class="mark quit"><svg><use href="#cross"/></svg></span><span class="sr">Gave up</span></div></td>
+          <td role="cell"><div class="marks"><span class="mark quit"><svg><use href="#cross"/></svg></span><span class="sr">Gave up</span></div></td>
+          <td role="cell" class="note">One left at once: "too many words to read". Three left "after 5 or 6 clicks".</td>
+        </tr>
+        <tr role="row">
+          <th role="rowheader" class="name"><b>Small Hours</b><span class="verdict">Park</span></th>
+          <td role="cell"><div class="marks"><span class="mark quit"><svg><use href="#cross"/></svg></span><span class="sr">Gave up</span></div></td>
+          <td role="cell"><div class="marks"><span class="mark quit"><svg><use href="#cross"/></svg></span><span class="sr">Gave up</span></div></td>
+          <td role="cell"></td><td role="cell"></td>
+          <td role="cell" class="note">"same with a note app rather than a game", from both pairs.</td>
+        </tr>
+        <tr role="row">
+          <th role="rowheader" class="name"><b>Keeper's Frame</b><span class="verdict">Park</span></th>
+          <td role="cell"><div class="marks"><span class="mark quit"><svg><use href="#cross"/></svg></span><span class="sr">Gave up</span></div></td>
+          <td role="cell"><div class="marks"><span class="mark quit"><svg><use href="#cross"/></svg></span><span class="sr">Gave up</span></div></td>
+          <td role="cell"></td><td role="cell"></td>
+          <td role="cell" class="note">"too flat to keep going on reading or playing". It promised 3D.</td>
+        </tr>
+        <tr role="row">
+          <th role="rowheader" class="name"><b>The Thirteenth Bell</b><span class="verdict">Park</span></th>
+          <td role="cell"><div class="marks"><span class="mark quit"><svg><use href="#cross"/></svg></span><span class="sr">Gave up</span></div></td>
+          <td role="cell"><div class="marks"><span class="mark quit"><svg><use href="#cross"/></svg></span><span class="sr">Gave up</span></div></td>
+          <td role="cell"></td><td role="cell"></td>
+          <td role="cell" class="note">"the story was fun for some of them". The map, the reading and the buttons were not.</td>
+        </tr>
+        <tr role="row">
+          <th role="rowheader" class="name"><b>Tom's Notebook</b><span class="verdict">Park until after the jam</span></th>
+          <td role="cell"><div class="marks"><span class="mark quit"><svg><use href="#cross"/></svg></span><span class="sr">Gave up</span></div></td>
+          <td role="cell"><div class="marks"><span class="mark quit"><svg><use href="#cross"/></svg></span><span class="sr">Gave up</span></div></td>
+          <td role="cell"></td><td role="cell"></td>
+          <td role="cell" class="note">It "confused them about what an idea it wanted to deliver".</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-top:.5rem">D chose no game and disliked "Nearly most of games"; the notes do not say which. C disliked "None of them, maybe just to be polite".</p>
+  </section>
+
+  <section>
+    <h2>The three we go on with</h2>
+    <p class="small">The quotations above are people. Who it is for, why and the loop are our guess until people play the change.</p>
+    <div class="three">
+      <article>
+        <h3>1. Don't You Dare!</h3>
+        <dl>
+          <dt>For whom</dt><dd>Somebody who loves a cat, with a friend on the same sofa.</dd>
+          <dt>Why they take the time</dt><dd>One of you is a cat who breaks things on purpose, and the other has to watch.</dd>
+          <dt>The loop</dt><dd>The one who lost picks what stands in the house next, and wants to see it work.</dd>
+          <dt>Work</dt><dd>4 to 21 January. It rests when no pair starts round 6 unasked.</dd>
+        </dl>
+      </article>
+      <article>
+        <h3>2. Open After Ten</h3>
+        <dl>
+          <dt>For whom</dt><dd>One person, alone in the evening, who wants to build something up.</dd>
+          <dt>Why they take the time</dt><dd>You run a small night shop, and piece by piece it becomes yours. Today nobody can buy it.</dd>
+          <dt>The loop</dt><dd>Each night pays for one more part, and each part brings a new person with a story.</dd>
+          <dt>Work</dt><dd>After the jam. New faces come before anything else.</dd>
+        </dl>
+      </article>
+      <article>
+        <h3>3. Same Potato</h3>
+        <dl>
+          <dt>For whom</dt><dd>Two people with ten minutes and something to settle.</dd>
+          <dt>Why they take the time</dt><dd>You sell each other one potato for more and more money until it bursts in a hand.</dd>
+          <dt>The loop</dt><dd>The one who lost now knows which potato is the golden one.</dd>
+          <dt>Work</dt><dd>One change after the jam. Weak point: it makes the win less easy for B.</dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section class="second">
+    <h2>What people saw while our checks passed</h2>
+    <table class="faults">
+      <thead><tr><th>People, in your words</th><th>What a script or an agent's look found</th><th>The check that passed</th></tr></thead>
+      <tbody>
+        <tr>
+          <th>"clipping issues happened on turning the glass or crossing the road" <span class="tag">Lift Your End!</span></th>
+          <td><span class="lead">Found</span> The glass breaks while the picture still shows a gap. The rule's line lies 57 to 161 pixels below the drawn glass.</td>
+          <td><span class="lead ok">Passed</span> 108 unit tests and 3,543 layouts. None compared the picture with the rule.</td>
+        </tr>
+        <tr>
+          <th>"character uncoordination when moving" <span class="tag">Mind the Neighbours</span></th>
+          <td><span class="lead">Found</span> The worker jumps 244 pixels in one step, 22 times on day 1, and houses pass through him.</td>
+          <td><span class="lead ok">Passed</span> 61 unit tests and 1,011 layouts. The layouts were checked with the movement reduced.</td>
+        </tr>
+        <tr>
+          <th>"The feedback of action was also bad" <span class="tag">Mind the Neighbours</span></th>
+          <td><span class="lead">Found</span> For 55% of day 1 no key changes anything.</td>
+          <td><span class="lead ok">Passed</span> No check pressed a key in every phase. An agent had named the fault, and we wrote "Stays".</td>
+        </tr>
+        <tr>
+          <th>"creepy facial expression and movement" <span class="tag">Open After Ten</span></th>
+          <td><span class="lead">Found</span> Marks on the cheeks as bright as the eyes, and heads that jump 8 times a second.</td>
+          <td><span class="lead ok">Passed</span> 52 rules on people. They proved that the heads shake as ordered.</td>
+        </tr>
+        <tr>
+          <th>"overlaying of title" <span class="tag">game not named</span></th>
+          <td><span class="lead">Found</span> Small Hours prints its name into the line below. In Lift Your End! a title covers the signs of round 3.</td>
+          <td><span class="lead ok">Passed</span> Size and contrast of the text. No check asked whether two lines touch.</td>
+        </tr>
+        <tr>
+          <th>"too many words to read" <span class="tag">Briar &amp; Barter</span></th>
+          <td><span class="lead">Found</span> 129 words, then 114, before the first choice that matters.</td>
+          <td><span class="lead ok">Passed</span> No check counted words.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>The gate from now on</h2>
+    <p>One miss sends the build back. Only you can allow an exception, before people play.</p>
+    <ol class="gate">
+      <li><b>The wish.</b> One sentence of a person who played opens the brief.<span class="who">Designer</span></li>
+      <li class="you"><b>The figure.</b> One figure, large and moving, before the rest is drawn.<span class="who">You say yes or no</span></li>
+      <li><b>The missing checks.</b> Picture against rule, every key, every step, words on things.<span class="who">Engineer</span></li>
+      <li><b>The whole route.</b> Played to its end in the exact file by an agent who knows nothing.<span class="who">Player agent</span></li>
+      <li><b>The last look.</b> Thirteen points, in motion, by an eye that did not draw it.<span class="who">Art director</span></li>
+      <li class="you"><b>Your ten minutes.</b> A day before the friends. A no ends it, without a reason.<span class="who">You</span></li>
+      <li><b>The table.</b> People play, and nobody asks for the next round.<span class="who">Friends</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Nine decisions that are yours</h2>
+    <p>The filled option is our advice. One message is enough, for example "9 ask, 1 Cat".</p>
+    <div class="decisions">
+      <article>
+        <span class="by">Before any push</span>
+        <h3>9. May your words about your friends stand in the public repository?</h3>
+        <p>This page and the report quote them with the labels A to D. The public play logs do so today.</p>
+        <ul class="options"><li>Yes</li><li class="advice">After I have asked them</li><li>No</li></ul>
+      </article>
+      <article>
+        <span class="by">Before Saturday's play</span>
+        <h3>1. Which game do A and B play second?</h3>
+        <p>Planned is Lift Your End!, which they gave up. The cat's file fails the gate too: a plate on a face, our notes on the screen.</p>
+        <ul class="options"><li class="advice">Cat, as an exception</li><li>Potato</li><li>Lift, as planned</li><li>None</li></ul>
+      </article>
+      <article>
+        <span class="by">By 3 January</span>
+        <h3>2. In which order do we work on the three?</h3>
+        <p>If A and B put the cat away within three rounds on Saturday, we advise the shop first.</p>
+        <ul class="options"><li class="advice">Cat, shop, potato</li><li>Your own order</li></ul>
+      </article>
+      <article>
+        <span class="by">By 3 January</span>
+        <h3>3. May rehearsal 3 run on Don't You Dare!?</h3>
+        <p>The newcomers of 10 January were planned for the game of 2 January. Its open gates then stay open.</p>
+        <ul class="options"><li class="advice">Yes</li><li>No, the game of 2 January</li></ul>
+      </article>
+      <article>
+        <span class="by">By 3 January</span>
+        <h3>4. May Don't You Dare! go public on 10 January?</h3>
+        <p>Only once it has passed the gate. A public version stays for good.</p>
+        <ul class="options"><li class="advice">Yes</li><li>No, it stays a file</li></ul>
+      </article>
+      <article>
+        <span class="by">By 3 January</span>
+        <h3>5. May four recorded strangers play it, 11 to 17 January?</h3>
+        <p>One is free, three cost 20 US dollars. It takes about an hour and a quarter of you.</p>
+        <ul class="options"><li class="advice">Yes</li><li>Free one only</li><li>No</li></ul>
+      </article>
+      <article>
+        <span class="by">By 3 January</span>
+        <h3>6. What leaves the shop when it can be bought?</h3>
+        <p>It shares five things with Probably Stolen: rising rent, legal and forbidden goods, the search, the hiding box, the company's customer. Buying would be the sixth.</p>
+        <ul class="options"><li class="advice">Search, box, customer leave</li><li>Keep all five</li><li>No buying</li></ul>
+      </article>
+      <article>
+        <span class="by">By 3 January</span>
+        <h3>7. May a cardboard box enter Don't You Dare!?</h3>
+        <p>Another announced game, One Cat is Enough, has cats, cups, a meow and box traps.</p>
+        <ul class="options"><li class="advice">Yes</li><li>No, a lamp cord instead</li></ul>
+      </article>
+      <article>
+        <span class="by">By 3 January</span>
+        <h3>8. May the front page mark four games as "resting"?</h3>
+        <p>Small Hours, Keeper's Frame, The Thirteenth Bell and Tom's Notebook stay playable.</p>
+        <ul class="options"><li class="advice">Yes</li><li>No</li></ul>
+      </article>
+    </div>
+  </section>
+</main>
+</body>
+</html>

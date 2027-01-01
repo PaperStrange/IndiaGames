@@ -1,0 +1,58 @@
+round 1: 61.2 s; result screen: The crew is paid: −7 bricks | Day | Walls | Roofs | Bricks | Found | 1  A plain row | 7 | 0 | +47 | 2  The long street | 3  Town money | 4  The builder | 5  New roofs | 6  Wind | 7  Tobit’s own house | The new house: 67 bricks | Press Space or tap for the next day | Key 0 saves the log
+round 2: 61.2 s; result screen: The crew is paid: −7 bricks | Day | Walls | Roofs | Bricks | Found | 1  A plain row | 7 | 0 | +47 | 2  The long street | 5 | 1 | +33 | 3  Town money | 4  The builder | 5  New roofs | 6  Wind | 7  Tobit’s own house | The new house: 100 bricks | Press Space or tap for the next day | Key 0 saves the log
+round 3: 61.2 s; result screen: The crew is paid: −7 bricks | Day | Walls | Roofs | Bricks | Found | 1  A plain row | 7 | 0 | +47 | 2  The long street | 5 | 1 | +33 | 3  Town money | 9 | 0 | +82 | 4  The builder | 5  New roofs | 6  Wind | 7  Tobit’s own house | The new house: 182 bricks | Press Space or tap for the next day | Key 0 saves the log
+textOnText: 5 of 369 moments (1%); round 2, second 21.5: "+8" on "−8" 41% ; round 3, second 18.5: "Behind the eighth brick: a medal" on "+3" 76% ; round 3, second 27.5: "0/3" on "+3" 25% ; round 3, second 35.0: "0/3" on "+3" 23% ; round 3, second 55.5: "0/3" on "+3" 23%
+textOnPeople: 0 of 369 moments (0%); 
+thingOnText: 0 of 369 moments (0%); 
+neighbours-practised: 88 frames, 375 samples, problems: none
+  45198 px (0.133 of lower, 1 of upper), 4 of 375 samples, play, round 1, second 1.0: "Space: swing the hammer when three bricks are loose" OVER #0:Graphics
+  37060 px (0.109 of lower, 1 of upper), 2 of 375 samples, play, round 1, second 0.0: "← →: chip a side, and the wall goes that way" OVER #0:Graphics
+  22719 px (0.067 of lower, 0.54 of upper), 44 of 375 samples, play, round 3, second 55.5: "All eight! +12" OVER #0:Graphics
+  15916 px (0.047 of lower, 0.435 of upper), 6 of 375 samples, play, round 1, second 0.0: "Low walls. Every evening the crew takes 7 bricks." OVER #0:Graphics
+  14995 px (0.044 of lower, 0.485 of upper), 20 of 375 samples, play, round 2, second 0.0: "Low walls, far apart. All eight bricks: +8." OVER #0:Graphics
+  14990 px (0.564 of lower, 1 of upper), 177 of 375 samples, play, round 3, second 24.0: "+10" OVER hammer
+  14474 px (0.56 of lower, 1 of upper), 192 of 375 samples, play, round 1, second 42.5: "0/3" OVER hammer
+  12428 px (0.037 of lower, 0.469 of upper), 6 of 375 samples, play, round 3, second 0.0: "High walls! Every wall: +3." OVER #0:Graphics
+  9808 px (0.235 of lower, 0.233 of upper), 5 of 375 samples, play, round 3, second 16.5: "All eight! +12" OVER plots.0.container.list.6
+  9712 px (0.233 of lower, 0.888 of upper), 13 of 375 samples, play, round 3, second 3.0: "+8" OVER plots.0.container.list.6
+  9648 px (0.053 of lower, 0.862 of upper), 6 of 375 samples, over, result 1, early: "2  The long street" OVER #0:Graphics
+  9288 px (0.027 of lower, 1 of upper), 369 of 375 samples, play, round 1, second 1.5: "Space" OVER #0:Graphics
+  9237 px (0.219 of lower, 0.249 of upper), 1 of 375 samples, play, round 1, second 24.0: "Behind the eighth brick: a spoon" OVER plots.1.figure
+  9111 px (0.134 of lower, 0.245 of upper), 1 of 375 samples, play, round 3, second 18.5: "Behind the eighth brick: a medal" OVER plots.1.figure
+  8283 px (0.024 of lower, 0.16 of upper), 4 of 375 samples, play, round 2, second 55.5: "Sorry about the roof! −8" OVER #0:Graphics
+  8072 px (0.119 of lower, 1 of upper), 94 of 375 samples, play, round 3, second 51.5: "+3" OVER plots.1.figure
+  7944 px (0.117 of lower, 0.996 of upper), 12 of 375 samples, play, round 3, second 35.0: "0/3" OVER plots.1.figure
+  7515 px (0.022 of lower, 0.934 of upper), 301 of 375 samples, play, round 3, second 35.0: "+3" OVER #0:Graphics
+  7512 px (0.18 of lower, 0.202 of upper), 6 of 375 samples, play, round 3, second 16.5: "Behind the eighth brick: a medal" OVER plots.0.container.list.6
+  6115 px (0.76 of lower, 0.165 of upper), 1 of 375 samples, play, round 3, second 18.5: "Behind the eighth brick: a medal" OVER "+3"
+  5916 px (0.219 of lower, 0.173 of upper), 5 of 375 samples, play, round 2, second 10.0: "Behind the eighth brick: a key" OVER plots.0.container.list.6
+  5781 px (0.719 of lower, 0.224 of upper), 7 of 375 samples, play, round 3, second 55.5: hammer OVER "+3"
+  5722 px (0.136 of lower, 0.476 of upper), 1 of 375 samples, play, round 2, second 53.5: "Look out!" OVER plots.1.figure
+  4664 px (0.014 of lower, 0.322 of upper), 192 of 375 samples, play, round 1, second 42.5: "0/3" OVER #0:Graphics
+  4342 px (0.024 of lower, 0.815 of upper), 6 of 375 samples, over, result 1, early: "6  Wind" OVER #0:Graphics
+  3709 px (0.011 of lower, 0.1 of upper), 5 of 375 samples, play, round 1, second 22.0: "Behind the eighth brick: a spoon" OVER #0:Graphics
+  3709 px (0.011 of lower, 0.1 of upper), 5 of 375 samples, play, round 3, second 17.0: "Behind the eighth brick: a medal" OVER #0:Graphics
+  3353 px (0.018 of lower, 0.263 of upper), 6 of 375 samples, over, result 1, early: "7  Tobit’s own house" OVER #0:Graphics
+  3035 px (0.009 of lower, 0.089 of upper), 5 of 375 samples, play, round 2, second 10.5: "Behind the eighth brick: a key" OVER #0:Graphics
+  3029 px (0.142 of lower, 1 of upper), 369 of 375 samples, play, round 2, second 28.0: "II" OVER #21:Graphics
+  2170 px (0.564 of lower, 0.063 of upper), 1 of 375 samples, play, round 2, second 12.0: "Behind the eighth brick: a key" OVER lamps.1
+  2011 px (0.25 of lower, 0.252 of upper), 6 of 375 samples, play, round 3, second 27.5: "0/3" OVER "+3"
+  1632 px (0.005 of lower, 1 of upper), 643 of 375 samples, play, round 1, second 12.0: "−8" OVER #0:Graphics
+  1632 px (0.059 of lower, 1 of upper), 688 of 375 samples, play, round 1, second 12.0: "−8" OVER plots.0.container.list.1
+  1605 px (0.463 of lower, 0.043 of upper), 6 of 375 samples, play, round 1, second 24.0: "Behind the eighth brick: a spoon" OVER plots.1.container.list.0
+  1415 px (0.008 of lower, 0.501 of upper), 10 of 375 samples, over, result 1, early: "+47" OVER #0:Graphics
+  1299 px (0.798 of lower, 0.05 of upper), 10 of 375 samples, play, round 1, second 51.0: hammer OVER "−8"
+  1052 px (0.006 of lower, 0.787 of upper), 20 of 375 samples, over, result 2, early: "5" OVER #0:Graphics
+  838 px (0.178 of lower, 0.105 of upper), 10 of 375 samples, play, round 3, second 40.5: "0/3" OVER plots.0.container.list.0
+  785 px (0.004 of lower, 0.081 of upper), 6 of 375 samples, over, result 3, early: "3  Town money" OVER #0:Graphics
+  662 px (0.407 of lower, 0.186 of upper), 2 of 375 samples, play, round 2, second 21.5: "+8" OVER "−8"
+  455 px (0.011 of lower, 0.076 of upper), 10 of 375 samples, play, round 1, second 23.5: "Space" OVER plots.1.figure
+  443 px (0.115 of lower, 0.124 of upper), 5 of 375 samples, play, round 2, second 20.5: "+8" OVER lamps.3
+  332 px (0.012 of lower, 0.056 of upper), 19 of 375 samples, play, round 1, second 59.0: "Space" OVER plots.1.container.list.2
+  295 px (0.076 of lower, 0.037 of upper), 5 of 375 samples, play, round 2, second 11.5: "0/3" OVER lamps.1
+  253 px (0.156 of lower, 0.022 of upper), 2 of 375 samples, play, round 1, second 5.0: slots OVER "−8"
+  126 px (0 of lower, 0.01 of upper), 1 of 375 samples, play, round 2, second 53.5: "Look out!" OVER #0:Graphics
+  117 px (0.02 of lower, 0.003 of upper), 1 of 375 samples, play, round 1, second 0.0: "← →: chip a side, and the wall goes that way" OVER arrows.1
+  114 px (0.582 of lower, 0.003 of upper), 3 of 375 samples, play, round 1, second 2.0: "Space: swing the hammer when three bricks are loose" OVER sparks
+  46 px (null of lower, null of upper), 6 of 375 samples, play, round 1, second 41.5: the edge of the picture OVER "−8"
+  jump worker: 94 times, at most 244 px in one step

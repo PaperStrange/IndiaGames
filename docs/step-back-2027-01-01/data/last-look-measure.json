@@ -1,0 +1,7842 @@
+{
+ "briar 1440x780": {
+  "lines": [
+   {
+    "words": "❧",
+    "count": 1,
+    "size": 47,
+    "color": "rgb(218, 194, 133)",
+    "name": "span.brand-mark",
+    "box": [
+     55,
+     16,
+     110,
+     78
+    ]
+   },
+   {
+    "words": "BRIAR",
+    "count": 1,
+    "size": 21,
+    "color": "rgb(246, 241, 229)",
+    "name": "span.",
+    "box": [
+     117,
+     29,
+     199,
+     53
+    ]
+   },
+   {
+    "words": "&",
+    "count": 1,
+    "size": 24,
+    "color": "rgb(219, 190, 118)",
+    "name": "i.",
+    "box": [
+     199,
+     28,
+     219,
+     54
+    ]
+   },
+   {
+    "words": "BARTER",
+    "count": 1,
+    "size": 21,
+    "color": "rgb(246, 241, 229)",
+    "name": "span.",
+    "box": [
+     219,
+     29,
+     320,
+     53
+    ]
+   },
+   {
+    "words": "A MERCHANT'S ADVENTURE",
+    "count": 3,
+    "size": 8,
+    "color": "rgb(198, 207, 183)",
+    "name": "small.",
+    "box": [
+     117,
+     64,
+     294,
+     73
+    ]
+   },
+   {
+    "words": "A tale from Briar Hollow",
+    "count": 5,
+    "size": 16,
+    "color": "rgb(213, 221, 197)",
+    "name": "span.top-tag",
+    "box": [
+     674,
+     39,
+     835,
+     56
+    ]
+   },
+   {
+    "words": "♪",
+    "count": 1,
+    "size": 18,
+    "color": "rgb(231, 234, 217)",
+    "name": "button.icon-button",
+    "box": [
+     1200,
+     37,
+     1209,
+     57
+    ]
+   },
+   {
+    "words": "Sound off",
+    "count": 2,
+    "size": 10,
+    "color": "rgb(231, 234, 217)",
+    "name": "span.",
+    "box": [
+     1216,
+     42,
+     1263,
+     53
+    ]
+   },
+   {
+    "words": "?",
+    "count": 1,
+    "size": 18,
+    "color": "rgb(231, 234, 217)",
+    "name": "button.icon-button",
+    "box": [
+     1298,
+     37,
+     1306,
+     57
+    ]
+   },
+   {
+    "words": "Field guide",
+    "count": 2,
+    "size": 10,
+    "color": "rgb(231, 234, 217)",
+    "name": "span.",
+    "box": [
+     1313,
+     42,
+     1367,
+     53
+    ]
+   },
+   {
+    "words": "WELCOME TO BRIAR HOLLOW",
+    "count": 4,
+    "size": 10,
+    "color": "rgb(247, 220, 155)",
+    "name": "p.eyebrow light",
+    "box": [
+     104,
+     185,
+     300,
+     196
+    ]
+   },
+   {
+    "words": "A little shop.",
+    "count": 3,
+    "size": 58,
+    "color": "rgb(255, 245, 215)",
+    "name": "h1.",
+    "box": [
+     104,
+     215,
+     370,
+     280
+    ]
+   },
+   {
+    "words": "A wild world.",
+    "count": 3,
+    "size": 58,
+    "color": "rgb(255, 245, 215)",
+    "name": "h1.",
+    "box": [
+     104,
+     275,
+     395,
+     340
+    ]
+   },
+   {
+    "words": "Bring home a story.",
+    "count": 4,
+    "size": 19,
+    "color": "rgb(242, 233, 201)",
+    "name": "p.",
+    "box": [
+     104,
+     361,
+     254,
+     382
+    ]
+   },
+   {
+    "words": "Sell everything else.",
+    "count": 3,
+    "size": 19,
+    "color": "rgb(242, 233, 201)",
+    "name": "p.",
+    "box": [
+     104,
+     391,
+     259,
+     412
+    ]
+   },
+   {
+    "words": "Turn-based adventure",
+    "count": 2,
+    "size": 9,
+    "color": "rgb(255, 245, 215)",
+    "name": "span.",
+    "box": [
+     115,
+     445,
+     211,
+     455
+    ]
+   },
+   {
+    "words": "Shopkeeping",
+    "count": 1,
+    "size": 9,
+    "color": "rgb(255, 245, 215)",
+    "name": "span.",
+    "box": [
+     241,
+     445,
+     298,
+     455
+    ]
+   },
+   {
+    "words": "15–20 minutes",
+    "count": 2,
+    "size": 9,
+    "color": "rgb(255, 245, 215)",
+    "name": "span.",
+    "box": [
+     328,
+     445,
+     392,
+     455
+    ]
+   },
+   {
+    "words": "Your story starts here",
+    "count": 4,
+    "size": 10,
+    "color": "rgb(88, 121, 92)",
+    "name": "p.eyebrow",
+    "box": [
+     802,
+     177,
+     984,
+     188
+    ]
+   },
+   {
+    "words": "Every merchant",
+    "count": 2,
+    "size": 37,
+    "color": "rgb(36, 63, 53)",
+    "name": "h2.",
+    "box": [
+     802,
+     199,
+     1026,
+     240
+    ]
+   },
+   {
+    "words": "has a calling.",
+    "count": 3,
+    "size": 37,
+    "color": "rgb(36, 63, 53)",
+    "name": "h2.",
+    "box": [
+     802,
+     240,
+     985,
+     281
+    ]
+   },
+   {
+    "words": "Choose your trade. Find your fortune beyond the treeline.",
+    "count": 9,
+    "size": 13,
+    "color": "rgb(114, 121, 107)",
+    "name": "p.muted",
+    "box": [
+     802,
+     300,
+     1082,
+     337
+    ]
+   },
+   {
+    "words": "Apothecary",
+    "count": 1,
+    "size": 20,
+    "color": "rgb(25, 61, 52)",
+    "name": "strong.",
+    "box": [
+     899,
+     382,
+     992,
+     404
+    ]
+   },
+   {
+    "words": "A little kindness. A little poison.",
+    "count": 6,
+    "size": 10,
+    "color": "rgb(103, 129, 92)",
+    "name": "small.",
+    "box": [
+     899,
+     413,
+     1121,
+     424
+    ]
+   },
+   {
+    "words": "A travelling herbalist who knows which leaves mend a wound—a",
+    "count": 14,
+    "size": 11,
+    "color": "rgb(106, 116, 101)",
+    "name": "span.",
+    "box": [
+     899,
+     430,
+     1287,
+     458
+    ]
+   },
+   {
+    "words": "✓",
+    "count": 1,
+    "size": 18,
+    "color": "rgb(88, 121, 92)",
+    "name": "span.role-check",
+    "box": [
+     1312,
+     409,
+     1328,
+     429
+    ]
+   },
+   {
+    "words": "Trailwarden",
+    "count": 1,
+    "size": 20,
+    "color": "rgb(25, 61, 52)",
+    "name": "strong.",
+    "box": [
+     899,
+     501,
+     996,
+     523
+    ]
+   },
+   {
+    "words": "Stand your ground. Bring everyone home.",
+    "count": 6,
+    "size": 10,
+    "color": "rgb(103, 129, 92)",
+    "name": "small.",
+    "box": [
+     899,
+     532,
+     1181,
+     543
+    ]
+   },
+   {
+    "words": "An old forest guide with a steady shield and a knack for mak",
+    "count": 19,
+    "size": 11,
+    "color": "rgb(106, 116, 101)",
+    "name": "span.",
+    "box": [
+     899,
+     549,
+     1287,
+     577
+    ]
+   },
+   {
+    "words": "○",
+    "count": 1,
+    "size": 18,
+    "color": "rgb(88, 121, 92)",
+    "name": "span.role-check",
+    "box": [
+     1317,
+     528,
+     1328,
+     548
+    ]
+   },
+   {
+    "words": "Relic Broker",
+    "count": 2,
+    "size": 20,
+    "color": "rgb(25, 61, 52)",
+    "name": "strong.",
+    "box": [
+     899,
+     620,
+     1002,
+     642
+    ]
+   },
+   {
+    "words": "Everything has a story. And a weak spot.",
+    "count": 8,
+    "size": 10,
+    "color": "rgb(103, 129, 92)",
+    "name": "small.",
+    "box": [
+     899,
+     651,
+     1169,
+     662
+    ]
+   },
+   {
+    "words": "A sharp-eyed collector who finds hidden worth in forgotten t",
+    "count": 15,
+    "size": 11,
+    "color": "rgb(106, 116, 101)",
+    "name": "span.",
+    "box": [
+     899,
+     668,
+     1295,
+     696
+    ]
+   },
+   {
+    "words": "○",
+    "count": 1,
+    "size": 18,
+    "color": "rgb(88, 121, 92)",
+    "name": "span.role-check",
+    "box": [
+     1317,
+     647,
+     1328,
+     667
+    ]
+   },
+   {
+    "words": "Open my shop",
+    "count": 3,
+    "size": 12,
+    "color": "rgb(255, 245, 221)",
+    "name": "button.btn primary wide",
+    "box": [
+     822,
+     755,
+     906,
+     769
+    ]
+   },
+   {
+    "words": "→",
+    "count": 1,
+    "size": 12,
+    "color": "rgb(221, 194, 124)",
+    "name": "span.",
+    "box": [
+     1309,
+     755,
+     1321,
+     769
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "button#.icon-button",
+    "words": "♪\nSound off",
+    "box": [
+     1189,
+     25,
+     1274,
+     70
+    ]
+   },
+   {
+    "name": "button#.icon-button",
+    "words": "?\nField guide",
+    "box": [
+     1287,
+     25,
+     1378,
+     70
+    ]
+   },
+   {
+    "name": "svg#.svg",
+    "words": "",
+    "box": [
+     -245,
+     138,
+     1073,
+     907
+    ]
+   },
+   {
+    "name": "button#.role-choice selected",
+    "words": "Apothecary\nA LITTLE KINDNESS. A LITTLE P",
+    "box": [
+     802,
+     365,
+     1341,
+     474
+    ]
+   },
+   {
+    "name": "svg#.svg",
+    "words": "",
+    "box": [
+     811,
+     376,
+     886,
+     464
+    ]
+   },
+   {
+    "name": "button#.role-choice ",
+    "words": "Trailwarden\nSTAND YOUR GROUND. BRING EVE",
+    "box": [
+     802,
+     484,
+     1341,
+     593
+    ]
+   },
+   {
+    "name": "svg#.svg",
+    "words": "",
+    "box": [
+     811,
+     495,
+     886,
+     583
+    ]
+   },
+   {
+    "name": "button#.role-choice ",
+    "words": "Relic Broker\nEVERYTHING HAS A STORY. AND",
+    "box": [
+     802,
+     603,
+     1341,
+     712
+    ]
+   },
+   {
+    "name": "svg#.svg",
+    "words": "",
+    "box": [
+     811,
+     614,
+     886,
+     702
+    ]
+   },
+   {
+    "name": "button#.btn primary wide",
+    "words": "Open my shop\n→",
+    "box": [
+     802,
+     737,
+     1341,
+     787
+    ]
+   }
+  ]
+ },
+ "small-hours 1440x780": {
+  "lines": [
+   {
+    "words": "small hours",
+    "count": 2,
+    "size": 27,
+    "color": "rgb(255, 241, 201)",
+    "name": "a.wordmark",
+    "box": [
+     128,
+     41,
+     253,
+     71
+    ]
+   },
+   {
+    "words": "MEMORABLE MOMENTS",
+    "count": 2,
+    "size": 14,
+    "color": "rgb(255, 241, 201)",
+    "name": "span.edition",
+    "box": [
+     127,
+     58,
+     239,
+     90
+    ]
+   },
+   {
+    "words": "A LITTLE TIME, TOGETHER",
+    "count": 4,
+    "size": 14,
+    "color": "rgb(255, 241, 201)",
+    "name": "span.tiny-label",
+    "box": [
+     889,
+     48,
+     1121,
+     64
+    ]
+   },
+   {
+    "words": "Sound on",
+    "count": 2,
+    "size": 14,
+    "color": "rgb(255, 241, 201)",
+    "name": "button.text-button sound-button",
+    "box": [
+     1156,
+     48,
+     1216,
+     64
+    ]
+   },
+   {
+    "words": "How it works",
+    "count": 3,
+    "size": 14,
+    "color": "rgb(255, 241, 201)",
+    "name": "button.text-button",
+    "box": [
+     1251,
+     48,
+     1334,
+     64
+    ]
+   },
+   {
+    "words": "Language",
+    "count": 1,
+    "size": 14,
+    "color": "rgb(255, 241, 201)",
+    "name": "label.",
+    "box": [
+     154,
+     144,
+     220,
+     160
+    ]
+   },
+   {
+    "words": "You can change the language at any time, also during a momen",
+    "count": 16,
+    "size": 14,
+    "color": "rgb(255, 241, 201)",
+    "name": "p.small",
+    "box": [
+     362,
+     143,
+     905,
+     159
+    ]
+   },
+   {
+    "words": "A TINY GAME FOR TWO",
+    "count": 5,
+    "size": 14,
+    "color": "rgb(255, 241, 201)",
+    "name": "p.eyebrow",
+    "box": [
+     137,
+     272,
+     343,
+     288
+    ]
+   },
+   {
+    "words": "Ordinary time.",
+    "count": 2,
+    "size": 70,
+    "color": "rgb(255, 241, 201)",
+    "name": "h1.",
+    "box": [
+     120,
+     315,
+     488,
+     392
+    ]
+   },
+   {
+    "words": "Extraordinary",
+    "count": 1,
+    "size": 70,
+    "color": "rgb(255, 241, 201)",
+    "name": "h1.",
+    "box": [
+     120,
+     390,
+     468,
+     467
+    ]
+   },
+   {
+    "words": "little memories.",
+    "count": 2,
+    "size": 70,
+    "color": "rgb(255, 241, 201)",
+    "name": "h1.",
+    "box": [
+     120,
+     466,
+     509,
+     543
+    ]
+   },
+   {
+    "words": "Each of you brings one ordinary object.",
+    "count": 7,
+    "size": 16,
+    "color": "rgb(255, 241, 201)",
+    "name": "p.lede",
+    "box": [
+     120,
+     572,
+     398,
+     589
+    ]
+   },
+   {
+    "words": "Together, make a pocket museum, an impossible postcard or we",
+    "count": 12,
+    "size": 16,
+    "color": "rgb(255, 241, 201)",
+    "name": "p.lede",
+    "box": [
+     120,
+     600,
+     670,
+     617
+    ]
+   },
+   {
+    "words": "Make a moment",
+    "count": 3,
+    "size": 14,
+    "color": "rgb(30, 18, 11)",
+    "name": "button.primary",
+    "box": [
+     147,
+     674,
+     247,
+     690
+    ]
+   },
+   {
+    "words": "Try a solo rehearsal",
+    "count": 4,
+    "size": 14,
+    "color": "rgb(255, 241, 201)",
+    "name": "button.text-button",
+    "box": [
+     344,
+     674,
+     468,
+     690
+    ]
+   },
+   {
+    "words": "2 people",
+    "count": 2,
+    "size": 14,
+    "color": "rgb(255, 241, 201)",
+    "name": "span.",
+    "box": [
+     120,
+     742,
+     174,
+     758
+    ]
+   },
+   {
+    "words": "~5 minutes",
+    "count": 2,
+    "size": 14,
+    "color": "rgb(255, 241, 201)",
+    "name": "span.",
+    "box": [
+     227,
+     742,
+     296,
+     758
+    ]
+   },
+   {
+    "words": "1 screen",
+    "count": 2,
+    "size": 14,
+    "color": "rgb(255, 241, 201)",
+    "name": "span.",
+    "box": [
+     349,
+     742,
+     402,
+     758
+    ]
+   },
+   {
+    "words": "some moments don’t need a plan.",
+    "count": 6,
+    "size": 14,
+    "color": "rgb(255, 241, 201)",
+    "name": "span.handwritten note-top",
+    "box": [
+     807,
+     252,
+     998,
+     281
+    ]
+   },
+   {
+    "words": "No perfect answers.",
+    "count": 3,
+    "size": 14,
+    "color": "rgb(255, 241, 201)",
+    "name": "span.",
+    "box": [
+     800,
+     671,
+     912,
+     698
+    ]
+   },
+   {
+    "words": "Just a little time together.",
+    "count": 5,
+    "size": 14,
+    "color": "rgb(255, 241, 201)",
+    "name": "span.",
+    "box": [
+     802,
+     690,
+     944,
+     719
+    ]
+   },
+   {
+    "words": "a story only you two could make",
+    "count": 7,
+    "size": 14,
+    "color": "rgb(255, 241, 201)",
+    "name": "span.handwritten note-bottom",
+    "box": [
+     1114,
+     756,
+     1300,
+     784
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "svg#.svg",
+    "words": "",
+    "box": [
+     84,
+     40,
+     118,
+     74
+    ]
+   },
+   {
+    "name": "button#sound-button.text-button sound-button",
+    "words": "Sound on",
+    "box": [
+     1156,
+     35,
+     1216,
+     79
+    ]
+   },
+   {
+    "name": "button#about-button.text-button",
+    "words": "How it works ",
+    "box": [
+     1251,
+     35,
+     1356,
+     79
+    ]
+   },
+   {
+    "name": "svg#.svg",
+    "words": "",
+    "box": [
+     1344,
+     51,
+     1356,
+     63
+    ]
+   },
+   {
+    "name": "select#language.",
+    "words": "English\n日本語\n简体中文",
+    "box": [
+     232,
+     130,
+     350,
+     174
+    ]
+   },
+   {
+    "name": "button#.primary",
+    "words": "Make a moment",
+    "box": [
+     120,
+     654,
+     320,
+     711
+    ]
+   },
+   {
+    "name": "svg#.svg",
+    "words": "",
+    "box": [
+     275,
+     674,
+     293,
+     692
+    ]
+   },
+   {
+    "name": "button#.text-button",
+    "words": "Try a solo rehearsal",
+    "box": [
+     344,
+     661,
+     468,
+     705
+    ]
+   },
+   {
+    "name": "svg#.svg",
+    "words": "",
+    "box": [
+     733,
+     274,
+     1320,
+     754
+    ]
+   },
+   {
+    "name": "svg#.svg",
+    "words": "",
+    "box": [
+     761,
+     686,
+     791,
+     716
+    ]
+   }
+  ]
+ },
+ "keepers-frame-scene 1440x780": {
+  "lines": [
+   {
+    "words": "v.",
+    "count": 1,
+    "size": 30,
+    "color": "rgb(17, 17, 17)",
+    "name": "span.brand-mark",
+    "box": [
+     81,
+     18,
+     105,
+     54
+    ]
+   },
+   {
+    "words": "VIVID",
+    "count": 1,
+    "size": 21,
+    "color": "rgb(17, 17, 17)",
+    "name": "span.",
+    "box": [
+     130,
+     11,
+     206,
+     36
+    ]
+   },
+   {
+    "words": "THE STORY COLLECTION",
+    "count": 3,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "small.",
+    "box": [
+     130,
+     43,
+     354,
+     60
+    ]
+   },
+   {
+    "words": "Small worlds. Lasting traces.",
+    "count": 4,
+    "size": 16,
+    "color": "rgb(17, 17, 17)",
+    "name": "div.header-note",
+    "box": [
+     674,
+     25,
+     897,
+     45
+    ]
+   },
+   {
+    "words": "Reading & motion",
+    "count": 3,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "button.quiet-button",
+    "box": [
+     1233,
+     27,
+     1352,
+     44
+    ]
+   },
+   {
+    "words": "← All stories",
+    "count": 3,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "button.text-button",
+    "box": [
+     72,
+     94,
+     157,
+     111
+    ]
+   },
+   {
+    "words": "0/2 harbour marks found",
+    "count": 4,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "span.",
+    "box": [
+     600,
+     94,
+     787,
+     111
+    ]
+   },
+   {
+    "words": "A little world in 3D",
+    "count": 5,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "span.",
+    "box": [
+     1230,
+     94,
+     1368,
+     111
+    ]
+   },
+   {
+    "words": "An evening at the harbour",
+    "count": 5,
+    "size": 14,
+    "color": "rgb(246, 244, 236)",
+    "name": "span.",
+    "box": [
+     99,
+     351,
+     355,
+     368
+    ]
+   },
+   {
+    "words": "✧",
+    "count": 1,
+    "size": 22,
+    "color": "rgb(246, 244, 236)",
+    "name": "span.",
+    "box": [
+     764,
+     346,
+     784,
+     372
+    ]
+   },
+   {
+    "words": "A harbour keeper in a weathered blue coat. One hand rests be",
+    "count": 17,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "p.",
+    "box": [
+     74,
+     413,
+     567,
+     453
+    ]
+   },
+   {
+    "words": "Drag gently to look around",
+    "count": 5,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "span.",
+    "box": [
+     628,
+     413,
+     809,
+     430
+    ]
+   },
+   {
+    "words": "The harbour answers your light",
+    "count": 5,
+    "size": 14,
+    "color": "rgb(246, 244, 236)",
+    "name": "h2.",
+    "box": [
+     91,
+     494,
+     308,
+     511
+    ]
+   },
+   {
+    "words": "West · shoals",
+    "count": 3,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "span.",
+    "box": [
+     154,
+     650,
+     245,
+     667
+    ]
+   },
+   {
+    "words": "East · channel",
+    "count": 3,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "span.",
+    "box": [
+     635,
+     650,
+     731,
+     667
+    ]
+   },
+   {
+    "words": "Last ferry",
+    "count": 2,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "span.",
+    "box": [
+     408,
+     679,
+     474,
+     696
+    ]
+   },
+   {
+    "words": "• ━ •",
+    "count": 3,
+    "size": 22,
+    "color": "rgb(17, 17, 17)",
+    "name": "span.tableau-icon",
+    "box": [
+     419,
+     771,
+     464,
+     797
+    ]
+   },
+   {
+    "words": "The ferry is waiting outside the harbour. Read the two harbo",
+    "count": 17,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "p.tableau-status",
+    "box": [
+     91,
+     542,
+     723,
+     559
+    ]
+   },
+   {
+    "words": "An evening at the harbour",
+    "count": 5,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "p.eyebrow",
+    "box": [
+     876,
+     131,
+     1161,
+     148
+    ]
+   },
+   {
+    "words": "A Place for the Promise",
+    "count": 5,
+    "size": 32,
+    "color": "rgb(17, 17, 17)",
+    "name": "h1.",
+    "box": [
+     876,
+     158,
+     1220,
+     197
+    ]
+   },
+   {
+    "words": "Iona",
+    "count": 1,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "p.speaker",
+    "box": [
+     876,
+     225,
+     921,
+     242
+    ]
+   },
+   {
+    "words": "You there. Will you help me with the light? The marks are tu",
+    "count": 23,
+    "size": 16,
+    "color": "rgb(17, 17, 17)",
+    "name": "p.",
+    "box": [
+     876,
+     255,
+     1360,
+     301
+    ]
+   },
+   {
+    "words": "Look around",
+    "count": 2,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "p.action-group-label",
+    "box": [
+     876,
+     317,
+     1000,
+     334
+    ]
+   },
+   {
+    "words": "Lean left",
+    "count": 2,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "button.action-button",
+    "box": [
+     893,
+     359,
+     951,
+     376
+    ]
+   },
+   {
+    "words": "Look straight ahead",
+    "count": 3,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "button.action-button",
+    "box": [
+     1059,
+     350,
+     1148,
+     386
+    ]
+   },
+   {
+    "words": "Lean right",
+    "count": 2,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "button.action-button",
+    "box": [
+     1226,
+     359,
+     1294,
+     376
+    ]
+   },
+   {
+    "words": "Beside the lamp",
+    "count": 3,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "p.action-group-label",
+    "box": [
+     876,
+     411,
+     1028,
+     428
+    ]
+   },
+   {
+    "words": "Notice the worn notch",
+    "count": 4,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "button.action-button",
+    "box": [
+     893,
+     446,
+     1042,
+     463
+    ]
+   },
+   {
+    "words": "Lamp bearing",
+    "count": 2,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "p.action-group-label",
+    "box": [
+     876,
+     491,
+     1005,
+     508
+    ]
+   },
+   {
+    "words": "East — old breakwater",
+    "count": 4,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "button.action-button",
+    "box": [
+     893,
+     527,
+     1044,
+     544
+    ]
+   },
+   {
+    "words": "West — outer channel",
+    "count": 4,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "button.action-button",
+    "box": [
+     1143,
+     527,
+     1291,
+     544
+    ]
+   },
+   {
+    "words": "Flash pattern",
+    "count": 2,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "p.action-group-label",
+    "box": [
+     876,
+     571,
+     1013,
+     588
+    ]
+   },
+   {
+    "words": "Short · long · short",
+    "count": 5,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "button.action-button",
+    "box": [
+     893,
+     604,
+     979,
+     640
+    ]
+   },
+   {
+    "words": "Short · short · short",
+    "count": 5,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "button.action-button",
+    "box": [
+     1059,
+     604,
+     1151,
+     640
+    ]
+   },
+   {
+    "words": "Long · short · long",
+    "count": 5,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "button.action-button",
+    "box": [
+     1226,
+     614,
+     1348,
+     631
+    ]
+   },
+   {
+    "words": "Call the ferry",
+    "count": 3,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "p.action-group-label",
+    "box": [
+     876,
+     665,
+     1018,
+     682
+    ]
+   },
+   {
+    "words": "Send the signal",
+    "count": 3,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "button.action-button",
+    "box": [
+     893,
+     698,
+     996,
+     715
+    ]
+   },
+   {
+    "words": "You can try again; there is no timer.",
+    "count": 8,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "small.",
+    "box": [
+     893,
+     718,
+     1131,
+     735
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "button#settings-toggle.quiet-button",
+    "words": "Reading & motion",
+    "box": [
+     1217,
+     13,
+     1368,
+     59
+    ]
+   },
+   {
+    "name": "button#back.text-button",
+    "words": "← All stories",
+    "box": [
+     72,
+     81,
+     157,
+     125
+    ]
+   },
+   {
+    "name": "canvas#.vivid-world-canvas",
+    "words": "",
+    "box": [
+     75,
+     132,
+     808,
+     396
+    ]
+   },
+   {
+    "name": "svg#.svg",
+    "words": "",
+    "box": [
+     75,
+     600,
+     808,
+     917
+    ]
+   },
+   {
+    "name": "button#.tableau-node landmark",
+    "words": "West · shoals",
+    "box": [
+     145,
+     614,
+     254,
+     674
+    ]
+   },
+   {
+    "name": "svg#.svg",
+    "words": "",
+    "box": [
+     182,
+     620,
+     217,
+     645
+    ]
+   },
+   {
+    "name": "button#.tableau-node landmark",
+    "words": "East · channel",
+    "box": [
+     626,
+     614,
+     740,
+     674
+    ]
+   },
+   {
+    "name": "svg#.svg",
+    "words": "",
+    "box": [
+     666,
+     620,
+     701,
+     645
+    ]
+   },
+   {
+    "name": "svg#.svg",
+    "words": "",
+    "box": [
+     424,
+     649,
+     459,
+     674
+    ]
+   },
+   {
+    "name": "button#.tableau-node ",
+    "words": "• ━ •\nSignal plate",
+    "box": [
+     392,
+     766,
+     490,
+     820
+    ]
+   },
+   {
+    "name": "button#.action-button",
+    "words": "Lean left",
+    "box": [
+     876,
+     340,
+     1034,
+     398
+    ]
+   },
+   {
+    "name": "button#.action-button",
+    "words": "Look straight ahead",
+    "box": [
+     1042,
+     340,
+     1201,
+     398
+    ]
+   },
+   {
+    "name": "button#.action-button",
+    "words": "Lean right",
+    "box": [
+     1209,
+     340,
+     1368,
+     398
+    ]
+   },
+   {
+    "name": "button#.action-button",
+    "words": "Notice the worn notch",
+    "box": [
+     876,
+     434,
+     1368,
+     478
+    ]
+   },
+   {
+    "name": "button#.action-button",
+    "words": "East — old breakwater",
+    "box": [
+     876,
+     514,
+     1118,
+     558
+    ]
+   },
+   {
+    "name": "button#.action-button",
+    "words": "West — outer channel",
+    "box": [
+     1126,
+     514,
+     1368,
+     558
+    ]
+   },
+   {
+    "name": "button#.action-button",
+    "words": "Short · long · short",
+    "box": [
+     876,
+     594,
+     1034,
+     652
+    ]
+   },
+   {
+    "name": "button#.action-button",
+    "words": "Short · short · short",
+    "box": [
+     1042,
+     594,
+     1201,
+     652
+    ]
+   },
+   {
+    "name": "button#.action-button",
+    "words": "Long · short · long",
+    "box": [
+     1209,
+     594,
+     1368,
+     652
+    ]
+   },
+   {
+    "name": "button#.action-button",
+    "words": "Send the signal\nYou can try again; there",
+    "box": [
+     876,
+     688,
+     1368,
+     747
+    ]
+   }
+  ]
+ },
+ "keepers-frame-scene 390x844": {
+  "lines": [
+   {
+    "words": "v.",
+    "count": 1,
+    "size": 26,
+    "color": "rgb(17, 17, 17)",
+    "name": "span.brand-mark",
+    "box": [
+     24,
+     33,
+     45,
+     64
+    ]
+   },
+   {
+    "words": "VIVID",
+    "count": 1,
+    "size": 18,
+    "color": "rgb(17, 17, 17)",
+    "name": "span.",
+    "box": [
+     65,
+     18,
+     131,
+     39
+    ]
+   },
+   {
+    "words": "THE STORY COLLECTION",
+    "count": 3,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "small.",
+    "box": [
+     65,
+     47,
+     164,
+     79
+    ]
+   },
+   {
+    "words": "Reading & motion",
+    "count": 3,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "button.quiet-button",
+    "box": [
+     241,
+     40,
+     361,
+     57
+    ]
+   },
+   {
+    "words": "← All stories",
+    "count": 3,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "button.text-button",
+    "box": [
+     20,
+     125,
+     105,
+     142
+    ]
+   },
+   {
+    "words": "0/2 harbour marks found",
+    "count": 4,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "span.",
+    "box": [
+     183,
+     125,
+     371,
+     142
+    ]
+   },
+   {
+    "words": "A little world in 3D",
+    "count": 5,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "span.",
+    "box": [
+     24,
+     169,
+     120,
+     208
+    ]
+   },
+   {
+    "words": "An evening at the harbour",
+    "count": 5,
+    "size": 14,
+    "color": "rgb(246, 244, 236)",
+    "name": "span.",
+    "box": [
+     40,
+     363,
+     296,
+     380
+    ]
+   },
+   {
+    "words": "✧",
+    "count": 1,
+    "size": 22,
+    "color": "rgb(246, 244, 236)",
+    "name": "span.",
+    "box": [
+     330,
+     358,
+     351,
+     384
+    ]
+   },
+   {
+    "words": "An evening at the harbour",
+    "count": 5,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "p.eyebrow",
+    "box": [
+     20,
+     458,
+     252,
+     475
+    ]
+   },
+   {
+    "words": "A Place for the Promise",
+    "count": 5,
+    "size": 36,
+    "color": "rgb(17, 17, 17)",
+    "name": "h1.",
+    "box": [
+     20,
+     488,
+     262,
+     571
+    ]
+   },
+   {
+    "words": "Iona",
+    "count": 1,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "p.speaker",
+    "box": [
+     20,
+     616,
+     65,
+     633
+    ]
+   },
+   {
+    "words": "You there. Will you help me with the light? The marks are tu",
+    "count": 23,
+    "size": 17,
+    "color": "rgb(17, 17, 17)",
+    "name": "p.",
+    "box": [
+     20,
+     648,
+     355,
+     726
+    ]
+   },
+   {
+    "words": "Look around",
+    "count": 2,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "p.action-group-label",
+    "box": [
+     20,
+     754,
+     144,
+     771
+    ]
+   },
+   {
+    "words": "Lean left",
+    "count": 2,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "button.action-button",
+    "box": [
+     37,
+     819,
+     95,
+     836
+    ]
+   },
+   {
+    "words": "Look straight ahead",
+    "count": 3,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "button.action-button",
+    "box": [
+     156,
+     798,
+     208,
+     857
+    ]
+   },
+   {
+    "words": "Lean right",
+    "count": 2,
+    "size": 14,
+    "color": "rgb(17, 17, 17)",
+    "name": "button.action-button",
+    "box": [
+     276,
+     819,
+     344,
+     836
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "button#settings-toggle.quiet-button",
+    "words": "Reading & motion",
+    "box": [
+     231,
+     27,
+     371,
+     71
+    ]
+   },
+   {
+    "name": "button#back.text-button",
+    "words": "← All stories",
+    "box": [
+     20,
+     113,
+     105,
+     157
+    ]
+   },
+   {
+    "name": "canvas#.vivid-world-canvas",
+    "words": "",
+    "box": [
+     23,
+     223,
+     368,
+     402
+    ]
+   },
+   {
+    "name": "button#.action-button",
+    "words": "Lean left",
+    "box": [
+     20,
+     783,
+     131,
+     872
+    ]
+   },
+   {
+    "name": "button#.action-button",
+    "words": "Look straight ahead",
+    "box": [
+     139,
+     783,
+     251,
+     872
+    ]
+   },
+   {
+    "name": "button#.action-button",
+    "words": "Lean right",
+    "box": [
+     259,
+     783,
+     371,
+     872
+    ]
+   }
+  ]
+ },
+ "thirteenth-bell-map 1440x780": {
+  "lines": [
+   {
+    "words": "Dawn",
+    "count": 1,
+    "size": 14.72,
+    "color": "rgb(255, 255, 255)",
+    "name": "strong.",
+    "box": [
+     217,
+     -3,
+     252,
+     13
+    ]
+   },
+   {
+    "words": "7:00",
+    "count": 1,
+    "size": 10.88,
+    "color": "rgb(255, 255, 255)",
+    "name": "div.phase active",
+    "box": [
+     222,
+     16,
+     247,
+     30
+    ]
+   },
+   {
+    "words": "Noon",
+    "count": 1,
+    "size": 14.72,
+    "color": "rgb(23, 27, 30)",
+    "name": "strong.",
+    "box": [
+     419,
+     -3,
+     452,
+     13
+    ]
+   },
+   {
+    "words": "12:00",
+    "count": 1,
+    "size": 10.88,
+    "color": "rgb(91, 100, 106)",
+    "name": "div.phase",
+    "box": [
+     420,
+     16,
+     450,
+     30
+    ]
+   },
+   {
+    "words": "Dusk",
+    "count": 1,
+    "size": 14.72,
+    "color": "rgb(23, 27, 30)",
+    "name": "strong.",
+    "box": [
+     621,
+     -3,
+     652,
+     13
+    ]
+   },
+   {
+    "words": "18:20",
+    "count": 1,
+    "size": 10.88,
+    "color": "rgb(91, 100, 106)",
+    "name": "div.phase",
+    "box": [
+     621,
+     16,
+     651,
+     30
+    ]
+   },
+   {
+    "words": "Midnight",
+    "count": 1,
+    "size": 14.72,
+    "color": "rgb(23, 27, 30)",
+    "name": "strong.",
+    "box": [
+     810,
+     -3,
+     864,
+     13
+    ]
+   },
+   {
+    "words": "13th bell",
+    "count": 2,
+    "size": 10.88,
+    "color": "rgb(91, 100, 106)",
+    "name": "div.phase",
+    "box": [
+     815,
+     16,
+     859,
+     30
+    ]
+   },
+   {
+    "words": "13",
+    "count": 1,
+    "size": 13.76,
+    "color": "rgb(91, 100, 106)",
+    "name": "span.sigil",
+    "box": [
+     158,
+     76,
+     171,
+     91
+    ]
+   },
+   {
+    "words": "Find what the tower is pulling from the town.",
+    "count": 9,
+    "size": 16,
+    "color": "rgb(23, 27, 30)",
+    "name": "b.",
+    "box": [
+     192,
+     70,
+     538,
+     90
+    ]
+   },
+   {
+    "words": "People follow familiar routines. Notice who leaves, who wait",
+    "count": 14,
+    "size": 13.76,
+    "color": "rgb(91, 100, 106)",
+    "name": "span.",
+    "box": [
+     192,
+     99,
+     767,
+     115
+    ]
+   },
+   {
+    "words": "Forecast · before the next bell",
+    "count": 6,
+    "size": 10.24,
+    "color": "rgb(232, 189, 105)",
+    "name": "div.forecast-label",
+    "box": [
+     149,
+     157,
+     368,
+     169
+    ]
+   },
+   {
+    "words": "What changes by noon?",
+    "count": 4,
+    "size": 16.32,
+    "color": "rgb(255, 242, 216)",
+    "name": "h3.",
+    "box": [
+     149,
+     175,
+     305,
+     194
+    ]
+   },
+   {
+    "words": "Market notices name three possible disruptions.",
+    "count": 6,
+    "size": 11.84,
+    "color": "rgb(212, 217, 213)",
+    "name": "p.",
+    "box": [
+     149,
+     199,
+     417,
+     213
+    ]
+   },
+   {
+    "words": "Undeclared",
+    "count": 1,
+    "size": 11.2,
+    "color": "rgb(241, 204, 122)",
+    "name": "div.forecast-state",
+    "box": [
+     861,
+     157,
+     922,
+     171
+    ]
+   },
+   {
+    "words": "Bell Square draws a masked crowd",
+    "count": 6,
+    "size": 11.2,
+    "color": "rgb(255, 243, 215)",
+    "name": "button.prediction",
+    "box": [
+     158,
+     234,
+     343,
+     248
+    ]
+   },
+   {
+    "words": "North Gate closes to all travelers",
+    "count": 6,
+    "size": 11.2,
+    "color": "rgb(255, 243, 215)",
+    "name": "button.prediction",
+    "box": [
+     418,
+     234,
+     590,
+     248
+    ]
+   },
+   {
+    "words": "Glassworks begins an emergency firing",
+    "count": 5,
+    "size": 11.2,
+    "color": "rgb(255, 243, 215)",
+    "name": "button.prediction",
+    "box": [
+     678,
+     234,
+     887,
+     248
+    ]
+   },
+   {
+    "words": "Where do you go?",
+    "count": 4,
+    "size": 27.52,
+    "color": "rgb(23, 27, 30)",
+    "name": "h2.",
+    "box": [
+     135,
+     291,
+     337,
+     322
+    ]
+   },
+   {
+    "words": "Mute",
+    "count": 1,
+    "size": 16,
+    "color": "rgb(23, 27, 30)",
+    "name": "button.text-btn sound-toggle",
+    "box": [
+     393,
+     294,
+     433,
+     314
+    ]
+   },
+   {
+    "words": "Each district holds an activity, not an answer. Three visits",
+    "count": 12,
+    "size": 12.8,
+    "color": "rgb(91, 100, 106)",
+    "name": "p.",
+    "box": [
+     488,
+     309,
+     936,
+     324
+    ]
+   },
+   {
+    "words": "Loop I · The ordinary morning",
+    "count": 6,
+    "size": 10.72,
+    "color": "rgb(255, 233, 176)",
+    "name": "div.map-caption",
+    "box": [
+     156,
+     353,
+     288,
+     365
+    ]
+   },
+   {
+    "words": "Dawn · 7:00",
+    "count": 3,
+    "size": 9.6,
+    "color": "rgb(255, 241, 197)",
+    "name": "span.",
+    "box": [
+     501,
+     667,
+     570,
+     678
+    ]
+   },
+   {
+    "words": "Bell Square",
+    "count": 2,
+    "size": 14.08,
+    "color": "rgb(255, 244, 215)",
+    "name": "b.",
+    "box": [
+     239,
+     495,
+     309,
+     511
+    ]
+   },
+   {
+    "words": "Red flowers, blue uniforms",
+    "count": 4,
+    "size": 8.96,
+    "color": "rgb(232, 216, 179)",
+    "name": "small.",
+    "box": [
+     239,
+     515,
+     352,
+     526
+    ]
+   },
+   {
+    "words": "North Gate",
+    "count": 2,
+    "size": 14.08,
+    "color": "rgb(255, 244, 215)",
+    "name": "b.",
+    "box": [
+     476,
+     463,
+     544,
+     479
+    ]
+   },
+   {
+    "words": "Guards bar the flooded road",
+    "count": 5,
+    "size": 8.96,
+    "color": "rgb(232, 216, 179)",
+    "name": "small.",
+    "box": [
+     476,
+     483,
+     595,
+     494
+    ]
+   },
+   {
+    "words": "Glassworks",
+    "count": 1,
+    "size": 14.08,
+    "color": "rgb(255, 244, 215)",
+    "name": "b.",
+    "box": [
+     732,
+     463,
+     802,
+     479
+    ]
+   },
+   {
+    "words": "Furnace shift begins",
+    "count": 3,
+    "size": 8.96,
+    "color": "rgb(232, 216, 179)",
+    "name": "small.",
+    "box": [
+     732,
+     483,
+     818,
+     494
+    ]
+   },
+   {
+    "words": "Saint Orra's Hospice",
+    "count": 3,
+    "size": 14.08,
+    "color": "rgb(255, 244, 215)",
+    "name": "b.",
+    "box": [
+     731,
+     588,
+     806,
+     622
+    ]
+   },
+   {
+    "words": "A recovery bell rings once",
+    "count": 5,
+    "size": 8.96,
+    "color": "rgb(232, 216, 179)",
+    "name": "small.",
+    "box": [
+     731,
+     625,
+     842,
+     636
+    ]
+   },
+   {
+    "words": "Flooded Archive",
+    "count": 2,
+    "size": 14.08,
+    "color": "rgb(255, 244, 215)",
+    "name": "b.",
+    "box": [
+     691,
+     714,
+     790,
+     730
+    ]
+   },
+   {
+    "words": "Chained doors; voices below",
+    "count": 4,
+    "size": 8.96,
+    "color": "rgb(232, 216, 179)",
+    "name": "small.",
+    "box": [
+     691,
+     734,
+     786,
+     755
+    ]
+   },
+   {
+    "words": "Underbell",
+    "count": 1,
+    "size": 14.08,
+    "color": "rgb(255, 244, 215)",
+    "name": "b.",
+    "box": [
+     290,
+     709,
+     351,
+     725
+    ]
+   },
+   {
+    "words": "A festival crowds the descent",
+    "count": 5,
+    "size": 8.96,
+    "color": "rgb(232, 216, 179)",
+    "name": "small.",
+    "box": [
+     290,
+     728,
+     379,
+     750
+    ]
+   },
+   {
+    "words": "Journey",
+    "count": 1,
+    "size": 17.28,
+    "color": "rgb(23, 27, 30)",
+    "name": "h3.",
+    "box": [
+     971,
+     10,
+     1026,
+     29
+    ]
+   },
+   {
+    "words": "0:02",
+    "count": 1,
+    "size": 16.8,
+    "color": "rgb(23, 27, 30)",
+    "name": "strong.",
+    "box": [
+     1007,
+     52,
+     1038,
+     71
+    ]
+   },
+   {
+    "words": "elapsed",
+    "count": 1,
+    "size": 9.76,
+    "color": "rgb(91, 100, 106)",
+    "name": "span.",
+    "box": [
+     999,
+     83,
+     1046,
+     94
+    ]
+   },
+   {
+    "words": "1",
+    "count": 1,
+    "size": 16.8,
+    "color": "rgb(23, 27, 30)",
+    "name": "strong.",
+    "box": [
+     1127,
+     52,
+     1135,
+     71
+    ]
+   },
+   {
+    "words": "loop",
+    "count": 1,
+    "size": 9.76,
+    "color": "rgb(91, 100, 106)",
+    "name": "span.",
+    "box": [
+     1117,
+     83,
+     1145,
+     94
+    ]
+   },
+   {
+    "words": "0",
+    "count": 1,
+    "size": 16.8,
+    "color": "rgb(23, 27, 30)",
+    "name": "strong.",
+    "box": [
+     1234,
+     52,
+     1243,
+     71
+    ]
+   },
+   {
+    "words": "visits",
+    "count": 1,
+    "size": 9.76,
+    "color": "rgb(91, 100, 106)",
+    "name": "span.",
+    "box": [
+     1222,
+     83,
+     1255,
+     94
+    ]
+   },
+   {
+    "words": "Momentum",
+    "count": 1,
+    "size": 12.48,
+    "color": "rgb(91, 100, 106)",
+    "name": "span.",
+    "box": [
+     971,
+     132,
+     1038,
+     147
+    ]
+   },
+   {
+    "words": "0",
+    "count": 1,
+    "size": 16.8,
+    "color": "rgb(23, 111, 114)",
+    "name": "b.momentum",
+    "box": [
+     1282,
+     130,
+     1290,
+     149
+    ]
+   },
+   {
+    "words": "Fracture",
+    "count": 1,
+    "size": 12.48,
+    "color": "rgb(91, 100, 106)",
+    "name": "span.",
+    "box": [
+     971,
+     162,
+     1020,
+     177
+    ]
+   },
+   {
+    "words": "Satchel this loop",
+    "count": 3,
+    "size": 13.12,
+    "color": "rgb(91, 100, 106)",
+    "name": "span.",
+    "box": [
+     971,
+     202,
+     1074,
+     218
+    ]
+   },
+   {
+    "words": "Empty",
+    "count": 1,
+    "size": 13.12,
+    "color": "rgb(23, 27, 30)",
+    "name": "b.",
+    "box": [
+     1249,
+     202,
+     1290,
+     218
+    ]
+   },
+   {
+    "words": "I know how to play · record my learning time",
+    "count": 10,
+    "size": 16,
+    "color": "rgb(23, 111, 114)",
+    "name": "button.understand",
+    "box": [
+     1013,
+     241,
+     1249,
+     284
+    ]
+   },
+   {
+    "words": "Anchored memories",
+    "count": 2,
+    "size": 17.28,
+    "color": "rgb(23, 27, 30)",
+    "name": "h3.",
+    "box": [
+     971,
+     342,
+     1112,
+     361
+    ]
+   },
+   {
+    "words": "Ⅰ",
+    "count": 1,
+    "size": 12.48,
+    "color": "rgb(91, 100, 106)",
+    "name": "i.",
+    "box": [
+     990,
+     393,
+     993,
+     407
+    ]
+   },
+   {
+    "words": "Hidden route",
+    "count": 2,
+    "size": 12.48,
+    "color": "rgb(91, 100, 106)",
+    "name": "b.",
+    "box": [
+     1013,
+     383,
+     1092,
+     398
+    ]
+   },
+   {
+    "words": "Find a way beneath the tower.",
+    "count": 6,
+    "size": 12.48,
+    "color": "rgb(91, 100, 106)",
+    "name": "span.",
+    "box": [
+     1013,
+     402,
+     1190,
+     417
+    ]
+   },
+   {
+    "words": "Still missing",
+    "count": 2,
+    "size": 14,
+    "color": "rgb(91, 100, 106)",
+    "name": "b.anchor-state",
+    "box": [
+     1199,
+     391,
+     1282,
+     408
+    ]
+   },
+   {
+    "words": "Ⅱ",
+    "count": 1,
+    "size": 12.48,
+    "color": "rgb(91, 100, 106)",
+    "name": "i.",
+    "box": [
+     988,
+     462,
+     995,
+     476
+    ]
+   },
+   {
+    "words": "Bell's true song",
+    "count": 3,
+    "size": 12.48,
+    "color": "rgb(91, 100, 106)",
+    "name": "b.",
+    "box": [
+     1013,
+     443,
+     1108,
+     458
+    ]
+   },
+   {
+    "words": "Learn what wakes the mechanism.",
+    "count": 5,
+    "size": 12.48,
+    "color": "rgb(91, 100, 106)",
+    "name": "span.",
+    "box": [
+     1013,
+     461,
+     1143,
+     494
+    ]
+   },
+   {
+    "words": "Still missing",
+    "count": 2,
+    "size": 14,
+    "color": "rgb(91, 100, 106)",
+    "name": "b.anchor-state",
+    "box": [
+     1199,
+     460,
+     1282,
+     477
+    ]
+   },
+   {
+    "words": "Ⅲ",
+    "count": 1,
+    "size": 12.48,
+    "color": "rgb(91, 100, 106)",
+    "name": "i.",
+    "box": [
+     986,
+     539,
+     996,
+     553
+    ]
+   },
+   {
+    "words": "Ember lens",
+    "count": 2,
+    "size": 12.48,
+    "color": "rgb(91, 100, 106)",
+    "name": "b.",
+    "box": [
+     1013,
+     520,
+     1081,
+     535
+    ]
+   },
+   {
+    "words": "Carry one change across midnight.",
+    "count": 5,
+    "size": 12.48,
+    "color": "rgb(91, 100, 106)",
+    "name": "span.",
+    "box": [
+     1013,
+     538,
+     1162,
+     571
+    ]
+   },
+   {
+    "words": "Still missing",
+    "count": 2,
+    "size": 14,
+    "color": "rgb(91, 100, 106)",
+    "name": "b.anchor-state",
+    "box": [
+     1199,
+     537,
+     1282,
+     554
+    ]
+   },
+   {
+    "words": "Carried through midnight",
+    "count": 3,
+    "size": 17.28,
+    "color": "rgb(23, 27, 30)",
+    "name": "h3.",
+    "box": [
+     971,
+     627,
+     1148,
+     646
+    ]
+   },
+   {
+    "words": "Nothing chosen yet.",
+    "count": 3,
+    "size": 12.16,
+    "color": "rgb(91, 100, 106)",
+    "name": "span.empty-note",
+    "box": [
+     971,
+     660,
+     1087,
+     675
+    ]
+   },
+   {
+    "words": "Scars",
+    "count": 1,
+    "size": 17.28,
+    "color": "rgb(23, 27, 30)",
+    "name": "h3.",
+    "box": [
+     971,
+     693,
+     1009,
+     712
+    ]
+   },
+   {
+    "words": "The first loop has left no scar.",
+    "count": 7,
+    "size": 12.16,
+    "color": "rgb(91, 100, 106)",
+    "name": "span.empty-note",
+    "box": [
+     971,
+     726,
+     1142,
+     741
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "button#.prediction",
+    "words": "Bell Square draws a masked crowd",
+    "box": [
+     149,
+     225,
+     403,
+     257
+    ]
+   },
+   {
+    "name": "button#.prediction",
+    "words": "North Gate closes to all travelers",
+    "box": [
+     409,
+     225,
+     663,
+     257
+    ]
+   },
+   {
+    "name": "button#.prediction",
+    "words": "Glassworks begins an emergency firing",
+    "box": [
+     669,
+     225,
+     922,
+     257
+    ]
+   },
+   {
+    "name": "button#mapMute.text-btn sound-toggle",
+    "words": "Mute",
+    "box": [
+     393,
+     283,
+     433,
+     327
+    ]
+   },
+   {
+    "name": "img#.map-art original-map-art",
+    "words": "",
+    "box": [
+     135,
+     336,
+     936,
+     869
+    ]
+   },
+   {
+    "name": "button#.place p-square",
+    "words": "Bell Square\nRed flowers, blue uniforms",
+    "box": [
+     229,
+     467,
+     362,
+     535
+    ]
+   },
+   {
+    "name": "svg#.svg",
+    "words": "",
+    "box": [
+     239,
+     475,
+     255,
+     491
+    ]
+   },
+   {
+    "name": "button#.place p-gate",
+    "words": "North Gate\nGuards bar the flooded road",
+    "box": [
+     466,
+     435,
+     605,
+     503
+    ]
+   },
+   {
+    "name": "svg#.svg",
+    "words": "",
+    "box": [
+     476,
+     443,
+     492,
+     459
+    ]
+   },
+   {
+    "name": "button#.place p-glass",
+    "words": "Glassworks\nFurnace shift begins",
+    "box": [
+     722,
+     435,
+     830,
+     503
+    ]
+   },
+   {
+    "name": "svg#.svg",
+    "words": "",
+    "box": [
+     732,
+     443,
+     748,
+     459
+    ]
+   },
+   {
+    "name": "button#.place p-hospice",
+    "words": "Saint Orra's Hospice\nA recovery bell rin",
+    "box": [
+     721,
+     560,
+     863,
+     645
+    ]
+   },
+   {
+    "name": "svg#.svg",
+    "words": "",
+    "box": [
+     731,
+     568,
+     747,
+     584
+    ]
+   },
+   {
+    "name": "button#.place p-archive",
+    "words": "Flooded Archive\nChained doors; voices be",
+    "box": [
+     681,
+     686,
+     823,
+     764
+    ]
+   },
+   {
+    "name": "svg#.svg",
+    "words": "",
+    "box": [
+     691,
+     694,
+     707,
+     710
+    ]
+   },
+   {
+    "name": "button#.place p-underbell",
+    "words": "Underbell\nA festival crowds the descent",
+    "box": [
+     280,
+     681,
+     422,
+     759
+    ]
+   },
+   {
+    "name": "svg#.svg",
+    "words": "",
+    "box": [
+     290,
+     689,
+     306,
+     705
+    ]
+   },
+   {
+    "name": "button#understandBtn.understand",
+    "words": "I know how to play · record my learning ",
+    "box": [
+     971,
+     230,
+     1290,
+     296
+    ]
+   }
+  ]
+ },
+ "thirteenth-bell-contrast 390x844": {
+  "lines": [
+   {
+    "words": "Contrast · Loop 1 · Dawn",
+    "count": 6,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "span.",
+    "box": [
+     28,
+     11,
+     192,
+     28
+    ]
+   },
+   {
+    "words": "Language",
+    "count": 1,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "span.",
+    "box": [
+     10,
+     51,
+     76,
+     68
+    ]
+   },
+   {
+    "words": "Original: act now",
+    "count": 3,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "button.",
+    "box": [
+     24,
+     105,
+     141,
+     122
+    ]
+   },
+   {
+    "words": "Contrast: plan first",
+    "count": 3,
+    "size": 14,
+    "color": "rgb(12, 12, 16)",
+    "name": "button.",
+    "box": [
+     161,
+     105,
+     292,
+     122
+    ]
+   },
+   {
+    "words": "How to play",
+    "count": 3,
+    "size": 16,
+    "color": "rgb(230, 162, 26)",
+    "name": "button.text-btn",
+    "box": [
+     12,
+     158,
+     103,
+     178
+    ]
+   },
+   {
+    "words": "Language can be changed at the map between visits.",
+    "count": 9,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "p.locale-note",
+    "box": [
+     27,
+     199,
+     380,
+     216
+    ]
+   },
+   {
+    "words": "The 13th Bell",
+    "count": 3,
+    "size": 30.4,
+    "color": "rgb(230, 162, 26)",
+    "name": "h1.",
+    "box": [
+     10,
+     229,
+     185,
+     263
+    ]
+   },
+   {
+    "words": "Dawn",
+    "count": 1,
+    "size": 14,
+    "color": "rgb(12, 12, 16)",
+    "name": "strong.",
+    "box": [
+     38,
+     286,
+     76,
+     303
+    ]
+   },
+   {
+    "words": "7:00",
+    "count": 1,
+    "size": 14,
+    "color": "rgb(12, 12, 16)",
+    "name": "div.phase active",
+    "box": [
+     41,
+     306,
+     73,
+     323
+    ]
+   },
+   {
+    "words": "Noon",
+    "count": 1,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "strong.",
+    "box": [
+     131,
+     286,
+     167,
+     303
+    ]
+   },
+   {
+    "words": "12:00",
+    "count": 1,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "div.phase",
+    "box": [
+     130,
+     306,
+     168,
+     323
+    ]
+   },
+   {
+    "words": "Dusk",
+    "count": 1,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "strong.",
+    "box": [
+     224,
+     286,
+     258,
+     303
+    ]
+   },
+   {
+    "words": "18:20",
+    "count": 1,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "div.phase",
+    "box": [
+     222,
+     306,
+     260,
+     323
+    ]
+   },
+   {
+    "words": "Midnight",
+    "count": 1,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "strong.",
+    "box": [
+     303,
+     286,
+     363,
+     303
+    ]
+   },
+   {
+    "words": "13th bell",
+    "count": 2,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "div.phase",
+    "box": [
+     304,
+     306,
+     362,
+     323
+    ]
+   },
+   {
+    "words": "Help Mina find a different morning.",
+    "count": 6,
+    "size": 17.6,
+    "color": "rgb(230, 162, 26)",
+    "name": "b.",
+    "box": [
+     22,
+     355,
+     320,
+     376
+    ]
+   },
+   {
+    "words": "01",
+    "count": 1,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "span.",
+    "box": [
+     34,
+     417,
+     49,
+     434
+    ]
+   },
+   {
+    "words": "Witness",
+    "count": 1,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "b.",
+    "box": [
+     52,
+     417,
+     108,
+     434
+    ]
+   },
+   {
+    "words": "02",
+    "count": 1,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "span.",
+    "box": [
+     148,
+     417,
+     165,
+     434
+    ]
+   },
+   {
+    "words": "Remember",
+    "count": 1,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "b.",
+    "box": [
+     168,
+     417,
+     243,
+     434
+    ]
+   },
+   {
+    "words": "03",
+    "count": 1,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "span.",
+    "box": [
+     262,
+     417,
+     279,
+     434
+    ]
+   },
+   {
+    "words": "Intervene",
+    "count": 1,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "b.",
+    "box": [
+     282,
+     417,
+     348,
+     434
+    ]
+   },
+   {
+    "words": "Mina is protecting her last crate of redflowers. Visit Bell ",
+    "count": 20,
+    "size": 16,
+    "color": "rgb(230, 162, 26)",
+    "name": "p.",
+    "box": [
+     34,
+     452,
+     364,
+     519
+    ]
+   },
+   {
+    "words": "Visit Bell Square",
+    "count": 3,
+    "size": 16,
+    "color": "rgb(12, 12, 16)",
+    "name": "button.text-btn",
+    "box": [
+     51,
+     540,
+     178,
+     560
+    ]
+   },
+   {
+    "words": "Optional forecast · Undeclared",
+    "count": 4,
+    "size": 16,
+    "color": "rgb(230, 162, 26)",
+    "name": "summary.",
+    "box": [
+     41,
+     613,
+     272,
+     633
+    ]
+   },
+   {
+    "words": "Where do you go?",
+    "count": 4,
+    "size": 22.4,
+    "color": "rgb(230, 162, 26)",
+    "name": "h2.",
+    "box": [
+     10,
+     674,
+     175,
+     699
+    ]
+   },
+   {
+    "words": "Mute",
+    "count": 1,
+    "size": 16,
+    "color": "rgb(230, 162, 26)",
+    "name": "button.text-btn sound-toggle",
+    "box": [
+     142,
+     729,
+     182,
+     749
+    ]
+   },
+   {
+    "words": "Time moves with your actions, not while you read.",
+    "count": 9,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "p.",
+    "box": [
+     10,
+     766,
+     341,
+     783
+    ]
+   },
+   {
+    "words": "Inspect any district freely. Only Commit spends the shown co",
+    "count": 10,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "p.map-inspect-help contrast-only",
+    "box": [
+     10,
+     789,
+     348,
+     827
+    ]
+   },
+   {
+    "words": "The town remembers",
+    "count": 3,
+    "size": 16,
+    "color": "rgb(230, 162, 26)",
+    "name": "div.weather",
+    "box": [
+     222,
+     72,
+     358,
+     89
+    ]
+   },
+   {
+    "words": "what you disturb.",
+    "count": 3,
+    "size": 16,
+    "color": "rgb(230, 162, 26)",
+    "name": "div.weather",
+    "box": [
+     246,
+     95,
+     358,
+     112
+    ]
+   },
+   {
+    "words": "Contrast: plan first · 4–8 minutes",
+    "count": 6,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "div.event-label",
+    "box": [
+     28,
+     173,
+     360,
+     190
+    ]
+   },
+   {
+    "words": "One flower. A different morning.",
+    "count": 5,
+    "size": 21.6,
+    "color": "rgb(230, 162, 26)",
+    "name": "h2.",
+    "box": [
+     28,
+     200,
+     312,
+     224
+    ]
+   },
+   {
+    "words": "Mina is trying to keep her redflowers out of the procession.",
+    "count": 34,
+    "size": 16,
+    "color": "rgb(230, 162, 26)",
+    "name": "p.",
+    "box": [
+     28,
+     237,
+     353,
+     349
+    ]
+   },
+   {
+    "words": "Selecting a plan spends nothing. Commit to resolve it, then ",
+    "count": 24,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "p.locale-help",
+    "box": [
+     28,
+     369,
+     348,
+     449
+    ]
+   },
+   {
+    "words": "1 · Arrive",
+    "count": 3,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "b.",
+    "box": [
+     39,
+     480,
+     99,
+     497
+    ]
+   },
+   {
+    "words": "Meet someone in a district.",
+    "count": 5,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "div.",
+    "box": [
+     39,
+     503,
+     218,
+     520
+    ]
+   },
+   {
+    "words": "2 · Plan",
+    "count": 3,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "b.",
+    "box": [
+     39,
+     554,
+     89,
+     571
+    ]
+   },
+   {
+    "words": "Compare actions without spending.",
+    "count": 4,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "div.",
+    "box": [
+     39,
+     577,
+     274,
+     594
+    ]
+   },
+   {
+    "words": "3 · Commit",
+    "count": 3,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "b.",
+    "box": [
+     39,
+     629,
+     113,
+     646
+    ]
+   },
+   {
+    "words": "Ring the bell and see what changed.",
+    "count": 7,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "div.",
+    "box": [
+     39,
+     652,
+     279,
+     669
+    ]
+   },
+   {
+    "words": "4 · Remember",
+    "count": 3,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "b.",
+    "box": [
+     39,
+     703,
+     134,
+     720
+    ]
+   },
+   {
+    "words": "Use a witnessed clue next morning.",
+    "count": 6,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "div.",
+    "box": [
+     39,
+     727,
+     275,
+     744
+    ]
+   },
+   {
+    "words": "Language",
+    "count": 1,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "span.",
+    "box": [
+     28,
+     787,
+     94,
+     804
+    ]
+   },
+   {
+    "words": "Language can be changed at the map between visits. Your run ",
+    "count": 18,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "p.locale-help",
+    "box": [
+     28,
+     820,
+     344,
+     879
+    ]
+   },
+   {
+    "words": "Begin Contrast run",
+    "count": 3,
+    "size": 16,
+    "color": "rgb(12, 12, 16)",
+    "name": "button.primary",
+    "box": [
+     121,
+     772,
+     269,
+     792
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "select#.locale-choice",
+    "words": "English\n日本語\n简体中文",
+    "box": [
+     84,
+     38,
+     183,
+     82
+    ]
+   },
+   {
+    "name": "button#originalMode.",
+    "words": "Original: act now",
+    "box": [
+     14,
+     92,
+     151,
+     136
+    ]
+   },
+   {
+    "name": "button#contrastMode.",
+    "words": "Contrast: plan first",
+    "box": [
+     151,
+     92,
+     302,
+     136
+    ]
+   },
+   {
+    "name": "button#rulesBtn.text-btn",
+    "words": "How to play",
+    "box": [
+     10,
+     146,
+     105,
+     190
+    ]
+   },
+   {
+    "name": "button#followMina.text-btn",
+    "words": "Visit Bell Square",
+    "box": [
+     34,
+     529,
+     195,
+     573
+    ]
+   },
+   {
+    "name": "button#mapMute.text-btn sound-toggle",
+    "words": "Mute",
+    "box": [
+     10,
+     718,
+     314,
+     762
+    ]
+   },
+   {
+    "name": "svg#.svg",
+    "words": "",
+    "box": [
+     326,
+     661,
+     378,
+     713
+    ]
+   },
+   {
+    "name": "img#.map-art nocturne-map-art",
+    "words": "",
+    "box": [
+     12,
+     841,
+     378,
+     1115
+    ]
+   },
+   {
+    "name": "svg#.svg",
+    "words": "",
+    "box": [
+     12,
+     841,
+     378,
+     1115
+    ]
+   },
+   {
+    "name": "svg#.svg",
+    "words": "",
+    "box": [
+     32,
+     71,
+     74,
+     113
+    ]
+   },
+   {
+    "name": "select#.locale-choice",
+    "words": "English\n日本語\n简体中文",
+    "box": [
+     102,
+     774,
+     201,
+     818
+    ]
+   },
+   {
+    "name": "button#startBtn.primary",
+    "words": "Begin Contrast run",
+    "box": [
+     28,
+     757,
+     362,
+     809
+    ]
+   }
+  ]
+ },
+ "thirteenth-bell-contrast-map 390x844": {
+  "lines": [
+   {
+    "words": "People and schedules",
+    "count": 3,
+    "size": 16,
+    "color": "rgb(230, 162, 26)",
+    "name": "summary.",
+    "box": [
+     41,
+     397,
+     208,
+     417
+    ]
+   },
+   {
+    "words": "01–06: inspect a district · Filled mark: visited this loop",
+    "count": 10,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "div.legend",
+    "box": [
+     24,
+     21,
+     344,
+     59
+    ]
+   },
+   {
+    "words": "Bell Square · before Noon",
+    "count": 5,
+    "size": 16,
+    "color": "rgb(230, 162, 26)",
+    "name": "b.",
+    "box": [
+     28,
+     100,
+     226,
+     120
+    ]
+   },
+   {
+    "words": "Mina waits with her crate. The market crossing has not happe",
+    "count": 12,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "p.",
+    "box": [
+     28,
+     129,
+     337,
+     167
+    ]
+   },
+   {
+    "words": "Mina + crate · auction stalls",
+    "count": 6,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "span.occupied",
+    "box": [
+     38,
+     305,
+     132,
+     343
+    ]
+   },
+   {
+    "words": "→",
+    "count": 1,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "i.",
+    "box": [
+     188,
+     315,
+     202,
+     332
+    ]
+   },
+   {
+    "words": "Sheltered market well",
+    "count": 3,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "span.",
+    "box": [
+     219,
+     305,
+     332,
+     343
+    ]
+   },
+   {
+    "words": "Journey",
+    "count": 1,
+    "size": 17.28,
+    "color": "rgb(230, 162, 26)",
+    "name": "h3.",
+    "box": [
+     27,
+     471,
+     82,
+     490
+    ]
+   },
+   {
+    "words": "Momentum",
+    "count": 1,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "span.",
+    "box": [
+     27,
+     506,
+     102,
+     523
+    ]
+   },
+   {
+    "words": "0",
+    "count": 1,
+    "size": 16.8,
+    "color": "rgb(230, 162, 26)",
+    "name": "b.momentum",
+    "box": [
+     355,
+     505,
+     363,
+     524
+    ]
+   },
+   {
+    "words": "Fracture",
+    "count": 1,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "span.",
+    "box": [
+     27,
+     537,
+     82,
+     554
+    ]
+   },
+   {
+    "words": "Satchel this loop",
+    "count": 3,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "span.",
+    "box": [
+     27,
+     580,
+     136,
+     597
+    ]
+   },
+   {
+    "words": "Empty",
+    "count": 1,
+    "size": 14,
+    "color": "rgb(230, 162, 26)",
+    "name": "b.",
+    "box": [
+     319,
+     580,
+     363,
+     597
+    ]
+   },
+   {
+    "words": "I know how to play · record my learning time",
+    "count": 10,
+    "size": 16,
+    "color": "rgb(230, 162, 26)",
+    "name": "button.understand",
+    "box": [
+     43,
+     620,
+     347,
+     663
+    ]
+   },
+   {
+    "words": "Memories and belongings",
+    "count": 3,
+    "size": 16,
+    "color": "rgb(230, 162, 26)",
+    "name": "summary.",
+    "box": [
+     41,
+     718,
+     237,
+     738
+    ]
+   },
+   {
+    "words": "Clues and theories",
+    "count": 3,
+    "size": 16,
+    "color": "rgb(230, 162, 26)",
+    "name": "summary.",
+    "box": [
+     41,
+     780,
+     183,
+     800
+    ]
+   }
+  ],
+  "things": [
+   {
+    "name": "svg#.svg",
+    "words": "",
+    "box": [
+     28,
+     181,
+     362,
+     284
+    ]
+   },
+   {
+    "name": "button#understandBtn.understand",
+    "words": "I know how to play · record my learning ",
+    "box": [
+     27,
+     609,
+     363,
+     675
+    ]
+   }
+  ]
+ },
+ "dare second 0.4": [
+  {
+   "name": "#0:Graphics",
+   "part": "#0:Graphics",
+   "box": [
+    0,
+    0,
+    1279,
+    719
+   ],
+   "area": 437921,
+   "covered": [
+    "#2:Graphics 9%",
+    "shelf 5%",
+    "Hold Space at the china: push! 7%",
+    "Hold Enter under a wobble: save it! 7%"
+   ]
+  },
+  {
+   "name": "#2:Graphics",
+   "part": "#2:Graphics",
+   "box": [
+    0,
+    0,
+    1279,
+    719
+   ],
+   "area": 74546,
+   "covered": [
+    "Time 56 8%",
+    "P1  CAT 6%",
+    "P2  BUTLER 8%",
+    "Hold Space at the china: push! 6%",
+    "Hold Enter under a wobble: save it! 7%"
+   ]
+  },
+  {
+   "name": "cat-right",
+   "part": "people.cat.figure",
+   "box": [
+    100,
+    134,
+    248,
+    323
+   ],
+   "area": 20873,
+   "covered": [
+    "shelf 12%",
+    "china-teapot-steady 32%"
+   ]
+  },
+  {
+   "name": "shelf",
+   "part": "shelf",
+   "box": [
+    52,
+    298,
+    1227,
+    399
+   ],
+   "area": 68890,
+   "covered": []
+  },
+  {
+   "name": "china-teapot-steady",
+   "part": "chinaImages.0",
+   "box": [
+    101,
+    223,
+    218,
+    318
+   ],
+   "area": 6949,
+   "covered": []
+  },
+  {
+   "name": "china-vase-steady",
+   "part": "chinaImages.1",
+   "box": [
+    313,
+    213,
+    390,
+    318
+   ],
+   "area": 5972,
+   "covered": []
+  },
+  {
+   "name": "china-cup-steady",
+   "part": "chinaImages.2",
+   "box": [
+    497,
+    251,
+    597,
+    319
+   ],
+   "area": 5697,
+   "covered": []
+  },
+  {
+   "name": "china-plate-steady",
+   "part": "chinaImages.3",
+   "box": [
+    687,
+    219,
+    784,
+    318
+   ],
+   "area": 8009,
+   "covered": []
+  },
+  {
+   "name": "china-jug-steady",
+   "part": "chinaImages.4",
+   "box": [
+    889,
+    217,
+    978,
+    318
+   ],
+   "area": 6962,
+   "covered": []
+  },
+  {
+   "name": "china-bowl-steady",
+   "part": "chinaImages.5",
+   "box": [
+    1069,
+    261,
+    1170,
+    318
+   ],
+   "area": 4720,
+   "covered": []
+  },
+  {
+   "name": "butler",
+   "part": "people.butler.figure",
+   "box": [
+    477,
+    423,
+    610,
+    631
+   ],
+   "area": 17414,
+   "covered": [
+    "tray 18%",
+    "P2 6%",
+    "P1  CAT: break 12 to win! 7%"
+   ]
+  },
+  {
+   "name": "tray",
+   "part": "tray",
+   "box": [
+    456,
+    537,
+    631,
+    607
+   ],
+   "area": 5516,
+   "covered": []
+  },
+  {
+   "name": "P1",
+   "part": "people.cat.tag",
+   "box": [
+    129,
+    102,
+    190,
+    153
+   ],
+   "area": 3088,
+   "covered": []
+  },
+  {
+   "name": "P2",
+   "part": "people.butler.tag",
+   "box": [
+    511,
+    596,
+    576,
+    647
+   ],
+   "area": 3332,
+   "covered": []
+  },
+  {
+   "name": "Time 56",
+   "part": "timeText",
+   "box": [
+    546,
+    6,
+    734,
+    74
+   ],
+   "area": 12352,
+   "covered": []
+  },
+  {
+   "name": "P1  CAT",
+   "part": "nameTexts.0",
+   "box": [
+    24,
+    10,
+    176,
+    70
+   ],
+   "area": 8759,
+   "covered": []
+  },
+  {
+   "name": "P2  BUTLER",
+   "part": "nameTexts.1",
+   "box": [
+    864,
+    14,
+    1085,
+    76
+   ],
+   "area": 12759,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.0",
+   "box": [
+    369,
+    74,
+    411,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.1",
+   "box": [
+    415,
+    74,
+    457,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.2",
+   "box": [
+    461,
+    74,
+    503,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.3",
+   "box": [
+    507,
+    74,
+    549,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.4",
+   "box": [
+    553,
+    74,
+    595,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.5",
+   "box": [
+    599,
+    74,
+    641,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.6",
+   "box": [
+    645,
+    74,
+    687,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.7",
+   "box": [
+    691,
+    74,
+    733,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.8",
+   "box": [
+    737,
+    74,
+    779,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.9",
+   "box": [
+    783,
+    74,
+    825,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.10",
+   "box": [
+    829,
+    74,
+    871,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.11",
+   "box": [
+    875,
+    74,
+    917,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "butler",
+   "part": "#48:Image",
+   "box": [
+    496,
+    11,
+    535,
+    71
+   ],
+   "area": 1480,
+   "covered": []
+  },
+  {
+   "name": "cat-ahead",
+   "part": "#49:Image",
+   "box": [
+    315,
+    57,
+    354,
+    107
+   ],
+   "area": 1491,
+   "covered": []
+  },
+  {
+   "name": "II",
+   "part": "pauseControl",
+   "box": [
+    1203,
+    21,
+    1252,
+    82
+   ],
+   "area": 3020,
+   "covered": []
+  },
+  {
+   "name": "sound-on",
+   "part": "muteControl",
+   "box": [
+    1100,
+    20,
+    1163,
+    83
+   ],
+   "area": 4096,
+   "covered": []
+  },
+  {
+   "name": "P1  CAT: break 12 to win!",
+   "part": "introTexts.1",
+   "box": [
+    46,
+    442,
+    529,
+    517
+   ],
+   "area": 30306,
+   "covered": []
+  },
+  {
+   "name": "P2  BUTLER: outlast the clock!",
+   "part": "introTexts.2",
+   "box": [
+    738,
+    446,
+    1245,
+    513
+   ],
+   "area": 28262,
+   "covered": []
+  },
+  {
+   "name": "The Good China",
+   "part": "introTexts.0",
+   "box": [
+    386,
+    106,
+    893,
+    221
+   ],
+   "area": 45292,
+   "covered": []
+  },
+  {
+   "name": "Hold Space at the china: push!",
+   "part": "lessons.texts.0",
+   "box": [
+    61,
+    648,
+    576,
+    716
+   ],
+   "area": 28693,
+   "covered": []
+  },
+  {
+   "name": "Hold Enter under a wobble: save it!",
+   "part": "lessons.texts.1",
+   "box": [
+    669,
+    647,
+    1252,
+    717
+   ],
+   "area": 32500,
+   "covered": []
+  }
+ ],
+ "dare second 2": [
+  {
+   "name": "#0:Graphics",
+   "part": "#0:Graphics",
+   "box": [
+    0,
+    0,
+    1279,
+    719
+   ],
+   "area": 437921,
+   "covered": [
+    "#2:Graphics 9%",
+    "shelf 5%",
+    "Hold Space at the china: push! 7%",
+    "Hold Enter under a wobble: save it! 7%"
+   ]
+  },
+  {
+   "name": "#2:Graphics",
+   "part": "#2:Graphics",
+   "box": [
+    0,
+    0,
+    1279,
+    719
+   ],
+   "area": 74546,
+   "covered": [
+    "Time 56 8%",
+    "P1  CAT 6%",
+    "P2  BUTLER 8%",
+    "Hold Space at the china: push! 6%",
+    "Hold Enter under a wobble: save it! 7%"
+   ]
+  },
+  {
+   "name": "cat-right",
+   "part": "people.cat.figure",
+   "box": [
+    100,
+    134,
+    248,
+    323
+   ],
+   "area": 20873,
+   "covered": [
+    "shelf 12%",
+    "china-teapot-steady 32%"
+   ]
+  },
+  {
+   "name": "shelf",
+   "part": "shelf",
+   "box": [
+    52,
+    298,
+    1227,
+    399
+   ],
+   "area": 68890,
+   "covered": []
+  },
+  {
+   "name": "china-teapot-steady",
+   "part": "chinaImages.0",
+   "box": [
+    101,
+    223,
+    218,
+    318
+   ],
+   "area": 6949,
+   "covered": []
+  },
+  {
+   "name": "china-vase-steady",
+   "part": "chinaImages.1",
+   "box": [
+    313,
+    213,
+    390,
+    318
+   ],
+   "area": 5972,
+   "covered": []
+  },
+  {
+   "name": "china-cup-steady",
+   "part": "chinaImages.2",
+   "box": [
+    497,
+    251,
+    597,
+    319
+   ],
+   "area": 5697,
+   "covered": []
+  },
+  {
+   "name": "china-plate-steady",
+   "part": "chinaImages.3",
+   "box": [
+    687,
+    219,
+    784,
+    318
+   ],
+   "area": 8009,
+   "covered": []
+  },
+  {
+   "name": "china-jug-steady",
+   "part": "chinaImages.4",
+   "box": [
+    889,
+    217,
+    978,
+    318
+   ],
+   "area": 6962,
+   "covered": []
+  },
+  {
+   "name": "china-bowl-steady",
+   "part": "chinaImages.5",
+   "box": [
+    1069,
+    261,
+    1170,
+    318
+   ],
+   "area": 4720,
+   "covered": []
+  },
+  {
+   "name": "butler",
+   "part": "people.butler.figure",
+   "box": [
+    477,
+    423,
+    610,
+    631
+   ],
+   "area": 17414,
+   "covered": [
+    "tray 18%",
+    "P2 6%",
+    "P1  CAT: break 12 to win! 7%"
+   ]
+  },
+  {
+   "name": "tray",
+   "part": "tray",
+   "box": [
+    456,
+    537,
+    631,
+    607
+   ],
+   "area": 5516,
+   "covered": []
+  },
+  {
+   "name": "P1",
+   "part": "people.cat.tag",
+   "box": [
+    129,
+    102,
+    190,
+    153
+   ],
+   "area": 3088,
+   "covered": []
+  },
+  {
+   "name": "P2",
+   "part": "people.butler.tag",
+   "box": [
+    511,
+    596,
+    576,
+    647
+   ],
+   "area": 3332,
+   "covered": []
+  },
+  {
+   "name": "Time 56",
+   "part": "timeText",
+   "box": [
+    546,
+    6,
+    734,
+    74
+   ],
+   "area": 12352,
+   "covered": []
+  },
+  {
+   "name": "P1  CAT",
+   "part": "nameTexts.0",
+   "box": [
+    24,
+    10,
+    176,
+    70
+   ],
+   "area": 8759,
+   "covered": []
+  },
+  {
+   "name": "P2  BUTLER",
+   "part": "nameTexts.1",
+   "box": [
+    864,
+    14,
+    1085,
+    76
+   ],
+   "area": 12759,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.0",
+   "box": [
+    369,
+    74,
+    411,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.1",
+   "box": [
+    415,
+    74,
+    457,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.2",
+   "box": [
+    461,
+    74,
+    503,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.3",
+   "box": [
+    507,
+    74,
+    549,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.4",
+   "box": [
+    553,
+    74,
+    595,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.5",
+   "box": [
+    599,
+    74,
+    641,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.6",
+   "box": [
+    645,
+    74,
+    687,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.7",
+   "box": [
+    691,
+    74,
+    733,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.8",
+   "box": [
+    737,
+    74,
+    779,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.9",
+   "box": [
+    783,
+    74,
+    825,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.10",
+   "box": [
+    829,
+    74,
+    871,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.11",
+   "box": [
+    875,
+    74,
+    917,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "butler",
+   "part": "#48:Image",
+   "box": [
+    496,
+    11,
+    535,
+    71
+   ],
+   "area": 1480,
+   "covered": []
+  },
+  {
+   "name": "cat-ahead",
+   "part": "#49:Image",
+   "box": [
+    315,
+    57,
+    354,
+    107
+   ],
+   "area": 1491,
+   "covered": []
+  },
+  {
+   "name": "II",
+   "part": "pauseControl",
+   "box": [
+    1203,
+    21,
+    1252,
+    82
+   ],
+   "area": 3020,
+   "covered": []
+  },
+  {
+   "name": "sound-on",
+   "part": "muteControl",
+   "box": [
+    1100,
+    20,
+    1163,
+    83
+   ],
+   "area": 4096,
+   "covered": []
+  },
+  {
+   "name": "P1  CAT: break 12 to win!",
+   "part": "introTexts.1",
+   "box": [
+    46,
+    442,
+    529,
+    517
+   ],
+   "area": 30306,
+   "covered": []
+  },
+  {
+   "name": "P2  BUTLER: outlast the clock!",
+   "part": "introTexts.2",
+   "box": [
+    738,
+    446,
+    1245,
+    513
+   ],
+   "area": 28262,
+   "covered": []
+  },
+  {
+   "name": "The Good China",
+   "part": "introTexts.0",
+   "box": [
+    386,
+    106,
+    893,
+    221
+   ],
+   "area": 45292,
+   "covered": []
+  },
+  {
+   "name": "Hold Space at the china: push!",
+   "part": "lessons.texts.0",
+   "box": [
+    61,
+    648,
+    576,
+    716
+   ],
+   "area": 28693,
+   "covered": []
+  },
+  {
+   "name": "Hold Enter under a wobble: save it!",
+   "part": "lessons.texts.1",
+   "box": [
+    669,
+    647,
+    1252,
+    717
+   ],
+   "area": 32500,
+   "covered": []
+  }
+ ],
+ "dare second 4": [
+  {
+   "name": "#0:Graphics",
+   "part": "#0:Graphics",
+   "box": [
+    0,
+    0,
+    1279,
+    719
+   ],
+   "area": 437921,
+   "covered": [
+    "#2:Graphics 9%",
+    "shelf 5%",
+    "Hold Space at the china: push! 7%",
+    "Hold Enter under a wobble: save it! 7%"
+   ]
+  },
+  {
+   "name": "#2:Graphics",
+   "part": "#2:Graphics",
+   "box": [
+    0,
+    0,
+    1279,
+    719
+   ],
+   "area": 74546,
+   "covered": [
+    "Time 55 8%",
+    "P1  CAT 6%",
+    "P2  BUTLER 8%",
+    "Hold Space at the china: push! 6%",
+    "Hold Enter under a wobble: save it! 7%"
+   ]
+  },
+  {
+   "name": "cat-right",
+   "part": "people.cat.figure",
+   "box": [
+    100,
+    134,
+    248,
+    323
+   ],
+   "area": 20873,
+   "covered": [
+    "shelf 12%",
+    "china-teapot-steady 32%"
+   ]
+  },
+  {
+   "name": "shelf",
+   "part": "shelf",
+   "box": [
+    52,
+    298,
+    1227,
+    399
+   ],
+   "area": 68890,
+   "covered": [
+    "GO! 10%"
+   ]
+  },
+  {
+   "name": "china-teapot-steady",
+   "part": "chinaImages.0",
+   "box": [
+    101,
+    223,
+    218,
+    318
+   ],
+   "area": 6949,
+   "covered": []
+  },
+  {
+   "name": "china-vase-steady",
+   "part": "chinaImages.1",
+   "box": [
+    313,
+    213,
+    390,
+    318
+   ],
+   "area": 5972,
+   "covered": []
+  },
+  {
+   "name": "china-cup-steady",
+   "part": "chinaImages.2",
+   "box": [
+    497,
+    251,
+    597,
+    319
+   ],
+   "area": 5697,
+   "covered": [
+    "GO! 10%"
+   ]
+  },
+  {
+   "name": "china-plate-steady",
+   "part": "chinaImages.3",
+   "box": [
+    687,
+    219,
+    784,
+    318
+   ],
+   "area": 8009,
+   "covered": []
+  },
+  {
+   "name": "china-jug-steady",
+   "part": "chinaImages.4",
+   "box": [
+    889,
+    217,
+    978,
+    318
+   ],
+   "area": 6962,
+   "covered": []
+  },
+  {
+   "name": "china-bowl-steady",
+   "part": "chinaImages.5",
+   "box": [
+    1069,
+    261,
+    1170,
+    318
+   ],
+   "area": 4720,
+   "covered": []
+  },
+  {
+   "name": "butler",
+   "part": "people.butler.figure",
+   "box": [
+    477,
+    423,
+    610,
+    631
+   ],
+   "area": 17414,
+   "covered": [
+    "tray 18%",
+    "P2 6%"
+   ]
+  },
+  {
+   "name": "tray",
+   "part": "tray",
+   "box": [
+    456,
+    537,
+    631,
+    607
+   ],
+   "area": 5516,
+   "covered": []
+  },
+  {
+   "name": "GO!",
+   "part": "#29:Text",
+   "box": [
+    459,
+    310,
+    628,
+    417
+   ],
+   "area": 17284,
+   "covered": []
+  },
+  {
+   "name": "P1",
+   "part": "people.cat.tag",
+   "box": [
+    129,
+    102,
+    190,
+    153
+   ],
+   "area": 3088,
+   "covered": []
+  },
+  {
+   "name": "P2",
+   "part": "people.butler.tag",
+   "box": [
+    511,
+    596,
+    576,
+    647
+   ],
+   "area": 3332,
+   "covered": []
+  },
+  {
+   "name": "Time 55",
+   "part": "timeText",
+   "box": [
+    546,
+    6,
+    734,
+    74
+   ],
+   "area": 12352,
+   "covered": []
+  },
+  {
+   "name": "P1  CAT",
+   "part": "nameTexts.0",
+   "box": [
+    24,
+    10,
+    176,
+    70
+   ],
+   "area": 8759,
+   "covered": []
+  },
+  {
+   "name": "P2  BUTLER",
+   "part": "nameTexts.1",
+   "box": [
+    864,
+    14,
+    1085,
+    76
+   ],
+   "area": 12759,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.0",
+   "box": [
+    369,
+    74,
+    411,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.1",
+   "box": [
+    415,
+    74,
+    457,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.2",
+   "box": [
+    461,
+    74,
+    503,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.3",
+   "box": [
+    507,
+    74,
+    549,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.4",
+   "box": [
+    553,
+    74,
+    595,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.5",
+   "box": [
+    599,
+    74,
+    641,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.6",
+   "box": [
+    645,
+    74,
+    687,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.7",
+   "box": [
+    691,
+    74,
+    733,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.8",
+   "box": [
+    737,
+    74,
+    779,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.9",
+   "box": [
+    783,
+    74,
+    825,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.10",
+   "box": [
+    829,
+    74,
+    871,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "mark-whole",
+   "part": "marks.11",
+   "box": [
+    875,
+    74,
+    917,
+    106
+   ],
+   "area": 1181,
+   "covered": []
+  },
+  {
+   "name": "butler",
+   "part": "#49:Image",
+   "box": [
+    496,
+    11,
+    535,
+    71
+   ],
+   "area": 1480,
+   "covered": []
+  },
+  {
+   "name": "cat-ahead",
+   "part": "#50:Image",
+   "box": [
+    315,
+    57,
+    354,
+    107
+   ],
+   "area": 1491,
+   "covered": []
+  },
+  {
+   "name": "II",
+   "part": "pauseControl",
+   "box": [
+    1203,
+    21,
+    1252,
+    82
+   ],
+   "area": 3020,
+   "covered": []
+  },
+  {
+   "name": "sound-on",
+   "part": "muteControl",
+   "box": [
+    1100,
+    20,
+    1163,
+    83
+   ],
+   "area": 4096,
+   "covered": []
+  },
+  {
+   "name": "Hold Space at the china: push!",
+   "part": "lessons.texts.0",
+   "box": [
+    61,
+    648,
+    576,
+    716
+   ],
+   "area": 28693,
+   "covered": []
+  },
+  {
+   "name": "Hold Enter under a wobble: save it!",
+   "part": "lessons.texts.1",
+   "box": [
+    669,
+    647,
+    1252,
+    717
+   ],
+   "area": 32500,
+   "covered": []
+  }
+ ],
+ "lift second 0.4": [
+  {
+   "name": "#5:Rectangle",
+   "part": "#5:Rectangle",
+   "box": [
+    315,
+    0,
+    444,
+    719
+   ],
+   "area": 93600,
+   "covered": [
+    "lane-barrier 5%",
+    "lane-barrier 5%",
+    "#50:Rectangle 9%",
+    "Three whole panes in 60 seconds! 7%"
+   ]
+  },
+  {
+   "name": "#6:Rectangle",
+   "part": "#6:Rectangle",
+   "box": [
+    313,
+    0,
+    316,
+    719
+   ],
+   "area": 2880,
+   "covered": [
+    "player-two-stand 12%",
+    "#50:Rectangle 9%",
+    "Three whole panes in 60 seconds! 7%"
+   ]
+  },
+  {
+   "name": "#7:Rectangle",
+   "part": "#7:Rectangle",
+   "box": [
+    443,
+    0,
+    446,
+    719
+   ],
+   "area": 2880,
+   "covered": [
+    "#50:Rectangle 9%",
+    "Three whole panes in 60 seconds! 7%",
+    "Plain Street 14%",
+    "Carry the glass across 8%"
+   ]
+  },
+  {
+   "name": "#8:Rectangle",
+   "part": "#8:Rectangle",
+   "box": [
+    575,
+    0,
+    704,
+    719
+   ],
+   "area": 93600,
+   "covered": [
+    "vehicle-car-back 11%",
+    "#50:Rectangle 9%",
+    "Plain Street 14%",
+    "Carry the glass across 8%"
+   ]
+  },
+  {
+   "name": "#9:Rectangle",
+   "part": "#9:Rectangle",
+   "box": [
+    573,
+    0,
+    576,
+    719
+   ],
+   "area": 2880,
+   "covered": [
+    "lane-fence 91%",
+    "#50:Rectangle 9%",
+    "Plain Street 14%",
+    "Carry the glass across 8%"
+   ]
+  },
+  {
+   "name": "#10:Rectangle",
+   "part": "#10:Rectangle",
+   "box": [
+    703,
+    0,
+    706,
+    719
+   ],
+   "area": 2880,
+   "covered": [
+    "#50:Rectangle 9%",
+    "Plain Street 14%",
+    "Carry the glass across 8%"
+   ]
+  },
+  {
+   "name": "#11:Rectangle",
+   "part": "#11:Rectangle",
+   "box": [
+    835,
+    0,
+    964,
+    719
+   ],
+   "area": 93600,
+   "covered": [
+    "vehicle-car 11%",
+    "#50:Rectangle 9%"
+   ]
+  },
+  {
+   "name": "#12:Rectangle",
+   "part": "#12:Rectangle",
+   "box": [
+    833,
+    0,
+    836,
+    719
+   ],
+   "area": 2880,
+   "covered": [
+    "#50:Rectangle 9%",
+    "Plain Street 14%",
+    "Carry the glass across 8%"
+   ]
+  },
+  {
+   "name": "#13:Rectangle",
+   "part": "#13:Rectangle",
+   "box": [
+    963,
+    0,
+    966,
+    719
+   ],
+   "area": 2880,
+   "covered": [
+    "#50:Rectangle 9%"
+   ]
+  },
+  {
+   "name": "shop",
+   "part": "#14:Image",
+   "box": [
+    60,
+    85,
+    239,
+    194
+   ],
+   "area": 19800,
+   "covered": []
+  },
+  {
+   "name": "van",
+   "part": "#15:Image",
+   "box": [
+    1080,
+    113,
+    1255,
+    211
+   ],
+   "area": 13803,
+   "covered": []
+  },
+  {
+   "name": "street.waySigns.frames.right",
+   "part": "street.waySigns.frames.right",
+   "box": [
+    1063,
+    88,
+    1276,
+    231
+   ],
+   "area": 9004,
+   "covered": []
+  },
+  {
+   "name": "lane-fence",
+   "part": "closedLane.fence",
+   "box": [
+    568,
+    64,
+    581,
+    719
+   ],
+   "area": 9184,
+   "covered": [
+    "Plain Street 16%",
+    "Carry the glass across 9%"
+   ]
+  },
+  {
+   "name": "Arrows: / walk with your end",
+   "part": "lessons.texts.1",
+   "box": [
+    988,
+    624,
+    1256,
+    707
+   ],
+   "area": 22596,
+   "covered": []
+  },
+  {
+   "name": "player-two-mark",
+   "part": "#25:Image",
+   "box": [
+    1102,
+    576,
+    1139,
+    623
+   ],
+   "area": 1012,
+   "covered": []
+  },
+  {
+   "name": "arrow",
+   "part": "street.arrows.1",
+   "box": [
+    616,
+    663,
+    663,
+    711
+   ],
+   "area": 614,
+   "covered": []
+  },
+  {
+   "name": "arrow-lit",
+   "part": "street.arrows.2",
+   "box": [
+    864,
+    66,
+    935,
+    125
+   ],
+   "area": 4252,
+   "covered": []
+  },
+  {
+   "name": "lane-barrier",
+   "part": "closedLane.barriers.0",
+   "box": [
+    307,
+    97,
+    452,
+    142
+   ],
+   "area": 5396,
+   "covered": []
+  },
+  {
+   "name": "lane-barrier",
+   "part": "closedLane.barriers.1",
+   "box": [
+    307,
+    653,
+    452,
+    698
+   ],
+   "area": 5396,
+   "covered": []
+  },
+  {
+   "name": "vehicle-car-back",
+   "part": "street.vehicleImages.6",
+   "box": [
+    596,
+    445,
+    683,
+    584
+   ],
+   "area": 10570,
+   "covered": []
+  },
+  {
+   "name": "vehicle-car",
+   "part": "street.vehicleImages.5",
+   "box": [
+    856,
+    540,
+    943,
+    679
+   ],
+   "area": 10570,
+   "covered": []
+  },
+  {
+   "name": "street.paneGraphics",
+   "part": "street.paneGraphics",
+   "box": [
+    23,
+    381,
+    282,
+    472
+   ],
+   "area": 13372,
+   "covered": [
+    "street.armsGraphics 10%"
+   ]
+  },
+  {
+   "name": "player-one-stand",
+   "part": "street.figures.0",
+   "box": [
+    0,
+    304,
+    55,
+    473
+   ],
+   "area": 7057,
+   "covered": [
+    "street.armsGraphics 32%"
+   ]
+  },
+  {
+   "name": "player-two-stand",
+   "part": "street.figures.1",
+   "box": [
+    255,
+    312,
+    351,
+    475
+   ],
+   "area": 10635,
+   "covered": [
+    "street.armsGraphics 21%"
+   ]
+  },
+  {
+   "name": "pull-arrow-two",
+   "part": "street.pullArrows.1",
+   "box": [
+    106,
+    449,
+    198,
+    490
+   ],
+   "area": 2502,
+   "covered": []
+  },
+  {
+   "name": "street.armsGraphics",
+   "part": "street.armsGraphics",
+   "box": [
+    1,
+    355,
+    303,
+    425
+   ],
+   "area": 6892,
+   "covered": []
+  },
+  {
+   "name": "#50:Rectangle",
+   "part": "#50:Rectangle",
+   "box": [
+    0,
+    0,
+    1279,
+    63
+   ],
+   "area": 81920,
+   "covered": [
+    "Three whole panes in 60 seconds! 28%",
+    "clockGraphics 9%"
+   ]
+  },
+  {
+   "name": "Three whole panes in 60 seconds!",
+   "part": "goalText",
+   "box": [
+    8,
+    7,
+    467,
+    56
+   ],
+   "area": 23000,
+   "covered": []
+  },
+  {
+   "name": "outline",
+   "part": "outlines.0",
+   "box": [
+    590,
+    8,
+    629,
+    38
+   ],
+   "area": 534,
+   "covered": []
+  },
+  {
+   "name": "outline",
+   "part": "outlines.1",
+   "box": [
+    730,
+    8,
+    769,
+    38
+   ],
+   "area": 534,
+   "covered": []
+  },
+  {
+   "name": "outline",
+   "part": "outlines.2",
+   "box": [
+    870,
+    8,
+    909,
+    38
+   ],
+   "area": 534,
+   "covered": []
+  },
+  {
+   "name": "clockGraphics",
+   "part": "clockGraphics",
+   "box": [
+    538,
+    41,
+    961,
+    59
+   ],
+   "area": 7240,
+   "covered": []
+  },
+  {
+   "name": "60",
+   "part": "timeText",
+   "box": [
+    974,
+    3,
+    1036,
+    60
+   ],
+   "area": 3654,
+   "covered": []
+  },
+  {
+   "name": "II",
+   "part": "pauseControl",
+   "box": [
+    1219,
+    30,
+    1235,
+    56
+   ],
+   "area": 376,
+   "covered": []
+  },
+  {
+   "name": "sound-on",
+   "part": "muteControl",
+   "box": [
+    1112,
+    26,
+    1152,
+    61
+   ],
+   "area": 651,
+   "covered": []
+  },
+  {
+   "name": "Plain Street",
+   "part": "banner.0",
+   "box": [
+    428,
+    198,
+    851,
+    301
+   ],
+   "area": 44096,
+   "covered": []
+  },
+  {
+   "name": "Carry the glass across",
+   "part": "banner.1",
+   "box": [
+    432,
+    310,
+    847,
+    369
+   ],
+   "area": 24960,
+   "covered": []
+  }
+ ],
+ "lift second 2": [
+  {
+   "name": "#5:Rectangle",
+   "part": "#5:Rectangle",
+   "box": [
+    315,
+    0,
+    444,
+    719
+   ],
+   "area": 93600,
+   "covered": [
+    "lane-barrier 5%",
+    "lane-barrier 5%",
+    "Road closed: / nothing can break 12%",
+    "#50:Rectangle 9%",
+    "Three whole panes in 60 seconds! 7%"
+   ]
+  },
+  {
+   "name": "#6:Rectangle",
+   "part": "#6:Rectangle",
+   "box": [
+    313,
+    0,
+    316,
+    719
+   ],
+   "area": 2880,
+   "covered": [
+    "player-two-stand 12%",
+    "Road closed: / nothing can break 12%",
+    "#50:Rectangle 9%",
+    "Three whole panes in 60 seconds! 7%"
+   ]
+  },
+  {
+   "name": "#7:Rectangle",
+   "part": "#7:Rectangle",
+   "box": [
+    443,
+    0,
+    446,
+    719
+   ],
+   "area": 2880,
+   "covered": [
+    "Road closed: / nothing can break 12%",
+    "#50:Rectangle 9%",
+    "Three whole panes in 60 seconds! 7%"
+   ]
+  },
+  {
+   "name": "#8:Rectangle",
+   "part": "#8:Rectangle",
+   "box": [
+    575,
+    0,
+    704,
+    719
+   ],
+   "area": 93600,
+   "covered": [
+    "vehicle-car-back 11%",
+    "Player 2: walk right! / Player 1: press nothing! 16%",
+    "#50:Rectangle 9%"
+   ]
+  },
+  {
+   "name": "#9:Rectangle",
+   "part": "#9:Rectangle",
+   "box": [
+    573,
+    0,
+    576,
+    719
+   ],
+   "area": 2880,
+   "covered": [
+    "lane-fence 91%",
+    "Player 2: walk right! / Player 1: press nothing! 16%",
+    "#50:Rectangle 9%"
+   ]
+  },
+  {
+   "name": "#10:Rectangle",
+   "part": "#10:Rectangle",
+   "box": [
+    703,
+    0,
+    706,
+    719
+   ],
+   "area": 2880,
+   "covered": [
+    "Player 2: walk right! / Player 1: press nothing! 16%",
+    "#50:Rectangle 9%"
+   ]
+  },
+  {
+   "name": "#11:Rectangle",
+   "part": "#11:Rectangle",
+   "box": [
+    835,
+    0,
+    964,
+    719
+   ],
+   "area": 93600,
+   "covered": [
+    "vehicle-car 11%",
+    "Player 2: walk right! / Player 1: press nothing! 16%",
+    "#50:Rectangle 9%"
+   ]
+  },
+  {
+   "name": "#12:Rectangle",
+   "part": "#12:Rectangle",
+   "box": [
+    833,
+    0,
+    836,
+    719
+   ],
+   "area": 2880,
+   "covered": [
+    "Player 2: walk right! / Player 1: press nothing! 16%",
+    "#50:Rectangle 9%"
+   ]
+  },
+  {
+   "name": "#13:Rectangle",
+   "part": "#13:Rectangle",
+   "box": [
+    963,
+    0,
+    966,
+    719
+   ],
+   "area": 2880,
+   "covered": [
+    "Player 2: walk right! / Player 1: press nothing! 16%",
+    "#50:Rectangle 9%"
+   ]
+  },
+  {
+   "name": "shop",
+   "part": "#14:Image",
+   "box": [
+    60,
+    85,
+    239,
+    194
+   ],
+   "area": 19800,
+   "covered": []
+  },
+  {
+   "name": "van",
+   "part": "#15:Image",
+   "box": [
+    1080,
+    113,
+    1255,
+    211
+   ],
+   "area": 13803,
+   "covered": []
+  },
+  {
+   "name": "street.waySigns.frames.right",
+   "part": "street.waySigns.frames.right",
+   "box": [
+    1063,
+    88,
+    1276,
+    231
+   ],
+   "area": 9004,
+   "covered": []
+  },
+  {
+   "name": "lane-fence",
+   "part": "closedLane.fence",
+   "box": [
+    568,
+    64,
+    581,
+    719
+   ],
+   "area": 9184,
+   "covered": [
+    "Player 2: walk right! / Player 1: press nothing! 12%"
+   ]
+  },
+  {
+   "name": "Arrows: / walk with your end",
+   "part": "lessons.texts.1",
+   "box": [
+    988,
+    624,
+    1256,
+    707
+   ],
+   "area": 22596,
+   "covered": []
+  },
+  {
+   "name": "player-two-mark",
+   "part": "#25:Image",
+   "box": [
+    1102,
+    576,
+    1139,
+    623
+   ],
+   "area": 1012,
+   "covered": []
+  },
+  {
+   "name": "arrow",
+   "part": "street.arrows.1",
+   "box": [
+    616,
+    663,
+    663,
+    711
+   ],
+   "area": 614,
+   "covered": []
+  },
+  {
+   "name": "arrow",
+   "part": "street.arrows.2",
+   "box": [
+    876,
+    72,
+    923,
+    120
+   ],
+   "area": 614,
+   "covered": []
+  },
+  {
+   "name": "lane-barrier",
+   "part": "closedLane.barriers.0",
+   "box": [
+    307,
+    97,
+    452,
+    142
+   ],
+   "area": 5396,
+   "covered": []
+  },
+  {
+   "name": "lane-barrier",
+   "part": "closedLane.barriers.1",
+   "box": [
+    307,
+    653,
+    452,
+    698
+   ],
+   "area": 5396,
+   "covered": []
+  },
+  {
+   "name": "vehicle-car-back",
+   "part": "street.vehicleImages.6",
+   "box": [
+    596,
+    395,
+    683,
+    534
+   ],
+   "area": 10570,
+   "covered": []
+  },
+  {
+   "name": "vehicle-car",
+   "part": "street.vehicleImages.5",
+   "box": [
+    856,
+    590,
+    943,
+    719
+   ],
+   "area": 10070,
+   "covered": []
+  },
+  {
+   "name": "vehicle-car",
+   "part": "street.vehicleImages.7",
+   "box": [
+    856,
+    0,
+    943,
+    39
+   ],
+   "area": 2874,
+   "covered": [
+    "#50:Rectangle 100%",
+    "outline 13%"
+   ]
+  },
+  {
+   "name": "street.paneGraphics",
+   "part": "street.paneGraphics",
+   "box": [
+    23,
+    381,
+    282,
+    472
+   ],
+   "area": 13372,
+   "covered": [
+    "street.armsGraphics 10%"
+   ]
+  },
+  {
+   "name": "player-one-stand",
+   "part": "street.figures.0",
+   "box": [
+    0,
+    304,
+    55,
+    473
+   ],
+   "area": 7057,
+   "covered": [
+    "street.armsGraphics 32%"
+   ]
+  },
+  {
+   "name": "player-two-stand",
+   "part": "street.figures.1",
+   "box": [
+    255,
+    312,
+    351,
+    475
+   ],
+   "area": 10635,
+   "covered": [
+    "street.armsGraphics 21%"
+   ]
+  },
+  {
+   "name": "pull-arrow-two",
+   "part": "street.pullArrows.1",
+   "box": [
+    111,
+    449,
+    203,
+    490
+   ],
+   "area": 2496,
+   "covered": []
+  },
+  {
+   "name": "street.armsGraphics",
+   "part": "street.armsGraphics",
+   "box": [
+    1,
+    355,
+    303,
+    425
+   ],
+   "area": 6892,
+   "covered": []
+  },
+  {
+   "name": "Player 2: walk right! / Player 1: press nothing!",
+   "part": "closedLane.tasks.1.0",
+   "box": [
+    572,
+    145,
+    1047,
+    258
+   ],
+   "area": 54264,
+   "covered": []
+  },
+  {
+   "name": "player-two-mark",
+   "part": "closedLane.tasks.1.1",
+   "box": [
+    790,
+    92,
+    827,
+    139
+   ],
+   "area": 1001,
+   "covered": []
+  },
+  {
+   "name": "Road closed: / nothing can break",
+   "part": "closedLane.newLine",
+   "box": [
+    246,
+    142,
+    513,
+    225
+   ],
+   "area": 22512,
+   "covered": []
+  },
+  {
+   "name": "#50:Rectangle",
+   "part": "#50:Rectangle",
+   "box": [
+    0,
+    0,
+    1279,
+    63
+   ],
+   "area": 81920,
+   "covered": [
+    "Three whole panes in 60 seconds! 28%",
+    "clockGraphics 9%"
+   ]
+  },
+  {
+   "name": "Three whole panes in 60 seconds!",
+   "part": "goalText",
+   "box": [
+    8,
+    7,
+    467,
+    56
+   ],
+   "area": 23000,
+   "covered": []
+  },
+  {
+   "name": "outline",
+   "part": "outlines.0",
+   "box": [
+    590,
+    8,
+    629,
+    38
+   ],
+   "area": 534,
+   "covered": []
+  },
+  {
+   "name": "outline",
+   "part": "outlines.1",
+   "box": [
+    730,
+    8,
+    769,
+    38
+   ],
+   "area": 534,
+   "covered": []
+  },
+  {
+   "name": "outline",
+   "part": "outlines.2",
+   "box": [
+    870,
+    8,
+    909,
+    38
+   ],
+   "area": 534,
+   "covered": []
+  },
+  {
+   "name": "clockGraphics",
+   "part": "clockGraphics",
+   "box": [
+    538,
+    41,
+    961,
+    59
+   ],
+   "area": 7240,
+   "covered": []
+  },
+  {
+   "name": "60",
+   "part": "timeText",
+   "box": [
+    974,
+    3,
+    1036,
+    60
+   ],
+   "area": 3654,
+   "covered": []
+  },
+  {
+   "name": "II",
+   "part": "pauseControl",
+   "box": [
+    1219,
+    30,
+    1235,
+    56
+   ],
+   "area": 376,
+   "covered": []
+  },
+  {
+   "name": "sound-on",
+   "part": "muteControl",
+   "box": [
+    1112,
+    26,
+    1152,
+    61
+   ],
+   "area": 651,
+   "covered": []
+  }
+ ],
+ "run second 0.4": [
+  {
+   "name": "#1:Graphics",
+   "part": "#1:Graphics",
+   "box": [
+    0,
+    148,
+    1279,
+    719
+   ],
+   "area": 160140,
+   "covered": [
+    "#3:Graphics 9%",
+    "star-hunter 8%",
+    "W A S D: step on the floor star to hunt 8%"
+   ]
+  },
+  {
+   "name": "#2:Graphics",
+   "part": "#2:Graphics",
+   "box": [
+    0,
+    451,
+    203,
+    511
+   ],
+   "area": 4911,
+   "covered": [
+    "player-elephant 21%"
+   ]
+  },
+  {
+   "name": "#3:Graphics",
+   "part": "#3:Graphics",
+   "box": [
+    1041,
+    180,
+    1279,
+    555
+   ],
+   "area": 58983,
+   "covered": [
+    "star-hunter 26%",
+    "player-two-mouse 5%",
+    "CATCH! 6%"
+   ]
+  },
+  {
+   "name": "#6:Graphics",
+   "part": "#6:Graphics",
+   "box": [
+    0,
+    0,
+    1279,
+    115
+   ],
+   "area": 71040,
+   "covered": [
+    "P1  0 11%",
+    "P2  0 12%"
+   ]
+  },
+  {
+   "name": "Catch = 3, cheese = 1. Most points win!",
+   "part": "#8:Text",
+   "box": [
+    359,
+    100,
+    922,
+    165
+   ],
+   "area": 28540,
+   "covered": []
+  },
+  {
+   "name": "pad-elephant",
+   "part": "pads.2.image",
+   "box": [
+    591,
+    201,
+    688,
+    298
+   ],
+   "area": 7640,
+   "covered": [
+    "Who runs from whom? 22%"
+   ]
+  },
+  {
+   "name": "pad-mouse",
+   "part": "pads.3.image",
+   "box": [
+    591,
+    451,
+    688,
+    548
+   ],
+   "area": 7640,
+   "covered": [
+    "circle-row 9%"
+   ]
+  },
+  {
+   "name": "star-hunter",
+   "part": "hunterStar",
+   "box": [
+    911,
+    345,
+    1194,
+    574
+   ],
+   "area": 31836,
+   "covered": [
+    "player-two-mouse 19%"
+   ]
+  },
+  {
+   "name": "star-pad",
+   "part": "pads.0.star",
+   "box": [
+    228,
+    478,
+    391,
+    641
+   ],
+   "area": 15553,
+   "covered": [
+    "pad-empty 49%",
+    "player-cat 24%"
+   ]
+  },
+  {
+   "name": "star-pad",
+   "part": "pads.1.star",
+   "box": [
+    888,
+    478,
+    1051,
+    641
+   ],
+   "area": 15553,
+   "covered": [
+    "pad-empty 49%",
+    "player-cat 24%"
+   ]
+  },
+  {
+   "name": "pad-empty",
+   "part": "pads.0.image",
+   "box": [
+    261,
+    511,
+    358,
+    608
+   ],
+   "area": 7640,
+   "covered": [
+    "player-cat 49%"
+   ]
+  },
+  {
+   "name": "pad-empty",
+   "part": "pads.1.image",
+   "box": [
+    921,
+    511,
+    1018,
+    608
+   ],
+   "area": 7640,
+   "covered": [
+    "player-cat 49%"
+   ]
+  },
+  {
+   "name": "player-cat",
+   "part": "pads.0.figure",
+   "box": [
+    273,
+    526,
+    346,
+    595
+   ],
+   "area": 3734,
+   "covered": []
+  },
+  {
+   "name": "player-cat",
+   "part": "pads.1.figure",
+   "box": [
+    933,
+    526,
+    1006,
+    595
+   ],
+   "area": 3734,
+   "covered": []
+  },
+  {
+   "name": "cheese-one",
+   "part": "cheeseImages.0",
+   "box": [
+    777,
+    589,
+    825,
+    631
+   ],
+   "area": 1576,
+   "covered": []
+  },
+  {
+   "name": "cheese-one",
+   "part": "cheeseImages.1",
+   "box": [
+    504,
+    548,
+    552,
+    590
+   ],
+   "area": 1561,
+   "covered": []
+  },
+  {
+   "name": "cheese-one",
+   "part": "cheeseImages.2",
+   "box": [
+    869,
+    333,
+    917,
+    376
+   ],
+   "area": 1574,
+   "covered": [
+    "circle-row 52%"
+   ]
+  },
+  {
+   "name": "cheese-one",
+   "part": "cheeseImages.3",
+   "box": [
+    107,
+    181,
+    155,
+    223
+   ],
+   "area": 1553,
+   "covered": []
+  },
+  {
+   "name": "player-elephant",
+   "part": "playerSprites.0",
+   "box": [
+    143,
+    410,
+    256,
+    515
+   ],
+   "area": 9152,
+   "covered": []
+  },
+  {
+   "name": "player-two-mouse",
+   "part": "playerSprites.1",
+   "box": [
+    1023,
+    421,
+    1137,
+    504
+   ],
+   "area": 6134,
+   "covered": []
+  },
+  {
+   "name": "runner-drops",
+   "part": "runnerDrops",
+   "box": [
+    100,
+    400,
+    144,
+    519
+   ],
+   "area": 2142,
+   "covered": []
+  },
+  {
+   "name": "RUN!",
+   "part": "signTexts.0",
+   "box": [
+    150,
+    309,
+    249,
+    362
+   ],
+   "area": 5004,
+   "covered": []
+  },
+  {
+   "name": "CATCH!",
+   "part": "signTexts.1",
+   "box": [
+    1010,
+    309,
+    1149,
+    362
+   ],
+   "area": 7090,
+   "covered": []
+  },
+  {
+   "name": "Who runs from whom?",
+   "part": "introObjects.0",
+   "box": [
+    374,
+    259,
+    905,
+    356
+   ],
+   "area": 37494,
+   "covered": []
+  },
+  {
+   "name": "circle-row",
+   "part": "introObjects.1",
+   "box": [
+    352,
+    359,
+    927,
+    464
+   ],
+   "area": 59780,
+   "covered": []
+  },
+  {
+   "name": "Time 57",
+   "part": "timeText",
+   "box": [
+    548,
+    9,
+    733,
+    79
+   ],
+   "area": 12142,
+   "covered": [
+    "scoreBar 5%"
+   ]
+  },
+  {
+   "name": "scoreBar",
+   "part": "scoreBar",
+   "box": [
+    484,
+    74,
+    795,
+    109
+   ],
+   "area": 11232,
+   "covered": []
+  },
+  {
+   "name": "player-elephant",
+   "part": "scoreMarks.0",
+   "box": [
+    27,
+    29,
+    60,
+    59
+   ],
+   "area": 781,
+   "covered": []
+  },
+  {
+   "name": "player-two-mouse",
+   "part": "scoreMarks.1",
+   "box": [
+    833,
+    33,
+    866,
+    56
+   ],
+   "area": 522,
+   "covered": []
+  },
+  {
+   "name": "P1  0",
+   "part": "scoreTexts.0",
+   "box": [
+    76,
+    11,
+    195,
+    78
+   ],
+   "area": 7805,
+   "covered": []
+  },
+  {
+   "name": "P2  0",
+   "part": "scoreTexts.1",
+   "box": [
+    882,
+    10,
+    1009,
+    78
+   ],
+   "area": 8335,
+   "covered": []
+  },
+  {
+   "name": "II",
+   "part": "pauseControl",
+   "box": [
+    1202,
+    21,
+    1253,
+    82
+   ],
+   "area": 3018,
+   "covered": []
+  },
+  {
+   "name": "sound-on",
+   "part": "muteControl",
+   "box": [
+    1112,
+    34,
+    1152,
+    69
+   ],
+   "area": 650,
+   "covered": []
+  },
+  {
+   "name": "W A S D: step on the floor star to hunt",
+   "part": "lessons.texts.0",
+   "box": [
+    62,
+    641,
+    622,
+    707
+   ],
+   "area": 28971,
+   "covered": []
+  },
+  {
+   "name": "player-elephant",
+   "part": "#46:Image",
+   "box": [
+    18,
+    667,
+    51,
+    697
+   ],
+   "area": 787,
+   "covered": []
+  },
+  {
+   "name": "Arrows: run into the other one",
+   "part": "lessons.texts.1",
+   "box": [
+    733,
+    638,
+    1230,
+    706
+   ],
+   "area": 27701,
+   "covered": []
+  },
+  {
+   "name": "player-two-mouse",
+   "part": "#48:Image",
+   "box": [
+    690,
+    668,
+    722,
+    691
+   ],
+   "area": 523,
+   "covered": []
+  }
+ ],
+ "run second 2": [
+  {
+   "name": "#1:Graphics",
+   "part": "#1:Graphics",
+   "box": [
+    0,
+    148,
+    1279,
+    719
+   ],
+   "area": 160140,
+   "covered": [
+    "#3:Graphics 9%",
+    "star-hunter 7%",
+    "W A S D: step on the floor star to hunt 8%"
+   ]
+  },
+  {
+   "name": "#2:Graphics",
+   "part": "#2:Graphics",
+   "box": [
+    0,
+    451,
+    203,
+    511
+   ],
+   "area": 4911,
+   "covered": [
+    "player-elephant 21%"
+   ]
+  },
+  {
+   "name": "#3:Graphics",
+   "part": "#3:Graphics",
+   "box": [
+    1041,
+    180,
+    1279,
+    555
+   ],
+   "area": 58983,
+   "covered": [
+    "star-hunter 21%",
+    "player-two-mouse 5%",
+    "CATCH! 6%"
+   ]
+  },
+  {
+   "name": "#6:Graphics",
+   "part": "#6:Graphics",
+   "box": [
+    0,
+    0,
+    1279,
+    115
+   ],
+   "area": 71040,
+   "covered": [
+    "P1  0 11%",
+    "P2  0 12%"
+   ]
+  },
+  {
+   "name": "Catch = 3, cheese = 1. Most points win!",
+   "part": "#8:Text",
+   "box": [
+    359,
+    100,
+    922,
+    165
+   ],
+   "area": 28540,
+   "covered": []
+  },
+  {
+   "name": "pad-elephant",
+   "part": "pads.2.image",
+   "box": [
+    591,
+    201,
+    688,
+    298
+   ],
+   "area": 7640,
+   "covered": []
+  },
+  {
+   "name": "pad-mouse",
+   "part": "pads.3.image",
+   "box": [
+    591,
+    451,
+    688,
+    548
+   ],
+   "area": 7640,
+   "covered": []
+  },
+  {
+   "name": "star-hunter",
+   "part": "hunterStar",
+   "box": [
+    926,
+    356,
+    1183,
+    563
+   ],
+   "area": 26113,
+   "covered": [
+    "player-two-mouse 23%"
+   ]
+  },
+  {
+   "name": "star-pad",
+   "part": "pads.0.star",
+   "box": [
+    227,
+    477,
+    392,
+    642
+   ],
+   "area": 16129,
+   "covered": [
+    "pad-empty 47%",
+    "player-cat 23%"
+   ]
+  },
+  {
+   "name": "star-pad",
+   "part": "pads.1.star",
+   "box": [
+    887,
+    477,
+    1052,
+    642
+   ],
+   "area": 16129,
+   "covered": [
+    "pad-empty 47%",
+    "player-cat 23%"
+   ]
+  },
+  {
+   "name": "pad-empty",
+   "part": "pads.0.image",
+   "box": [
+    261,
+    511,
+    358,
+    608
+   ],
+   "area": 7640,
+   "covered": [
+    "player-cat 49%"
+   ]
+  },
+  {
+   "name": "pad-empty",
+   "part": "pads.1.image",
+   "box": [
+    921,
+    511,
+    1018,
+    608
+   ],
+   "area": 7640,
+   "covered": [
+    "player-cat 49%"
+   ]
+  },
+  {
+   "name": "player-cat",
+   "part": "pads.0.figure",
+   "box": [
+    273,
+    526,
+    346,
+    595
+   ],
+   "area": 3734,
+   "covered": []
+  },
+  {
+   "name": "player-cat",
+   "part": "pads.1.figure",
+   "box": [
+    933,
+    526,
+    1006,
+    595
+   ],
+   "area": 3734,
+   "covered": []
+  },
+  {
+   "name": "cheese-one",
+   "part": "cheeseImages.0",
+   "box": [
+    777,
+    589,
+    825,
+    631
+   ],
+   "area": 1576,
+   "covered": []
+  },
+  {
+   "name": "cheese-one",
+   "part": "cheeseImages.1",
+   "box": [
+    504,
+    548,
+    552,
+    590
+   ],
+   "area": 1561,
+   "covered": []
+  },
+  {
+   "name": "cheese-one",
+   "part": "cheeseImages.2",
+   "box": [
+    869,
+    333,
+    917,
+    376
+   ],
+   "area": 1574,
+   "covered": []
+  },
+  {
+   "name": "cheese-one",
+   "part": "cheeseImages.3",
+   "box": [
+    107,
+    181,
+    155,
+    223
+   ],
+   "area": 1553,
+   "covered": []
+  },
+  {
+   "name": "player-elephant",
+   "part": "playerSprites.0",
+   "box": [
+    143,
+    410,
+    256,
+    515
+   ],
+   "area": 9152,
+   "covered": []
+  },
+  {
+   "name": "player-two-mouse",
+   "part": "playerSprites.1",
+   "box": [
+    1023,
+    421,
+    1137,
+    504
+   ],
+   "area": 6134,
+   "covered": []
+  },
+  {
+   "name": "runner-drops",
+   "part": "runnerDrops",
+   "box": [
+    100,
+    400,
+    144,
+    519
+   ],
+   "area": 2142,
+   "covered": []
+  },
+  {
+   "name": "Now YOU run!",
+   "part": "signTexts.0",
+   "box": [
+    54,
+    301,
+    345,
+    370
+   ],
+   "area": 18172,
+   "covered": []
+  },
+  {
+   "name": "CATCH!",
+   "part": "signTexts.1",
+   "box": [
+    1010,
+    309,
+    1149,
+    362
+   ],
+   "area": 7090,
+   "covered": []
+  },
+  {
+   "name": "Time 57",
+   "part": "timeText",
+   "box": [
+    548,
+    9,
+    733,
+    79
+   ],
+   "area": 12142,
+   "covered": [
+    "scoreBar 5%"
+   ]
+  },
+  {
+   "name": "scoreBar",
+   "part": "scoreBar",
+   "box": [
+    484,
+    74,
+    795,
+    109
+   ],
+   "area": 11232,
+   "covered": []
+  },
+  {
+   "name": "player-elephant",
+   "part": "scoreMarks.0",
+   "box": [
+    27,
+    29,
+    60,
+    59
+   ],
+   "area": 781,
+   "covered": []
+  },
+  {
+   "name": "player-two-mouse",
+   "part": "scoreMarks.1",
+   "box": [
+    833,
+    33,
+    866,
+    56
+   ],
+   "area": 522,
+   "covered": []
+  },
+  {
+   "name": "P1  0",
+   "part": "scoreTexts.0",
+   "box": [
+    76,
+    11,
+    195,
+    78
+   ],
+   "area": 7805,
+   "covered": []
+  },
+  {
+   "name": "P2  0",
+   "part": "scoreTexts.1",
+   "box": [
+    882,
+    10,
+    1009,
+    78
+   ],
+   "area": 8335,
+   "covered": []
+  },
+  {
+   "name": "II",
+   "part": "pauseControl",
+   "box": [
+    1202,
+    21,
+    1253,
+    82
+   ],
+   "area": 3018,
+   "covered": []
+  },
+  {
+   "name": "sound-on",
+   "part": "muteControl",
+   "box": [
+    1112,
+    34,
+    1152,
+    69
+   ],
+   "area": 650,
+   "covered": []
+  },
+  {
+   "name": "W A S D: step on the floor star to hunt",
+   "part": "lessons.texts.0",
+   "box": [
+    62,
+    641,
+    622,
+    707
+   ],
+   "area": 28971,
+   "covered": []
+  },
+  {
+   "name": "player-elephant",
+   "part": "#46:Image",
+   "box": [
+    18,
+    667,
+    51,
+    697
+   ],
+   "area": 787,
+   "covered": []
+  },
+  {
+   "name": "Arrows: run into the other one",
+   "part": "lessons.texts.1",
+   "box": [
+    733,
+    638,
+    1230,
+    706
+   ],
+   "area": 27701,
+   "covered": []
+  },
+  {
+   "name": "player-two-mouse",
+   "part": "#48:Image",
+   "box": [
+    690,
+    668,
+    722,
+    691
+   ],
+   "area": 523,
+   "covered": []
+  }
+ ],
+ "run-title second 0.4": [
+  {
+   "name": "#0:Graphics",
+   "part": "#0:Graphics",
+   "box": [
+    0,
+    148,
+    1279,
+    719
+   ],
+   "area": 160140,
+   "covered": [
+    "New: the one in the blue star hunts. / The mouse runs slower. 15%",
+    "Press Enter or tap here 10%",
+    "Player 2   Run: arrows   Pounce: Enter 8%",
+    "Keyboard only   Pause: P   Mute: M 8%",
+    "Language (L): English 10%"
+   ]
+  },
+  {
+   "name": "#2:Graphics",
+   "part": "#2:Graphics",
+   "box": [
+    0,
+    118,
+    90,
+    195
+   ],
+   "area": 5365,
+   "covered": []
+  },
+  {
+   "name": "#3:Graphics",
+   "part": "#3:Graphics",
+   "box": [
+    1190,
+    118,
+    1279,
+    198
+   ],
+   "area": 5405,
+   "covered": []
+  },
+  {
+   "name": "player-mouse",
+   "part": "#4:Image",
+   "box": [
+    99,
+    236,
+    270,
+    405
+   ],
+   "area": 17543,
+   "covered": []
+  },
+  {
+   "name": "player-two-elephant",
+   "part": "#5:Image",
+   "box": [
+    1031,
+    241,
+    1177,
+    417
+   ],
+   "area": 16588,
+   "covered": []
+  },
+  {
+   "name": "Now YOU Run!",
+   "part": "#6:Text",
+   "box": [
+    392,
+    5,
+    887,
+    124
+   ],
+   "area": 46100,
+   "covered": []
+  },
+  {
+   "name": "circle-row",
+   "part": "#7:Image",
+   "box": [
+    448,
+    125,
+    831,
+    194
+   ],
+   "area": 26320,
+   "covered": []
+  },
+  {
+   "name": "New: the one in the blue star hunts. / The mouse runs slower.",
+   "part": "#8:Text",
+   "box": [
+    383,
+    197,
+    896,
+    294
+   ],
+   "area": 43466,
+   "covered": []
+  },
+  {
+   "name": "v0.2.0",
+   "part": "#9:Text",
+   "box": [
+    1137,
+    646,
+    1255,
+    697
+   ],
+   "area": 6031,
+   "covered": []
+  },
+  {
+   "name": "1: Alone",
+   "part": "modeButtons.solo",
+   "box": [
+    383,
+    298,
+    556,
+    375
+   ],
+   "area": 12742,
+   "covered": []
+  },
+  {
+   "name": "2: Two players",
+   "part": "modeButtons.duo",
+   "box": [
+    673,
+    297,
+    946,
+    376
+   ],
+   "area": 20038,
+   "covered": []
+  },
+  {
+   "name": "Both players press to start",
+   "part": "startParts.duo.0",
+   "box": [
+    431,
+    379,
+    848,
+    442
+   ],
+   "area": 22410,
+   "covered": []
+  },
+  {
+   "name": "Press Space or tap here",
+   "part": "seatButtons.0",
+   "box": [
+    93,
+    438,
+    546,
+    526
+   ],
+   "area": 35143,
+   "covered": []
+  },
+  {
+   "name": "player-mouse",
+   "part": "startParts.duo.2",
+   "box": [
+    42,
+    467,
+    74,
+    498
+   ],
+   "area": 662,
+   "covered": []
+  },
+  {
+   "name": "Player 1   Run: W A S D   Pounce: Space",
+   "part": "startParts.duo.3",
+   "box": [
+    42,
+    531,
+    597,
+    591
+   ],
+   "area": 28203,
+   "covered": []
+  },
+  {
+   "name": "Press Enter or tap here",
+   "part": "seatButtons.1",
+   "box": [
+    742,
+    438,
+    1177,
+    526
+   ],
+   "area": 33808,
+   "covered": []
+  },
+  {
+   "name": "player-two-mouse",
+   "part": "startParts.duo.5",
+   "box": [
+    690,
+    471,
+    723,
+    495
+   ],
+   "area": 526,
+   "covered": []
+  },
+  {
+   "name": "Player 2   Run: arrows   Pounce: Enter",
+   "part": "startParts.duo.6",
+   "box": [
+    692,
+    532,
+    1227,
+    591
+   ],
+   "area": 27129,
+   "covered": []
+  },
+  {
+   "name": "Keyboard only   Pause: P   Mute: M",
+   "part": "#21:Text",
+   "box": [
+    391,
+    590,
+    888,
+    648
+   ],
+   "area": 25186,
+   "covered": []
+  },
+  {
+   "name": "Language (L): English",
+   "part": "languageText",
+   "box": [
+    22,
+    637,
+    357,
+    695
+   ],
+   "area": 16991,
+   "covered": []
+  },
+  {
+   "name": "sound-on",
+   "part": "muteControl",
+   "box": [
+    1112,
+    34,
+    1152,
+    69
+   ],
+   "area": 650,
+   "covered": []
+  }
+ ],
+ "neighbours second 0.4": [
+  {
+   "name": "#0:Graphics",
+   "part": "#0:Graphics",
+   "box": [
+    0,
+    148,
+    1279,
+    719
+   ],
+   "area": 338963,
+   "covered": [
+    "← →: chip a side, and the wall goes that way 11%"
+   ]
+  },
+  {
+   "name": "Bring the wall down before it falls on a house",
+   "part": "goalText",
+   "box": [
+    319,
+    60,
+    961,
+    127
+   ],
+   "area": 32556,
+   "covered": []
+  },
+  {
+   "name": "plots.0.container.list.0",
+   "part": "plots.0.container.list.0",
+   "box": [
+    384,
+    327,
+    827,
+    544
+   ],
+   "area": 3480,
+   "covered": []
+  },
+  {
+   "name": "plots.0.container.list.1",
+   "part": "plots.0.container.list.1",
+   "box": [
+    255,
+    399,
+    450,
+    589
+   ],
+   "area": 27895,
+   "covered": [
+    "−8 6%"
+   ]
+  },
+  {
+   "name": "plots.0.container.list.2",
+   "part": "plots.0.container.list.2",
+   "box": [
+    829,
+    399,
+    1024,
+    589
+   ],
+   "area": 27896,
+   "covered": [
+    "−8 6%"
+   ]
+  },
+  {
+   "name": "−8",
+   "part": "plots.0.container.list.3",
+   "box": [
+    344,
+    430,
+    391,
+    465
+   ],
+   "area": 1628,
+   "covered": []
+  },
+  {
+   "name": "−8",
+   "part": "plots.0.container.list.4",
+   "box": [
+    888,
+    430,
+    935,
+    465
+   ],
+   "area": 1628,
+   "covered": []
+  },
+  {
+   "name": "plots.0.figure",
+   "part": "plots.0.figure",
+   "box": [
+    506,
+    288,
+    717,
+    599
+   ],
+   "area": 42084,
+   "covered": []
+  },
+  {
+   "name": "worker",
+   "part": "worker",
+   "box": [
+    716,
+    492,
+    777,
+    581
+   ],
+   "area": 2772,
+   "covered": []
+  },
+  {
+   "name": "arrows.0",
+   "part": "arrows.0",
+   "box": [
+    437,
+    581,
+    503,
+    644
+   ],
+   "area": 3887,
+   "covered": []
+  },
+  {
+   "name": "arrows.1",
+   "part": "arrows.1",
+   "box": [
+    770,
+    574,
+    851,
+    651
+   ],
+   "area": 5857,
+   "covered": []
+  },
+  {
+   "name": "hammer",
+   "part": "hammer",
+   "box": [
+    1034,
+    253,
+    1247,
+    492
+   ],
+   "area": 25836,
+   "covered": [
+    "0/3 31%"
+   ]
+  },
+  {
+   "name": "slots",
+   "part": "slots",
+   "box": [
+    1027,
+    448,
+    1254,
+    566
+   ],
+   "area": 11664,
+   "covered": []
+  },
+  {
+   "name": "0/3",
+   "part": "hammerText",
+   "box": [
+    1083,
+    281,
+    1200,
+    358
+   ],
+   "area": 7974,
+   "covered": []
+  },
+  {
+   "name": "Space",
+   "part": "keyText",
+   "box": [
+    1083,
+    585,
+    1200,
+    638
+   ],
+   "area": 5960,
+   "covered": []
+  },
+  {
+   "name": "#21:Graphics",
+   "part": "#21:Graphics",
+   "box": [
+    1076,
+    0,
+    1279,
+    115
+   ],
+   "area": 21575,
+   "covered": [
+    "II 14%"
+   ]
+  },
+  {
+   "name": "Time 60",
+   "part": "timeText",
+   "box": [
+    557,
+    5,
+    723,
+    66
+   ],
+   "area": 9563,
+   "covered": []
+  },
+  {
+   "name": "Bricks 20",
+   "part": "bricksText",
+   "box": [
+    24,
+    8,
+    244,
+    78
+   ],
+   "area": 14455,
+   "covered": []
+  },
+  {
+   "name": "Day 1: A plain row",
+   "part": "#24:Text",
+   "box": [
+    24,
+    132,
+    331,
+    194
+   ],
+   "area": 17098,
+   "covered": []
+  },
+  {
+   "name": "Low walls. Every evening the crew takes 7 bricks.",
+   "part": "newsText",
+   "box": [
+    24,
+    189,
+    313,
+    323
+   ],
+   "area": 36630,
+   "covered": []
+  },
+  {
+   "name": "II",
+   "part": "pauseControl",
+   "box": [
+    1202,
+    21,
+    1253,
+    82
+   ],
+   "area": 3018,
+   "covered": []
+  },
+  {
+   "name": "sound-on",
+   "part": "muteControl",
+   "box": [
+    1112,
+    34,
+    1152,
+    69
+   ],
+   "area": 650,
+   "covered": []
+  },
+  {
+   "name": "← →: chip a side, and the wall goes that way",
+   "part": "lessons.text",
+   "box": [
+    294,
+    644,
+    984,
+    714
+   ],
+   "area": 37060,
+   "covered": []
+  }
+ ]
+}

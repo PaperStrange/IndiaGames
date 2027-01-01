@@ -1,0 +1,140 @@
+== lift: title "Lift Your End!", 60.5 frames a second, renderer 2, 19 objects in 454 ms
+   0 #0:Graphics Graphics  d0 [318,292,961,631] 218238 covered 0.147
+   1 #1:Text Text Lift Your End! d0 [436,14,842,64] 8773 covered 0
+   2 #2:Text Text You two are one team. / Carry 3 whole panes of glass across in 60 seconds to win. d0 [233,86,1046,169] 68376 covered 0
+   3 newText Text New: try a pull first. Trucks are faster! d0 [381,241,898,290] 25900 covered 0
+   4 #4:Text Text Both press to start d0 [508,186,771,235] 13200 covered 0
+   5 seatButtons.0 Text Press Space d0 [46,313,283,386] 17612 covered 0
+   6 seatButtons.1 Text Press Enter d0 [1003,313,1226,386] 16576 covered 0
+   7 #7:Text Text Player 1 / Walk: W A S D / Lift: hold Space d0 [52,421,277,538] 26668 covered 0
+   8 #8:Text Text Player 2 / Walk: arrows / Lift: hold Enter d0 [1009,421,1220,538] 25016 covered 0
+   9 #9:Text Text Pause: P   Mute: M   0: save the log d0 [397,646,882,695] 24300 covered 0
+   10 #10:Text Text v0.2.1 d0 [1161,646,1255,695] 4750 covered 0
+   11 languageText Text Language (L): English d0 [24,646,339,695] 15800 covered 0
+   12 muteControl Image sound-on d0 [1112,26,1152,61] 651 covered 0
+   13 partnerText Text C: play with / the computer d0 [1055,560,1258,643] 17136 covered 0
+   14 partnerSign Image partner-sign d0 [971,572,1046,631] 4522 covered 0
+   15 street.paneGraphics Graphics  d10 [510,376,769,467] 13372 covered 0.116
+   16 street.figures.0 Image player-one-stand d20.465 [483,299,542,468] 7170 covered 0.316
+   17 street.figures.1 Image player-two-stand d20.465 [742,307,838,470] 10635 covered 0.207
+   18 street.armsGraphics Graphics  d30 [488,350,790,420] 6892 covered 0
+try-lift-1280x720.png []
+== dare: title "Don't You Dare!", 60.5 frames a second, renderer 2, 17 objects in 412 ms
+   0 #0:Graphics Graphics  d0 [0,0,1279,719] 494172 BACKGROUND covered 0.422
+   1 #1:Text Text Don't You Dare! d0 [247,35,1032,209] 104430 covered 0
+   2 #2:Image Image cat-ahead d0 [42,223,193,416] 21899 covered 0
+   3 goalTexts.0 Text CAT: break 12 to win! d0 [237,200,622,267] 22162 covered 0
+   4 #4:Image Image butler d0 [1107,221,1232,416] 15375 covered 0
+   5 goalTexts.1 Text BUTLER: outlast the clock! d0 [650,203,1049,264] 20256 covered 0
+   6 #6:Text Text Save the log: 0   v0.1.0 d0 [924,646,1255,695] 16600 covered 0
+   7 modeButtons.solo Text 1: Alone d0 [383,285,556,362] 12750 covered 0
+   8 modeButtons.duo Text 2: Two players d0 [671,284,948,363] 20318 covered 0
+   9 startParts.duo.0 Text Both players press to start d0 [433,373,846,433] 22229 covered 0
+   10 seatButtons.0 Text Press Space or tap here d0 [94,438,545,526] 34963 covered 0
+   11 startParts.duo.2 Text Player 1   Run: A D   Act: Space d0 [100,536,539,586] 22439 covered 0
+   12 seatButtons.1 Text Press Enter or tap here d0 [742,438,1177,526] 33743 covered 0
+   13 startParts.duo.4 Text Player 2   Run: ← →   Act: Enter d0 [738,536,1181,586] 22643 covered 0
+   14 #16:Text Text Keyboard only   Pause: P   Mute: M d0 [392,588,887,638] 25296 covered 0
+   15 languageText Text Language (L): English d0 [22,637,354,695] 16829 covered 0
+   16 muteControl Image sound-on d0 [1100,20,1163,83] 4096 covered 0
+try-dare-1280x720.png []
+== run: title "Now YOU Run!", 60.5 frames a second, renderer 2, 22 objects in 496 ms
+   0 #0:Graphics Graphics  d0 [0,148,1279,719] 160140 covered 0.668
+   1 #1:Graphics Graphics  d0 [477,0,804,314] 52520 covered 0.878
+   2 #2:Graphics Graphics  d0 [0,118,527,276] 41026 covered 0.109
+   3 #3:Graphics Graphics  d0 [754,118,1279,298] 41438 covered 0.126
+   4 #4:Image Image player-mouse d0 [99,236,270,405] 17543 covered 0
+   5 #5:Image Image player-two-elephant d0 [1031,241,1177,417] 16588 covered 0
+   6 #6:Text Text Now YOU Run! d0 [392,5,887,124] 46100 covered 0
+   7 #7:Image Image circle-row d0 [448,125,831,194] 26320 covered 0
+   8 #8:Text Text New: the one in the blue star hunts. / The mouse runs slower. d0 [383,197,896,294] 43466 covered 0
+   9 #9:Text Text v0.2.0 d0 [1137,646,1255,697] 6031 covered 0
+   10 modeButtons.solo Text 1: Alone d0 [383,298,556,375] 12742 covered 0
+   11 modeButtons.duo Text 2: Two players d0 [673,297,946,376] 20038 covered 0
+   12 startParts.duo.0 Text Both players press to start d0 [431,379,848,442] 22410 covered 0
+   13 seatButtons.0 Text Press Space or tap here d0 [93,438,546,526] 35143 covered 0
+   14 startParts.duo.2 Image player-mouse d0 [42,467,74,498] 662 covered 0
+   15 startParts.duo.3 Text Player 1   Run: W A S D   Pounce: Space d0 [42,531,597,591] 28203 covered 0
+   16 seatButtons.1 Text Press Enter or tap here d0 [742,438,1177,526] 33808 covered 0
+   17 startParts.duo.5 Image player-two-mouse d0 [690,471,723,495] 526 covered 0
+   18 startParts.duo.6 Text Player 2   Run: arrows   Pounce: Enter d0 [692,532,1227,591] 27129 covered 0
+   19 #21:Text Text Keyboard only   Pause: P   Mute: M d0 [391,590,888,648] 25186 covered 0
+   20 languageText Text Language (L): English d0 [22,637,357,695] 16991 covered 0
+   21 muteControl Image sound-on d0 [1112,34,1152,69] 650 covered 0
+   OVER {"under":"#0:Graphics","above":"\"New: the one in the blue star hunts. / The mouse runs slower.\"","kinds":"Graphics under text","pixels":23547,"shareOfUnder":0.147,"shareOfAbove":0.542,"scene":"title"}
+   OVER {"under":"#0:Graphics","above":"\"Player 1   Run: W A S D   Pounce: Space\"","kinds":"Graphics under text","pixels":2902,"shareOfUnder":0.018,"shareOfAbove":0.103,"scene":"title"}
+   OVER {"under":"#0:Graphics","above":"\"Press Enter or tap here\"","kinds":"Graphics under text","pixels":15638,"shareOfUnder":0.098,"shareOfAbove":0.463,"scene":"title"}
+   OVER {"under":"#0:Graphics","above":"\"Player 2   Run: arrows   Pounce: Enter\"","kinds":"Graphics under text","pixels":13483,"shareOfUnder":0.084,"shareOfAbove":0.497,"scene":"title"}
+   OVER {"under":"#0:Graphics","above":"\"Keyboard only   Pause: P   Mute: M\"","kinds":"Graphics under text","pixels":12331,"shareOfUnder":0.077,"shareOfAbove":0.49,"scene":"title"}
+   OVER {"under":"#0:Graphics","above":"\"Language (L): English\"","kinds":"Graphics under text","pixels":15475,"shareOfUnder":0.097,"shareOfAbove":0.911,"scene":"title"}
+   OVER {"under":"#1:Graphics","above":"\"Now YOU Run!\"","kinds":"Graphics under text","pixels":16393,"shareOfUnder":0.312,"shareOfAbove":0.356,"scene":"title"}
+   OVER {"under":"#1:Graphics","above":"\"New: the one in the blue star hunts. / The mouse runs slower.\"","kinds":"Graphics under text","pixels":12887,"shareOfUnder":0.245,"shareOfAbove":0.296,"scene":"title"}
+   OVER {"under":"#3:Graphics","above":"\"New: the one in the blue star hunts. / The mouse runs slower.\"","kinds":"Graphics under text","pixels":419,"shareOfUnder":0.01,"shareOfAbove":0.01,"scene":"title"}
+try-run-1280x720.png []
+== potato: title "Same Potato", 44.5 frames a second, renderer 2, 16 objects in 481 ms
+   0 #0:Rectangle Rectangle  d0 [0,0,1279,719] 921600 BACKGROUND covered 0.41
+   1 #1:Image Image potato d0 [77,35,1219,227] 168810 covered 0.142
+   2 #2:Text Text SAME POTATO d0 [237,100,1041,187] 24016 covered 0
+   3 #3:Text Text Resell the same potato for more. It bursts on somebody who already paid. d0 [68,300,1211,355] 64063 covered 0
+   4 #4:Text Text Small Potatoes d0 [493,228,786,290] 18522 covered 0
+   5 #5:Text Text v0.2.0 d0 [1174,660,1254,681] 587 covered 0
+   6 #6:Text Text Both players press to start d0 [427,375,852,430] 23855 covered 0
+   7 seatButtons.0 Text Press Space or tap here d0 [99,451,540,528] 34476 covered 0
+   8 #8:Image Image hand d0 [46,473,79,503] 778 covered 0
+   9 #9:Text Text Player 1   Sell or buy: Space / Touch: left half   Gamepad 1: button A d0 [73,555,566,616] 7427 covered 0
+   10 seatButtons.1 Text Press Enter or tap here d0 [747,451,1172,528] 33227 covered 0
+   11 #11:Image Image hand-two d0 [694,475,728,505] 639 covered 0
+   12 #12:Text Text Player 2   Sell or buy: Enter / Touch: right half   Gamepad 2: button A d0 [701,555,1218,616] 6831 covered 0
+   13 #13:Text Text Pause: P   Mute: M d0 [518,651,760,673] 1899 covered 0
+   14 languageText Text Language (L): English d0 [24,646,347,695] 16200 covered 0
+   15 muteControl Image sound-on d0 [1112,34,1152,69] 651 covered 0
+   OVER {"under":"#1:Image <potato>","above":"\"SAME POTATO\"","kinds":"Image under text","pixels":24016,"shareOfUnder":0.142,"shareOfAbove":1,"scene":"title"}
+try-potato-1280x720.png []
+== ten: title "Open After Ten", 60.5 frames a second, renderer 2, 25 objects in 507 ms
+   0 #0:Layer Layer  d0 [0,0,1279,719] 921600 BACKGROUND covered 0.163
+   1 #1:Image Image moth-1 d0 [263,515,267,522] 40 covered 1
+   2 #2:Image Image moth-0 d0 [255,394,262,401] 55 covered 0
+   3 #3:Image Image moth-1 d0 [325,495,329,502] 40 covered 0
+   4 #4:Image Image moth-0 d0 [206,463,213,470] 52 covered 0.5
+   5 people.0.figure.list.0 Image arm-mint d0 [121,508,278,535] 4424 covered 0.686
+   6 people.0.figure.list.2 Image person-baker d0 [50,408,209,535] 17216 covered 0.257
+   7 people.0.figure.list.3 Image person-baker d0 [58,508,121,535] 1600 covered 0.08
+   8 people.0.figure.list.4 Image person-baker d0 [50,336,169,447] 11504 covered 0
+   9 people.0.figure.list.5 Image person-baker d0 [114,516,153,535] 768 covered 0
+   10 people.0.figure.list.7 Image part-hand-sealed-8 d0 [226,400,324,531] 9936 covered 0
+   11 people.1.figure.list.0 Image arm-coral d0 [1011,508,1168,535] 4424 covered 0.759
+   12 people.1.figure.list.1 Image alarm-ear d0 [1113,390,1230,541] 13410 covered 0.725
+   13 people.1.figure.list.2 Image person-reader d0 [940,412,1099,535] 16704 covered 0.215
+   14 people.1.figure.list.3 Image person-reader d0 [956,508,1019,535] 1600 covered 0
+   15 people.1.figure.list.4 Image person-reader d0 [952,332,1103,443] 12640 covered 0.096
+   16 people.1.figure.list.5 Image person-reader d0 [992,332,1031,363] 1216 covered 0
+   17 people.1.figure.list.7 Image part-ear-wild-2 d0 [1122,399,1227,533] 9725 covered 0
+   18 #7:Text Text Open After Ten d0 [261,126,1015,227] 24973 covered 0
+   19 #8:Text Text v0.4.0 d0 [1174,660,1254,681] 605 covered 0
+   20 #9:Text Text Press Space or tap to start d0 [410,439,870,474] 6142 covered 0
+   21 #10:Text Text Turn: ← →   Cut: Space   Answer: ↑ ↓   Or tap   Pause: P   Mute: M d0 [202,572,1076,599] 6528 covered 0
+   22 languageText Text Language (L): English d0 [24,646,347,695] 16200 covered 0
+   23 lookControl.text Text Look (C): Loud Slant d0 [846,646,1149,695] 15200 covered 0
+   24 muteControl Image sound-on d0 [1112,34,1152,69] 651 covered 0
+try-ten-1280x720.png []
+== neighbours: title "Mind the Neighbours", 61 frames a second, renderer 2, 13 objects in 360 ms
+   0 #0:Graphics Graphics  d0 [0,0,1279,719] 360538 covered 0.345
+   1 houses.0 Graphics  d0 [255,441,450,631] 27895 covered 0
+   2 houses.1 Graphics  d0 [829,441,1024,631] 27896 covered 0
+   3 wall Graphics  d0 [486,330,715,647] 42122 covered 0.014
+   4 worker Graphics  d0 [498,534,566,623] 2868 covered 0
+   5 #5:Text Text MIND THE NEIGHBOURS d0 [171,14,988,153] 78720 covered 0
+   6 #6:Text Text Bring down walls for seven days. Every brick builds the new house. d0 [67,152,1212,239] 66062 covered 0
+   7 #7:Text Text Press Space or tap to start d0 [360,222,919,301] 36758 covered 0
+   8 #8:Text Text Chip: ← →   Hammer: Space   Pause: P   Mute: M d0 [301,293,978,354] 34356 covered 0
+   9 #9:Text Text Key 0 saves the log d0 [532,643,826,698] 14912 covered 0
+   10 #10:Text Text v0.1.0 d0 [1145,646,1255,697] 5629 covered 0
+   11 languageText Text Language (L): English d0 [22,641,357,699] 16991 covered 0
+   12 muteControl Image sound-on d0 [1112,34,1152,69] 650 covered 0
+   OVER {"under":"#0:Graphics","above":"\"Bring down walls for seven days. Every brick builds the new house.\"","kinds":"Graphics under text","pixels":26442,"shareOfUnder":0.073,"shareOfAbove":0.4,"scene":"title"}
+   OVER {"under":"#0:Graphics","above":"\"Press Space or tap to start\"","kinds":"Graphics under text","pixels":13001,"shareOfUnder":0.036,"shareOfAbove":0.354,"scene":"title"}
+   OVER {"under":"#0:Graphics","above":"\"Key 0 saves the log\"","kinds":"Graphics under text","pixels":14912,"shareOfUnder":0.041,"shareOfAbove":1,"scene":"title"}
+   OVER {"under":"#0:Graphics","above":"\"v0.1.0\"","kinds":"Graphics under text","pixels":5629,"shareOfUnder":0.016,"shareOfAbove":1,"scene":"title"}
+   OVER {"under":"#0:Graphics","above":"\"Language (L): English\"","kinds":"Graphics under text","pixels":16991,"shareOfUnder":0.047,"shareOfAbove":1,"scene":"title"}
+   OVER {"under":"wall","above":"\"Chip: ← →   Hammer: Space   Pause: P   Mute: M\"","kinds":"Graphics under text","pixels":454,"shareOfUnder":0.011,"shareOfAbove":0.013,"scene":"title"}
+try-neighbours-1280x720.png []

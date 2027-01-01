@@ -1,0 +1,4399 @@
+[
+ {
+  "day": 1,
+  "phases": {
+   "stand, chisel resting": 732,
+   "stand": 921,
+   "swing": 330,
+   "dust": 660,
+   "walk": 1001
+  },
+  "sideJumps": [
+   {
+    "second": "0.53",
+    "phase": "stand",
+    "distance": 244
+   },
+   {
+    "second": "5.63",
+    "phase": "stand",
+    "distance": 244
+   },
+   {
+    "second": "10.72",
+    "phase": "stand",
+    "distance": 244
+   },
+   {
+    "second": "12.78",
+    "phase": "walk",
+    "distance": 244
+   },
+   {
+    "second": "15.93",
+    "phase": "stand",
+    "distance": 244
+   },
+   {
+    "second": "21.03",
+    "phase": "stand",
+    "distance": 244
+   },
+   {
+    "second": "26.65",
+    "phase": "stand",
+    "distance": 244
+   },
+   {
+    "second": "28.07",
+    "phase": "walk",
+    "distance": 244
+   },
+   {
+    "second": "30.72",
+    "phase": "stand",
+    "distance": 244
+   },
+   {
+    "second": "31.23",
+    "phase": "stand",
+    "distance": 244
+   },
+   {
+    "second": "37.42",
+    "phase": "stand",
+    "distance": 244
+   },
+   {
+    "second": "42.52",
+    "phase": "stand",
+    "distance": 244
+   },
+   {
+    "second": "43.43",
+    "phase": "stand",
+    "distance": 244
+   },
+   {
+    "second": "44.85",
+    "phase": "walk",
+    "distance": 244
+   },
+   {
+    "second": "48.02",
+    "phase": "stand",
+    "distance": 244
+   },
+   {
+    "second": "49.07",
+    "phase": "stand",
+    "distance": 244
+   },
+   {
+    "second": "50.48",
+    "phase": "walk",
+    "distance": 244
+   },
+   {
+    "second": "53.65",
+    "phase": "stand",
+    "distance": 244
+   },
+   {
+    "second": "54.53",
+    "phase": "stand",
+    "distance": 244
+   },
+   {
+    "second": "55.95",
+    "phase": "walk",
+    "distance": 244
+   },
+   {
+    "second": "59.12",
+    "phase": "stand",
+    "distance": 244
+   },
+   {
+    "second": "59.63",
+    "phase": "stand",
+    "distance": 244
+   }
+  ],
+  "walks": [
+   {
+    "wall": 2,
+    "from": "2.47",
+    "facesBackwards": false,
+    "steps": 91,
+    "workerMoved": 0,
+    "streetMoved": 1350.000000000004,
+    "fastest": 1349.777777777781,
+    "coveredByHouse": [
+     {
+      "second": "2.47",
+      "share": 0.04,
+      "touching": [
+       {
+        "name": "plots.0.container.list.6",
+        "pixels": 125
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "2.53",
+      "share": 0.07,
+      "touching": [
+       {
+        "name": "plots.0.container.list.6",
+        "pixels": 187
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "2.60",
+      "share": 0.26,
+      "touching": [
+       {
+        "name": "plots.0.container.list.6",
+        "pixels": 660
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "2.67",
+      "share": 0.58,
+      "touching": [
+       {
+        "name": "plots.0.container.list.6",
+        "pixels": 1438
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "2.73",
+      "share": 0.56,
+      "touching": [
+       {
+        "name": "plots.0.container.list.6",
+        "pixels": 1483
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "2.80",
+      "share": 0.39,
+      "touching": [
+       {
+        "name": "plots.0.container.list.6",
+        "pixels": 1142
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "2.93",
+      "share": 0.17,
+      "touching": [
+       {
+        "name": "plots.0.container.list.2",
+        "pixels": 472
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "3.00",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.0.container.list.2",
+        "pixels": 2553
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "3.07",
+      "share": 0.84,
+      "touching": [
+       {
+        "name": "plots.0.container.list.2",
+        "pixels": 2132
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "3.53",
+      "share": 0.05,
+      "touching": [
+       {
+        "name": "plots.1.container.list.1",
+        "pixels": 131
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "3.60",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.1.container.list.1",
+        "pixels": 3032
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "3.67",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.1.container.list.1",
+        "pixels": 3013
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "3.73",
+      "share": 0.65,
+      "touching": [
+       {
+        "name": "plots.1.container.list.1",
+        "pixels": 1792
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "3.87",
+      "share": 0,
+      "touching": [
+       {
+        "name": "plots.1.container.list.0",
+        "pixels": 9
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "3.93",
+      "share": 0.05,
+      "touching": [
+       {
+        "name": "plots.1.container.list.0",
+        "pixels": 141
+       }
+      ],
+      "passing": []
+     }
+    ],
+    "behindPanel": [
+     {
+      "second": "3.00",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.1",
+        "above": "slots",
+        "pixels": 1571
+       }
+      ]
+     },
+     {
+      "second": "3.07",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.1",
+        "above": "slots",
+        "pixels": 5698
+       }
+      ]
+     },
+     {
+      "second": "3.13",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.1",
+        "above": "hammer",
+        "pixels": 2967
+       },
+       {
+        "under": "plots.1.container.list.1",
+        "above": "slots",
+        "pixels": 8060
+       }
+      ]
+     },
+     {
+      "second": "3.20",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.1",
+        "above": "hammer",
+        "pixels": 2538
+       },
+       {
+        "under": "plots.1.container.list.1",
+        "above": "slots",
+        "pixels": 5591
+       },
+       {
+        "under": "−8",
+        "above": "hammer",
+        "pixels": 621
+       }
+      ]
+     },
+     {
+      "second": "3.27",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.1",
+        "above": "slots",
+        "pixels": 899
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "hammer",
+        "pixels": 1948
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "slots",
+        "pixels": 4013
+       }
+      ]
+     },
+     {
+      "second": "3.33",
+      "behindPanel": [
+       {
+        "under": "plots.1.figure",
+        "above": "hammer",
+        "pixels": 8815
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "slots",
+        "pixels": 8295
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "hammerText",
+        "pixels": 3458
+       }
+      ]
+     },
+     {
+      "second": "3.40",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.0",
+        "above": "slots",
+        "pixels": 345
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "hammer",
+        "pixels": 14020
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "slots",
+        "pixels": 6714
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "hammerText",
+        "pixels": 4502
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "keyText",
+        "pixels": 421
+       }
+      ]
+     },
+     {
+      "second": "3.47",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.0",
+        "above": "hammer",
+        "pixels": 892
+       },
+       {
+        "under": "plots.1.container.list.0",
+        "above": "slots",
+        "pixels": 346
+       },
+       {
+        "under": "plots.1.container.list.0",
+        "above": "hammerText",
+        "pixels": 448
+       },
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 3189
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "hammer",
+        "pixels": 5771
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "slots",
+        "pixels": 2735
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "hammerText",
+        "pixels": 888
+       }
+      ]
+     },
+     {
+      "second": "3.53",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.0",
+        "above": "hammer",
+        "pixels": 1133
+       },
+       {
+        "under": "plots.1.container.list.0",
+        "above": "hammerText",
+        "pixels": 658
+       },
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 7168
+       }
+      ]
+     },
+     {
+      "second": "3.60",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.0",
+        "above": "hammer",
+        "pixels": 625
+       },
+       {
+        "under": "plots.1.container.list.2",
+        "above": "hammer",
+        "pixels": 3597
+       },
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 8149
+       },
+       {
+        "under": "−8",
+        "above": "hammer",
+        "pixels": 727
+       }
+      ]
+     },
+     {
+      "second": "3.67",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.2",
+        "above": "hammer",
+        "pixels": 2825
+       },
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 6004
+       }
+      ]
+     },
+     {
+      "second": "3.73",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.2",
+        "above": "hammer",
+        "pixels": 1724
+       },
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 3383
+       }
+      ]
+     },
+     {
+      "second": "3.80",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 1387
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "wall": 3,
+    "from": "7.57",
+    "facesBackwards": true,
+    "steps": 91,
+    "workerMoved": 0,
+    "streetMoved": 1350.000000000004,
+    "fastest": 1349.777777777781,
+    "coveredByHouse": [
+     {
+      "second": "7.77",
+      "share": 0.01,
+      "touching": [
+       {
+        "name": "plots.1.container.list.2",
+        "pixels": 19
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "7.83",
+      "share": 0.97,
+      "touching": [
+       {
+        "name": "plots.1.container.list.2",
+        "pixels": 2548
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "7.90",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.1.container.list.2",
+        "pixels": 2888
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "7.97",
+      "share": 0.84,
+      "touching": [
+       {
+        "name": "plots.1.container.list.2",
+        "pixels": 2493
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "8.50",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.0.container.list.1",
+        "pixels": 2634
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "8.57",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.0.container.list.1",
+        "pixels": 2606
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "8.70",
+      "share": 0.6,
+      "touching": [
+       {
+        "name": "plots.0.container.list.0",
+        "pixels": 70
+       },
+       {
+        "name": "plots.0.figure",
+        "pixels": 1798
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "8.77",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.0.figure",
+        "pixels": 2987
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "8.83",
+      "share": 0.96,
+      "touching": [
+       {
+        "name": "plots.0.figure",
+        "pixels": 2645
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "8.90",
+      "share": 0.42,
+      "touching": [
+       {
+        "name": "plots.0.figure",
+        "pixels": 1042
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "8.97",
+      "share": 0.06,
+      "touching": [
+       {
+        "name": "plots.0.container.list.0",
+        "pixels": 154
+       },
+       {
+        "name": "plots.0.figure",
+        "pixels": 90
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "9.03",
+      "share": 0.06,
+      "touching": [
+       {
+        "name": "plots.0.container.list.0",
+        "pixels": 174
+       },
+       {
+        "name": "plots.0.figure",
+        "pixels": 4
+       }
+      ],
+      "passing": []
+     }
+    ],
+    "behindPanel": [
+     {
+      "second": "8.10",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.1",
+        "above": "slots",
+        "pixels": 1571
+       }
+      ]
+     },
+     {
+      "second": "8.17",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.1",
+        "above": "slots",
+        "pixels": 5698
+       }
+      ]
+     },
+     {
+      "second": "8.23",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.0",
+        "above": "hammer",
+        "pixels": 836
+       },
+       {
+        "under": "plots.0.container.list.1",
+        "above": "hammer",
+        "pixels": 2967
+       },
+       {
+        "under": "plots.0.container.list.1",
+        "above": "slots",
+        "pixels": 8060
+       }
+      ]
+     },
+     {
+      "second": "8.30",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.0",
+        "above": "hammer",
+        "pixels": 1060
+       },
+       {
+        "under": "plots.0.container.list.0",
+        "above": "slots",
+        "pixels": 352
+       },
+       {
+        "under": "plots.0.container.list.0",
+        "above": "hammerText",
+        "pixels": 642
+       },
+       {
+        "under": "plots.0.container.list.1",
+        "above": "hammer",
+        "pixels": 2538
+       },
+       {
+        "under": "plots.0.container.list.1",
+        "above": "slots",
+        "pixels": 5591
+       },
+       {
+        "under": "−8",
+        "above": "hammer",
+        "pixels": 621
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammer",
+        "pixels": 1234
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "slots",
+        "pixels": 475
+       }
+      ]
+     },
+     {
+      "second": "8.37",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.0",
+        "above": "hammer",
+        "pixels": 925
+       },
+       {
+        "under": "plots.0.container.list.1",
+        "above": "slots",
+        "pixels": 899
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammer",
+        "pixels": 7430
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "slots",
+        "pixels": 4987
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammerText",
+        "pixels": 2463
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "keyText",
+        "pixels": 354
+       }
+      ]
+     },
+     {
+      "second": "8.43",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.0",
+        "above": "slots",
+        "pixels": 348
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammer",
+        "pixels": 13296
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "slots",
+        "pixels": 7547
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammerText",
+        "pixels": 4800
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "keyText",
+        "pixels": 395
+       }
+      ]
+     },
+     {
+      "second": "8.50",
+      "behindPanel": [
+       {
+        "under": "plots.0.figure",
+        "above": "hammer",
+        "pixels": 7524
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "slots",
+        "pixels": 5876
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammerText",
+        "pixels": 367
+       }
+      ]
+     },
+     {
+      "second": "8.57",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 3189
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "slots",
+        "pixels": 1760
+       }
+      ]
+     },
+     {
+      "second": "8.63",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 7168
+       }
+      ]
+     },
+     {
+      "second": "8.70",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.2",
+        "above": "hammer",
+        "pixels": 3597
+       },
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 8149
+       },
+       {
+        "under": "−8",
+        "above": "hammer",
+        "pixels": 727
+       }
+      ]
+     },
+     {
+      "second": "8.77",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.2",
+        "above": "hammer",
+        "pixels": 2825
+       },
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 6004
+       }
+      ]
+     },
+     {
+      "second": "8.83",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.2",
+        "above": "hammer",
+        "pixels": 1724
+       },
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 3383
+       }
+      ]
+     },
+     {
+      "second": "8.90",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 1387
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "wall": 4,
+    "from": "12.78",
+    "facesBackwards": true,
+    "steps": 91,
+    "workerMoved": 0,
+    "streetMoved": 1350.000000000004,
+    "fastest": 1349.777777777781,
+    "coveredByHouse": [
+     {
+      "second": "12.98",
+      "share": 0.03,
+      "touching": [
+       {
+        "name": "plots.0.container.list.2",
+        "pixels": 79
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "13.05",
+      "share": 0.98,
+      "touching": [
+       {
+        "name": "plots.0.container.list.2",
+        "pixels": 2912
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "13.12",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.0.container.list.2",
+        "pixels": 2926
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "13.18",
+      "share": 0.88,
+      "touching": [
+       {
+        "name": "plots.0.container.list.2",
+        "pixels": 2381
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "13.72",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.1.container.list.1",
+        "pixels": 2689
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "13.78",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.1.container.list.1",
+        "pixels": 2926
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "13.92",
+      "share": 0.46,
+      "touching": [
+       {
+        "name": "plots.1.container.list.0",
+        "pixels": 54
+       },
+       {
+        "name": "plots.1.figure",
+        "pixels": 1308
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "13.98",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.1.figure",
+        "pixels": 2547
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "14.05",
+      "share": 0.99,
+      "touching": [
+       {
+        "name": "plots.1.figure",
+        "pixels": 2456
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "14.12",
+      "share": 0.52,
+      "touching": [
+       {
+        "name": "plots.1.figure",
+        "pixels": 1365
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "14.18",
+      "share": 0.05,
+      "touching": [
+       {
+        "name": "plots.1.container.list.0",
+        "pixels": 152
+       },
+       {
+        "name": "plots.1.figure",
+        "pixels": 105
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "14.25",
+      "share": 0.06,
+      "touching": [
+       {
+        "name": "plots.1.container.list.0",
+        "pixels": 179
+       },
+       {
+        "name": "plots.1.figure",
+        "pixels": 10
+       }
+      ],
+      "passing": []
+     }
+    ],
+    "behindPanel": [
+     {
+      "second": "13.32",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.1",
+        "above": "slots",
+        "pixels": 1571
+       }
+      ]
+     },
+     {
+      "second": "13.38",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.1",
+        "above": "slots",
+        "pixels": 5698
+       }
+      ]
+     },
+     {
+      "second": "13.45",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.1",
+        "above": "hammer",
+        "pixels": 2967
+       },
+       {
+        "under": "plots.1.container.list.1",
+        "above": "slots",
+        "pixels": 8060
+       }
+      ]
+     },
+     {
+      "second": "13.52",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.1",
+        "above": "hammer",
+        "pixels": 2538
+       },
+       {
+        "under": "plots.1.container.list.1",
+        "above": "slots",
+        "pixels": 5591
+       },
+       {
+        "under": "−8",
+        "above": "hammer",
+        "pixels": 621
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "hammer",
+        "pixels": 621
+       }
+      ]
+     },
+     {
+      "second": "13.58",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.0",
+        "above": "hammer",
+        "pixels": 478
+       },
+       {
+        "under": "plots.1.container.list.1",
+        "above": "slots",
+        "pixels": 899
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "hammer",
+        "pixels": 5951
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "slots",
+        "pixels": 4725
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "hammerText",
+        "pixels": 2050
+       }
+      ]
+     },
+     {
+      "second": "13.65",
+      "behindPanel": [
+       {
+        "under": "plots.1.figure",
+        "above": "hammer",
+        "pixels": 13729
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "slots",
+        "pixels": 7449
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "hammerText",
+        "pixels": 5609
+       }
+      ]
+     },
+     {
+      "second": "13.72",
+      "behindPanel": [
+       {
+        "under": "plots.1.figure",
+        "above": "hammer",
+        "pixels": 9465
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "slots",
+        "pixels": 5939
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "hammerText",
+        "pixels": 1653
+       }
+      ]
+     },
+     {
+      "second": "13.78",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 3189
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "slots",
+        "pixels": 1922
+       }
+      ]
+     },
+     {
+      "second": "13.85",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 7168
+       }
+      ]
+     },
+     {
+      "second": "13.92",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.2",
+        "above": "hammer",
+        "pixels": 3597
+       },
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 8149
+       },
+       {
+        "under": "−8",
+        "above": "hammer",
+        "pixels": 727
+       }
+      ]
+     },
+     {
+      "second": "13.98",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.2",
+        "above": "hammer",
+        "pixels": 2825
+       },
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 6004
+       }
+      ]
+     },
+     {
+      "second": "14.05",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.2",
+        "above": "hammer",
+        "pixels": 1724
+       },
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 3383
+       }
+      ]
+     },
+     {
+      "second": "14.12",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 1387
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "wall": 5,
+    "from": "17.87",
+    "facesBackwards": false,
+    "steps": 91,
+    "workerMoved": 0,
+    "streetMoved": 1350.000000000004,
+    "fastest": 1349.777777777781,
+    "coveredByHouse": [
+     {
+      "second": "17.87",
+      "share": 0.02,
+      "touching": [
+       {
+        "name": "plots.1.container.list.6",
+        "pixels": 43
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "17.93",
+      "share": 0.03,
+      "touching": [
+       {
+        "name": "plots.1.container.list.6",
+        "pixels": 74
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "18.00",
+      "share": 0.25,
+      "touching": [
+       {
+        "name": "plots.1.container.list.6",
+        "pixels": 630
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "18.07",
+      "share": 0.58,
+      "touching": [
+       {
+        "name": "plots.1.container.list.6",
+        "pixels": 1620
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "18.13",
+      "share": 0.5,
+      "touching": [
+       {
+        "name": "plots.1.container.list.6",
+        "pixels": 1485
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "18.20",
+      "share": 0.39,
+      "touching": [
+       {
+        "name": "plots.1.container.list.6",
+        "pixels": 1167
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "18.33",
+      "share": 0.17,
+      "touching": [
+       {
+        "name": "plots.1.container.list.2",
+        "pixels": 441
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "18.40",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.1.container.list.2",
+        "pixels": 2643
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "18.47",
+      "share": 0.85,
+      "touching": [
+       {
+        "name": "plots.1.container.list.2",
+        "pixels": 2461
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "18.93",
+      "share": 0.04,
+      "touching": [
+       {
+        "name": "plots.0.container.list.1",
+        "pixels": 131
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "19.00",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.0.container.list.1",
+        "pixels": 2893
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "19.07",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.0.container.list.1",
+        "pixels": 2624
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "19.13",
+      "share": 0.64,
+      "touching": [
+       {
+        "name": "plots.0.container.list.1",
+        "pixels": 1596
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "19.27",
+      "share": 0,
+      "touching": [
+       {
+        "name": "plots.0.container.list.0",
+        "pixels": 9
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "19.33",
+      "share": 0.05,
+      "touching": [
+       {
+        "name": "plots.0.container.list.0",
+        "pixels": 144
+       }
+      ],
+      "passing": []
+     }
+    ],
+    "behindPanel": [
+     {
+      "second": "18.40",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.1",
+        "above": "slots",
+        "pixels": 1571
+       }
+      ]
+     },
+     {
+      "second": "18.47",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.1",
+        "above": "slots",
+        "pixels": 5698
+       }
+      ]
+     },
+     {
+      "second": "18.53",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.1",
+        "above": "hammer",
+        "pixels": 2967
+       },
+       {
+        "under": "plots.0.container.list.1",
+        "above": "slots",
+        "pixels": 8060
+       }
+      ]
+     },
+     {
+      "second": "18.60",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.1",
+        "above": "hammer",
+        "pixels": 2538
+       },
+       {
+        "under": "plots.0.container.list.1",
+        "above": "slots",
+        "pixels": 5591
+       },
+       {
+        "under": "−8",
+        "above": "hammer",
+        "pixels": 621
+       }
+      ]
+     },
+     {
+      "second": "18.67",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.1",
+        "above": "slots",
+        "pixels": 899
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammer",
+        "pixels": 1766
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "slots",
+        "pixels": 3993
+       }
+      ]
+     },
+     {
+      "second": "18.73",
+      "behindPanel": [
+       {
+        "under": "plots.0.figure",
+        "above": "hammer",
+        "pixels": 8423
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "slots",
+        "pixels": 8308
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammerText",
+        "pixels": 3308
+       }
+      ]
+     },
+     {
+      "second": "18.80",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.0",
+        "above": "slots",
+        "pixels": 356
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammer",
+        "pixels": 14043
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "slots",
+        "pixels": 6759
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammerText",
+        "pixels": 4535
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "keyText",
+        "pixels": 461
+       }
+      ]
+     },
+     {
+      "second": "18.87",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.0",
+        "above": "hammer",
+        "pixels": 924
+       },
+       {
+        "under": "plots.0.container.list.0",
+        "above": "slots",
+        "pixels": 358
+       },
+       {
+        "under": "plots.0.container.list.0",
+        "above": "hammerText",
+        "pixels": 460
+       },
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 3189
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammer",
+        "pixels": 6067
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "slots",
+        "pixels": 2760
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammerText",
+        "pixels": 1003
+       }
+      ]
+     },
+     {
+      "second": "18.93",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.0",
+        "above": "hammer",
+        "pixels": 1174
+       },
+       {
+        "under": "plots.0.container.list.0",
+        "above": "hammerText",
+        "pixels": 679
+       },
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 7168
+       }
+      ]
+     },
+     {
+      "second": "19.00",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.0",
+        "above": "hammer",
+        "pixels": 653
+       },
+       {
+        "under": "plots.0.container.list.2",
+        "above": "hammer",
+        "pixels": 3597
+       },
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 8149
+       },
+       {
+        "under": "−8",
+        "above": "hammer",
+        "pixels": 727
+       }
+      ]
+     },
+     {
+      "second": "19.07",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.2",
+        "above": "hammer",
+        "pixels": 2825
+       },
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 6004
+       }
+      ]
+     },
+     {
+      "second": "19.13",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.2",
+        "above": "hammer",
+        "pixels": 1724
+       },
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 3383
+       }
+      ]
+     },
+     {
+      "second": "19.20",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 1387
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "wall": 6,
+    "from": "22.97",
+    "facesBackwards": true,
+    "steps": 91,
+    "workerMoved": 0,
+    "streetMoved": 1350.000000000004,
+    "fastest": 1349.777777777781,
+    "coveredByHouse": []
+   },
+   {
+    "wall": 7,
+    "from": "28.07",
+    "facesBackwards": true,
+    "steps": 91,
+    "workerMoved": 0,
+    "streetMoved": 1350.000000000004,
+    "fastest": 1349.777777777781,
+    "coveredByHouse": []
+   },
+   {
+    "wall": 8,
+    "from": "33.17",
+    "facesBackwards": true,
+    "steps": 91,
+    "workerMoved": 0,
+    "streetMoved": 1350.000000000004,
+    "fastest": 1349.777777777781,
+    "coveredByHouse": []
+   },
+   {
+    "wall": 9,
+    "from": "39.35",
+    "facesBackwards": false,
+    "steps": 91,
+    "workerMoved": 0,
+    "streetMoved": 1350.000000000004,
+    "fastest": 1349.777777777781,
+    "coveredByHouse": []
+   },
+   {
+    "wall": 10,
+    "from": "44.85",
+    "facesBackwards": true,
+    "steps": 91,
+    "workerMoved": 0,
+    "streetMoved": 1350.000000000004,
+    "fastest": 1349.777777777781,
+    "coveredByHouse": []
+   },
+   {
+    "wall": 11,
+    "from": "50.48",
+    "facesBackwards": false,
+    "steps": 91,
+    "workerMoved": 0,
+    "streetMoved": 1350.000000000004,
+    "fastest": 1349.777777777781,
+    "coveredByHouse": []
+   },
+   {
+    "wall": 12,
+    "from": "55.95",
+    "facesBackwards": true,
+    "steps": 91,
+    "workerMoved": 0,
+    "streetMoved": 1350.000000000004,
+    "fastest": 1349.777777777781,
+    "coveredByHouse": []
+   }
+  ],
+  "deadPresses": {
+   "stand, chisel resting": [
+    {
+     "key": "ArrowLeft",
+     "second": "0.03",
+     "changedPixels": 2932
+    },
+    {
+     "key": "ArrowRight",
+     "second": "0.10",
+     "changedPixels": 10067
+    },
+    {
+     "key": "Space",
+     "second": "0.15",
+     "changedPixels": 9064
+    }
+   ],
+   "swing": [
+    {
+     "key": "ArrowLeft",
+     "second": "1.08",
+     "changedPixels": 0
+    },
+    {
+     "key": "ArrowRight",
+     "second": "1.15",
+     "changedPixels": 0
+    },
+    {
+     "key": "Space",
+     "second": "1.17",
+     "changedPixels": 0
+    }
+   ],
+   "dust": [
+    {
+     "key": "ArrowLeft",
+     "second": "1.55",
+     "changedPixels": 0
+    },
+    {
+     "key": "ArrowRight",
+     "second": "1.63",
+     "changedPixels": 0
+    },
+    {
+     "key": "Space",
+     "second": "1.67",
+     "changedPixels": 0
+    }
+   ],
+   "walk": [
+    {
+     "key": "ArrowLeft",
+     "second": "2.60",
+     "changedPixels": 0
+    },
+    {
+     "key": "ArrowRight",
+     "second": "2.67",
+     "changedPixels": 0
+    },
+    {
+     "key": "Space",
+     "second": "2.73",
+     "changedPixels": 0
+    }
+   ]
+  },
+  "skyFlashes": 0,
+  "lampChanges": 0
+ },
+ {
+  "day": 2,
+  "phases": {
+   "stand, chisel resting": 488,
+   "stand": 533,
+   "swing": 168,
+   "dust": 480,
+   "walk": 1953,
+   "fall": 22
+  },
+  "sideJumps": [
+   {
+    "second": "0.53",
+    "phase": "stand",
+    "distance": 244
+   },
+   {
+    "second": "8.13",
+    "phase": "stand",
+    "distance": 244
+   },
+   {
+    "second": "8.65",
+    "phase": "stand",
+    "distance": 244
+   },
+   {
+    "second": "10.07",
+    "phase": "walk",
+    "distance": 244
+   },
+   {
+    "second": "15.72",
+    "phase": "stand",
+    "distance": 244
+   },
+   {
+    "second": "23.83",
+    "phase": "stand",
+    "distance": 244
+   },
+   {
+    "second": "30.37",
+    "phase": "stand",
+    "distance": 244
+   },
+   {
+    "second": "30.88",
+    "phase": "stand",
+    "distance": 244
+   },
+   {
+    "second": "38.48",
+    "phase": "stand",
+    "distance": 244
+   },
+   {
+    "second": "46.78",
+    "phase": "stand",
+    "distance": 244
+   },
+   {
+    "second": "54.38",
+    "phase": "stand",
+    "distance": 244
+   },
+   {
+    "second": "54.90",
+    "phase": "stand",
+    "distance": 244
+   },
+   {
+    "second": "56.32",
+    "phase": "walk",
+    "distance": 244
+   }
+  ],
+  "walks": [
+   {
+    "wall": 2,
+    "from": "2.47",
+    "facesBackwards": true,
+    "steps": 241,
+    "workerMoved": 0,
+    "streetMoved": 3600.000000000026,
+    "fastest": 1349.9687500000073,
+    "coveredByHouse": [
+     {
+      "second": "2.80",
+      "share": 0.14,
+      "touching": [
+       {
+        "name": "plots.0.container.list.2",
+        "pixels": 396
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "2.87",
+      "share": 0.92,
+      "touching": [
+       {
+        "name": "plots.0.container.list.2",
+        "pixels": 2722
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "2.93",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.0.container.list.2",
+        "pixels": 2781
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "3.00",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.0.container.list.2",
+        "pixels": 2545
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "3.07",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.0.container.list.2",
+        "pixels": 2545
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "3.13",
+      "share": 0.07,
+      "touching": [
+       {
+        "name": "plots.0.container.list.2",
+        "pixels": 204
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "5.53",
+      "share": 0.19,
+      "touching": [
+       {
+        "name": "plots.1.container.list.1",
+        "pixels": 545
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "5.60",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.1.container.list.1",
+        "pixels": 3011
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "5.67",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.1.container.list.1",
+        "pixels": 2921
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "5.73",
+      "share": 0.4,
+      "touching": [
+       {
+        "name": "plots.1.container.list.1",
+        "pixels": 1079
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "5.87",
+      "share": 0.1,
+      "touching": [
+       {
+        "name": "plots.1.container.list.0",
+        "pixels": 270
+       },
+       {
+        "name": "plots.1.figure",
+        "pixels": 182
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "5.93",
+      "share": 0.97,
+      "touching": [
+       {
+        "name": "plots.1.figure",
+        "pixels": 2936
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "6.00",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.1.figure",
+        "pixels": 3078
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "6.07",
+      "share": 0.98,
+      "touching": [
+       {
+        "name": "plots.1.figure",
+        "pixels": 2876
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "6.13",
+      "share": 0.96,
+      "touching": [
+       {
+        "name": "plots.1.figure",
+        "pixels": 2523
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "6.20",
+      "share": 0.42,
+      "touching": [
+       {
+        "name": "plots.1.figure",
+        "pixels": 1067
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "6.27",
+      "share": 0.07,
+      "touching": [
+       {
+        "name": "plots.1.container.list.0",
+        "pixels": 109
+       },
+       {
+        "name": "plots.1.figure",
+        "pixels": 188
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "6.33",
+      "share": 0.07,
+      "touching": [
+       {
+        "name": "plots.1.container.list.0",
+        "pixels": 207
+       },
+       {
+        "name": "plots.1.figure",
+        "pixels": 56
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "6.40",
+      "share": 0.06,
+      "touching": [
+       {
+        "name": "plots.1.container.list.0",
+        "pixels": 190
+       },
+       {
+        "name": "plots.1.figure",
+        "pixels": 10
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "6.47",
+      "share": 0.06,
+      "touching": [
+       {
+        "name": "plots.1.container.list.0",
+        "pixels": 155
+       }
+      ],
+      "passing": []
+     }
+    ],
+    "behindPanel": [
+     {
+      "second": "5.13",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.1",
+        "above": "slots",
+        "pixels": 2903
+       }
+      ]
+     },
+     {
+      "second": "5.20",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.1",
+        "above": "slots",
+        "pixels": 6613
+       }
+      ]
+     },
+     {
+      "second": "5.27",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.0",
+        "above": "hammer",
+        "pixels": 888
+       },
+       {
+        "under": "plots.1.container.list.1",
+        "above": "hammer",
+        "pixels": 3373
+       },
+       {
+        "under": "plots.1.container.list.1",
+        "above": "slots",
+        "pixels": 8111
+       },
+       {
+        "under": "plots.1.container.list.1",
+        "above": "keyText",
+        "pixels": 317
+       }
+      ]
+     },
+     {
+      "second": "5.33",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.0",
+        "above": "hammer",
+        "pixels": 988
+       },
+       {
+        "under": "plots.1.container.list.0",
+        "above": "slots",
+        "pixels": 332
+       },
+       {
+        "under": "plots.1.container.list.0",
+        "above": "hammerText",
+        "pixels": 595
+       },
+       {
+        "under": "plots.1.container.list.1",
+        "above": "hammer",
+        "pixels": 2679
+       },
+       {
+        "under": "plots.1.container.list.1",
+        "above": "slots",
+        "pixels": 5825
+       },
+       {
+        "under": "−8",
+        "above": "hammer",
+        "pixels": 815
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "hammer",
+        "pixels": 862
+       }
+      ]
+     },
+     {
+      "second": "5.40",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.0",
+        "above": "hammer",
+        "pixels": 1123
+       },
+       {
+        "under": "plots.1.container.list.0",
+        "above": "slots",
+        "pixels": 327
+       },
+       {
+        "under": "plots.1.container.list.1",
+        "above": "hammer",
+        "pixels": 541
+       },
+       {
+        "under": "plots.1.container.list.1",
+        "above": "slots",
+        "pixels": 2232
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "hammer",
+        "pixels": 4823
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "slots",
+        "pixels": 3675
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "hammerText",
+        "pixels": 1389
+       }
+      ]
+     },
+     {
+      "second": "5.47",
+      "behindPanel": [
+       {
+        "under": "plots.1.figure",
+        "above": "hammer",
+        "pixels": 11400
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "slots",
+        "pixels": 7205
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "hammerText",
+        "pixels": 4601
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "keyText",
+        "pixels": 448
+       }
+      ]
+     },
+     {
+      "second": "5.53",
+      "behindPanel": [
+       {
+        "under": "plots.1.figure",
+        "above": "hammer",
+        "pixels": 12932
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "slots",
+        "pixels": 7715
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "hammerText",
+        "pixels": 4152
+       }
+      ]
+     },
+     {
+      "second": "5.60",
+      "behindPanel": [
+       {
+        "under": "plots.1.figure",
+        "above": "hammer",
+        "pixels": 8121
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "slots",
+        "pixels": 5939
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "hammerText",
+        "pixels": 769
+       }
+      ]
+     },
+     {
+      "second": "5.67",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 2375
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "hammer",
+        "pixels": 765
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "slots",
+        "pixels": 2979
+       }
+      ]
+     },
+     {
+      "second": "5.73",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.0",
+        "above": "hammer",
+        "pixels": 559
+       },
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 5021
+       }
+      ]
+     },
+     {
+      "second": "5.80",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 7598
+       },
+       {
+        "under": "plots.1.container.list.2",
+        "above": "keyText",
+        "pixels": 304
+       }
+      ]
+     },
+     {
+      "second": "5.87",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.2",
+        "above": "hammer",
+        "pixels": 2992
+       },
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 8142
+       },
+       {
+        "under": "plots.1.container.list.2",
+        "above": "keyText",
+        "pixels": 302
+       }
+      ]
+     },
+     {
+      "second": "5.93",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.2",
+        "above": "hammer",
+        "pixels": 3432
+       },
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 7931
+       },
+       {
+        "under": "−8",
+        "above": "hammer",
+        "pixels": 1281
+       }
+      ]
+     },
+     {
+      "second": "6.00",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.2",
+        "above": "hammer",
+        "pixels": 2725
+       },
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 5839
+       }
+      ]
+     },
+     {
+      "second": "6.07",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.2",
+        "above": "hammer",
+        "pixels": 2010
+       },
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 4111
+       }
+      ]
+     },
+     {
+      "second": "6.13",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.2",
+        "above": "hammer",
+        "pixels": 1032
+       },
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 2750
+       }
+      ]
+     },
+     {
+      "second": "6.20",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 1366
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "wall": 3,
+    "from": "10.07",
+    "facesBackwards": false,
+    "steps": 241,
+    "workerMoved": 0,
+    "streetMoved": 3600.000000000026,
+    "fastest": 1349.9687500000073,
+    "coveredByHouse": [
+     {
+      "second": "10.07",
+      "share": 0.01,
+      "touching": [
+       {
+        "name": "plots.1.container.list.6",
+        "pixels": 21
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "10.13",
+      "share": 0.01,
+      "touching": [
+       {
+        "name": "plots.1.container.list.6",
+        "pixels": 34
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "10.20",
+      "share": 0.08,
+      "touching": [
+       {
+        "name": "plots.1.container.list.6",
+        "pixels": 214
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "10.27",
+      "share": 0.27,
+      "touching": [
+       {
+        "name": "plots.1.container.list.6",
+        "pixels": 781
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "10.33",
+      "share": 0.5,
+      "touching": [
+       {
+        "name": "plots.1.container.list.6",
+        "pixels": 1467
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "10.40",
+      "share": 0.59,
+      "touching": [
+       {
+        "name": "plots.1.container.list.6",
+        "pixels": 1624
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "10.47",
+      "share": 0.49,
+      "touching": [
+       {
+        "name": "plots.1.container.list.6",
+        "pixels": 1243
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "10.53",
+      "share": 0.73,
+      "touching": [
+       {
+        "name": "plots.1.container.list.6",
+        "pixels": 1848
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "10.60",
+      "share": 0.39,
+      "touching": [
+       {
+        "name": "plots.1.container.list.6",
+        "pixels": 1073
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "10.80",
+      "share": 0.41,
+      "touching": [
+       {
+        "name": "plots.1.container.list.2",
+        "pixels": 1171
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "10.87",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.1.container.list.2",
+        "pixels": 2635
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "10.93",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.1.container.list.2",
+        "pixels": 2645
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "11.00",
+      "share": 0.18,
+      "touching": [
+       {
+        "name": "plots.1.container.list.2",
+        "pixels": 506
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "13.40",
+      "share": 0.07,
+      "touching": [
+       {
+        "name": "plots.0.container.list.1",
+        "pixels": 207
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "13.47",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.0.container.list.1",
+        "pixels": 3088
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "13.53",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.0.container.list.1",
+        "pixels": 2914
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "13.60",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.0.container.list.1",
+        "pixels": 2643
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "13.67",
+      "share": 0.91,
+      "touching": [
+       {
+        "name": "plots.0.container.list.1",
+        "pixels": 2363
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "13.73",
+      "share": 0.1,
+      "touching": [
+       {
+        "name": "plots.0.container.list.1",
+        "pixels": 285
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "13.93",
+      "share": 0.03,
+      "touching": [
+       {
+        "name": "plots.0.container.list.0",
+        "pixels": 75
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "14.00",
+      "share": 0.05,
+      "touching": [
+       {
+        "name": "plots.0.container.list.0",
+        "pixels": 136
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "14.07",
+      "share": 0.06,
+      "touching": [
+       {
+        "name": "plots.0.container.list.0",
+        "pixels": 146
+       }
+      ],
+      "passing": []
+     }
+    ],
+    "behindPanel": [
+     {
+      "second": "12.73",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.1",
+        "above": "slots",
+        "pixels": 2903
+       }
+      ]
+     },
+     {
+      "second": "12.80",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.1",
+        "above": "slots",
+        "pixels": 6613
+       }
+      ]
+     },
+     {
+      "second": "12.87",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.1",
+        "above": "hammer",
+        "pixels": 3373
+       },
+       {
+        "under": "plots.0.container.list.1",
+        "above": "slots",
+        "pixels": 8111
+       },
+       {
+        "under": "plots.0.container.list.1",
+        "above": "keyText",
+        "pixels": 317
+       }
+      ]
+     },
+     {
+      "second": "12.93",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.1",
+        "above": "hammer",
+        "pixels": 2679
+       },
+       {
+        "under": "plots.0.container.list.1",
+        "above": "slots",
+        "pixels": 5825
+       },
+       {
+        "under": "−8",
+        "above": "hammer",
+        "pixels": 815
+       }
+      ]
+     },
+     {
+      "second": "13.00",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.1",
+        "above": "hammer",
+        "pixels": 541
+       },
+       {
+        "under": "plots.0.container.list.1",
+        "above": "slots",
+        "pixels": 2232
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammer",
+        "pixels": 1377
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "slots",
+        "pixels": 3051
+       }
+      ]
+     },
+     {
+      "second": "13.07",
+      "behindPanel": [
+       {
+        "under": "plots.0.figure",
+        "above": "hammer",
+        "pixels": 5691
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "slots",
+        "pixels": 6418
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammerText",
+        "pixels": 2100
+       }
+      ]
+     },
+     {
+      "second": "13.13",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.0",
+        "above": "slots",
+        "pixels": 335
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammer",
+        "pixels": 13400
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "slots",
+        "pixels": 7628
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammerText",
+        "pixels": 5194
+       }
+      ]
+     },
+     {
+      "second": "13.20",
+      "behindPanel": [
+       {
+        "under": "plots.0.figure",
+        "above": "hammer",
+        "pixels": 13569
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "slots",
+        "pixels": 6577
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammerText",
+        "pixels": 4204
+       }
+      ]
+     },
+     {
+      "second": "13.27",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 2375
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammer",
+        "pixels": 7833
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "slots",
+        "pixels": 3581
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammerText",
+        "pixels": 1418
+       }
+      ]
+     },
+     {
+      "second": "13.33",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.0",
+        "above": "hammer",
+        "pixels": 958
+       },
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 5021
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammer",
+        "pixels": 1317
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "slots",
+        "pixels": 790
+       }
+      ]
+     },
+     {
+      "second": "13.40",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 7598
+       },
+       {
+        "under": "plots.0.container.list.2",
+        "above": "keyText",
+        "pixels": 304
+       }
+      ]
+     },
+     {
+      "second": "13.47",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.2",
+        "above": "hammer",
+        "pixels": 2992
+       },
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 8142
+       },
+       {
+        "under": "plots.0.container.list.2",
+        "above": "keyText",
+        "pixels": 302
+       }
+      ]
+     },
+     {
+      "second": "13.53",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.2",
+        "above": "hammer",
+        "pixels": 3432
+       },
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 7931
+       },
+       {
+        "under": "−8",
+        "above": "hammer",
+        "pixels": 1281
+       }
+      ]
+     },
+     {
+      "second": "13.60",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.2",
+        "above": "hammer",
+        "pixels": 2725
+       },
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 5839
+       }
+      ]
+     },
+     {
+      "second": "13.67",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.2",
+        "above": "hammer",
+        "pixels": 2010
+       },
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 4111
+       }
+      ]
+     },
+     {
+      "second": "13.73",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.2",
+        "above": "hammer",
+        "pixels": 1032
+       },
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 2750
+       }
+      ]
+     },
+     {
+      "second": "13.80",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 1366
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "wall": 4,
+    "from": "17.65",
+    "facesBackwards": true,
+    "steps": 241,
+    "workerMoved": 0,
+    "streetMoved": 3600.000000000026,
+    "fastest": 1349.9687500000073,
+    "coveredByHouse": [
+     {
+      "second": "17.98",
+      "share": 0.08,
+      "touching": [
+       {
+        "name": "plots.0.container.list.2",
+        "pixels": 210
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "18.05",
+      "share": 0.92,
+      "touching": [
+       {
+        "name": "plots.0.container.list.2",
+        "pixels": 2443
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "18.12",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.0.container.list.2",
+        "pixels": 2953
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "18.18",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.0.container.list.2",
+        "pixels": 3012
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "18.25",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.0.container.list.2",
+        "pixels": 2858
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "18.32",
+      "share": 0.08,
+      "touching": [
+       {
+        "name": "plots.0.container.list.2",
+        "pixels": 205
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "20.72",
+      "share": 0.16,
+      "touching": [
+       {
+        "name": "plots.1.container.list.1",
+        "pixels": 403
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "20.78",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.1.container.list.1",
+        "pixels": 2684
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "20.85",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.1.container.list.1",
+        "pixels": 2983
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "20.92",
+      "share": 0.42,
+      "touching": [
+       {
+        "name": "plots.1.container.list.1",
+        "pixels": 1277
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "21.05",
+      "share": 0.09,
+      "touching": [
+       {
+        "name": "plots.1.container.list.0",
+        "pixels": 244
+       },
+       {
+        "name": "plots.1.figure",
+        "pixels": 7
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "21.12",
+      "share": 0.96,
+      "touching": [
+       {
+        "name": "plots.1.figure",
+        "pixels": 2495
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "21.18",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.1.figure",
+        "pixels": 2724
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "21.25",
+      "share": 0.99,
+      "touching": [
+       {
+        "name": "plots.1.figure",
+        "pixels": 2953
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "21.32",
+      "share": 0.96,
+      "touching": [
+       {
+        "name": "plots.1.figure",
+        "pixels": 2880
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "21.38",
+      "share": 0.49,
+      "touching": [
+       {
+        "name": "plots.1.figure",
+        "pixels": 1393
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "21.45",
+      "share": 0.08,
+      "touching": [
+       {
+        "name": "plots.1.container.list.0",
+        "pixels": 109
+       },
+       {
+        "name": "plots.1.figure",
+        "pixels": 204
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "21.52",
+      "share": 0.08,
+      "touching": [
+       {
+        "name": "plots.1.container.list.0",
+        "pixels": 205
+       },
+       {
+        "name": "plots.1.figure",
+        "pixels": 62
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "21.58",
+      "share": 0.07,
+      "touching": [
+       {
+        "name": "plots.1.container.list.0",
+        "pixels": 189
+       },
+       {
+        "name": "plots.1.figure",
+        "pixels": 14
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "21.65",
+      "share": 0.05,
+      "touching": [
+       {
+        "name": "plots.1.container.list.0",
+        "pixels": 154
+       },
+       {
+        "name": "plots.1.figure",
+        "pixels": 1
+       }
+      ],
+      "passing": []
+     }
+    ],
+    "behindPanel": [
+     {
+      "second": "20.32",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.1",
+        "above": "slots",
+        "pixels": 2903
+       }
+      ]
+     },
+     {
+      "second": "20.38",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.1",
+        "above": "slots",
+        "pixels": 6613
+       }
+      ]
+     },
+     {
+      "second": "20.45",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.1",
+        "above": "hammer",
+        "pixels": 3373
+       },
+       {
+        "under": "plots.1.container.list.1",
+        "above": "slots",
+        "pixels": 8111
+       },
+       {
+        "under": "plots.1.container.list.1",
+        "above": "keyText",
+        "pixels": 317
+       }
+      ]
+     },
+     {
+      "second": "20.52",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.1",
+        "above": "hammer",
+        "pixels": 2679
+       },
+       {
+        "under": "plots.1.container.list.1",
+        "above": "slots",
+        "pixels": 5825
+       },
+       {
+        "under": "−8",
+        "above": "hammer",
+        "pixels": 815
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "hammer",
+        "pixels": 399
+       }
+      ]
+     },
+     {
+      "second": "20.58",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.0",
+        "above": "hammer",
+        "pixels": 426
+       },
+       {
+        "under": "plots.1.container.list.1",
+        "above": "hammer",
+        "pixels": 541
+       },
+       {
+        "under": "plots.1.container.list.1",
+        "above": "slots",
+        "pixels": 2232
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "hammer",
+        "pixels": 4204
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "slots",
+        "pixels": 3486
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "hammerText",
+        "pixels": 1117
+       }
+      ]
+     },
+     {
+      "second": "20.65",
+      "behindPanel": [
+       {
+        "under": "plots.1.figure",
+        "above": "hammer",
+        "pixels": 11020
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "slots",
+        "pixels": 7013
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "hammerText",
+        "pixels": 4333
+       }
+      ]
+     },
+     {
+      "second": "20.72",
+      "behindPanel": [
+       {
+        "under": "plots.1.figure",
+        "above": "hammer",
+        "pixels": 13807
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "slots",
+        "pixels": 7628
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "hammerText",
+        "pixels": 4812
+       }
+      ]
+     },
+     {
+      "second": "20.78",
+      "behindPanel": [
+       {
+        "under": "plots.1.figure",
+        "above": "hammer",
+        "pixels": 9549
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "slots",
+        "pixels": 5979
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "hammerText",
+        "pixels": 1695
+       }
+      ]
+     },
+     {
+      "second": "20.85",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 2375
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "hammer",
+        "pixels": 2200
+       },
+       {
+        "under": "plots.1.figure",
+        "above": "slots",
+        "pixels": 3019
+       }
+      ]
+     },
+     {
+      "second": "20.92",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.0",
+        "above": "hammer",
+        "pixels": 559
+       },
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 5021
+       }
+      ]
+     },
+     {
+      "second": "20.98",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 7598
+       },
+       {
+        "under": "plots.1.container.list.2",
+        "above": "keyText",
+        "pixels": 304
+       }
+      ]
+     },
+     {
+      "second": "21.05",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.2",
+        "above": "hammer",
+        "pixels": 2992
+       },
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 8142
+       },
+       {
+        "under": "plots.1.container.list.2",
+        "above": "keyText",
+        "pixels": 302
+       }
+      ]
+     },
+     {
+      "second": "21.12",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.2",
+        "above": "hammer",
+        "pixels": 3432
+       },
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 7931
+       },
+       {
+        "under": "−8",
+        "above": "hammer",
+        "pixels": 1281
+       }
+      ]
+     },
+     {
+      "second": "21.18",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.2",
+        "above": "hammer",
+        "pixels": 2725
+       },
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 5839
+       }
+      ]
+     },
+     {
+      "second": "21.25",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.2",
+        "above": "hammer",
+        "pixels": 2010
+       },
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 4111
+       }
+      ]
+     },
+     {
+      "second": "21.32",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.2",
+        "above": "hammer",
+        "pixels": 1032
+       },
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 2750
+       }
+      ]
+     },
+     {
+      "second": "21.38",
+      "behindPanel": [
+       {
+        "under": "plots.1.container.list.2",
+        "above": "slots",
+        "pixels": 1366
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "wall": 5,
+    "from": "25.22",
+    "facesBackwards": false,
+    "steps": 241,
+    "workerMoved": 0,
+    "streetMoved": 3600.000000000026,
+    "fastest": 1349.9687500000073,
+    "coveredByHouse": [
+     {
+      "second": "25.62",
+      "share": 0.02,
+      "touching": [
+       {
+        "name": "plots.1.container.list.6",
+        "pixels": 50
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "25.68",
+      "share": 0.19,
+      "touching": [
+       {
+        "name": "plots.1.container.list.6",
+        "pixels": 553
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "25.75",
+      "share": 0.52,
+      "touching": [
+       {
+        "name": "plots.1.container.list.6",
+        "pixels": 1409
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "25.82",
+      "share": 0.63,
+      "touching": [
+       {
+        "name": "plots.1.container.list.6",
+        "pixels": 1642
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "25.88",
+      "share": 0.68,
+      "touching": [
+       {
+        "name": "plots.1.container.list.6",
+        "pixels": 1833
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "25.95",
+      "share": 0.81,
+      "touching": [
+       {
+        "name": "plots.1.container.list.2",
+        "pixels": 1248
+       },
+       {
+        "name": "plots.1.container.list.6",
+        "pixels": 2423
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "26.02",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.1.container.list.2",
+        "pixels": 3094
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "26.08",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.1.container.list.2",
+        "pixels": 2984
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "26.15",
+      "share": 0.16,
+      "touching": [
+       {
+        "name": "plots.1.container.list.2",
+        "pixels": 434
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "28.55",
+      "share": 0.08,
+      "touching": [
+       {
+        "name": "plots.0.container.list.1",
+        "pixels": 207
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "28.62",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.0.container.list.1",
+        "pixels": 2657
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "28.68",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.0.container.list.1",
+        "pixels": 2910
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "28.75",
+      "share": 1,
+      "touching": [
+       {
+        "name": "plots.0.container.list.1",
+        "pixels": 3053
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "28.82",
+      "share": 0.92,
+      "touching": [
+       {
+        "name": "plots.0.container.list.1",
+        "pixels": 2741
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "28.88",
+      "share": 0.1,
+      "touching": [
+       {
+        "name": "plots.0.container.list.1",
+        "pixels": 261
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "29.08",
+      "share": 0.03,
+      "touching": [
+       {
+        "name": "plots.0.container.list.0",
+        "pixels": 74
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "29.15",
+      "share": 0.05,
+      "touching": [
+       {
+        "name": "plots.0.container.list.0",
+        "pixels": 134
+       }
+      ],
+      "passing": []
+     },
+     {
+      "second": "29.22",
+      "share": 0.05,
+      "touching": [
+       {
+        "name": "plots.0.container.list.0",
+        "pixels": 149
+       }
+      ],
+      "passing": []
+     }
+    ],
+    "behindPanel": [
+     {
+      "second": "27.88",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.1",
+        "above": "slots",
+        "pixels": 2903
+       }
+      ]
+     },
+     {
+      "second": "27.95",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.1",
+        "above": "slots",
+        "pixels": 6613
+       }
+      ]
+     },
+     {
+      "second": "28.02",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.1",
+        "above": "hammer",
+        "pixels": 3373
+       },
+       {
+        "under": "plots.0.container.list.1",
+        "above": "slots",
+        "pixels": 8111
+       },
+       {
+        "under": "plots.0.container.list.1",
+        "above": "keyText",
+        "pixels": 317
+       }
+      ]
+     },
+     {
+      "second": "28.08",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.1",
+        "above": "hammer",
+        "pixels": 2679
+       },
+       {
+        "under": "plots.0.container.list.1",
+        "above": "slots",
+        "pixels": 5825
+       },
+       {
+        "under": "−8",
+        "above": "hammer",
+        "pixels": 815
+       }
+      ]
+     },
+     {
+      "second": "28.15",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.1",
+        "above": "hammer",
+        "pixels": 541
+       },
+       {
+        "under": "plots.0.container.list.1",
+        "above": "slots",
+        "pixels": 2232
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammer",
+        "pixels": 752
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "slots",
+        "pixels": 3005
+       }
+      ]
+     },
+     {
+      "second": "28.22",
+      "behindPanel": [
+       {
+        "under": "plots.0.figure",
+        "above": "hammer",
+        "pixels": 4910
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "slots",
+        "pixels": 6332
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammerText",
+        "pixels": 1597
+       }
+      ]
+     },
+     {
+      "second": "28.28",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.0",
+        "above": "slots",
+        "pixels": 360
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammer",
+        "pixels": 12546
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "slots",
+        "pixels": 7716
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammerText",
+        "pixels": 4706
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "keyText",
+        "pixels": 304
+       }
+      ]
+     },
+     {
+      "second": "28.35",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.0",
+        "above": "slots",
+        "pixels": 327
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammer",
+        "pixels": 13976
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "slots",
+        "pixels": 6731
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammerText",
+        "pixels": 4490
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "keyText",
+        "pixels": 369
+       }
+      ]
+     },
+     {
+      "second": "28.42",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.0",
+        "above": "hammer",
+        "pixels": 746
+       },
+       {
+        "under": "plots.0.container.list.0",
+        "above": "slots",
+        "pixels": 332
+       },
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 2375
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammer",
+        "pixels": 8982
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "slots",
+        "pixels": 3737
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammerText",
+        "pixels": 1845
+       }
+      ]
+     },
+     {
+      "second": "28.48",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.0",
+        "above": "hammer",
+        "pixels": 1750
+       },
+       {
+        "under": "plots.0.container.list.0",
+        "above": "slots",
+        "pixels": 320
+       },
+       {
+        "under": "plots.0.container.list.0",
+        "above": "hammerText",
+        "pixels": 547
+       },
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 5021
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "hammer",
+        "pixels": 1986
+       },
+       {
+        "under": "plots.0.figure",
+        "above": "slots",
+        "pixels": 943
+       }
+      ]
+     },
+     {
+      "second": "28.55",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.0",
+        "above": "hammer",
+        "pixels": 1147
+       },
+       {
+        "under": "plots.0.container.list.0",
+        "above": "hammerText",
+        "pixels": 550
+       },
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 7598
+       },
+       {
+        "under": "plots.0.container.list.2",
+        "above": "keyText",
+        "pixels": 304
+       }
+      ]
+     },
+     {
+      "second": "28.62",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.0",
+        "above": "hammer",
+        "pixels": 943
+       },
+       {
+        "under": "plots.0.container.list.2",
+        "above": "hammer",
+        "pixels": 2992
+       },
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 8142
+       },
+       {
+        "under": "plots.0.container.list.2",
+        "above": "keyText",
+        "pixels": 302
+       }
+      ]
+     },
+     {
+      "second": "28.68",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.2",
+        "above": "hammer",
+        "pixels": 3432
+       },
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 7931
+       },
+       {
+        "under": "−8",
+        "above": "hammer",
+        "pixels": 1281
+       }
+      ]
+     },
+     {
+      "second": "28.75",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.2",
+        "above": "hammer",
+        "pixels": 2725
+       },
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 5839
+       }
+      ]
+     },
+     {
+      "second": "28.82",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.2",
+        "above": "hammer",
+        "pixels": 2010
+       },
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 4111
+       }
+      ]
+     },
+     {
+      "second": "28.88",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.2",
+        "above": "hammer",
+        "pixels": 1032
+       },
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 2750
+       }
+      ]
+     },
+     {
+      "second": "28.95",
+      "behindPanel": [
+       {
+        "under": "plots.0.container.list.2",
+        "above": "slots",
+        "pixels": 1366
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "wall": 6,
+    "from": "32.82",
+    "facesBackwards": false,
+    "steps": 241,
+    "workerMoved": 0,
+    "streetMoved": 3600.000000000026,
+    "fastest": 1349.9687500000073,
+    "coveredByHouse": []
+   },
+   {
+    "wall": 7,
+    "from": "41.12",
+    "facesBackwards": true,
+    "steps": 241,
+    "workerMoved": 0,
+    "streetMoved": 3600.000000000026,
+    "fastest": 1349.9687500000073,
+    "coveredByHouse": []
+   },
+   {
+    "wall": 8,
+    "from": "48.72",
+    "facesBackwards": false,
+    "steps": 241,
+    "workerMoved": 0,
+    "streetMoved": 3600.000000000026,
+    "fastest": 1349.9687500000073,
+    "coveredByHouse": []
+   },
+   {
+    "wall": 9,
+    "from": "56.32",
+    "facesBackwards": true,
+    "steps": 266,
+    "workerMoved": 0,
+    "streetMoved": 3542.2875000000213,
+    "fastest": 1349.9687500000073,
+    "coveredByHouse": []
+   }
+  ],
+  "deadPresses": {
+   "stand, chisel resting": [
+    {
+     "key": "ArrowLeft",
+     "second": "0.05",
+     "changedPixels": 2932
+    },
+    {
+     "key": "ArrowRight",
+     "second": "0.08",
+     "changedPixels": 8547
+    },
+    {
+     "key": "Space",
+     "second": "0.10",
+     "changedPixels": 9807
+    }
+   ],
+   "swing": [
+    {
+     "key": "ArrowLeft",
+     "second": "1.10",
+     "changedPixels": 0
+    },
+    {
+     "key": "ArrowRight",
+     "second": "1.18",
+     "changedPixels": 0
+    },
+    {
+     "key": "Space",
+     "second": "1.23",
+     "changedPixels": 0
+    }
+   ],
+   "dust": [
+    {
+     "key": "ArrowLeft",
+     "second": "1.50",
+     "changedPixels": 0
+    },
+    {
+     "key": "ArrowRight",
+     "second": "1.53",
+     "changedPixels": 0
+    },
+    {
+     "key": "Space",
+     "second": "1.87",
+     "changedPixels": 0
+    }
+   ],
+   "walk": [
+    {
+     "key": "ArrowLeft",
+     "second": "2.72",
+     "changedPixels": 0
+    },
+    {
+     "key": "ArrowRight",
+     "second": "3.08",
+     "changedPixels": 0
+    },
+    {
+     "key": "Space",
+     "second": "3.15",
+     "changedPixels": 0
+    }
+   ],
+   "fall": [
+    {
+     "key": "ArrowLeft",
+     "second": "23.87",
+     "changedPixels": 0
+    },
+    {
+     "key": "ArrowRight",
+     "second": "23.92",
+     "changedPixels": 0
+    },
+    {
+     "key": "Space",
+     "second": "24.00",
+     "changedPixels": 0
+    }
+   ]
+  },
+  "skyFlashes": 1,
+  "lampChanges": 49
+ }
+]

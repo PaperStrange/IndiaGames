@@ -1,0 +1,277 @@
+[
+ {
+  "roundName": "plainStreet",
+  "counts": {
+   "steps": 1837,
+   "carrySteps": 1713,
+   "lowPaneOverVehicle": 50,
+   "raisedPaneOverVehicle": 177,
+   "turnedPaneInsideTruck": 0,
+   "turnedPaneInsideCar": 0,
+   "workerBodyOverVehicle": 19,
+   "smashWithoutPictureContact": 0,
+   "lyingInVehicle": 0,
+   "teleports": []
+  },
+  "smashes": [],
+  "episodes": [
+   {
+    "kind": "low pane over car",
+    "from": "5.45",
+    "steps": 8,
+    "area": 3393,
+    "frame": "lift-clip-strangers-round-1-second-5.57-low-pane-over-car-1280x720.png",
+    "to": "5.45"
+   },
+   {
+    "kind": "low pane over car",
+    "from": "5.80",
+    "steps": 18,
+    "area": 4663,
+    "frame": "lift-clip-strangers-round-1-second-5.92-low-pane-over-car-1280x720.png",
+    "to": "6.08"
+   },
+   {
+    "kind": "low pane over car",
+    "from": "10.77",
+    "steps": 2,
+    "area": 1087,
+    "frame": null,
+    "to": "10.78"
+   },
+   {
+    "kind": "low pane over car",
+    "from": "14.78",
+    "steps": 8,
+    "area": 4607,
+    "frame": "lift-clip-strangers-round-1-second-14.90-low-pane-over-car-1280x720.png",
+    "to": "14.82"
+   },
+   {
+    "kind": "low pane over car",
+    "from": "20.78",
+    "steps": 3,
+    "area": 2992,
+    "frame": null,
+    "to": "20.82"
+   },
+   {
+    "kind": "low pane over car",
+    "from": "24.77",
+    "steps": 8,
+    "area": 3998,
+    "frame": "lift-clip-strangers-round-1-second-24.88-low-pane-over-car-1280x720.png",
+    "to": "24.77"
+   },
+   {
+    "kind": "low pane over car",
+    "from": "25.48",
+    "steps": 3,
+    "area": 3351,
+    "frame": null,
+    "to": "25.52"
+   }
+  ],
+  "delivered": 3,
+  "panesNeeded": 3,
+  "smashed": 0
+ },
+ {
+  "roundName": "rushHour",
+  "counts": {
+   "steps": 2687,
+   "carrySteps": 2442,
+   "lowPaneOverVehicle": 104,
+   "raisedPaneOverVehicle": 204,
+   "turnedPaneInsideTruck": 0,
+   "turnedPaneInsideCar": 3,
+   "workerBodyOverVehicle": 18,
+   "smashWithoutPictureContact": 0,
+   "lyingInVehicle": 0,
+   "teleports": [
+    {
+     "second": "34.40",
+     "player": 1,
+     "distance": 538
+    },
+    {
+     "second": "34.40",
+     "player": 2,
+     "distance": 538
+    }
+   ]
+  },
+  "smashes": [
+   {
+    "second": "32.38",
+    "cause": "worker",
+    "paneAreaOverVehicle": 0,
+    "frame": "lift-smash-strangers-round-2-second-32.38-worker-1280x720.png"
+   }
+  ],
+  "episodes": [
+   {
+    "kind": "low pane over car",
+    "from": "5.85",
+    "steps": 6,
+    "area": 4640,
+    "frame": null,
+    "to": "5.93"
+   },
+   {
+    "kind": "low pane over car",
+    "from": "9.52",
+    "steps": 8,
+    "area": 4576,
+    "frame": "lift-clip-strangers-round-2-second-9.63-low-pane-over-car-1280x720.png",
+    "to": "9.57"
+   },
+   {
+    "kind": "low pane over car",
+    "from": "15.18",
+    "steps": 23,
+    "area": 5049,
+    "frame": "lift-clip-strangers-round-2-second-15.30-low-pane-over-car-1280x720.png",
+    "to": "15.45"
+   },
+   {
+    "kind": "low pane over car",
+    "from": "18.52",
+    "steps": 8,
+    "area": 4019,
+    "frame": "lift-clip-strangers-round-2-second-18.63-low-pane-over-car-1280x720.png",
+    "to": "18.52"
+   },
+   {
+    "kind": "low pane over car",
+    "from": "19.17",
+    "steps": 4,
+    "area": 2069,
+    "frame": null,
+    "to": "19.22"
+   },
+   {
+    "kind": "low pane over car",
+    "from": "23.62",
+    "steps": 1,
+    "area": 738,
+    "frame": null,
+    "to": "23.62"
+   },
+   {
+    "kind": "low pane over car",
+    "from": "27.13",
+    "steps": 8,
+    "area": 4576,
+    "frame": "lift-clip-strangers-round-2-second-27.25-low-pane-over-car-1280x720.png",
+    "to": "27.18"
+   },
+   {
+    "kind": "low pane over car",
+    "from": "29.30",
+    "steps": 8,
+    "area": 4576,
+    "frame": "lift-clip-strangers-round-2-second-29.42-low-pane-over-car-1280x720.png",
+    "to": "29.35"
+   },
+   {
+    "kind": "low pane over car",
+    "from": "31.48",
+    "steps": 8,
+    "area": 4576,
+    "frame": "lift-clip-strangers-round-2-second-31.60-low-pane-over-car-1280x720.png",
+    "to": "31.53"
+   },
+   {
+    "kind": "turned pane over car",
+    "from": "37.28",
+    "steps": 3,
+    "area": 483,
+    "frame": null,
+    "to": "37.32"
+   },
+   {
+    "kind": "low pane over car",
+    "from": "37.33",
+    "steps": 2,
+    "area": 624,
+    "frame": null,
+    "to": "37.35"
+   },
+   {
+    "kind": "low pane over car",
+    "from": "39.10",
+    "steps": 11,
+    "area": 4962,
+    "frame": "lift-clip-strangers-round-2-second-39.22-low-pane-over-car-1280x720.png",
+    "to": "39.10"
+   },
+   {
+    "kind": "low pane over car",
+    "from": "39.62",
+    "steps": 17,
+    "area": 4624,
+    "frame": "lift-clip-strangers-round-2-second-39.73-low-pane-over-car-1280x720.png",
+    "to": "39.88"
+   }
+  ],
+  "delivered": 3,
+  "panesNeeded": 3,
+  "smashed": 1
+ },
+ {
+  "roundName": "truckStreet",
+  "counts": {
+   "steps": 1806,
+   "carrySteps": 1592,
+   "lowPaneOverVehicle": 8,
+   "raisedPaneOverVehicle": 11,
+   "turnedPaneInsideTruck": 10,
+   "turnedPaneInsideCar": 0,
+   "workerBodyOverVehicle": 11,
+   "smashWithoutPictureContact": 0,
+   "lyingInVehicle": 0,
+   "teleports": [
+    {
+     "second": "16.12",
+     "player": 1,
+     "distance": 526
+    },
+    {
+     "second": "16.12",
+     "player": 2,
+     "distance": 966
+    }
+   ]
+  },
+  "smashes": [
+   {
+    "second": "14.10",
+    "cause": "tall",
+    "paneAreaOverVehicle": 3850,
+    "frame": "lift-smash-strangers-round-3-second-14.10-tall-1280x720.png"
+   }
+  ],
+  "episodes": [
+   {
+    "kind": "turned pane over truck",
+    "from": "13.93",
+    "steps": 10,
+    "area": 3850,
+    "frame": "lift-clip-strangers-round-3-second-14.05-turned-pane-over-truck-1280x720.png",
+    "to": "14.08"
+   },
+   {
+    "kind": "low pane over car",
+    "from": "23.48",
+    "steps": 8,
+    "area": 5436,
+    "frame": "lift-clip-strangers-round-3-second-23.60-low-pane-over-car-1280x720.png",
+    "to": "23.48"
+   }
+  ],
+  "delivered": 2,
+  "panesNeeded": 2,
+  "smashed": 1
+ }
+]

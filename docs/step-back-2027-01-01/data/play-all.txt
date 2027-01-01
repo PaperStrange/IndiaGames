@@ -1,0 +1,11 @@
+ten-newcomer-loud-slant ended with 1
+ten-practised-house-lights ended with 1
+ten-practised-negative ended with 1
+lift-strangers ended with 0
+neighbours-newcomer ended with 0
+lift-turned ended with 0
+neighbours-practised ended with 0
+potato ended with 0
+dare ended with 0
+run ended with 0
+all done

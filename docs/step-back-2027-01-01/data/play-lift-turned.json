@@ -1,0 +1,1260 @@
+{
+ "driverName": "lift-turned",
+ "parameters": {
+  "lang": "en",
+  "seed": "5"
+ },
+ "problems": [],
+ "sampleCount": 233,
+ "results": [
+  {
+   "steps": 2122,
+   "result": {
+    "reason": "beatStreet",
+    "mode": "duo",
+    "partner": "person",
+    "inputs": [
+     "keys",
+     "keys"
+    ],
+    "seed": 5,
+    "secondVersion": [],
+    "roundName": "plainStreet",
+    "won": true,
+    "delivered": 3,
+    "panesNeeded": 3,
+    "panesGiven": 0,
+    "smashed": 0,
+    "elapsedSeconds": 32.49999999999944,
+    "tally": {
+     "smashes": [],
+     "lifts": 26,
+     "togetherLifts": 9,
+     "firstPassedSeconds": 5.516666666666652,
+     "dragSeconds": 0.41666666666666663,
+     "togetherShare": 0.6923076923076923
+    },
+    "sitting": {
+     "roundNumber": 1,
+     "streetWins": 0,
+     "pairWins": 1,
+     "lossesInRow": 0,
+     "panesDelivered": 3,
+     "learned": [
+      [
+       "walk",
+       "lift"
+      ],
+      [
+       "walk",
+       "lift"
+      ]
+     ]
+    }
+   },
+   "texts": [
+    "Lift Your End!",
+    "You two beat the street",
+    "0",
+    "1",
+    "Street: 0   You two: 1",
+    "Plain Street",
+    "Press Space or Enter for the next round",
+    "T: title screen",
+    "0: save the log"
+   ]
+  },
+  {
+   "steps": 3771,
+   "result": {
+    "reason": "streetWins",
+    "mode": "duo",
+    "partner": "person",
+    "inputs": [
+     "keys",
+     "keys"
+    ],
+    "seed": 2962560684,
+    "secondVersion": [],
+    "roundName": "rushHour",
+    "won": false,
+    "delivered": 1,
+    "panesNeeded": 3,
+    "panesGiven": 0,
+    "smashed": 2,
+    "elapsedSeconds": 59.999999999997875,
+    "tally": {
+     "smashes": [
+      {
+       "cause": "worker",
+       "player": 1,
+       "atSeconds": 43.49999999999881
+      },
+      {
+       "cause": "worker",
+       "player": 1,
+       "atSeconds": 47.91666666666523
+      }
+     ],
+     "lifts": 5,
+     "togetherLifts": 1,
+     "firstPassedSeconds": null,
+     "dragSeconds": 0.09999999999999999,
+     "togetherShare": 0.4
+    },
+    "sitting": {
+     "roundNumber": 2,
+     "streetWins": 1,
+     "pairWins": 1,
+     "lossesInRow": 1,
+     "panesDelivered": 4,
+     "learned": [
+      [
+       "walk",
+       "lift"
+      ],
+      [
+       "walk",
+       "lift"
+      ]
+     ]
+    }
+   },
+   "texts": [
+    "Lift Your End!",
+    "The street wins",
+    "1",
+    "1",
+    "Street: 1   You two: 1",
+    "Rush Hour",
+    "Press Space or Enter for the next round",
+    "T: title screen",
+    "0: save the log"
+   ]
+  },
+  {
+   "steps": 874,
+   "result": {
+    "reason": "beatStreet",
+    "mode": "duo",
+    "partner": "person",
+    "inputs": [
+     "keys",
+     "keys"
+    ],
+    "seed": 1930637101,
+    "secondVersion": [],
+    "roundName": "truckStreet",
+    "won": true,
+    "delivered": 2,
+    "panesNeeded": 2,
+    "panesGiven": 0,
+    "smashed": 0,
+    "elapsedSeconds": 10.716666666666779,
+    "tally": {
+     "smashes": [],
+     "lifts": 0,
+     "togetherLifts": 0,
+     "firstPassedSeconds": null,
+     "dragSeconds": 0,
+     "togetherShare": null
+    },
+    "sitting": {
+     "roundNumber": 3,
+     "streetWins": 1,
+     "pairWins": 2,
+     "lossesInRow": 0,
+     "panesDelivered": 6,
+     "learned": [
+      [
+       "walk",
+       "lift",
+       "turn"
+      ],
+      [
+       "walk",
+       "lift",
+       "turn"
+      ]
+     ]
+    }
+   },
+   "texts": [
+    "Lift Your End!",
+    "You two beat the street",
+    "1",
+    "2",
+    "Street: 1   You two: 2",
+    "Trucks: too tall!",
+    "Press Space or Enter for the next round",
+    "T: title screen",
+    "0: save the log"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "round": 1,
+   "second": 0,
+   "reasons": [
+    "scene play",
+    "text Arrows: / walk with your end",
+    "text Three whole panes in 60 seconds!",
+    "text 60",
+    "text II",
+    "text Plain Street",
+    "text Carry the glass across"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 1.8,
+   "reasons": [
+    "text Player 2: walk right! / Player 1: press nothing!",
+    "text Road closed: / nothing can break"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 2.4,
+   "reasons": [
+    "text W A S D: / walk with your end",
+    "text Pulled!",
+    "text Now player 1: walk left! / Player 2: press nothing!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 2.8,
+   "reasons": [
+    "text Arrows: / walk with your end",
+    "text Here come the cars!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 2.9,
+   "reasons": [
+    "text Hold Enter: / lift TOGETHER, let / the car go under"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 3,
+   "reasons": [
+    "text Hold Space: / lift TOGETHER, let / the car go under"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 12.4,
+   "reasons": [
+    "text 1 of 3!",
+    "text Next pane: back the other way!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 15,
+   "reasons": [
+    "text Three whole panes in 60 seconds!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 22.1,
+   "reasons": [
+    "text 2 of 3!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 33.1,
+   "reasons": [
+    "text Arms tired!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 34.3,
+   "reasons": [
+    "text 3 of 3!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 35.4,
+   "reasons": [
+    "scene over",
+    "text Lift Your End!",
+    "text You two beat the street",
+    "text Street: 0   You two: 1",
+    "text Plain Street",
+    "text 0: save the log"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 0,
+   "reasons": [
+    "scene play",
+    "text Three whole panes in 60 seconds!",
+    "text II",
+    "text Rush Hour",
+    "text Lift again and again"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 39.1,
+   "reasons": [
+    "text 1 of 3!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 45.3,
+   "reasons": [
+    "text Stay out of the lane!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 49.7,
+   "reasons": [
+    "text W A S D: / walk through a gap / in the traffic",
+    "text Arrows: / walk through a gap / in the traffic",
+    "text Stay out of the lane!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 62.9,
+   "reasons": [
+    "scene over",
+    "text Lift Your End!",
+    "text The street wins",
+    "text Street: 1   You two: 1",
+    "text Rush Hour",
+    "text 0: save the log"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 0,
+   "reasons": [
+    "scene play",
+    "text W A S D: / one up, one down: / turn, then cross",
+    "text Arrows: / one up, one down: / turn, then cross",
+    "text Two whole panes in 60 seconds!",
+    "text II",
+    "text Trucks: too tall!",
+    "text New: fast trucks! One walks up, one down: the glass turns"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 7.3,
+   "reasons": [
+    "text 1 of 2!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 13.5,
+   "reasons": [
+    "text 2 of 2!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 14.6,
+   "reasons": [
+    "scene over",
+    "text Lift Your End!",
+    "text You two beat the street",
+    "text Street: 1   You two: 2",
+    "text Trucks: too tall!",
+    "text 0: save the log"
+   ]
+  }
+ ],
+ "overlaps": [
+  {
+   "under": "#50:Rectangle",
+   "above": "\"Three whole panes in 60 seconds!\"",
+   "kinds": "Rectangle under text",
+   "pixels": 23000,
+   "shareOfUnder": 0.281,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 1, second 0.0",
+   "count": 768
+  },
+  {
+   "under": "#56:Rectangle",
+   "above": "\"Two whole panes in 60 seconds!\"",
+   "kinds": "Rectangle under text",
+   "pixels": 22700,
+   "shareOfUnder": 0.277,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 3, second 0.0",
+   "count": 120
+  },
+  {
+   "under": "#53:Rectangle",
+   "above": "\"Next pane: back the other way!\"",
+   "kinds": "Rectangle under text",
+   "pixels": 22300,
+   "shareOfUnder": 0.272,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 1, second 12.5",
+   "count": 20
+  },
+  {
+   "under": "#8:Rectangle",
+   "above": "\"Player 2: walk right! / Player 1: press nothing!\"",
+   "kinds": "Rectangle under text",
+   "pixels": 14820,
+   "shareOfUnder": 0.158,
+   "shareOfAbove": 0.273,
+   "scene": "play",
+   "moment": "round 1, second 2.0",
+   "count": 6
+  },
+  {
+   "under": "#8:Rectangle",
+   "above": "\"Now player 1: walk left! / Player 2: press nothing!\"",
+   "kinds": "Rectangle under text",
+   "pixels": 14560,
+   "shareOfUnder": 0.156,
+   "shareOfAbove": 0.275,
+   "scene": "play",
+   "moment": "round 1, second 2.5",
+   "count": 6
+  },
+  {
+   "under": "#8:Rectangle",
+   "above": "\"Plain Street\"",
+   "kinds": "Rectangle under text",
+   "pixels": 13520,
+   "shareOfUnder": 0.144,
+   "shareOfAbove": 0.307,
+   "scene": "play",
+   "moment": "round 1, second 0.0",
+   "count": 28
+  },
+  {
+   "under": "#8:Rectangle",
+   "above": "\"Rush Hour\"",
+   "kinds": "Rectangle under text",
+   "pixels": 13520,
+   "shareOfUnder": 0.144,
+   "shareOfAbove": 0.335,
+   "scene": "play",
+   "moment": "round 2, second 0.0",
+   "count": 20
+  },
+  {
+   "under": "#8:Rectangle",
+   "above": "\"Trucks: too tall!\"",
+   "kinds": "Rectangle under text",
+   "pixels": 13520,
+   "shareOfUnder": 0.144,
+   "shareOfAbove": 0.229,
+   "scene": "play",
+   "moment": "round 3, second 0.0",
+   "count": 48
+  },
+  {
+   "under": "#5:Rectangle",
+   "above": "\"Road closed: / nothing can break\"",
+   "kinds": "Rectangle under text",
+   "pixels": 10920,
+   "shareOfUnder": 0.117,
+   "shareOfAbove": 0.485,
+   "scene": "play",
+   "moment": "round 1, second 2.0",
+   "count": 6
+  },
+  {
+   "under": "#8:Rectangle",
+   "above": "\"Here come the cars!\"",
+   "kinds": "Rectangle under text",
+   "pixels": 8580,
+   "shareOfUnder": 0.092,
+   "shareOfAbove": 0.314,
+   "scene": "play",
+   "moment": "round 1, second 3.0",
+   "count": 21
+  },
+  {
+   "under": "#11:Rectangle",
+   "above": "\"Stay out of the lane!\"",
+   "kinds": "Rectangle under text",
+   "pixels": 8580,
+   "shareOfUnder": 0.092,
+   "shareOfAbove": 0.316,
+   "scene": "play",
+   "moment": "round 2, second 46.0",
+   "count": 24
+  },
+  {
+   "under": "#8:Rectangle",
+   "above": "\"Carry the glass across\"",
+   "kinds": "Rectangle under text",
+   "pixels": 7800,
+   "shareOfUnder": 0.083,
+   "shareOfAbove": 0.313,
+   "scene": "play",
+   "moment": "round 1, second 0.0",
+   "count": 28
+  },
+  {
+   "under": "#8:Rectangle",
+   "above": "\"Lift again and again\"",
+   "kinds": "Rectangle under text",
+   "pixels": 7800,
+   "shareOfUnder": 0.083,
+   "shareOfAbove": 0.359,
+   "scene": "play",
+   "moment": "round 2, second 0.0",
+   "count": 12
+  },
+  {
+   "under": "#5:Rectangle",
+   "above": "\"New: fast trucks! One walks up, one down: the glass turns\"",
+   "kinds": "Rectangle under text",
+   "pixels": 7800,
+   "shareOfUnder": 0.083,
+   "shareOfAbove": 0.125,
+   "scene": "play",
+   "moment": "round 3, second 0.0",
+   "count": 54
+  },
+  {
+   "under": "street.vehicleImages.6 <vehicle-car-back>",
+   "above": "\"Trucks: too tall!\"",
+   "kinds": "Image under text",
+   "pixels": 7212,
+   "shareOfUnder": 0.682,
+   "shareOfAbove": 0.122,
+   "scene": "play",
+   "moment": "round 3, second 0.0",
+   "count": 6
+  },
+  {
+   "under": "#15:Image <van>",
+   "above": "\"1 of 3!\"",
+   "kinds": "Image under text",
+   "pixels": 5579,
+   "shareOfUnder": 0.404,
+   "shareOfAbove": 0.617,
+   "scene": "play",
+   "moment": "round 1, second 13.0",
+   "count": 3
+  },
+  {
+   "under": "street.vehicleImages.11 <vehicle-truck>",
+   "above": "\"Two whole panes in 60 seconds!\"",
+   "kinds": "Image under text",
+   "pixels": 5000,
+   "shareOfUnder": 0.489,
+   "shareOfAbove": 0.22,
+   "scene": "play",
+   "moment": "round 3, second 6.0",
+   "count": 4
+  },
+  {
+   "under": "#5:Rectangle",
+   "above": "\"Pulled!\"",
+   "kinds": "Rectangle under text",
+   "pixels": 4488,
+   "shareOfUnder": 0.048,
+   "shareOfAbove": 0.436,
+   "scene": "play",
+   "moment": "round 1, second 3.0",
+   "count": 4
+  },
+  {
+   "under": "#20:Image <lane-sign-car>",
+   "above": "\"New: fast trucks! One walks up, one down: the glass turns\"",
+   "kinds": "Image under text",
+   "pixels": 4462,
+   "shareOfUnder": 0.724,
+   "shareOfAbove": 0.072,
+   "scene": "play",
+   "moment": "round 3, second 0.0",
+   "count": 6
+  },
+  {
+   "under": "street.vehicleImages.50 <vehicle-car>",
+   "above": "\"Three whole panes in 60 seconds!\"",
+   "kinds": "Image under text",
+   "pixels": 4400,
+   "shareOfUnder": 0.646,
+   "shareOfAbove": 0.191,
+   "scene": "play",
+   "moment": "round 2, second 31.5",
+   "count": 48
+  },
+  {
+   "under": "closedLane.barriers.0 <lane-barrier>",
+   "above": "\"Three whole panes in 60 seconds!\"",
+   "kinds": "Image under text",
+   "pixels": 4234,
+   "shareOfUnder": 0.785,
+   "shareOfAbove": 0.184,
+   "scene": "play",
+   "moment": "round 1, second 3.0",
+   "count": 1
+  },
+  {
+   "under": "#15:Image <van>",
+   "above": "\"Arms tired!\"",
+   "kinds": "Image under text",
+   "pixels": 3900,
+   "shareOfUnder": 0.283,
+   "shareOfAbove": 0.246,
+   "scene": "play",
+   "moment": "round 1, second 34.0",
+   "count": 2
+  },
+  {
+   "under": "#14:Image <shop>",
+   "above": "\"New: fast trucks! One walks up, one down: the glass turns\"",
+   "kinds": "Image under text",
+   "pixels": 3720,
+   "shareOfUnder": 0.188,
+   "shareOfAbove": 0.06,
+   "scene": "play",
+   "moment": "round 3, second 0.0",
+   "count": 6
+  },
+  {
+   "under": "#53:Rectangle",
+   "above": "\"49\"",
+   "kinds": "Rectangle under text",
+   "pixels": 3712,
+   "shareOfUnder": 0.045,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 1, second 14.0",
+   "count": 227
+  },
+  {
+   "under": "street.vehicleImages.7 <vehicle-car>",
+   "above": "\"Now player 1: walk left! / Player 2: press nothing!\"",
+   "kinds": "Image under text",
+   "pixels": 3666,
+   "shareOfUnder": 0.347,
+   "shareOfAbove": 0.069,
+   "scene": "play",
+   "moment": "round 1, second 2.5",
+   "count": 1
+  },
+  {
+   "under": "street.truckSigns.0 <lane-sign-truck>",
+   "above": "\"Trucks: too tall!\"",
+   "kinds": "Image under text",
+   "pixels": 3658,
+   "shareOfUnder": 0.784,
+   "shareOfAbove": 0.062,
+   "scene": "play",
+   "moment": "round 3, second 0.0",
+   "count": 12
+  },
+  {
+   "under": "street.vehicleImages.19 <vehicle-car>",
+   "above": "\"Next pane: back the other way!\"",
+   "kinds": "Image under text",
+   "pixels": 3578,
+   "shareOfUnder": 0.853,
+   "shareOfAbove": 0.16,
+   "scene": "play",
+   "moment": "round 1, second 12.5",
+   "count": 1
+  },
+  {
+   "under": "#15:Image <van>",
+   "above": "\"New: fast trucks! One walks up, one down: the glass turns\"",
+   "kinds": "Image under text",
+   "pixels": 2811,
+   "shareOfUnder": 0.204,
+   "shareOfAbove": 0.045,
+   "scene": "play",
+   "moment": "round 3, second 0.0",
+   "count": 6
+  },
+  {
+   "under": "street.waySigns.frames.right",
+   "above": "\"Arms tired!\"",
+   "kinds": "Graphics under text",
+   "pixels": 2685,
+   "shareOfUnder": 0.298,
+   "shareOfAbove": 0.17,
+   "scene": "play",
+   "moment": "round 1, second 34.0",
+   "count": 2
+  },
+  {
+   "under": "street.figures.0 <player-one-stand>",
+   "above": "\"1 of 2!\"",
+   "kinds": "Image under text",
+   "pixels": 2621,
+   "shareOfUnder": 0.362,
+   "shareOfAbove": 0.29,
+   "scene": "play",
+   "moment": "round 3, second 7.5",
+   "count": 3
+  },
+  {
+   "under": "street.figures.0 <player-one-walkTwo>",
+   "above": "\"2 of 2!\"",
+   "kinds": "Image under text",
+   "pixels": 2585,
+   "shareOfUnder": 0.378,
+   "shareOfAbove": 0.27,
+   "scene": "play",
+   "moment": "round 3, second 14.5",
+   "count": 2
+  },
+  {
+   "under": "#8:Graphics",
+   "above": "\"0\"",
+   "kinds": "Graphics under text",
+   "pixels": 2467,
+   "shareOfUnder": 0.066,
+   "shareOfAbove": 1,
+   "scene": "over",
+   "moment": "result 1, early",
+   "count": 12
+  },
+  {
+   "under": "street.armsGraphics",
+   "above": "\"1 of 2!\"",
+   "kinds": "Graphics under text",
+   "pixels": 2360,
+   "shareOfUnder": 0.418,
+   "shareOfAbove": 0.261,
+   "scene": "play",
+   "moment": "round 3, second 7.5",
+   "count": 5
+  },
+  {
+   "under": "#5:Rectangle",
+   "above": "\"2 of 2!\"",
+   "kinds": "Rectangle under text",
+   "pixels": 2310,
+   "shareOfUnder": 0.025,
+   "shareOfAbove": 0.241,
+   "scene": "play",
+   "moment": "round 3, second 14.5",
+   "count": 12
+  },
+  {
+   "under": "street.paneGraphics",
+   "above": "\"Stay out of the lane!\"",
+   "kinds": "Graphics under text",
+   "pixels": 1986,
+   "shareOfUnder": 0.269,
+   "shareOfAbove": 0.074,
+   "scene": "play",
+   "moment": "round 2, second 45.5",
+   "count": 6
+  },
+  {
+   "under": "#20:Image <lane-sign-car>",
+   "above": "\"Trucks: too tall!\"",
+   "kinds": "Image under text",
+   "pixels": 1700,
+   "shareOfUnder": 0.276,
+   "shareOfAbove": 0.029,
+   "scene": "play",
+   "moment": "round 3, second 0.0",
+   "count": 6
+  },
+  {
+   "under": "street.figures.0 <player-one-walkOne>",
+   "above": "\"1 of 3!\"",
+   "kinds": "Image under text",
+   "pixels": 1643,
+   "shareOfUnder": 0.219,
+   "shareOfAbove": 0.182,
+   "scene": "play",
+   "moment": "round 2, second 40.0",
+   "count": 1
+  },
+  {
+   "under": "street.vehicleImages.72 <vehicle-car-back>",
+   "above": "\"Stay out of the lane!\"",
+   "kinds": "Image under text",
+   "pixels": 1580,
+   "shareOfUnder": 0.149,
+   "shareOfAbove": 0.058,
+   "scene": "play",
+   "moment": "round 2, second 50.0",
+   "count": 1
+  },
+  {
+   "under": "closedLane.fence <lane-fence>",
+   "above": "\"Plain Street\"",
+   "kinds": "Image under text",
+   "pixels": 1456,
+   "shareOfUnder": 0.159,
+   "shareOfAbove": 0.033,
+   "scene": "play",
+   "moment": "round 1, second 0.0",
+   "count": 4
+  },
+  {
+   "under": "#23:Image <lane-edge-tight>",
+   "above": "\"Trucks: too tall!\"",
+   "kinds": "Image under text",
+   "pixels": 1400,
+   "shareOfUnder": 0.152,
+   "shareOfAbove": 0.024,
+   "scene": "play",
+   "moment": "round 3, second 0.0",
+   "count": 12
+  },
+  {
+   "under": "street.waySigns.frames.right",
+   "above": "\"New: fast trucks! One walks up, one down: the glass turns\"",
+   "kinds": "Graphics under text",
+   "pixels": 1337,
+   "shareOfUnder": 0.148,
+   "shareOfAbove": 0.021,
+   "scene": "play",
+   "moment": "round 3, second 0.0",
+   "count": 6
+  },
+  {
+   "under": "#14:Image <shop>",
+   "above": "\"2 of 2!\"",
+   "kinds": "Image under text",
+   "pixels": 1295,
+   "shareOfUnder": 0.065,
+   "shareOfAbove": 0.135,
+   "scene": "play",
+   "moment": "round 3, second 14.5",
+   "count": 3
+  },
+  {
+   "under": "closedLane.fence <lane-fence>",
+   "above": "\"Player 2: walk right! / Player 1: press nothing!\"",
+   "kinds": "Image under text",
+   "pixels": 1140,
+   "shareOfUnder": 0.124,
+   "shareOfAbove": 0.021,
+   "scene": "play",
+   "moment": "round 1, second 2.0",
+   "count": 1
+  },
+  {
+   "under": "street.vehicleImages.6 <vehicle-car-back>",
+   "above": "\"Now player 1: walk left! / Player 2: press nothing!\"",
+   "kinds": "Image under text",
+   "pixels": 1072,
+   "shareOfUnder": 0.101,
+   "shareOfAbove": 0.02,
+   "scene": "play",
+   "moment": "round 1, second 2.5",
+   "count": 1
+  },
+  {
+   "under": "street.vehicleImages.6 <vehicle-car-back>",
+   "above": "\"Here come the cars!\"",
+   "kinds": "Image under text",
+   "pixels": 1052,
+   "shareOfUnder": 0.1,
+   "shareOfAbove": 0.039,
+   "scene": "play",
+   "moment": "round 1, second 3.0",
+   "count": 1
+  },
+  {
+   "under": "street.truckSigns.0 <lane-sign-truck>",
+   "above": "\"New: fast trucks! One walks up, one down: the glass turns\"",
+   "kinds": "Image under text",
+   "pixels": 1006,
+   "shareOfUnder": 0.216,
+   "shareOfAbove": 0.016,
+   "scene": "play",
+   "moment": "round 3, second 0.0",
+   "count": 12
+  },
+  {
+   "under": "street.vehicleImages.13 <vehicle-truck>",
+   "above": "\"1 of 2!\"",
+   "kinds": "Image under text",
+   "pixels": 990,
+   "shareOfUnder": 0.041,
+   "shareOfAbove": 0.11,
+   "scene": "play",
+   "moment": "round 3, second 7.5",
+   "count": 1
+  },
+  {
+   "under": "closedLane.fence <lane-fence>",
+   "above": "\"Here come the cars!\"",
+   "kinds": "Image under text",
+   "pixels": 924,
+   "shareOfUnder": 0.101,
+   "shareOfAbove": 0.034,
+   "scene": "play",
+   "moment": "round 1, second 3.0",
+   "count": 3
+  },
+  {
+   "under": "#27:Image <lane-edge-tight>",
+   "above": "\"1 of 2!\"",
+   "kinds": "Image under text",
+   "pixels": 924,
+   "shareOfUnder": 0.101,
+   "shareOfAbove": 0.102,
+   "scene": "play",
+   "moment": "round 3, second 7.5",
+   "count": 4
+  },
+  {
+   "under": "street.figures.0 <player-one-smashLow>",
+   "above": "\"Stay out of the lane!\"",
+   "kinds": "Image under text",
+   "pixels": 918,
+   "shareOfUnder": 0.112,
+   "shareOfAbove": 0.034,
+   "scene": "play",
+   "moment": "round 2, second 51.0",
+   "count": 3
+  },
+  {
+   "under": "closedLane.fence <lane-fence>",
+   "above": "\"Now player 1: walk left! / Player 2: press nothing!\"",
+   "kinds": "Image under text",
+   "pixels": 896,
+   "shareOfUnder": 0.098,
+   "shareOfAbove": 0.017,
+   "scene": "play",
+   "moment": "round 1, second 2.5",
+   "count": 1
+  },
+  {
+   "under": "closedLane.fence <lane-fence>",
+   "above": "\"Carry the glass across\"",
+   "kinds": "Image under text",
+   "pixels": 840,
+   "shareOfUnder": 0.091,
+   "shareOfAbove": 0.034,
+   "scene": "play",
+   "moment": "round 1, second 0.0",
+   "count": 4
+  },
+  {
+   "under": "#22:Image <lane-edge-tight>",
+   "above": "\"New: fast trucks! One walks up, one down: the glass turns\"",
+   "kinds": "Image under text",
+   "pixels": 840,
+   "shareOfUnder": 0.091,
+   "shareOfAbove": 0.013,
+   "scene": "play",
+   "moment": "round 3, second 0.0",
+   "count": 24
+  },
+  {
+   "under": "street.arrows.0 <arrow>",
+   "above": "\"Trucks: too tall!\"",
+   "kinds": "Image under text",
+   "pixels": 614,
+   "shareOfUnder": 1,
+   "shareOfAbove": 0.01,
+   "scene": "play",
+   "moment": "round 3, second 0.0",
+   "count": 12
+  },
+  {
+   "under": "#50:Rectangle",
+   "above": "\"II\"",
+   "kinds": "Rectangle under text",
+   "pixels": 376,
+   "shareOfUnder": 0.005,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 1, second 0.0",
+   "count": 227
+  },
+  {
+   "under": "street.vehicleImages.60 <vehicle-car>",
+   "above": "\"1 of 3!\"",
+   "kinds": "Image under text",
+   "pixels": 369,
+   "shareOfUnder": 0.035,
+   "shareOfAbove": 0.041,
+   "scene": "play",
+   "moment": "round 2, second 39.5",
+   "count": 1
+  },
+  {
+   "under": "street.paneGraphics",
+   "above": "\"1 of 2!\"",
+   "kinds": "Graphics under text",
+   "pixels": 130,
+   "shareOfUnder": 0.008,
+   "shareOfAbove": 0.014,
+   "scene": "play",
+   "moment": "round 3, second 7.5",
+   "count": 1
+  },
+  {
+   "under": "sparks",
+   "above": "\"1 of 2!\"",
+   "kinds": "ParticleEmitter under text",
+   "pixels": 118,
+   "shareOfUnder": 0.099,
+   "shareOfAbove": 0.013,
+   "scene": "play",
+   "moment": "round 3, second 7.5",
+   "count": 2
+  },
+  {
+   "under": "street.arrows.2 <arrow-lit>",
+   "above": "\"1 of 3!\"",
+   "kinds": "Image under text",
+   "pixels": 69,
+   "shareOfUnder": 0.016,
+   "shareOfAbove": 0.008,
+   "scene": "play",
+   "moment": "round 2, second 40.0",
+   "count": 1
+  },
+  {
+   "under": "closedLane.barriers.0 <lane-barrier>",
+   "above": "\"Road closed: / nothing can break\"",
+   "kinds": "Image under text",
+   "pixels": 36,
+   "shareOfUnder": 0.007,
+   "shareOfAbove": 0.002,
+   "scene": "play",
+   "moment": "round 1, second 2.0",
+   "count": 2
+  }
+ ],
+ "jumps": [
+  {
+   "step": 917,
+   "name": "street.waySigns.arrow",
+   "texture": "way-arrow",
+   "text": null,
+   "distance": 261,
+   "from": [
+    772,
+    470
+   ],
+   "to": [
+    511,
+    470
+   ]
+  },
+  {
+   "step": 1098,
+   "name": "street.waySigns.arrow",
+   "texture": "way-arrow",
+   "text": null,
+   "distance": 354,
+   "from": [
+    511,
+    470
+   ],
+   "to": [
+    158,
+    455
+   ]
+  },
+  {
+   "step": 1505,
+   "name": "street.waySigns.arrow",
+   "texture": "way-arrow",
+   "text": null,
+   "distance": 260,
+   "from": [
+    505,
+    470
+   ],
+   "to": [
+    765,
+    470
+   ]
+  },
+  {
+   "step": 1754,
+   "name": "street.waySigns.arrow",
+   "texture": "way-arrow",
+   "text": null,
+   "distance": 352,
+   "from": [
+    767,
+    470
+   ],
+   "to": [
+    1119,
+    455
+   ]
+  },
+  {
+   "step": 1794,
+   "name": "street.pullArrows.1",
+   "texture": "pull-arrow-two",
+   "text": null,
+   "distance": 49,
+   "from": [
+    674,
+    470
+   ],
+   "to": [
+    722,
+    470
+   ]
+  },
+  {
+   "step": 5184,
+   "name": "street.figures.0",
+   "texture": "player-one-walkOne",
+   "text": null,
+   "distance": 176,
+   "from": [
+    987,
+    294
+   ],
+   "to": [
+    997,
+    470
+   ]
+  },
+  {
+   "step": 5184,
+   "name": "street.figures.1",
+   "texture": "player-two-walkTwo",
+   "text": null,
+   "distance": 283,
+   "from": [
+    987,
+    554
+   ],
+   "to": [
+    1257,
+    470
+   ]
+  },
+  {
+   "step": 5265,
+   "name": "street.waySigns.arrow",
+   "texture": "way-arrow",
+   "text": null,
+   "distance": 260,
+   "from": [
+    775,
+    468
+   ],
+   "to": [
+    515,
+    468
+   ]
+  },
+  {
+   "step": 5449,
+   "name": "street.figures.0",
+   "texture": "player-one-walkOne",
+   "text": null,
+   "distance": 294,
+   "from": [
+    738,
+    331
+   ],
+   "to": [
+    997,
+    470
+   ]
+  },
+  {
+   "step": 5449,
+   "name": "street.figures.1",
+   "texture": "player-two-walkOne",
+   "text": null,
+   "distance": 455,
+   "from": [
+    813,
+    569
+   ],
+   "to": [
+    1257,
+    470
+   ]
+  },
+  {
+   "step": 5518,
+   "name": "street.pullArrows.1",
+   "texture": "pull-arrow-two",
+   "text": null,
+   "distance": 48,
+   "from": [
+    1046,
+    477
+   ],
+   "to": [
+    1028,
+    432
+   ]
+  },
+  {
+   "step": 6833,
+   "name": "street.waySigns.arrow",
+   "texture": "way-arrow",
+   "text": null,
+   "distance": 260,
+   "from": [
+    775,
+    434
+   ],
+   "to": [
+    515,
+    434
+   ]
+  }
+ ],
+ "changes": [
+  [
+   "street.figures.0",
+   339
+  ],
+  [
+   "street.figures.1",
+   340
+  ],
+  [
+   "street.arrows.2",
+   91
+  ],
+  [
+   "street.arrows.1",
+   88
+  ],
+  [
+   "street.arrows.0",
+   86
+  ],
+  [
+   "outlines.0",
+   3
+  ],
+  [
+   "outlines.1",
+   2
+  ],
+  [
+   "outlines.2",
+   1
+  ]
+ ]
+}

@@ -1,0 +1,50 @@
+round 1: 61.9 s; result screen: The crew is paid: −7 bricks | Day | Walls | Roofs | Bricks | Found | 1  A plain row | 11 | 0 | +37 | 2  The long street | 3  Town money | 4  The builder | 5  New roofs | 6  Wind | 7  Tobit’s own house | The new house: 57 bricks | Press Space or tap for the next day | Key 0 saves the log
+round 2: 61.9 s; result screen: The crew is paid: −7 bricks | Day | Walls | Roofs | Bricks | Found | 1  A plain row | 11 | 0 | +37 | 2  The long street | 7 | 1 | +13 | 3  Town money | 4  The builder | 5  New roofs | 6  Wind | 7  Tobit’s own house | The new house: 70 bricks | Press Space or tap for the next day | Key 0 saves the log
+round 3: 61.9 s; result screen: The crew is paid: −7 bricks | Day | Walls | Roofs | Bricks | Found | 1  A plain row | 11 | 0 | +37 | 2  The long street | 7 | 1 | +13 | 3  Town money | 10 | 1 | +55 | 4  The builder | 5  New roofs | 6  Wind | 7  Tobit’s own house | The new house: 125 bricks | Press Space or tap for the next day | Key 0 saves the log
+textOnText: 8 of 372 moments (2%); round 2, second 14.5: "+8" on "−8" 59% ; round 2, second 21.5: "+8" on "−8" 41% ; round 2, second 45.0: "+8" on "−8" 58% ; round 2, second 45.5: "+8" on "−8" 22% ; round 3, second 4.5: "0/3" on "+3" 20% ; round 3, second 21.0: "0/3" on "+3" 29%
+textOnPeople: 0 of 372 moments (0%); 
+thingOnText: 0 of 372 moments (0%); 
+neighbours-newcomer: 82 frames, 378 samples, problems: none
+  45198 px (0.133 of lower, 1 of upper), 2 of 378 samples, play, round 1, second 2.0: "Space: swing the hammer when three bricks are loose" OVER #0:Graphics
+  37060 px (0.109 of lower, 1 of upper), 4 of 378 samples, play, round 1, second 0.0: "← →: chip a side, and the wall goes that way" OVER #0:Graphics
+  15916 px (0.047 of lower, 0.435 of upper), 6 of 378 samples, play, round 1, second 0.0: "Low walls. Every evening the crew takes 7 bricks." OVER #0:Graphics
+  14995 px (0.044 of lower, 0.485 of upper), 6 of 378 samples, play, round 2, second 0.0: "Low walls, far apart. All eight bricks: +8." OVER #0:Graphics
+  14474 px (0.56 of lower, 1 of upper), 286 of 378 samples, play, round 1, second 20.5: "0/3" OVER hammer
+  12428 px (0.037 of lower, 0.469 of upper), 6 of 378 samples, play, round 3, second 0.0: "High walls! Every wall: +3." OVER #0:Graphics
+  11772 px (0.443 of lower, 1 of upper), 86 of 378 samples, play, round 2, second 32.5: "+4" OVER hammer
+  9648 px (0.053 of lower, 0.862 of upper), 6 of 378 samples, over, result 1, early: "2  The long street" OVER #0:Graphics
+  9365 px (0.232 of lower, 0.91 of upper), 22 of 378 samples, play, round 3, second 35.5: "+7" OVER plots.0.container.list.6
+  9288 px (0.027 of lower, 1 of upper), 372 of 378 samples, play, round 2, second 32.5: "Space" OVER #0:Graphics
+  8561 px (0.025 of lower, 0.165 of upper), 9 of 378 samples, play, round 2, second 27.5: "Sorry about the roof! −8" OVER #0:Graphics
+  8069 px (0.119 of lower, 1 of upper), 97 of 378 samples, play, round 3, second 55.5: "+3" OVER plots.0.figure
+  7974 px (0.117 of lower, 1 of upper), 19 of 378 samples, play, round 3, second 21.0: "0/3" OVER plots.0.figure
+  7522 px (0.022 of lower, 0.935 of upper), 274 of 378 samples, play, round 3, second 21.0: "+3" OVER #0:Graphics
+  5842 px (0.724 of lower, 0.226 of upper), 8 of 378 samples, play, round 3, second 4.5: hammer OVER "+3"
+  5608 px (0.133 of lower, 0.467 of upper), 1 of 378 samples, play, round 2, second 25.0: "Look out!" OVER plots.1.figure
+  4664 px (0.014 of lower, 0.322 of upper), 286 of 378 samples, play, round 1, second 20.5: "0/3" OVER #0:Graphics
+  4342 px (0.024 of lower, 0.815 of upper), 6 of 378 samples, over, result 1, early: "6  Wind" OVER #0:Graphics
+  3353 px (0.018 of lower, 0.263 of upper), 6 of 378 samples, over, result 1, early: "7  Tobit’s own house" OVER #0:Graphics
+  3031 px (0.134 of lower, 1 of upper), 372 of 378 samples, play, round 1, second 45.0: "II" OVER #21:Graphics
+  2306 px (0.287 of lower, 0.289 of upper), 5 of 378 samples, play, round 3, second 21.0: "0/3" OVER "+3"
+  2193 px (0.032 of lower, 0.042 of upper), 1 of 378 samples, play, round 3, second 9.5: "Sorry about the roof! −8" OVER plots.0.figure
+  1632 px (0.005 of lower, 1 of upper), 617 of 378 samples, play, round 1, second 15.0: "−8" OVER #0:Graphics
+  1632 px (0.058 of lower, 1 of upper), 676 of 378 samples, play, round 1, second 4.5: "−8" OVER plots.1.container.list.1
+  1628 px (1 of lower, 0.024 of upper), 1 of 378 samples, play, round 3, second 7.5: plots.1.figure OVER "−8"
+  1396 px (0.008 of lower, 0.501 of upper), 10 of 378 samples, over, result 1, early: "+37" OVER #0:Graphics
+  1037 px (0.006 of lower, 0.79 of upper), 20 of 378 samples, over, result 2, early: "7" OVER #0:Graphics
+  956 px (0.588 of lower, 0.268 of upper), 4 of 378 samples, play, round 2, second 14.5: "+8" OVER "−8"
+  942 px (0.579 of lower, 0.036 of upper), 6 of 378 samples, play, round 2, second 14.0: hammer OVER "−8"
+  828 px (0.257 of lower, 0.104 of upper), 11 of 378 samples, play, round 3, second 37.0: "0/3" OVER plots.1.container.list.0
+  785 px (0.004 of lower, 0.081 of upper), 6 of 378 samples, over, result 3, early: "3  Town money" OVER #0:Graphics
+  663 px (0.138 of lower, 0.013 of upper), 1 of 378 samples, play, round 3, second 9.5: "Sorry about the roof! −8" OVER plots.0.container.list.0
+  503 px (0.012 of lower, 0.084 of upper), 13 of 378 samples, play, round 1, second 9.5: "Space" OVER plots.0.figure
+  443 px (0.115 of lower, 0.124 of upper), 8 of 378 samples, play, round 2, second 20.5: "+8" OVER lamps.3
+  418 px (0.109 of lower, 0.052 of upper), 9 of 378 samples, play, round 2, second 12.5: "0/3" OVER lamps.2
+  304 px (0.011 of lower, 0.051 of upper), 16 of 378 samples, play, round 1, second 15.0: "Space" OVER plots.1.container.list.2
+  250 px (0.154 of lower, 0.021 of upper), 4 of 378 samples, play, round 1, second 20.0: slots OVER "−8"
+  126 px (0 of lower, 0.01 of upper), 2 of 378 samples, play, round 2, second 25.0: "Look out!" OVER #0:Graphics
+  117 px (0.02 of lower, 0.003 of upper), 3 of 378 samples, play, round 1, second 0.0: "← →: chip a side, and the wall goes that way" OVER arrows.1
+  79 px (null of lower, null of upper), 1 of 378 samples, play, round 3, second 37.0: the edge of the picture OVER "+3"
+  49 px (0.105 of lower, 0.001 of upper), 1 of 378 samples, play, round 1, second 1.5: "← →: chip a side, and the wall goes that way" OVER sparks
+  46 px (null of lower, null of upper), 15 of 378 samples, play, round 1, second 19.5: the edge of the picture OVER "−8"
+  jump worker: 55 times, at most 244 px in one step

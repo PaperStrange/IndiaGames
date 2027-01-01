@@ -1,0 +1,1933 @@
+{
+ "driverName": "dare",
+ "parameters": {
+  "lang": "en",
+  "seed": "5"
+ },
+ "problems": [],
+ "sampleCount": 366,
+ "results": [
+  {
+   "steps": 3598,
+   "result": {
+    "reason": "timeUp",
+    "leader": 1,
+    "winnerRole": "butler",
+    "broken": 9,
+    "saved": 5,
+    "goalBroken": 12,
+    "mode": "duo",
+    "inputs": [
+     "keys",
+     "keys"
+    ],
+    "roundNumber": 1,
+    "catIndex": 0
+   },
+   "texts": [
+    "Don't You Dare!",
+    "The butler wins!",
+    "Player 2 takes the round",
+    "Broken 9 of 12   Saved 5",
+    "P1  0 : 1  P2",
+    "Now you swap!",
+    "Player 1  BUTLER: outlast the clock!",
+    "Player 2  CAT: break 12 to win!",
+    "Press Space or Enter for the next round",
+    "Title: T   New guests, count from 0: N   Save the log: 0"
+   ]
+  },
+  {
+   "steps": 3598,
+   "result": {
+    "reason": "timeUp",
+    "leader": 0,
+    "winnerRole": "butler",
+    "broken": 8,
+    "saved": 5,
+    "goalBroken": 12,
+    "mode": "duo",
+    "inputs": [
+     "keys",
+     "keys"
+    ],
+    "roundNumber": 2,
+    "catIndex": 1
+   },
+   "texts": [
+    "Don't You Dare!",
+    "The butler wins!",
+    "Player 1 takes the round",
+    "Broken 8 of 12   Saved 5",
+    "P1  1 : 1  P2",
+    "Now you swap!",
+    "Player 1  CAT: break 10 to win!",
+    "Player 2  BUTLER: outlast the clock!",
+    "Press Space or Enter for the next round",
+    "Title: T   New guests, count from 0: N   Save the log: 0"
+   ]
+  },
+  {
+   "steps": 3598,
+   "result": {
+    "reason": "timeUp",
+    "leader": 1,
+    "winnerRole": "butler",
+    "broken": 5,
+    "saved": 7,
+    "goalBroken": 10,
+    "mode": "duo",
+    "inputs": [
+     "keys",
+     "keys"
+    ],
+    "roundNumber": 3,
+    "catIndex": 0
+   },
+   "texts": [
+    "Don't You Dare!",
+    "The butler wins!",
+    "Player 2 takes the round",
+    "Broken 5 of 10   Saved 7",
+    "P1  1 : 2  P2",
+    "Now you swap!",
+    "Player 1  BUTLER: outlast the clock!",
+    "Player 2  CAT: break 12 to win!",
+    "Press Space or Enter for the next round",
+    "Title: T   New guests, count from 0: N   Save the log: 0"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "round": 1,
+   "second": 0,
+   "reasons": [
+    "scene play",
+    "text P1",
+    "text P2",
+    "text Time 56",
+    "text P1  CAT",
+    "text P2  BUTLER",
+    "text II",
+    "text P1  CAT: break 12 to win!",
+    "text P2  BUTLER: outlast the clock!",
+    "text The Good China",
+    "text Hold Space at the china: push!",
+    "text Hold Enter under a wobble: save it!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 2.8,
+   "reasons": [
+    "text GO!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 5.2,
+   "reasons": [
+    "text !",
+    "text Wobbling? Let Space go: it falls!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 8.6,
+   "reasons": [
+    "text CAUGHT!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 9.1,
+   "reasons": [
+    "text SMASH!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 11,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 14.4,
+   "reasons": [
+    "text CAUGHT!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 15,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 16.9,
+   "reasons": [
+    "text SMASH!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 22.9,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 26.3,
+   "reasons": [
+    "text CAUGHT!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 26.4,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 28.3,
+   "reasons": [
+    "text SMASH!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 29.5,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 32.9,
+   "reasons": [
+    "text CAUGHT!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 34.2,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 37.6,
+   "reasons": [
+    "text CAUGHT!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 41,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 43.2,
+   "reasons": [
+    "text SMASH!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 43.9,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 47.3,
+   "reasons": [
+    "text SMASH!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 48.8,
+   "reasons": [
+    "text ×2",
+    "text LAST 10 SECONDS: EVERY BREAK COUNTS ×2!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 49.2,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 52.3,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 52.6,
+   "reasons": [
+    "text SMASH! ×2"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 54.1,
+   "reasons": [
+    "text SMASH! ×2"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 55.7,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 58.6,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 60,
+   "reasons": [
+    "scene over",
+    "text Don't You Dare!",
+    "text The butler wins!",
+    "text Player 2 takes the round",
+    "text Broken 9 of 12   Saved 5",
+    "text P1  0 : 1  P2",
+    "text Now you swap!",
+    "text Player 1  BUTLER: outlast the clock!",
+    "text Player 2  CAT: break 12 to win!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 0,
+   "reasons": [
+    "scene play",
+    "text P2",
+    "text P1",
+    "text Time 56",
+    "text P1  BUTLER",
+    "text P2  CAT",
+    "text II",
+    "text P1  BUTLER: outlast the clock!",
+    "text P2  CAT: break 12 to win!",
+    "text The Good China",
+    "text Hold Space under a wobble: save it!",
+    "text Hold Enter at the china: push!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 2.8,
+   "reasons": [
+    "text GO!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 4.1,
+   "reasons": [
+    "text !",
+    "text Wobbling? Let Enter go: it falls!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 6.6,
+   "reasons": [
+    "text SAVED!",
+    "text A D: stand under it and catch!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 11.1,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 12.3,
+   "reasons": [
+    "text SAVED!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 14.3,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 16.2,
+   "reasons": [
+    "text SMASH!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 17.1,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 20.1,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 20.6,
+   "reasons": [
+    "text CAUGHT!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 22,
+   "reasons": [
+    "text SMASH!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 23.4,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 26.6,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 26.8,
+   "reasons": [
+    "text CAUGHT!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 28.4,
+   "reasons": [
+    "text SMASH!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 31.4,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 34.8,
+   "reasons": [
+    "text SMASH!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 35.6,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 39,
+   "reasons": [
+    "text SMASH!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 41.3,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 43.6,
+   "reasons": [
+    "text SMASH!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 46.5,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 48.8,
+   "reasons": [
+    "text ×2",
+    "text LAST 10 SECONDS: EVERY BREAK COUNTS ×2!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 49,
+   "reasons": [
+    "text SAVED!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 49.6,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 51.5,
+   "reasons": [
+    "text SMASH! ×2"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 55.5,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 58.5,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 60,
+   "reasons": [
+    "scene over",
+    "text Don't You Dare!",
+    "text The butler wins!",
+    "text Player 1 takes the round",
+    "text Broken 8 of 12   Saved 5",
+    "text P1  1 : 1  P2",
+    "text Now you swap!",
+    "text Player 1  CAT: break 10 to win!",
+    "text Player 2  BUTLER: outlast the clock!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 0,
+   "reasons": [
+    "scene play",
+    "text P1",
+    "text P2",
+    "text Time 56",
+    "text P1  CAT",
+    "text P2  BUTLER",
+    "text II",
+    "text P1  CAT: break 10 to win!",
+    "text P2  BUTLER: outlast the clock!",
+    "text Soft Landing",
+    "text A cushion! Nothing breaks on it",
+    "text Hold Space at the china: push!",
+    "text Hold Enter under a wobble: save it!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 2.8,
+   "reasons": [
+    "text GO!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 4.7,
+   "reasons": [
+    "text !",
+    "text Wobbling? Let Space go: it falls!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 8.1,
+   "reasons": [
+    "text CAUGHT!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 10.6,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 12.8,
+   "reasons": [
+    "text SAVED!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 13.9,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 15.8,
+   "reasons": [
+    "text SMASH!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 18,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 19.6,
+   "reasons": [
+    "text SAVED!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 21.4,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 23.1,
+   "reasons": [
+    "text SAVED!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 29.2,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 30.6,
+   "reasons": [
+    "text SAVED!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 34,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 37.5,
+   "reasons": [
+    "text CAUGHT!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 38.2,
+   "reasons": [
+    "text SMASH!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 41.9,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 43.5,
+   "reasons": [
+    "text SAVED!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 44.8,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 46.6,
+   "reasons": [
+    "text SMASH!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 48.8,
+   "reasons": [
+    "text ×2",
+    "text LAST 10 SECONDS: EVERY BREAK COUNTS ×2!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 49.2,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 52.6,
+   "reasons": [
+    "text SOFT!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 54.8,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 57.8,
+   "reasons": [
+    "text !"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 58.2,
+   "reasons": [
+    "text SMASH! ×2"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 60,
+   "reasons": [
+    "scene over",
+    "text Don't You Dare!",
+    "text The butler wins!",
+    "text Player 2 takes the round",
+    "text Broken 5 of 10   Saved 7",
+    "text P1  1 : 2  P2",
+    "text Now you swap!",
+    "text Player 1  BUTLER: outlast the clock!",
+    "text Player 2  CAT: break 12 to win!"
+   ]
+  }
+ ],
+ "overlaps": [
+  {
+   "under": "#0:Graphics",
+   "above": "\"Hold Space under a wobble: save it!\"",
+   "kinds": "Graphics under text",
+   "pixels": 33285,
+   "shareOfUnder": 0.076,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 2, second 0.0",
+   "count": 28
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"Hold Enter under a wobble: save it!\"",
+   "kinds": "Graphics under text",
+   "pixels": 32504,
+   "shareOfUnder": 0.075,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 1, second 17.0",
+   "count": 292
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"Wobbling? Let Space go: it falls!\"",
+   "kinds": "Graphics under text",
+   "pixels": 30191,
+   "shareOfUnder": 0.069,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 1, second 5.5",
+   "count": 32
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"Wobbling? Let Enter go: it falls!\"",
+   "kinds": "Graphics under text",
+   "pixels": 29471,
+   "shareOfUnder": 0.067,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 2, second 4.5",
+   "count": 28
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"Hold Space at the china: push!\"",
+   "kinds": "Graphics under text",
+   "pixels": 28693,
+   "shareOfUnder": 0.066,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 1, second 0.0",
+   "count": 42
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"A D: stand under it and catch!\"",
+   "kinds": "Graphics under text",
+   "pixels": 27991,
+   "shareOfUnder": 0.064,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 2, second 7.0",
+   "count": 56
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"Hold Enter at the china: push!\"",
+   "kinds": "Graphics under text",
+   "pixels": 27910,
+   "shareOfUnder": 0.064,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 2, second 0.0",
+   "count": 18
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"The Good China\"",
+   "kinds": "Graphics under text",
+   "pixels": 18764,
+   "shareOfUnder": 0.043,
+   "shareOfAbove": 0.414,
+   "scene": "play",
+   "moment": "round 1, second 0.0",
+   "count": 12
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"LAST 10 SECONDS: EVERY BREAK COUNTS ×2!\"",
+   "kinds": "Graphics under text",
+   "pixels": 17592,
+   "shareOfUnder": 0.04,
+   "shareOfAbove": 0.37,
+   "scene": "play",
+   "moment": "round 1, second 49.0",
+   "count": 12
+  },
+  {
+   "under": "shelf",
+   "above": "\"CAUGHT!\"",
+   "kinds": "Graphics under text",
+   "pixels": 12899,
+   "shareOfUnder": 0.187,
+   "shareOfAbove": 0.76,
+   "scene": "play",
+   "moment": "round 2, second 28.0",
+   "count": 22
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"P2  CAT: break 12 to win!\"",
+   "kinds": "Graphics under text",
+   "pixels": 11710,
+   "shareOfUnder": 0.027,
+   "shareOfAbove": 0.381,
+   "scene": "play",
+   "moment": "round 2, second 0.0",
+   "count": 18
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"P2  BUTLER: outlast the clock!\"",
+   "kinds": "Graphics under text",
+   "pixels": 10960,
+   "shareOfUnder": 0.025,
+   "shareOfAbove": 0.388,
+   "scene": "play",
+   "moment": "round 1, second 0.0",
+   "count": 18
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"CAUGHT!\"",
+   "kinds": "Graphics under text",
+   "pixels": 10573,
+   "shareOfUnder": 0.024,
+   "shareOfAbove": 0.623,
+   "scene": "play",
+   "moment": "round 1, second 9.0",
+   "count": 20
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"Soft Landing\"",
+   "kinds": "Graphics under text",
+   "pixels": 10147,
+   "shareOfUnder": 0.023,
+   "shareOfAbove": 0.277,
+   "scene": "play",
+   "moment": "round 3, second 0.0",
+   "count": 6
+  },
+  {
+   "under": "shelf",
+   "above": "\"GO!\"",
+   "kinds": "Graphics under text",
+   "pixels": 9779,
+   "shareOfUnder": 0.14,
+   "shareOfAbove": 0.565,
+   "scene": "play",
+   "moment": "round 2, second 3.5",
+   "count": 8
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"A cushion! Nothing breaks on it\"",
+   "kinds": "Graphics under text",
+   "pixels": 9544,
+   "shareOfUnder": 0.022,
+   "shareOfAbove": 0.302,
+   "scene": "play",
+   "moment": "round 3, second 0.0",
+   "count": 6
+  },
+  {
+   "under": "#2:Graphics",
+   "above": "\"P1  BUTLER\"",
+   "kinds": "Graphics under text",
+   "pixels": 8929,
+   "shareOfUnder": 0.069,
+   "shareOfAbove": 0.723,
+   "scene": "play",
+   "moment": "round 2, second 52.0",
+   "count": 720
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"SMASH! ×2\"",
+   "kinds": "Graphics under text",
+   "pixels": 8798,
+   "shareOfUnder": 0.02,
+   "shareOfAbove": 0.682,
+   "scene": "play",
+   "moment": "round 3, second 59.5",
+   "count": 8
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"SMASH!\"",
+   "kinds": "Graphics under text",
+   "pixels": 8788,
+   "shareOfUnder": 0.02,
+   "shareOfAbove": 0.886,
+   "scene": "play",
+   "moment": "round 2, second 44.0",
+   "count": 38
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"!\"",
+   "kinds": "Graphics under text",
+   "pixels": 7094,
+   "shareOfUnder": 0.016,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 3, second 42.0",
+   "count": 60
+  },
+  {
+   "under": "#2:Graphics",
+   "above": "\"Time 4\"",
+   "kinds": "Graphics under text",
+   "pixels": 7066,
+   "shareOfUnder": 0.052,
+   "shareOfAbove": 0.645,
+   "scene": "play",
+   "moment": "round 1, second 55.0",
+   "count": 360
+  },
+  {
+   "under": "shelf",
+   "above": "\"SAVED!\"",
+   "kinds": "Graphics under text",
+   "pixels": 6862,
+   "shareOfUnder": 0.1,
+   "shareOfAbove": 0.748,
+   "scene": "play",
+   "moment": "round 3, second 45.0",
+   "count": 18
+  },
+  {
+   "under": "#2:Graphics",
+   "above": "\"P1  CAT\"",
+   "kinds": "Graphics under text",
+   "pixels": 6269,
+   "shareOfUnder": 0.046,
+   "shareOfAbove": 0.716,
+   "scene": "play",
+   "moment": "round 1, second 54.5",
+   "count": 720
+  },
+  {
+   "under": "people.cat.figure <cat-right>",
+   "above": "\"LAST 10 SECONDS: EVERY BREAK COUNTS ×2!\"",
+   "kinds": "Image under text",
+   "pixels": 6038,
+   "shareOfUnder": 0.289,
+   "shareOfAbove": 0.127,
+   "scene": "play",
+   "moment": "round 1, second 50.5",
+   "count": 1
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"SOFT!\"",
+   "kinds": "Graphics under text",
+   "pixels": 5950,
+   "shareOfUnder": 0.014,
+   "shareOfAbove": 0.765,
+   "scene": "play",
+   "moment": "round 3, second 53.0",
+   "count": 3
+  },
+  {
+   "under": "people.cat.figure <cat-left>",
+   "above": "\"LAST 10 SECONDS: EVERY BREAK COUNTS ×2!\"",
+   "kinds": "Image under text",
+   "pixels": 5673,
+   "shareOfUnder": 0.272,
+   "shareOfAbove": 0.119,
+   "scene": "play",
+   "moment": "round 1, second 50.0",
+   "count": 11
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"SAVED!\"",
+   "kinds": "Graphics under text",
+   "pixels": 4979,
+   "shareOfUnder": 0.011,
+   "shareOfAbove": 0.536,
+   "scene": "play",
+   "moment": "round 2, second 49.5",
+   "count": 16
+  },
+  {
+   "under": "people.butler.figure <butler>",
+   "above": "\"SMASH! ×2\"",
+   "kinds": "Image under text",
+   "pixels": 4537,
+   "shareOfUnder": 0.261,
+   "shareOfAbove": 0.351,
+   "scene": "play",
+   "moment": "round 1, second 54.5",
+   "count": 3
+  },
+  {
+   "under": "chinaImages.2 <china-cup-steady>",
+   "above": "\"GO!\"",
+   "kinds": "Image under text",
+   "pixels": 3566,
+   "shareOfUnder": 0.626,
+   "shareOfAbove": 0.206,
+   "scene": "play",
+   "moment": "round 3, second 4.0",
+   "count": 8
+  },
+  {
+   "under": "people.butler.figure <butler>",
+   "above": "\"SMASH!\"",
+   "kinds": "Image under text",
+   "pixels": 3494,
+   "shareOfUnder": 0.199,
+   "shareOfAbove": 0.353,
+   "scene": "play",
+   "moment": "round 1, second 29.0",
+   "count": 2
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"P2\"",
+   "kinds": "Graphics under text",
+   "pixels": 3346,
+   "shareOfUnder": 0.008,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 1, second 6.5",
+   "count": 555
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"×2\"",
+   "kinds": "Graphics under text",
+   "pixels": 3295,
+   "shareOfUnder": 0.008,
+   "shareOfAbove": 0.825,
+   "scene": "play",
+   "moment": "round 3, second 49.0",
+   "count": 132
+  },
+  {
+   "under": "#2:Graphics",
+   "above": "\"II\"",
+   "kinds": "Graphics under text",
+   "pixels": 2990,
+   "shareOfUnder": 0.022,
+   "shareOfAbove": 0.99,
+   "scene": "play",
+   "moment": "round 1, second 54.5",
+   "count": 720
+  },
+  {
+   "under": "shelf",
+   "above": "\"!\"",
+   "kinds": "Graphics under text",
+   "pixels": 2194,
+   "shareOfUnder": 0.032,
+   "shareOfAbove": 0.261,
+   "scene": "play",
+   "moment": "round 1, second 15.0",
+   "count": 53
+  },
+  {
+   "under": "people.cat.figure <cat-ahead>",
+   "above": "\"GO!\"",
+   "kinds": "Image under text",
+   "pixels": 2150,
+   "shareOfUnder": 0.103,
+   "shareOfAbove": 0.124,
+   "scene": "play",
+   "moment": "round 3, second 3.5",
+   "count": 1
+  },
+  {
+   "under": "people.butler.figure <butler>",
+   "above": "\"P1  BUTLER: outlast the clock!\"",
+   "kinds": "Image under text",
+   "pixels": 2140,
+   "shareOfUnder": 0.123,
+   "shareOfAbove": 0.073,
+   "scene": "play",
+   "moment": "round 2, second 0.0",
+   "count": 6
+  },
+  {
+   "under": "shelf",
+   "above": "\"A cushion! Nothing breaks on it\"",
+   "kinds": "Graphics under text",
+   "pixels": 1779,
+   "shareOfUnder": 0.026,
+   "shareOfAbove": 0.056,
+   "scene": "play",
+   "moment": "round 3, second 0.0",
+   "count": 6
+  },
+  {
+   "under": "shadows.1",
+   "above": "\"P2\"",
+   "kinds": "Ellipse under text",
+   "pixels": 1748,
+   "shareOfUnder": 0.544,
+   "shareOfAbove": 0.522,
+   "scene": "play",
+   "moment": "round 1, second 37.5",
+   "count": 13
+  },
+  {
+   "under": "people.cat.figure <cat-left>",
+   "above": "\"CAUGHT!\"",
+   "kinds": "Image under text",
+   "pixels": 1680,
+   "shareOfUnder": 0.08,
+   "shareOfAbove": 0.1,
+   "scene": "play",
+   "moment": "round 1, second 9.5",
+   "count": 1
+  },
+  {
+   "under": "\"!\"",
+   "above": "people.butler.figure <butler>",
+   "kinds": "text under Image",
+   "pixels": 1400,
+   "shareOfUnder": 0.174,
+   "shareOfAbove": 0.08,
+   "scene": "play",
+   "moment": "round 3, second 18.0",
+   "count": 2
+  },
+  {
+   "under": "chinaImages.2 <china-cup-steady>",
+   "above": "\"CAUGHT!\"",
+   "kinds": "Image under text",
+   "pixels": 1297,
+   "shareOfUnder": 0.228,
+   "shareOfAbove": 0.076,
+   "scene": "play",
+   "moment": "round 2, second 28.0",
+   "count": 2
+  },
+  {
+   "under": "\"!\"",
+   "above": "chinaImages.2 <china-cup-loose>",
+   "kinds": "text under Image",
+   "pixels": 1287,
+   "shareOfUnder": 0.153,
+   "shareOfAbove": 0.222,
+   "scene": "play",
+   "moment": "round 1, second 41.0",
+   "count": 2
+  },
+  {
+   "under": "people.butler.figure <butler>",
+   "above": "\"P1  CAT: break 10 to win!\"",
+   "kinds": "Image under text",
+   "pixels": 1210,
+   "shareOfUnder": 0.069,
+   "shareOfAbove": 0.04,
+   "scene": "play",
+   "moment": "round 3, second 0.0",
+   "count": 12
+  },
+  {
+   "under": "\"P1\"",
+   "above": "\"LAST 10 SECONDS: EVERY BREAK COUNTS ×2!\"",
+   "kinds": "text under text",
+   "pixels": 1176,
+   "shareOfUnder": 0.381,
+   "shareOfAbove": 0.025,
+   "scene": "play",
+   "moment": "round 3, second 50.0",
+   "count": 10
+  },
+  {
+   "under": "shards.1 <china-teapot-shards>",
+   "above": "\"P2\"",
+   "kinds": "Image under text",
+   "pixels": 1168,
+   "shareOfUnder": 0.426,
+   "shareOfAbove": 0.349,
+   "scene": "play",
+   "moment": "round 1, second 57.0",
+   "count": 75
+  },
+  {
+   "under": "shards.0 <china-vase-shards>",
+   "above": "\"P2\"",
+   "kinds": "Image under text",
+   "pixels": 1150,
+   "shareOfUnder": 0.411,
+   "shareOfAbove": 0.344,
+   "scene": "play",
+   "moment": "round 1, second 35.5",
+   "count": 31
+  },
+  {
+   "under": "shards.3 <china-cup-shards>",
+   "above": "\"P2\"",
+   "kinds": "Image under text",
+   "pixels": 1145,
+   "shareOfUnder": 0.396,
+   "shareOfAbove": 0.344,
+   "scene": "play",
+   "moment": "round 1, second 48.0",
+   "count": 27
+  },
+  {
+   "under": "people.butler.figure <butler>",
+   "above": "\"P2\"",
+   "kinds": "Image under text",
+   "pixels": 1099,
+   "shareOfUnder": 0.063,
+   "shareOfAbove": 0.328,
+   "scene": "play",
+   "moment": "round 1, second 12.0",
+   "count": 360
+  },
+  {
+   "under": "chinaImages.2 <china-cup-loose>",
+   "above": "\"!\"",
+   "kinds": "Image under text",
+   "pixels": 1077,
+   "shareOfUnder": 0.185,
+   "shareOfAbove": 0.139,
+   "scene": "play",
+   "moment": "round 1, second 26.5",
+   "count": 3
+  },
+  {
+   "under": "chinaImages.4 <china-jug-loose>",
+   "above": "\"!\"",
+   "kinds": "Image under text",
+   "pixels": 1059,
+   "shareOfUnder": 0.15,
+   "shareOfAbove": 0.131,
+   "scene": "play",
+   "moment": "round 3, second 18.0",
+   "count": 4
+  },
+  {
+   "under": "\"P2\"",
+   "above": "\"×2\"",
+   "kinds": "text under text",
+   "pixels": 942,
+   "shareOfUnder": 0.283,
+   "shareOfAbove": 0.236,
+   "scene": "play",
+   "moment": "round 2, second 49.0",
+   "count": 6
+  },
+  {
+   "under": "chinaImages.0 <china-teapot-loose>",
+   "above": "\"!\"",
+   "kinds": "Image under text",
+   "pixels": 935,
+   "shareOfUnder": 0.133,
+   "shareOfAbove": 0.111,
+   "scene": "play",
+   "moment": "round 1, second 15.0",
+   "count": 2
+  },
+  {
+   "under": "chinaImages.4 <china-jug-steady>",
+   "above": "\"CAUGHT!\"",
+   "kinds": "Image under text",
+   "pixels": 916,
+   "shareOfUnder": 0.132,
+   "shareOfAbove": 0.054,
+   "scene": "play",
+   "moment": "round 1, second 15.5",
+   "count": 1
+  },
+  {
+   "under": "people.cat.figure <cat-right>",
+   "above": "\"CAUGHT!\"",
+   "kinds": "Image under text",
+   "pixels": 909,
+   "shareOfUnder": 0.044,
+   "shareOfAbove": 0.054,
+   "scene": "play",
+   "moment": "round 3, second 38.5",
+   "count": 1
+  },
+  {
+   "under": "\"!\"",
+   "above": "chinaImages.5 <china-bowl-loose>",
+   "kinds": "text under Image",
+   "pixels": 838,
+   "shareOfUnder": 0.108,
+   "shareOfAbove": 0.174,
+   "scene": "play",
+   "moment": "round 2, second 58.5",
+   "count": 2
+  },
+  {
+   "under": "\"!\"",
+   "above": "chinaImages.3 <china-plate-loose>",
+   "kinds": "text under Image",
+   "pixels": 813,
+   "shareOfUnder": 0.115,
+   "shareOfAbove": 0.1,
+   "scene": "play",
+   "moment": "round 3, second 42.0",
+   "count": 4
+  },
+  {
+   "under": "chinaImages.4 <china-jug-steady>",
+   "above": "\"SAVED!\"",
+   "kinds": "Image under text",
+   "pixels": 646,
+   "shareOfUnder": 0.093,
+   "shareOfAbove": 0.07,
+   "scene": "play",
+   "moment": "round 3, second 32.0",
+   "count": 1
+  },
+  {
+   "under": "\"!\"",
+   "above": "chinaImages.0 <china-teapot-loose>",
+   "kinds": "text under Image",
+   "pixels": 573,
+   "shareOfUnder": 0.084,
+   "shareOfAbove": 0.081,
+   "scene": "play",
+   "moment": "round 3, second 58.0",
+   "count": 5
+  },
+  {
+   "under": "chinaImages.0 <china-teapot-steady>",
+   "above": "\"CAUGHT!\"",
+   "kinds": "Image under text",
+   "pixels": 484,
+   "shareOfUnder": 0.07,
+   "shareOfAbove": 0.029,
+   "scene": "play",
+   "moment": "round 1, second 34.0",
+   "count": 1
+  },
+  {
+   "under": "people.cat.figure <cat-right>",
+   "above": "\"GO!\"",
+   "kinds": "Image under text",
+   "pixels": 478,
+   "shareOfUnder": 0.023,
+   "shareOfAbove": 0.028,
+   "scene": "play",
+   "moment": "round 1, second 3.5",
+   "count": 2
+  },
+  {
+   "under": "chinaImages.5 <china-bowl-loose>",
+   "above": "\"!\"",
+   "kinds": "Image under text",
+   "pixels": 457,
+   "shareOfUnder": 0.095,
+   "shareOfAbove": 0.073,
+   "scene": "play",
+   "moment": "round 2, second 14.5",
+   "count": 2
+  },
+  {
+   "under": "tray <tray>",
+   "above": "\"SMASH! ×2\"",
+   "kinds": "Image under text",
+   "pixels": 407,
+   "shareOfUnder": 0.074,
+   "shareOfAbove": 0.032,
+   "scene": "play",
+   "moment": "round 1, second 54.5",
+   "count": 2
+  },
+  {
+   "under": "\"!\"",
+   "above": "chinaImages.1 <china-vase-loose>",
+   "kinds": "text under Image",
+   "pixels": 383,
+   "shareOfUnder": 0.064,
+   "shareOfAbove": 0.063,
+   "scene": "play",
+   "moment": "round 1, second 23.0",
+   "count": 1
+  },
+  {
+   "under": "people.cat.figure <cat-ahead>",
+   "above": "\"CAUGHT!\"",
+   "kinds": "Image under text",
+   "pixels": 339,
+   "shareOfUnder": 0.016,
+   "shareOfAbove": 0.02,
+   "scene": "play",
+   "moment": "round 3, second 9.0",
+   "count": 1
+  },
+  {
+   "under": "chinaImages.3 <china-plate-loose>",
+   "above": "\"P1\"",
+   "kinds": "Image under text",
+   "pixels": 274,
+   "shareOfUnder": 0.034,
+   "shareOfAbove": 0.089,
+   "scene": "play",
+   "moment": "round 2, second 20.5",
+   "count": 1
+  },
+  {
+   "under": "chinaImages.3 <china-plate-loose>",
+   "above": "\"!\"",
+   "kinds": "Image under text",
+   "pixels": 250,
+   "shareOfUnder": 0.031,
+   "shareOfAbove": 0.049,
+   "scene": "play",
+   "moment": "round 2, second 17.5",
+   "count": 3
+  },
+  {
+   "under": "tray <tray>",
+   "above": "\"SMASH!\"",
+   "kinds": "Image under text",
+   "pixels": 215,
+   "shareOfUnder": 0.038,
+   "shareOfAbove": 0.022,
+   "scene": "play",
+   "moment": "round 1, second 29.0",
+   "count": 1
+  },
+  {
+   "under": "\"P2\"",
+   "above": "marks.5 <mark-broken>",
+   "kinds": "text under Image",
+   "pixels": 213,
+   "shareOfUnder": 0.064,
+   "shareOfAbove": 0.248,
+   "scene": "play",
+   "moment": "round 2, second 51.5",
+   "count": 85
+  },
+  {
+   "under": "sparks",
+   "above": "\"P2\"",
+   "kinds": "ParticleEmitter under text",
+   "pixels": 168,
+   "shareOfUnder": 0.362,
+   "shareOfAbove": 0.05,
+   "scene": "play",
+   "moment": "round 1, second 14.5",
+   "count": 2
+  },
+  {
+   "under": "\"!\"",
+   "above": "chinaImages.4 <china-jug-loose>",
+   "kinds": "text under Image",
+   "pixels": 142,
+   "shareOfUnder": 0.032,
+   "shareOfAbove": 0.02,
+   "scene": "play",
+   "moment": "round 1, second 49.5",
+   "count": 2
+  },
+  {
+   "under": "\"P1\"",
+   "above": "#51:Image <cat-ahead>",
+   "kinds": "text under Image",
+   "pixels": 141,
+   "shareOfUnder": 0.046,
+   "shareOfAbove": 0.095,
+   "scene": "play",
+   "moment": "round 3, second 52.0",
+   "count": 43
+  },
+  {
+   "under": "chinaImages.1 <china-vase-steady>",
+   "above": "\"SAVED!\"",
+   "kinds": "Image under text",
+   "pixels": 140,
+   "shareOfUnder": 0.023,
+   "shareOfAbove": 0.015,
+   "scene": "play",
+   "moment": "round 2, second 13.5",
+   "count": 1
+  },
+  {
+   "under": "\"P1\"",
+   "above": "marks.3 <mark-whole>",
+   "kinds": "text under Image",
+   "pixels": 125,
+   "shareOfUnder": 0.041,
+   "shareOfAbove": 0.1,
+   "scene": "play",
+   "moment": "round 1, second 17.0",
+   "count": 221
+  },
+  {
+   "under": "sparks",
+   "above": "\"SMASH!\"",
+   "kinds": "ParticleEmitter under text",
+   "pixels": 116,
+   "shareOfUnder": 0.399,
+   "shareOfAbove": 0.012,
+   "scene": "play",
+   "moment": "round 3, second 16.0",
+   "count": 4
+  },
+  {
+   "under": "tray <tray>",
+   "above": "\"P1\"",
+   "kinds": "Image under text",
+   "pixels": 110,
+   "shareOfUnder": 0.019,
+   "shareOfAbove": 0.036,
+   "scene": "play",
+   "moment": "round 2, second 28.5",
+   "count": 332
+  },
+  {
+   "under": "people.cat.figure <cat-ahead>",
+   "above": "\"SAVED!\"",
+   "kinds": "Image under text",
+   "pixels": 106,
+   "shareOfUnder": 0.005,
+   "shareOfAbove": 0.011,
+   "scene": "play",
+   "moment": "round 3, second 32.0",
+   "count": 1
+  },
+  {
+   "under": "people.cat.figure <cat-left>",
+   "above": "\"P2\"",
+   "kinds": "Image under text",
+   "pixels": 89,
+   "shareOfUnder": 0.004,
+   "shareOfAbove": 0.027,
+   "scene": "play",
+   "moment": "round 2, second 28.5",
+   "count": 166
+  },
+  {
+   "under": "people.cat.figure <cat-right>",
+   "above": "\"P2\"",
+   "kinds": "Image under text",
+   "pixels": 84,
+   "shareOfUnder": 0.004,
+   "shareOfAbove": 0.025,
+   "scene": "play",
+   "moment": "round 2, second 22.0",
+   "count": 145
+  },
+  {
+   "under": "people.cat.figure <cat-ahead>",
+   "above": "\"P2\"",
+   "kinds": "Image under text",
+   "pixels": 74,
+   "shareOfUnder": 0.004,
+   "shareOfAbove": 0.022,
+   "scene": "play",
+   "moment": "round 2, second 5.0",
+   "count": 49
+  },
+  {
+   "under": "\"Time 42\"",
+   "above": "marks.4 <mark-whole>",
+   "kinds": "text under Image",
+   "pixels": 44,
+   "shareOfUnder": 0.004,
+   "shareOfAbove": 0.035,
+   "scene": "play",
+   "moment": "round 1, second 17.0",
+   "count": 7
+  },
+  {
+   "under": "sparks",
+   "above": "\"Hold Enter under a wobble: save it!\"",
+   "kinds": "ParticleEmitter under text",
+   "pixels": 32,
+   "shareOfUnder": 0.148,
+   "shareOfAbove": 0.001,
+   "scene": "play",
+   "moment": "round 1, second 47.5",
+   "count": 1
+  }
+ ],
+ "jumps": [
+  {
+   "step": 643,
+   "name": "chinaImages.3",
+   "texture": "china-plate-steady",
+   "text": null,
+   "distance": 293,
+   "from": [
+    617,
+    582
+   ],
+   "to": [
+    736,
+    314
+   ]
+  },
+  {
+   "step": 992,
+   "name": "chinaImages.4",
+   "texture": "china-jug-steady",
+   "text": null,
+   "distance": 270,
+   "from": [
+    895,
+    582
+   ],
+   "to": [
+    928,
+    314
+   ]
+  },
+  {
+   "step": 1641,
+   "name": "chinaImages.1",
+   "texture": "china-vase-steady",
+   "text": null,
+   "distance": 48,
+   "from": [
+    352,
+    594
+   ],
+   "to": [
+    305,
+    582
+   ]
+  },
+  {
+   "step": 1701,
+   "name": "chinaImages.1",
+   "texture": "china-vase-steady",
+   "text": null,
+   "distance": 269,
+   "from": [
+    373,
+    582
+   ],
+   "to": [
+    352,
+    314
+   ]
+  },
+  {
+   "step": 2102,
+   "name": "chinaImages.0",
+   "texture": "china-teapot-steady",
+   "text": null,
+   "distance": 270,
+   "from": [
+    124,
+    582
+   ],
+   "to": [
+    160,
+    314
+   ]
+  },
+  {
+   "step": 2320,
+   "name": "chinaImages.1",
+   "texture": "china-vase-steady",
+   "text": null,
+   "distance": 41,
+   "from": [
+    352,
+    594
+   ],
+   "to": [
+    312,
+    582
+   ]
+  },
+  {
+   "step": 2380,
+   "name": "chinaImages.1",
+   "texture": "china-vase-steady",
+   "text": null,
+   "distance": 271,
+   "from": [
+    312,
+    582
+   ],
+   "to": [
+    352,
+    314
+   ]
+  },
+  {
+   "step": 5065,
+   "name": "chinaImages.3",
+   "texture": "china-plate-steady",
+   "text": null,
+   "distance": 41,
+   "from": [
+    736,
+    594
+   ],
+   "to": [
+    696,
+    582
+   ]
+  },
+  {
+   "step": 5125,
+   "name": "chinaImages.3",
+   "texture": "china-plate-steady",
+   "text": null,
+   "distance": 274,
+   "from": [
+    793,
+    582
+   ],
+   "to": [
+    736,
+    314
+   ]
+  },
+  {
+   "step": 5498,
+   "name": "chinaImages.2",
+   "texture": "china-cup-steady",
+   "text": null,
+   "distance": 308,
+   "from": [
+    696,
+    582
+   ],
+   "to": [
+    544,
+    314
+   ]
+  },
+  {
+   "step": 8143,
+   "name": "chinaImages.3",
+   "texture": "china-plate-steady",
+   "text": null,
+   "distance": 270,
+   "from": [
+    702,
+    582
+   ],
+   "to": [
+    736,
+    314
+   ]
+  },
+  {
+   "step": 9905,
+   "name": "chinaImages.2",
+   "texture": "china-cup-steady",
+   "text": null,
+   "distance": 274,
+   "from": [
+    600,
+    582
+   ],
+   "to": [
+    544,
+    314
+   ]
+  },
+  {
+   "step": 10815,
+   "name": "chinaImages.5",
+   "texture": "china-bowl-steady",
+   "text": null,
+   "distance": 280,
+   "from": [
+    1120,
+    594
+   ],
+   "to": [
+    1120,
+    314
+   ]
+  }
+ ],
+ "changes": [
+  [
+   "people.cat.figure",
+   84
+  ],
+  [
+   "chinaImages.3",
+   11
+  ],
+  [
+   "chinaImages.1",
+   10
+  ],
+  [
+   "marks.0",
+   3
+  ],
+  [
+   "chinaImages.4",
+   13
+  ],
+  [
+   "chinaImages.0",
+   12
+  ],
+  [
+   "marks.1",
+   3
+  ],
+  [
+   "chinaImages.2",
+   7
+  ],
+  [
+   "marks.2",
+   3
+  ],
+  [
+   "marks.3",
+   3
+  ],
+  [
+   "marks.4",
+   3
+  ],
+  [
+   "marks.5",
+   2
+  ],
+  [
+   "marks.6",
+   2
+  ],
+  [
+   "marks.7",
+   2
+  ],
+  [
+   "marks.8",
+   1
+  ],
+  [
+   "chinaImages.5",
+   6
+  ]
+ ]
+}

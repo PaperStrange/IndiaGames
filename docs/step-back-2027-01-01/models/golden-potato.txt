@@ -1,0 +1,20 @@
+Rounds a cell: 600. {"places":5,"lowestLimit":250,"highestLimit":400}. Golden prices of a player who believes: {"grabBelow":170,"sellFrom":240}
+
+| Row won : column won, % | does not know, plays on | does not know, later prices | does not know, reads the rival | knows | knows, and bluffs once |
+|---|---|---|---|---|---|
+| does not know, plays on | same | 33 : 67 | 69 : 31 | 38 : 62 | 39 : 61 |
+| does not know, later prices | 68 : 32 | same | 66 : 34 | 41 : 59 | 42 : 59 |
+| does not know, reads the rival | 32 : 68 | 35 : 65 | same | 40 : 60 | 39 : 61 |
+| knows | 63 : 37 | 59 : 41 | 60 : 40 | same | 51 : 49 |
+| knows, and bluffs once | 62 : 38 | 58 : 42 | 61 : 39 | 49 : 50 | same |
+
+Potatoes in a round, two players who do not know: 11.0
+
+| First to 5 wins | Rounds of an evening, mean | The stronger player takes the evening |
+|---|---|---|
+| equal round 50%, the secret is worth 0 points | 7.5 | 50% |
+| equal round 50%, the secret is worth 10 points | 7.8 | 50% |
+| equal round 50%, the secret is worth 15 points | 7.9 | 49% |
+| equal round 65%, the secret is worth 0 points | 7.1 | 82% |
+| equal round 65%, the secret is worth 10 points | 7.4 | 83% |
+| equal round 65%, the secret is worth 15 points | 7.6 | 83% |

@@ -1,0 +1,21 @@
+Rounds a cell: 200. Numbers of the things: {"box":{"goal":12,"startX":256,"liftSeconds":0.8,"sitSeconds":1,"shoveSeconds":0.4,"hatSeconds":1.8,"trapReach":30,"hatReach":80},"wool":{"goal":12,"startX":448,"pushSeconds":0.3,"rollSpeed":620,"tangleSeconds":2.4,"chaseSeconds":0.3,"restSeconds":4,"touchReach":24},"vase":{"goal":11,"slot":4,"value":3,"rockSeconds":1.1},"lamp":{"goal":12,"startX":832,"pullSeconds":0.3,"darkSeconds":4,"lightSeconds":0.4,"restSeconds":7},"freeBox":{"goal":11}}
+
+| In the house | Cat wins: two best plans | Cat wins: 16 pairs of plans | Cat wins: two beginners | Stops of cat / of butler a round, best plans | The same, beginners | First act on the other person by second 15, best plans / beginners |
+|---|---|---|---|---|---|---|
+| nothing | 47% | 54% | 53% | 0.0 / 0.0 | 0.0 / 0.0 | 0% / 0% |
+| box | 50% | 52% | 47% | 0.9 / 0.5 | 2.0 / 0.3 | 69% / 80% |
+| wool | 49% | 51% | 57% | 4.5 / 1.6 | 1.5 / 3.1 | 99% / 91% |
+| vase | 48% | 46% | 49% | 0.0 / 0.0 | 0.0 / 0.0 | 0% / 0% |
+| lamp | 43% | 49% | 47% | 2.5 / 4.3 | 1.7 / 3.2 | 99% / 81% |
+| freeBox | 51% | 57% | 46% | 1.5 / 0.8 | 4.4 / 1.2 | 79% / 95% |
+
+| In the house | Who uses it | Cat wins: two best plans | Cat wins: two beginners |
+|---|---|---|---|
+| box | cat alone | 47% | 50% |
+| box | butler alone | 41% | 47% |
+| wool | cat alone | 71% | 67% |
+| wool | butler alone | 47% | 53% |
+| lamp | cat alone | 56% | 55% |
+| lamp | butler alone | 47% | 53% |
+| freeBox | cat alone | 53% | 57% |
+| freeBox | butler alone | 41% | 44% |

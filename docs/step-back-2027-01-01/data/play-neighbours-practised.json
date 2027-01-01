@@ -1,0 +1,2546 @@
+{
+ "driverName": "neighbours-practised",
+ "parameters": {
+  "lang": "en",
+  "seed": "5"
+ },
+ "problems": [],
+ "sampleCount": 375,
+ "results": [
+  {
+   "steps": 3673,
+   "result": {
+    "dayNumber": 1,
+    "dayId": "plain",
+    "wallCount": 7,
+    "fullCount": 5,
+    "roofCount": 0,
+    "keepsake": "spoon",
+    "added": 47,
+    "bricks": 67,
+    "reason": "crewPaid",
+    "mode": "solo",
+    "inputs": [
+     "keys"
+    ]
+   },
+   "texts": [
+    "The crew is paid: −7 bricks",
+    "Day",
+    "Walls",
+    "Roofs",
+    "Bricks",
+    "Found",
+    "1  A plain row",
+    "7",
+    "0",
+    "+47",
+    "2  The long street",
+    "3  Town money",
+    "4  The builder",
+    "5  New roofs",
+    "6  Wind",
+    "7  Tobit’s own house",
+    "The new house: 67 bricks",
+    "Press Space or tap for the next day",
+    "Key 0 saves the log"
+   ]
+  },
+  {
+   "steps": 3673,
+   "result": {
+    "dayNumber": 2,
+    "dayId": "long",
+    "wallCount": 5,
+    "fullCount": 2,
+    "roofCount": 1,
+    "keepsake": "key",
+    "added": 33,
+    "bricks": 100,
+    "reason": "crewPaid",
+    "mode": "solo",
+    "inputs": [
+     "keys"
+    ]
+   },
+   "texts": [
+    "The crew is paid: −7 bricks",
+    "Day",
+    "Walls",
+    "Roofs",
+    "Bricks",
+    "Found",
+    "1  A plain row",
+    "7",
+    "0",
+    "+47",
+    "2  The long street",
+    "5",
+    "1",
+    "+33",
+    "3  Town money",
+    "4  The builder",
+    "5  New roofs",
+    "6  Wind",
+    "7  Tobit’s own house",
+    "The new house: 100 bricks",
+    "Press Space or tap for the next day",
+    "Key 0 saves the log"
+   ]
+  },
+  {
+   "steps": 3673,
+   "result": {
+    "dayNumber": 3,
+    "dayId": "town",
+    "wallCount": 9,
+    "fullCount": 5,
+    "roofCount": 0,
+    "keepsake": "medal",
+    "added": 82,
+    "bricks": 182,
+    "reason": "crewPaid",
+    "mode": "solo",
+    "inputs": [
+     "keys"
+    ]
+   },
+   "texts": [
+    "The crew is paid: −7 bricks",
+    "Day",
+    "Walls",
+    "Roofs",
+    "Bricks",
+    "Found",
+    "1  A plain row",
+    "7",
+    "0",
+    "+47",
+    "2  The long street",
+    "5",
+    "1",
+    "+33",
+    "3  Town money",
+    "9",
+    "0",
+    "+82",
+    "4  The builder",
+    "5  New roofs",
+    "6  Wind",
+    "7  Tobit’s own house",
+    "The new house: 182 bricks",
+    "Press Space or tap for the next day",
+    "Key 0 saves the log"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "round": 1,
+   "second": 0,
+   "reasons": [
+    "scene play",
+    "text Bring the wall down before it falls on a house",
+    "text −8",
+    "text −8",
+    "text 0/3",
+    "text Space",
+    "text Time 60",
+    "text Bricks 20",
+    "text Day 1: A plain row",
+    "text Low walls. Every evening the crew takes 7 bricks.",
+    "text II",
+    "text ← →: chip a side, and the wall goes that way"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 1,
+   "reasons": [
+    "text Space: swing the hammer when three bricks are loose"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 1.5,
+   "reasons": [
+    "text +4"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 4,
+   "reasons": [
+    "text 0/3"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 9.4,
+   "reasons": [
+    "text +4"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 10.9,
+   "reasons": [
+    "text 0/3"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 15.3,
+   "reasons": [
+    "text +4"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 21.6,
+   "reasons": [
+    "text All eight! +9",
+    "text Behind the eighth brick: a spoon"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 22.6,
+   "reasons": [
+    "text 0/3"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 25.6,
+   "reasons": [
+    "text +4"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 30.3,
+   "reasons": [
+    "text All eight! +9"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 31.3,
+   "reasons": [
+    "text 0/3"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 36.4,
+   "reasons": [
+    "text +4"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 40,
+   "reasons": [
+    "text All eight! +9"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 41,
+   "reasons": [
+    "text 0/3"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 45.2,
+   "reasons": [
+    "text +4"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 49.3,
+   "reasons": [
+    "text All eight! +9"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 50.3,
+   "reasons": [
+    "text 0/3"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 53.4,
+   "reasons": [
+    "text +4"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 56.9,
+   "reasons": [
+    "text All eight! +9"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 57.9,
+   "reasons": [
+    "text 0/3"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 61.2,
+   "reasons": [
+    "scene over",
+    "text The crew is paid: −7 bricks",
+    "text Day",
+    "text Walls",
+    "text Roofs",
+    "text Bricks",
+    "text Found",
+    "text 1  A plain row",
+    "text 7",
+    "text 0",
+    "text +47",
+    "text 2  The long street",
+    "text 3  Town money",
+    "text 4  The builder",
+    "text 5  New roofs",
+    "text 6  Wind",
+    "text 7  Tobit’s own house",
+    "text The new house: 67 bricks",
+    "text Key 0 saves the log"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 0,
+   "reasons": [
+    "scene play",
+    "text Bring the wall down before it falls on a house",
+    "text −8",
+    "text −8",
+    "text 0/3",
+    "text Space",
+    "text Time 60",
+    "text Bricks 67",
+    "text Day 2: The long street",
+    "text Low walls, far apart. All eight bricks: +8.",
+    "text II"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 9.8,
+   "reasons": [
+    "text All eight! +17",
+    "text Behind the eighth brick: a key"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 10.8,
+   "reasons": [
+    "text 0/3"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 18.8,
+   "reasons": [
+    "text 0/3"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 28,
+   "reasons": [
+    "text All eight! +17"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 29,
+   "reasons": [
+    "text 0/3"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 35.9,
+   "reasons": [
+    "text 0/3"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 43.6,
+   "reasons": [
+    "text 0/3"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 53.5,
+   "reasons": [
+    "text Look out!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 53.9,
+   "reasons": [
+    "text Sorry about the roof! −8"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 54.9,
+   "reasons": [
+    "text 0/3"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 61.2,
+   "reasons": [
+    "scene over",
+    "text The crew is paid: −7 bricks",
+    "text Day",
+    "text Walls",
+    "text Roofs",
+    "text Bricks",
+    "text Found",
+    "text 1  A plain row",
+    "text 7",
+    "text 0",
+    "text 2  The long street",
+    "text 5",
+    "text 1",
+    "text 3  Town money",
+    "text 4  The builder",
+    "text 5  New roofs",
+    "text 6  Wind",
+    "text 7  Tobit’s own house",
+    "text The new house: 100 bricks",
+    "text Key 0 saves the log"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 0,
+   "reasons": [
+    "scene play",
+    "text Bring the wall down before it falls on a house",
+    "text −8",
+    "text −8",
+    "text 0/3",
+    "text Space",
+    "text Time 60",
+    "text Bricks 100",
+    "text Day 3: Town money",
+    "text High walls! Every wall: +3.",
+    "text II"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 3.8,
+   "reasons": [
+    "text 0/3"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 9.9,
+   "reasons": [
+    "text 0/3"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 16.3,
+   "reasons": [
+    "text All eight! +12",
+    "text Behind the eighth brick: a medal"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 17.3,
+   "reasons": [
+    "text 0/3"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 25.6,
+   "reasons": [
+    "text All eight! +12"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 26.6,
+   "reasons": [
+    "text 0/3"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 33.2,
+   "reasons": [
+    "text All eight! +12"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 34.2,
+   "reasons": [
+    "text 0/3"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 39.5,
+   "reasons": [
+    "text 0/3"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 45.7,
+   "reasons": [
+    "text All eight! +12"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 46.7,
+   "reasons": [
+    "text 0/3"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 53.6,
+   "reasons": [
+    "text All eight! +12"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 54.6,
+   "reasons": [
+    "text 0/3"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 59.7,
+   "reasons": [
+    "text 0/3"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 61.2,
+   "reasons": [
+    "scene over",
+    "text The crew is paid: −7 bricks",
+    "text Day",
+    "text Walls",
+    "text Roofs",
+    "text Bricks",
+    "text Found",
+    "text 1  A plain row",
+    "text 7",
+    "text 0",
+    "text 2  The long street",
+    "text 5",
+    "text 1",
+    "text 3  Town money",
+    "text 9",
+    "text 0",
+    "text 4  The builder",
+    "text 5  New roofs",
+    "text 6  Wind",
+    "text 7  Tobit’s own house",
+    "text The new house: 182 bricks",
+    "text Key 0 saves the log"
+   ]
+  }
+ ],
+ "overlaps": [
+  {
+   "under": "#0:Graphics",
+   "above": "\"Space: swing the hammer when three bricks are loose\"",
+   "kinds": "Graphics under text",
+   "pixels": 45198,
+   "shareOfUnder": 0.133,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 1, second 1.0",
+   "count": 4
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"← →: chip a side, and the wall goes that way\"",
+   "kinds": "Graphics under text",
+   "pixels": 37060,
+   "shareOfUnder": 0.109,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 1, second 0.0",
+   "count": 2
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"All eight! +12\"",
+   "kinds": "Graphics under text",
+   "pixels": 22719,
+   "shareOfUnder": 0.067,
+   "shareOfAbove": 0.54,
+   "scene": "play",
+   "moment": "round 3, second 55.5",
+   "count": 44
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"Low walls. Every evening the crew takes 7 bricks.\"",
+   "kinds": "Graphics under text",
+   "pixels": 15916,
+   "shareOfUnder": 0.047,
+   "shareOfAbove": 0.435,
+   "scene": "play",
+   "moment": "round 1, second 0.0",
+   "count": 6
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"Low walls, far apart. All eight bricks: +8.\"",
+   "kinds": "Graphics under text",
+   "pixels": 14995,
+   "shareOfUnder": 0.044,
+   "shareOfAbove": 0.485,
+   "scene": "play",
+   "moment": "round 2, second 0.0",
+   "count": 20
+  },
+  {
+   "under": "hammer",
+   "above": "\"+10\"",
+   "kinds": "Graphics under text",
+   "pixels": 14990,
+   "shareOfUnder": 0.564,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 3, second 24.0",
+   "count": 177
+  },
+  {
+   "under": "hammer",
+   "above": "\"0/3\"",
+   "kinds": "Graphics under text",
+   "pixels": 14474,
+   "shareOfUnder": 0.56,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 1, second 42.5",
+   "count": 192
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"High walls! Every wall: +3.\"",
+   "kinds": "Graphics under text",
+   "pixels": 12428,
+   "shareOfUnder": 0.037,
+   "shareOfAbove": 0.469,
+   "scene": "play",
+   "moment": "round 3, second 0.0",
+   "count": 6
+  },
+  {
+   "under": "plots.0.container.list.6",
+   "above": "\"All eight! +12\"",
+   "kinds": "Graphics under text",
+   "pixels": 9808,
+   "shareOfUnder": 0.235,
+   "shareOfAbove": 0.233,
+   "scene": "play",
+   "moment": "round 3, second 16.5",
+   "count": 5
+  },
+  {
+   "under": "plots.0.container.list.6",
+   "above": "\"+8\"",
+   "kinds": "Graphics under text",
+   "pixels": 9712,
+   "shareOfUnder": 0.233,
+   "shareOfAbove": 0.888,
+   "scene": "play",
+   "moment": "round 3, second 3.0",
+   "count": 13
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"2  The long street\"",
+   "kinds": "Graphics under text",
+   "pixels": 9648,
+   "shareOfUnder": 0.053,
+   "shareOfAbove": 0.862,
+   "scene": "over",
+   "moment": "result 1, early",
+   "count": 6
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"Space\"",
+   "kinds": "Graphics under text",
+   "pixels": 9288,
+   "shareOfUnder": 0.027,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 1, second 1.5",
+   "count": 369
+  },
+  {
+   "under": "plots.1.figure",
+   "above": "\"Behind the eighth brick: a spoon\"",
+   "kinds": "Graphics under text",
+   "pixels": 9237,
+   "shareOfUnder": 0.219,
+   "shareOfAbove": 0.249,
+   "scene": "play",
+   "moment": "round 1, second 24.0",
+   "count": 1
+  },
+  {
+   "under": "plots.1.figure",
+   "above": "\"Behind the eighth brick: a medal\"",
+   "kinds": "Graphics under text",
+   "pixels": 9111,
+   "shareOfUnder": 0.134,
+   "shareOfAbove": 0.245,
+   "scene": "play",
+   "moment": "round 3, second 18.5",
+   "count": 1
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"Sorry about the roof! −8\"",
+   "kinds": "Graphics under text",
+   "pixels": 8283,
+   "shareOfUnder": 0.024,
+   "shareOfAbove": 0.16,
+   "scene": "play",
+   "moment": "round 2, second 55.5",
+   "count": 4
+  },
+  {
+   "under": "plots.1.figure",
+   "above": "\"+3\"",
+   "kinds": "Graphics under text",
+   "pixels": 8072,
+   "shareOfUnder": 0.119,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 3, second 51.5",
+   "count": 94
+  },
+  {
+   "under": "plots.1.figure",
+   "above": "\"0/3\"",
+   "kinds": "Graphics under text",
+   "pixels": 7944,
+   "shareOfUnder": 0.117,
+   "shareOfAbove": 0.996,
+   "scene": "play",
+   "moment": "round 3, second 35.0",
+   "count": 12
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"+3\"",
+   "kinds": "Graphics under text",
+   "pixels": 7515,
+   "shareOfUnder": 0.022,
+   "shareOfAbove": 0.934,
+   "scene": "play",
+   "moment": "round 3, second 35.0",
+   "count": 301
+  },
+  {
+   "under": "plots.0.container.list.6",
+   "above": "\"Behind the eighth brick: a medal\"",
+   "kinds": "Graphics under text",
+   "pixels": 7512,
+   "shareOfUnder": 0.18,
+   "shareOfAbove": 0.202,
+   "scene": "play",
+   "moment": "round 3, second 16.5",
+   "count": 6
+  },
+  {
+   "under": "\"+3\"",
+   "above": "\"Behind the eighth brick: a medal\"",
+   "kinds": "text under text",
+   "pixels": 6115,
+   "shareOfUnder": 0.76,
+   "shareOfAbove": 0.165,
+   "scene": "play",
+   "moment": "round 3, second 18.5",
+   "count": 1
+  },
+  {
+   "under": "plots.0.container.list.6",
+   "above": "\"Behind the eighth brick: a key\"",
+   "kinds": "Graphics under text",
+   "pixels": 5916,
+   "shareOfUnder": 0.219,
+   "shareOfAbove": 0.173,
+   "scene": "play",
+   "moment": "round 2, second 10.0",
+   "count": 5
+  },
+  {
+   "under": "\"+3\"",
+   "above": "hammer",
+   "kinds": "text under Graphics",
+   "pixels": 5781,
+   "shareOfUnder": 0.719,
+   "shareOfAbove": 0.224,
+   "scene": "play",
+   "moment": "round 3, second 55.5",
+   "count": 7
+  },
+  {
+   "under": "plots.1.figure",
+   "above": "\"Look out!\"",
+   "kinds": "Graphics under text",
+   "pixels": 5722,
+   "shareOfUnder": 0.136,
+   "shareOfAbove": 0.476,
+   "scene": "play",
+   "moment": "round 2, second 53.5",
+   "count": 1
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"0/3\"",
+   "kinds": "Graphics under text",
+   "pixels": 4664,
+   "shareOfUnder": 0.014,
+   "shareOfAbove": 0.322,
+   "scene": "play",
+   "moment": "round 1, second 42.5",
+   "count": 192
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"6  Wind\"",
+   "kinds": "Graphics under text",
+   "pixels": 4342,
+   "shareOfUnder": 0.024,
+   "shareOfAbove": 0.815,
+   "scene": "over",
+   "moment": "result 1, early",
+   "count": 6
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"Behind the eighth brick: a spoon\"",
+   "kinds": "Graphics under text",
+   "pixels": 3709,
+   "shareOfUnder": 0.011,
+   "shareOfAbove": 0.1,
+   "scene": "play",
+   "moment": "round 1, second 22.0",
+   "count": 5
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"Behind the eighth brick: a medal\"",
+   "kinds": "Graphics under text",
+   "pixels": 3709,
+   "shareOfUnder": 0.011,
+   "shareOfAbove": 0.1,
+   "scene": "play",
+   "moment": "round 3, second 17.0",
+   "count": 5
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"7  Tobit’s own house\"",
+   "kinds": "Graphics under text",
+   "pixels": 3353,
+   "shareOfUnder": 0.018,
+   "shareOfAbove": 0.263,
+   "scene": "over",
+   "moment": "result 1, early",
+   "count": 6
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"Behind the eighth brick: a key\"",
+   "kinds": "Graphics under text",
+   "pixels": 3035,
+   "shareOfUnder": 0.009,
+   "shareOfAbove": 0.089,
+   "scene": "play",
+   "moment": "round 2, second 10.5",
+   "count": 5
+  },
+  {
+   "under": "#21:Graphics",
+   "above": "\"II\"",
+   "kinds": "Graphics under text",
+   "pixels": 3029,
+   "shareOfUnder": 0.142,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 2, second 28.0",
+   "count": 369
+  },
+  {
+   "under": "lamps.1",
+   "above": "\"Behind the eighth brick: a key\"",
+   "kinds": "Graphics under text",
+   "pixels": 2170,
+   "shareOfUnder": 0.564,
+   "shareOfAbove": 0.063,
+   "scene": "play",
+   "moment": "round 2, second 12.0",
+   "count": 1
+  },
+  {
+   "under": "\"+3\"",
+   "above": "\"0/3\"",
+   "kinds": "text under text",
+   "pixels": 2011,
+   "shareOfUnder": 0.25,
+   "shareOfAbove": 0.252,
+   "scene": "play",
+   "moment": "round 3, second 27.5",
+   "count": 6
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"−8\"",
+   "kinds": "Graphics under text",
+   "pixels": 1632,
+   "shareOfUnder": 0.005,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 1, second 12.0",
+   "count": 643
+  },
+  {
+   "under": "plots.0.container.list.1",
+   "above": "\"−8\"",
+   "kinds": "Graphics under text",
+   "pixels": 1632,
+   "shareOfUnder": 0.059,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 1, second 12.0",
+   "count": 688
+  },
+  {
+   "under": "plots.1.container.list.0",
+   "above": "\"Behind the eighth brick: a spoon\"",
+   "kinds": "Graphics under text",
+   "pixels": 1605,
+   "shareOfUnder": 0.463,
+   "shareOfAbove": 0.043,
+   "scene": "play",
+   "moment": "round 1, second 24.0",
+   "count": 6
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"+47\"",
+   "kinds": "Graphics under text",
+   "pixels": 1415,
+   "shareOfUnder": 0.008,
+   "shareOfAbove": 0.501,
+   "scene": "over",
+   "moment": "result 1, early",
+   "count": 10
+  },
+  {
+   "under": "\"−8\"",
+   "above": "hammer",
+   "kinds": "text under Graphics",
+   "pixels": 1299,
+   "shareOfUnder": 0.798,
+   "shareOfAbove": 0.05,
+   "scene": "play",
+   "moment": "round 1, second 51.0",
+   "count": 10
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"5\"",
+   "kinds": "Graphics under text",
+   "pixels": 1052,
+   "shareOfUnder": 0.006,
+   "shareOfAbove": 0.787,
+   "scene": "over",
+   "moment": "result 2, early",
+   "count": 20
+  },
+  {
+   "under": "plots.0.container.list.0",
+   "above": "\"0/3\"",
+   "kinds": "Graphics under text",
+   "pixels": 838,
+   "shareOfUnder": 0.178,
+   "shareOfAbove": 0.105,
+   "scene": "play",
+   "moment": "round 3, second 40.5",
+   "count": 10
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"3  Town money\"",
+   "kinds": "Graphics under text",
+   "pixels": 785,
+   "shareOfUnder": 0.004,
+   "shareOfAbove": 0.081,
+   "scene": "over",
+   "moment": "result 3, early",
+   "count": 6
+  },
+  {
+   "under": "\"−8\"",
+   "above": "\"+8\"",
+   "kinds": "text under text",
+   "pixels": 662,
+   "shareOfUnder": 0.407,
+   "shareOfAbove": 0.186,
+   "scene": "play",
+   "moment": "round 2, second 21.5",
+   "count": 2
+  },
+  {
+   "under": "plots.1.figure",
+   "above": "\"Space\"",
+   "kinds": "Graphics under text",
+   "pixels": 455,
+   "shareOfUnder": 0.011,
+   "shareOfAbove": 0.076,
+   "scene": "play",
+   "moment": "round 1, second 23.5",
+   "count": 10
+  },
+  {
+   "under": "lamps.3",
+   "above": "\"+8\"",
+   "kinds": "Graphics under text",
+   "pixels": 443,
+   "shareOfUnder": 0.115,
+   "shareOfAbove": 0.124,
+   "scene": "play",
+   "moment": "round 2, second 20.5",
+   "count": 5
+  },
+  {
+   "under": "plots.1.container.list.2",
+   "above": "\"Space\"",
+   "kinds": "Graphics under text",
+   "pixels": 332,
+   "shareOfUnder": 0.012,
+   "shareOfAbove": 0.056,
+   "scene": "play",
+   "moment": "round 1, second 59.0",
+   "count": 19
+  },
+  {
+   "under": "lamps.1",
+   "above": "\"0/3\"",
+   "kinds": "Graphics under text",
+   "pixels": 295,
+   "shareOfUnder": 0.076,
+   "shareOfAbove": 0.037,
+   "scene": "play",
+   "moment": "round 2, second 11.5",
+   "count": 5
+  },
+  {
+   "under": "\"−8\"",
+   "above": "slots",
+   "kinds": "text under Graphics",
+   "pixels": 253,
+   "shareOfUnder": 0.156,
+   "shareOfAbove": 0.022,
+   "scene": "play",
+   "moment": "round 1, second 5.0",
+   "count": 2
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"Look out!\"",
+   "kinds": "Graphics under text",
+   "pixels": 126,
+   "shareOfUnder": 0,
+   "shareOfAbove": 0.01,
+   "scene": "play",
+   "moment": "round 2, second 53.5",
+   "count": 1
+  },
+  {
+   "under": "arrows.1",
+   "above": "\"← →: chip a side, and the wall goes that way\"",
+   "kinds": "Graphics under text",
+   "pixels": 117,
+   "shareOfUnder": 0.02,
+   "shareOfAbove": 0.003,
+   "scene": "play",
+   "moment": "round 1, second 0.0",
+   "count": 1
+  },
+  {
+   "under": "sparks",
+   "above": "\"Space: swing the hammer when three bricks are loose\"",
+   "kinds": "ParticleEmitter under text",
+   "pixels": 114,
+   "shareOfUnder": 0.582,
+   "shareOfAbove": 0.003,
+   "scene": "play",
+   "moment": "round 1, second 2.0",
+   "count": 3
+  },
+  {
+   "under": "\"−8\"",
+   "above": "the edge of the picture",
+   "kinds": "text past the edge",
+   "pixels": 46,
+   "shareOfUnder": null,
+   "shareOfAbove": null,
+   "scene": "play",
+   "moment": "round 1, second 41.5",
+   "count": 6
+  }
+ ],
+ "jumps": [
+  {
+   "step": 102,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 176,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 282,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 576,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 607,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 928,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 959,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 1090,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 1281,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 1312,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 1397,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 1548,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 1579,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 1686,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 1772,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 1803,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 2070,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 2228,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 2290,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 2416,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 2501,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 2652,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 2784,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 2815,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 2888,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 2975,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 3060,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 3211,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 3247,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 3278,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 3370,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 3432,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 3517,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 3668,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 3943,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 3974,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 4005,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 4418,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 4449,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 4534,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 4834,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 4902,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 5009,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 5310,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 5382,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 5413,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 5475,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 5622,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 5923,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 6340,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 6402,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 6800,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 6831,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 6997,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 7028,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 7059,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 7092,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 7475,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 7784,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 7865,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 8163,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 8204,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 8316,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 8466,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 8497,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 8559,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 8590,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 8621,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 8914,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 9134,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 9165,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 9196,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 9474,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 9536,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 9567,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 9598,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 9659,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 9775,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 9972,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 10003,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 10094,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 10245,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 10276,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 10338,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 10400,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 10439,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 10524,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 10675,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 10790,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 10855,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 10886,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 10917,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  },
+  {
+   "step": 11187,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    762,
+    580
+   ],
+   "to": [
+    518,
+    580
+   ]
+  },
+  {
+   "step": 11218,
+   "name": "worker",
+   "texture": null,
+   "text": null,
+   "distance": 244,
+   "from": [
+    518,
+    580
+   ],
+   "to": [
+    762,
+    580
+   ]
+  }
+ ],
+ "changes": []
+}

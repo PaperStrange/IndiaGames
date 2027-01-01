@@ -1,0 +1,163 @@
+{
+  "how_to_read": "One agent read every review and coded it once. P = positivereviews toprated, R = reviews mostrecent, N = negativereviews toprated. The numbers are the numbers in square brackets in the files under sources/. A review can carry several codes. Jokes that name nothing carry none.",
+  "kind_1": {
+    "whos-your-daddy": {
+      "sets": { "P": 20, "R": 20, "N": 20 },
+      "mischief or harm done on purpose": { "P": [1, 3, 4, 5, 7, 8, 9, 13, 16, 17, 18, 19, 20], "R": [3, 4, 7] },
+      "it makes me laugh": { "R": [1, 5, 10, 14] },
+      "with friends, a partner or family": { "P": [14, 20], "R": [5, 12, 18, 19] },
+      "the other player's annoyance": { "P": [14, 15] },
+      "wears out within the hour": { "R": [8], "N": [7, 8, 9, 13, 20] },
+      "bugs, clipping, clumsy control": { "R": [8, 13, 15, 19], "N": [6, 7, 9, 15, 16, 17, 18, 19, 20] },
+      "one role wins nearly always": { "R": [15], "N": [7, 8, 9, 15, 20] }
+    },
+    "untitled-goose-game": {
+      "sets": { "P": 20, "R": 20, "N": 20 },
+      "mischief or harm done on purpose": { "P": [1, 4, 5, 10, 11, 17, 18, 19], "R": [1, 5, 10, 12, 17] },
+      "one sound or gesture (honk)": { "P": [3, 6, 12, 13, 20], "R": [1, 16] },
+      "it makes me laugh": { "P": [16], "R": [10, 18] },
+      "with friends, a partner or family": { "P": [2, 14, 19], "R": [5, 6, 17] },
+      "the animal itself": { "P": [8, 9], "R": [17] },
+      "relaxes, lets off steam": { "P": [16] },
+      "wears out within the hour": { "R": [2, 8], "N": [1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 14, 18, 19, 20] },
+      "price against content": { "N": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 14, 18, 19, 20] },
+      "bugs, clipping, clumsy control": { "N": [6, 9, 12, 15, 16, 17] }
+    },
+    "catlateral-damage": {
+      "sets": { "P": 20, "R": 20, "N": 20 },
+      "mischief or harm done on purpose": { "P": [1, 6, 7, 8, 9, 10, 13, 16, 17, 18, 19, 20], "R": [5, 10, 11, 12, 13, 15, 18, 20] },
+      "the animal itself": { "P": [4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 17, 18, 19, 20], "R": [1, 2, 6, 9, 11, 12, 13, 17, 18, 19, 20] },
+      "a cat they know or own": { "P": [5, 10, 16, 17] },
+      "relaxes, lets off steam": { "P": [1, 3, 7, 8, 13, 16, 19, 20], "R": [7, 14, 18] },
+      "it makes me laugh": { "P": [7, 13] },
+      "with friends, a partner or family": { "P": [6] },
+      "wears out within the hour": { "P": [1, 9], "R": [3, 4, 15], "N": [2, 5, 7, 8, 10, 14, 15, 16, 17, 19] },
+      "the camera makes them sick": { "P": [15], "R": [3], "N": [1, 3, 6, 9, 11, 12, 18, 20] },
+      "bugs, clipping, clumsy control": { "N": [4, 9, 10, 18, 19] },
+      "price against content": { "P": [1, 19], "N": [1, 14, 16, 17, 18] }
+    },
+    "hidden-in-plain-sight": {
+      "sets": { "P": 20, "R": 20, "N": 7 },
+      "with friends, a partner or family": { "P": [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 14, 17, 18, 19, 20], "R": [1, 2, 3, 4, 5, 6, 8, 11, 12, 13, 14, 15, 16, 17, 19, 20] },
+      "it makes me laugh": { "P": [1, 4, 11, 19], "R": [2, 5, 11, 13, 14] },
+      "understood at once": { "P": [4, 8, 11, 12, 18, 19], "R": [12, 13] },
+      "modes keep it new": { "P": [3, 5, 17, 18], "R": [3, 11, 15, 16] },
+      "plain look forgiven": { "P": [10, 14, 20] },
+      "wears out within the hour": { "N": [1, 6] },
+      "result feels random": { "N": [6] },
+      "bugs, clipping, clumsy control": { "N": [5, 7] },
+      "needs controllers or people in the room": { "P": [2], "N": [2] }
+    }
+  },
+  "kind_2": {
+    "buckshot-roulette": {
+      "sets": { "P": 20, "R": 20, "N": 20 },
+      "the moment before it goes off, told as a story": { "P": [1, 2, 3, 7, 10, 13, 16, 17], "R": [11] },
+      "the pull of one more stake": { "P": [9, 15, 20] },
+      "wish to play it against a friend": { "P": [4, 5, 6, 8, 11, 12, 14] },
+      "with friends": { "P": [16], "R": [4, 6, 8, 11, 14, 16, 17] },
+      "pure luck, no decision": { "R": [2, 3, 7, 16, 18], "N": [3, 7, 10, 12, 13, 15, 20] },
+      "thin, repeats, used up": { "R": [16, 18, 19], "N": [7, 10, 11, 15, 20] },
+      "bugs, does not start": { "N": [5, 10, 18, 19] }
+    },
+    "liars-bar": {
+      "sets": { "P": 20, "R": 20, "N": 20 },
+      "the moment before it goes off, told as a story": { "P": [1, 6, 11, 13], "R": [19] },
+      "the pull of one more stake": { "R": [10, 16, 19] },
+      "with friends": { "P": [1, 2, 4, 18, 19], "R": [5, 14, 16] },
+      "reading the opponent, skill": { "P": [1] },
+      "cheats and hosts who leave": { "P": [5, 7, 10, 12, 15], "N": [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17] },
+      "generated voices or content": { "P": [17, 18], "R": [15], "N": [6, 10, 13, 14, 18, 19, 20] },
+      "pure luck, no decision": { "R": [1] }
+    },
+    "stick-fight": {
+      "sets": { "P": 20, "R": 20, "N": 20 },
+      "with friends": { "P": [7, 9, 12, 14, 16, 17], "R": [2, 3, 8, 12, 13, 18] },
+      "harming a friend": { "P": [16], "R": [18] },
+      "new maps, weapons and things": { "P": [6, 9, 17] },
+      "wish for more maps and a map maker": { "P": [1, 2, 3, 4, 6] },
+      "bugs, does not start": { "N": [6, 7, 8, 10, 11, 12, 15, 17, 19, 20] },
+      "cheats and hosts who leave": { "N": [1, 2, 9, 10, 12, 13, 15, 16, 17] },
+      "nobody to play with": { "N": [3, 4, 5, 14] },
+      "thin, repeats, used up": { "R": [13], "N": [12, 13] }
+    },
+    "nidhogg": {
+      "sets": { "P": 20, "R": 20, "N": 20 },
+      "with friends": { "P": [1, 2, 5, 7, 10, 12, 13, 16, 19, 20], "R": [1, 7, 12, 14, 20] },
+      "harming a friend": { "P": [1, 2, 9], "R": [1, 14, 20] },
+      "reading the opponent, skill": { "P": [4, 5, 7, 16], "R": [6, 7, 19] },
+      "the moment before it goes off, told as a story": { "P": [7] },
+      "understood at once": { "P": [4, 5, 16, 19], "R": [7, 19] },
+      "price against content": { "P": [5, 13, 14, 19, 20], "N": [1, 2, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 18, 19] },
+      "thin, repeats, used up": { "P": [14, 19, 20], "N": [2, 4, 6, 8, 9, 10, 12, 13, 14, 16] },
+      "online play broken": { "N": [1, 3, 7, 9, 11, 12, 14, 15, 16, 18, 20] }
+    }
+  },
+  "kind_3": {
+    "probably-stolen": {
+      "sets": { "P": 20, "R": 20, "N": 20 },
+      "one more day, lost track of time": { "P": [5, 6, 9, 13, 14, 15], "R": [2, 5, 7, 10, 12, 15, 17, 20] },
+      "many ways to run it": { "P": [1, 6, 11, 12, 13, 19], "R": [2, 9, 11] },
+      "deals, rent and growing from nothing": { "P": [1, 3, 6, 8, 9, 18], "R": [1, 4, 5] },
+      "no clock pushes me": { "P": [1, 11, 17, 19] },
+      "the people and their stories": { "P": [6], "R": [5, 7] },
+      "choices and people lead to nothing": { "P": [8], "R": [14], "N": [1, 2, 4, 8, 10, 17, 18, 19] },
+      "the same day again, shallow": { "R": [14, 16, 18], "N": [1, 2, 3, 5, 7, 14, 16, 17, 19] },
+      "rent stops mattering, nothing at stake": { "N": [2, 3, 4, 18] },
+      "luck or hidden rules decide": { "N": [5, 6, 7, 11] },
+      "fiddly storage and menus": { "P": [7, 16], "R": [14], "N": [7, 11, 14] }
+    },
+    "papas-freezeria": {
+      "sets": { "P": 20, "R": 20, "N": 20 },
+      "a game from their childhood": { "P": [3, 4, 19], "R": [1, 14, 15, 17, 18] },
+      "wants the whole series": { "P": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 20], "R": [1] },
+      "the act of making it": { "R": [11, 13, 18] },
+      "calm, mood, look": { "R": [3, 5, 11, 17, 20] },
+      "collecting, decorating, completing": { "R": [5, 15, 20] },
+      "misses piling toppings without limit": { "N": [1, 2, 3, 4, 6, 7, 11] },
+      "the same day again, shallow": { "R": [5], "N": [14, 16] },
+      "rent stops mattering, nothing at stake": { "N": [14, 16] }
+    },
+    "recettear": {
+      "sets": { "P": 20, "R": 20, "N": 20 },
+      "deals, rent and growing from nothing": { "P": [1, 2, 3, 4, 5, 6, 7, 9, 12, 13, 14, 15, 16, 17, 19], "R": [3, 5, 7, 12, 16, 19, 20] },
+      "the people and their stories": { "P": [3, 12, 13, 16, 17, 18, 19], "R": [4, 5, 12, 13, 20] },
+      "one more day, lost track of time": { "P": [3] },
+      "collecting, decorating, completing": { "P": [3, 9, 18] },
+      "a game from their childhood": { "R": [2, 9] },
+      "the same day again, shallow": { "R": [3], "N": [1, 2, 3, 6, 8, 10, 11, 12, 14, 17, 18, 19, 20] },
+      "the clock or the debt is too harsh": { "R": [1, 8], "N": [2, 3, 5, 7, 13, 18, 20] },
+      "luck or hidden rules decide": { "N": [1, 5, 9, 11, 13, 15, 18] },
+      "too much to read before playing": { "N": [2, 6, 10, 17, 18] },
+      "choices and people lead to nothing": { "N": [1, 11, 16] }
+    },
+    "strange-horticulture": {
+      "sets": { "P": 20, "R": 20, "N": 10 },
+      "the cat on the counter": { "P": [3, 4, 5, 7, 9, 12, 13, 15, 16, 18, 19], "R": [7] },
+      "calm, mood, look": { "P": [2, 3, 5, 7, 11, 12, 17, 19, 20], "R": [3, 5, 7, 12, 13, 14, 15, 18, 19] },
+      "the act of making it": { "P": [1, 3, 7, 11, 12, 14, 16, 20], "R": [1, 5, 6, 7, 13, 15, 16, 18, 19] },
+      "the people and their stories": { "P": [2, 3, 7, 11, 12, 14, 16], "R": [4, 6, 7, 16, 19] },
+      "no clock pushes me": { "P": [7, 16] },
+      "one more day, lost track of time": { "P": [2, 7] },
+      "the same day again, shallow": { "P": [19], "R": [2], "N": [6, 7, 8, 9, 10] },
+      "fiddly storage and menus": { "R": [2], "N": [3, 5, 10] },
+      "choices and people lead to nothing": { "N": [1, 6] },
+      "rent stops mattering, nothing at stake": { "N": [4, 6] },
+      "luck or hidden rules decide": { "R": [2], "N": [2] }
+    },
+    "tiny-bookshop": {
+      "sets": { "P": 20, "R": 20, "N": 20 },
+      "calm, mood, look": { "P": [3, 7, 8, 9, 10, 12, 13, 15, 16, 17, 18], "R": [1, 3, 4, 5, 6, 7, 8, 10, 11, 13, 17, 18, 20] },
+      "the people and their stories": { "P": [4, 10, 11, 15, 17, 19, 20], "R": [2, 6, 8, 14, 17, 20] },
+      "collecting, decorating, completing": { "P": [8, 12, 17, 19, 20], "R": [4, 6] },
+      "the job or shop they had or dream of": { "P": [2, 4, 6, 12] },
+      "one more day, lost track of time": { "P": [13, 18], "R": [14] },
+      "no clock pushes me": { "P": [15] },
+      "the same day again, shallow": { "P": [5, 7, 11, 17, 19], "N": [1, 3, 5, 8, 10, 11, 12, 13, 14, 17, 18, 19, 20] },
+      "luck or hidden rules decide": { "P": [7, 12, 14, 19], "N": [2, 3, 4, 5, 6, 7, 13, 16, 18] },
+      "choices and people lead to nothing": { "N": [2, 3, 5, 9, 11, 12, 13, 17, 18] },
+      "rent stops mattering, nothing at stake": { "P": [17], "N": [9, 11, 12] },
+      "waiting while nothing happens": { "P": [5, 12, 19], "N": [1, 3, 5, 9, 12, 13, 14, 17] }
+    }
+  }
+}

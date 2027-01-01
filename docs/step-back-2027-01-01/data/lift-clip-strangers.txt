@@ -1,0 +1,27 @@
+round 1, plainStreet: 3 of 3 panes, 0 smashed; carried 28.6 s
+  low pane drawn over a vehicle 0.8 s; raised 3.0 s; turned pane drawn over a truck 0.0 s, over a car 0.0 s; a body drawn over a vehicle 0.3 s; a man inside a vehicle after a smash 0.0 s; smashes without contact in the picture 0
+  low pane over car from 5.45 for 0.1 s, at most 3393 px lift-clip-strangers-round-1-second-5.57-low-pane-over-car-1280x720.png
+  low pane over car from 5.80 for 0.3 s, at most 4663 px lift-clip-strangers-round-1-second-5.92-low-pane-over-car-1280x720.png
+  low pane over car from 14.78 for 0.1 s, at most 4607 px lift-clip-strangers-round-1-second-14.90-low-pane-over-car-1280x720.png
+  low pane over car from 24.77 for 0.1 s, at most 3998 px lift-clip-strangers-round-1-second-24.88-low-pane-over-car-1280x720.png
+round 2, rushHour: 3 of 3 panes, 1 smashed; carried 40.7 s
+  low pane drawn over a vehicle 1.7 s; raised 3.4 s; turned pane drawn over a truck 0.0 s, over a car 0.1 s; a body drawn over a vehicle 0.3 s; a man inside a vehicle after a smash 0.0 s; smashes without contact in the picture 0
+  smash at 32.38: worker, pane drawn over the vehicle one step before: 0 px
+  low pane over car from 5.85 for 0.1 s, at most 4640 px 
+  low pane over car from 9.52 for 0.1 s, at most 4576 px lift-clip-strangers-round-2-second-9.63-low-pane-over-car-1280x720.png
+  low pane over car from 15.18 for 0.4 s, at most 5049 px lift-clip-strangers-round-2-second-15.30-low-pane-over-car-1280x720.png
+  low pane over car from 18.52 for 0.1 s, at most 4019 px lift-clip-strangers-round-2-second-18.63-low-pane-over-car-1280x720.png
+  low pane over car from 27.13 for 0.1 s, at most 4576 px lift-clip-strangers-round-2-second-27.25-low-pane-over-car-1280x720.png
+  low pane over car from 29.30 for 0.1 s, at most 4576 px lift-clip-strangers-round-2-second-29.42-low-pane-over-car-1280x720.png
+  low pane over car from 31.48 for 0.1 s, at most 4576 px lift-clip-strangers-round-2-second-31.60-low-pane-over-car-1280x720.png
+  low pane over car from 39.10 for 0.2 s, at most 4962 px lift-clip-strangers-round-2-second-39.22-low-pane-over-car-1280x720.png
+  low pane over car from 39.62 for 0.3 s, at most 4624 px lift-clip-strangers-round-2-second-39.73-low-pane-over-car-1280x720.png
+  player 1 jumps 538 px at 34.40
+  player 2 jumps 538 px at 34.40
+round 3, truckStreet: 2 of 2 panes, 1 smashed; carried 26.5 s
+  low pane drawn over a vehicle 0.1 s; raised 0.2 s; turned pane drawn over a truck 0.2 s, over a car 0.0 s; a body drawn over a vehicle 0.2 s; a man inside a vehicle after a smash 0.0 s; smashes without contact in the picture 0
+  smash at 14.10: tall, pane drawn over the vehicle one step before: 3850 px
+  turned pane over truck from 13.93 for 0.2 s, at most 3850 px lift-clip-strangers-round-3-second-14.05-turned-pane-over-truck-1280x720.png
+  low pane over car from 23.48 for 0.1 s, at most 5436 px lift-clip-strangers-round-3-second-23.60-low-pane-over-car-1280x720.png
+  player 1 jumps 526 px at 16.12
+  player 2 jumps 966 px at 16.12

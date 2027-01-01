@@ -1,0 +1,78 @@
+round 1: 35.4 s; result screen: Lift Your End! | You two beat the street | 0 | 1 | Street: 0   You two: 1 | Plain Street | Press Space or Enter for the next round | T: title screen | 0: save the log
+round 2: 62.9 s; result screen: Lift Your End! | The street wins | 1 | 1 | Street: 1   You two: 1 | Rush Hour | Press Space or Enter for the next round | T: title screen | 0: save the log
+round 3: 14.6 s; result screen: Lift Your End! | You two beat the street | 1 | 2 | Street: 1   You two: 2 | Trucks: too tall! | Press Space or Enter for the next round | T: title screen | 0: save the log
+textOnText: 0 of 227 moments (0%); 
+textOnPeople: 5 of 227 moments (2%); round 2, second 39.5: "1 of 3!" on player-one-stand 31% ; round 3, second 7.5: "1 of 2!" on player-one-stand 36% ; round 3, second 8.0: "1 of 2!" on player-one-stand 35% ; round 3, second 14.0: "2 of 2!" on player-one-walkTwo 36% ; round 3, second 14.5: "2 of 2!" on player-one-walkTwo 38%
+thingOnText: 0 of 227 moments (0%); 
+lift-turned: 53 frames, 233 samples, problems: none
+  23000 px (0.281 of lower, 1 of upper), 768 of 233 samples, play, round 1, second 0.0: "Three whole panes in 60 seconds!" OVER #50:Rectangle
+  22700 px (0.277 of lower, 1 of upper), 120 of 233 samples, play, round 3, second 0.0: "Two whole panes in 60 seconds!" OVER #56:Rectangle
+  22300 px (0.272 of lower, 1 of upper), 20 of 233 samples, play, round 1, second 12.5: "Next pane: back the other way!" OVER #53:Rectangle
+  14820 px (0.158 of lower, 0.273 of upper), 6 of 233 samples, play, round 1, second 2.0: "Player 2: walk right! / Player 1: press nothing!" OVER #8:Rectangle
+  14560 px (0.156 of lower, 0.275 of upper), 6 of 233 samples, play, round 1, second 2.5: "Now player 1: walk left! / Player 2: press nothing!" OVER #8:Rectangle
+  13520 px (0.144 of lower, 0.307 of upper), 28 of 233 samples, play, round 1, second 0.0: "Plain Street" OVER #8:Rectangle
+  13520 px (0.144 of lower, 0.335 of upper), 20 of 233 samples, play, round 2, second 0.0: "Rush Hour" OVER #8:Rectangle
+  13520 px (0.144 of lower, 0.229 of upper), 48 of 233 samples, play, round 3, second 0.0: "Trucks: too tall!" OVER #8:Rectangle
+  10920 px (0.117 of lower, 0.485 of upper), 6 of 233 samples, play, round 1, second 2.0: "Road closed: / nothing can break" OVER #5:Rectangle
+  8580 px (0.092 of lower, 0.314 of upper), 21 of 233 samples, play, round 1, second 3.0: "Here come the cars!" OVER #8:Rectangle
+  8580 px (0.092 of lower, 0.316 of upper), 24 of 233 samples, play, round 2, second 46.0: "Stay out of the lane!" OVER #11:Rectangle
+  7800 px (0.083 of lower, 0.313 of upper), 28 of 233 samples, play, round 1, second 0.0: "Carry the glass across" OVER #8:Rectangle
+  7800 px (0.083 of lower, 0.359 of upper), 12 of 233 samples, play, round 2, second 0.0: "Lift again and again" OVER #8:Rectangle
+  7800 px (0.083 of lower, 0.125 of upper), 54 of 233 samples, play, round 3, second 0.0: "New: fast trucks! One walks up, one down: the glass turns" OVER #5:Rectangle
+  7212 px (0.682 of lower, 0.122 of upper), 6 of 233 samples, play, round 3, second 0.0: "Trucks: too tall!" OVER street.vehicleImages.6 <vehicle-car-back>
+  5579 px (0.404 of lower, 0.617 of upper), 3 of 233 samples, play, round 1, second 13.0: "1 of 3!" OVER #15:Image <van>
+  5000 px (0.489 of lower, 0.22 of upper), 4 of 233 samples, play, round 3, second 6.0: "Two whole panes in 60 seconds!" OVER street.vehicleImages.11 <vehicle-truck>
+  4488 px (0.048 of lower, 0.436 of upper), 4 of 233 samples, play, round 1, second 3.0: "Pulled!" OVER #5:Rectangle
+  4462 px (0.724 of lower, 0.072 of upper), 6 of 233 samples, play, round 3, second 0.0: "New: fast trucks! One walks up, one down: the glass turns" OVER #20:Image <lane-sign-car>
+  4400 px (0.646 of lower, 0.191 of upper), 48 of 233 samples, play, round 2, second 31.5: "Three whole panes in 60 seconds!" OVER street.vehicleImages.50 <vehicle-car>
+  4234 px (0.785 of lower, 0.184 of upper), 1 of 233 samples, play, round 1, second 3.0: "Three whole panes in 60 seconds!" OVER closedLane.barriers.0 <lane-barrier>
+  3900 px (0.283 of lower, 0.246 of upper), 2 of 233 samples, play, round 1, second 34.0: "Arms tired!" OVER #15:Image <van>
+  3720 px (0.188 of lower, 0.06 of upper), 6 of 233 samples, play, round 3, second 0.0: "New: fast trucks! One walks up, one down: the glass turns" OVER #14:Image <shop>
+  3712 px (0.045 of lower, 1 of upper), 227 of 233 samples, play, round 1, second 14.0: "49" OVER #53:Rectangle
+  3666 px (0.347 of lower, 0.069 of upper), 1 of 233 samples, play, round 1, second 2.5: "Now player 1: walk left! / Player 2: press nothing!" OVER street.vehicleImages.7 <vehicle-car>
+  3658 px (0.784 of lower, 0.062 of upper), 12 of 233 samples, play, round 3, second 0.0: "Trucks: too tall!" OVER street.truckSigns.0 <lane-sign-truck>
+  3578 px (0.853 of lower, 0.16 of upper), 1 of 233 samples, play, round 1, second 12.5: "Next pane: back the other way!" OVER street.vehicleImages.19 <vehicle-car>
+  2811 px (0.204 of lower, 0.045 of upper), 6 of 233 samples, play, round 3, second 0.0: "New: fast trucks! One walks up, one down: the glass turns" OVER #15:Image <van>
+  2685 px (0.298 of lower, 0.17 of upper), 2 of 233 samples, play, round 1, second 34.0: "Arms tired!" OVER street.waySigns.frames.right
+  2621 px (0.362 of lower, 0.29 of upper), 3 of 233 samples, play, round 3, second 7.5: "1 of 2!" OVER street.figures.0 <player-one-stand>
+  2585 px (0.378 of lower, 0.27 of upper), 2 of 233 samples, play, round 3, second 14.5: "2 of 2!" OVER street.figures.0 <player-one-walkTwo>
+  2467 px (0.066 of lower, 1 of upper), 12 of 233 samples, over, result 1, early: "0" OVER #8:Graphics
+  2360 px (0.418 of lower, 0.261 of upper), 5 of 233 samples, play, round 3, second 7.5: "1 of 2!" OVER street.armsGraphics
+  2310 px (0.025 of lower, 0.241 of upper), 12 of 233 samples, play, round 3, second 14.5: "2 of 2!" OVER #5:Rectangle
+  1986 px (0.269 of lower, 0.074 of upper), 6 of 233 samples, play, round 2, second 45.5: "Stay out of the lane!" OVER street.paneGraphics
+  1700 px (0.276 of lower, 0.029 of upper), 6 of 233 samples, play, round 3, second 0.0: "Trucks: too tall!" OVER #20:Image <lane-sign-car>
+  1643 px (0.219 of lower, 0.182 of upper), 1 of 233 samples, play, round 2, second 40.0: "1 of 3!" OVER street.figures.0 <player-one-walkOne>
+  1580 px (0.149 of lower, 0.058 of upper), 1 of 233 samples, play, round 2, second 50.0: "Stay out of the lane!" OVER street.vehicleImages.72 <vehicle-car-back>
+  1456 px (0.159 of lower, 0.033 of upper), 4 of 233 samples, play, round 1, second 0.0: "Plain Street" OVER closedLane.fence <lane-fence>
+  1400 px (0.152 of lower, 0.024 of upper), 12 of 233 samples, play, round 3, second 0.0: "Trucks: too tall!" OVER #23:Image <lane-edge-tight>
+  1337 px (0.148 of lower, 0.021 of upper), 6 of 233 samples, play, round 3, second 0.0: "New: fast trucks! One walks up, one down: the glass turns" OVER street.waySigns.frames.right
+  1295 px (0.065 of lower, 0.135 of upper), 3 of 233 samples, play, round 3, second 14.5: "2 of 2!" OVER #14:Image <shop>
+  1140 px (0.124 of lower, 0.021 of upper), 1 of 233 samples, play, round 1, second 2.0: "Player 2: walk right! / Player 1: press nothing!" OVER closedLane.fence <lane-fence>
+  1072 px (0.101 of lower, 0.02 of upper), 1 of 233 samples, play, round 1, second 2.5: "Now player 1: walk left! / Player 2: press nothing!" OVER street.vehicleImages.6 <vehicle-car-back>
+  1052 px (0.1 of lower, 0.039 of upper), 1 of 233 samples, play, round 1, second 3.0: "Here come the cars!" OVER street.vehicleImages.6 <vehicle-car-back>
+  1006 px (0.216 of lower, 0.016 of upper), 12 of 233 samples, play, round 3, second 0.0: "New: fast trucks! One walks up, one down: the glass turns" OVER street.truckSigns.0 <lane-sign-truck>
+  990 px (0.041 of lower, 0.11 of upper), 1 of 233 samples, play, round 3, second 7.5: "1 of 2!" OVER street.vehicleImages.13 <vehicle-truck>
+  924 px (0.101 of lower, 0.034 of upper), 3 of 233 samples, play, round 1, second 3.0: "Here come the cars!" OVER closedLane.fence <lane-fence>
+  924 px (0.101 of lower, 0.102 of upper), 4 of 233 samples, play, round 3, second 7.5: "1 of 2!" OVER #27:Image <lane-edge-tight>
+  918 px (0.112 of lower, 0.034 of upper), 3 of 233 samples, play, round 2, second 51.0: "Stay out of the lane!" OVER street.figures.0 <player-one-smashLow>
+  896 px (0.098 of lower, 0.017 of upper), 1 of 233 samples, play, round 1, second 2.5: "Now player 1: walk left! / Player 2: press nothing!" OVER closedLane.fence <lane-fence>
+  840 px (0.091 of lower, 0.034 of upper), 4 of 233 samples, play, round 1, second 0.0: "Carry the glass across" OVER closedLane.fence <lane-fence>
+  840 px (0.091 of lower, 0.013 of upper), 24 of 233 samples, play, round 3, second 0.0: "New: fast trucks! One walks up, one down: the glass turns" OVER #22:Image <lane-edge-tight>
+  614 px (1 of lower, 0.01 of upper), 12 of 233 samples, play, round 3, second 0.0: "Trucks: too tall!" OVER street.arrows.0 <arrow>
+  376 px (0.005 of lower, 1 of upper), 227 of 233 samples, play, round 1, second 0.0: "II" OVER #50:Rectangle
+  369 px (0.035 of lower, 0.041 of upper), 1 of 233 samples, play, round 2, second 39.5: "1 of 3!" OVER street.vehicleImages.60 <vehicle-car>
+  130 px (0.008 of lower, 0.014 of upper), 1 of 233 samples, play, round 3, second 7.5: "1 of 2!" OVER street.paneGraphics
+  118 px (0.099 of lower, 0.013 of upper), 2 of 233 samples, play, round 3, second 7.5: "1 of 2!" OVER sparks
+  69 px (0.016 of lower, 0.008 of upper), 1 of 233 samples, play, round 2, second 40.0: "1 of 3!" OVER street.arrows.2 <arrow-lit>
+  36 px (0.007 of lower, 0.002 of upper), 2 of 233 samples, play, round 1, second 2.0: "Road closed: / nothing can break" OVER closedLane.barriers.0 <lane-barrier>
+  jump street.waySigns.arrow: 6 times, at most 354 px in one step
+  jump street.pullArrows.0: 2 times, at most 49 px in one step
+  jump street.figures.0: 4 times, at most 455 px in one step
+  texture street.figures.0: changed 339 times
+  texture street.figures.1: changed 340 times
+  texture street.arrows.2: changed 91 times
+  texture street.arrows.1: changed 88 times
+  texture street.arrows.0: changed 86 times
+  texture outlines.0: changed 3 times
+  texture outlines.1: changed 2 times
+  texture outlines.2: changed 1 times

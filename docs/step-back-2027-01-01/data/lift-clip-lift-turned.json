@@ -1,0 +1,202 @@
+[
+ {
+  "roundName": "plainStreet",
+  "counts": {
+   "steps": 2122,
+   "carrySteps": 1998,
+   "lowPaneOverVehicle": 59,
+   "raisedPaneOverVehicle": 225,
+   "turnedPaneInsideTruck": 0,
+   "turnedPaneInsideCar": 0,
+   "workerBodyOverVehicle": 27,
+   "smashWithoutPictureContact": 0,
+   "lyingInVehicle": 0,
+   "teleports": []
+  },
+  "smashes": [],
+  "episodes": [
+   {
+    "kind": "low pane over car",
+    "from": "5.65",
+    "steps": 8,
+    "area": 4576,
+    "frame": "lift-clip-turned-round-1-second-5.77-low-pane-over-car-1280x720.png",
+    "to": "5.70"
+   },
+   {
+    "kind": "low pane over car",
+    "from": "7.77",
+    "steps": 8,
+    "area": 3895,
+    "frame": "lift-clip-turned-round-1-second-7.88-low-pane-over-car-1280x720.png",
+    "to": "7.77"
+   },
+   {
+    "kind": "low pane over car",
+    "from": "8.35",
+    "steps": 3,
+    "area": 2514,
+    "frame": null,
+    "to": "8.38"
+   },
+   {
+    "kind": "low pane over car",
+    "from": "12.88",
+    "steps": 3,
+    "area": 2309,
+    "frame": null,
+    "to": "12.92"
+   },
+   {
+    "kind": "low pane over car",
+    "from": "17.35",
+    "steps": 8,
+    "area": 3949,
+    "frame": "lift-clip-turned-round-1-second-17.47-low-pane-over-car-1280x720.png",
+    "to": "17.35"
+   },
+   {
+    "kind": "low pane over car",
+    "from": "18.05",
+    "steps": 1,
+    "area": 843,
+    "frame": null,
+    "to": "18.05"
+   },
+   {
+    "kind": "low pane over car",
+    "from": "22.57",
+    "steps": 2,
+    "area": 1173,
+    "frame": null,
+    "to": "22.58"
+   },
+   {
+    "kind": "low pane over car",
+    "from": "24.70",
+    "steps": 2,
+    "area": 1777,
+    "frame": null,
+    "to": "24.72"
+   },
+   {
+    "kind": "low pane over car",
+    "from": "27.48",
+    "steps": 8,
+    "area": 3971,
+    "frame": "lift-clip-turned-round-1-second-27.60-low-pane-over-car-1280x720.png",
+    "to": "27.48"
+   },
+   {
+    "kind": "low pane over car",
+    "from": "29.73",
+    "steps": 8,
+    "area": 3569,
+    "frame": "lift-clip-turned-round-1-second-29.85-low-pane-over-car-1280x720.png",
+    "to": "29.73"
+   },
+   {
+    "kind": "low pane over car",
+    "from": "30.20",
+    "steps": 8,
+    "area": 3560,
+    "frame": "lift-clip-turned-round-1-second-30.32-low-pane-over-car-1280x720.png",
+    "to": "30.32"
+   }
+  ],
+  "delivered": 3,
+  "panesNeeded": 3,
+  "smashed": 0
+ },
+ {
+  "roundName": "rushHour",
+  "counts": {
+   "steps": 3771,
+   "carrySteps": 3498,
+   "lowPaneOverVehicle": 0,
+   "raisedPaneOverVehicle": 0,
+   "turnedPaneInsideTruck": 0,
+   "turnedPaneInsideCar": 64,
+   "workerBodyOverVehicle": 37,
+   "smashWithoutPictureContact": 0,
+   "lyingInVehicle": 0,
+   "teleports": [
+    {
+     "second": "45.52",
+     "player": 1,
+     "distance": 176
+    },
+    {
+     "second": "45.52",
+     "player": 2,
+     "distance": 283
+    },
+    {
+     "second": "49.93",
+     "player": 1,
+     "distance": 294
+    },
+    {
+     "second": "49.93",
+     "player": 2,
+     "distance": 455
+    }
+   ]
+  },
+  "smashes": [
+   {
+    "second": "43.50",
+    "cause": "worker",
+    "paneAreaOverVehicle": 0,
+    "frame": "lift-smash-turned-round-2-second-43.50-worker-1280x720.png"
+   },
+   {
+    "second": "47.92",
+    "cause": "worker",
+    "paneAreaOverVehicle": 0,
+    "frame": "lift-smash-turned-round-2-second-47.92-worker-1280x720.png"
+   }
+  ],
+  "episodes": [
+   {
+    "kind": "turned pane over car",
+    "from": "16.73",
+    "steps": 4,
+    "area": 285,
+    "frame": null,
+    "to": "16.75"
+   },
+   {
+    "kind": "turned pane over car",
+    "from": "46.82",
+    "steps": 60,
+    "area": 3918,
+    "frame": "lift-clip-turned-round-2-second-46.93-turned-pane-over-car-1280x720.png",
+    "to": "47.43"
+   }
+  ],
+  "delivered": 1,
+  "panesNeeded": 3,
+  "smashed": 2
+ },
+ {
+  "roundName": "truckStreet",
+  "counts": {
+   "steps": 874,
+   "carrySteps": 781,
+   "lowPaneOverVehicle": 0,
+   "raisedPaneOverVehicle": 0,
+   "turnedPaneInsideTruck": 0,
+   "turnedPaneInsideCar": 0,
+   "workerBodyOverVehicle": 1,
+   "smashWithoutPictureContact": 0,
+   "lyingInVehicle": 0,
+   "teleports": []
+  },
+  "smashes": [],
+  "episodes": [],
+  "delivered": 2,
+  "panesNeeded": 2,
+  "smashed": 0
+ }
+]

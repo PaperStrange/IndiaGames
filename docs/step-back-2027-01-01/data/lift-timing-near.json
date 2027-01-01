@@ -1,0 +1,72 @@
+[
+ {
+  "name": "lift-when-near",
+  "seed": "2",
+  "smash": "low",
+  "atSecond": "3.93",
+  "released": null,
+  "lifted": {
+   "atSecond": "3.92",
+   "gapInPicture": 37,
+   "frontToLine": 5,
+   "frame": "lift-timing-lift-when-near-seed-2-lifted-1280x720.png"
+  },
+  "frame": "lift-timing-lift-when-near-seed-2-smash-1280x720.png"
+ },
+ {
+  "name": "lift-when-near",
+  "seed": "3",
+  "smash": "low",
+  "atSecond": "3.72",
+  "released": null,
+  "lifted": {
+   "atSecond": "3.70",
+   "gapInPicture": 37,
+   "frontToLine": 5,
+   "frame": "lift-timing-lift-when-near-seed-3-lifted-1280x720.png"
+  },
+  "frame": "lift-timing-lift-when-near-seed-3-smash-1280x720.png"
+ },
+ {
+  "name": "lift-when-near",
+  "seed": "4",
+  "smash": null,
+  "released": null,
+  "lifted": null
+ },
+ {
+  "name": "lift-when-near",
+  "seed": "7",
+  "smash": null,
+  "released": null,
+  "lifted": null
+ },
+ {
+  "name": "lift-when-near",
+  "seed": "8",
+  "smash": null,
+  "released": null,
+  "lifted": null
+ },
+ {
+  "name": "lift-when-near",
+  "seed": "11",
+  "smash": "low",
+  "atSecond": "3.83",
+  "released": null,
+  "lifted": {
+   "atSecond": "3.82",
+   "gapInPicture": 37,
+   "frontToLine": 5,
+   "frame": "lift-timing-lift-when-near-seed-11-lifted-1280x720.png"
+  },
+  "frame": "lift-timing-lift-when-near-seed-11-smash-1280x720.png"
+ },
+ {
+  "name": "lift-when-near",
+  "seed": "13",
+  "smash": null,
+  "released": null,
+  "lifted": null
+ }
+]

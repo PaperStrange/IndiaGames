@@ -1,0 +1,143 @@
+== dare en narrow 
+== dare en usual 
+== dare en wide 
+   114 px at 0 s: "Language (L): English" OVER "Keyboard only   Pause: P   Mute: M" (0.004 of the lower, 0.006 of the upper)
+== dare zh-Hans narrow 
+== dare zh-Hans usual 
+== dare zh-Hans wide 
+== lift en narrow 
+== lift en usual 
+== lift en wide 
+   196 px at 0 s: "Language (L): English" OVER "Pause: P   Mute: M   0: save the log" (0.008 of the lower, 0.011 of the upper)
+   163 px at 0 s: partnerSign <partner-sign> OVER "C: play with / the computer" (0.009 of the lower, 0.036 of the upper)
+== lift zh-Hans narrow 
+== lift zh-Hans usual 
+== lift zh-Hans wide 
+== neighbours en narrow 
+   25166 px at 0 s: "Bring down walls for seven days. Every brick builds the new house." OVER #0:Graphics (0.07 of the lower, 0.402 of the upper)
+   11393 px at 0 s: "Press Space or tap to start" OVER #0:Graphics (0.032 of the lower, 0.344 of the upper)
+   14083 px at 0 s: "Key 0 saves the log" OVER #0:Graphics (0.039 of the lower, 1 of the upper)
+   5214 px at 0 s: "v0.1.0" OVER #0:Graphics (0.014 of the lower, 1 of the upper)
+   15412 px at 0 s: "Language (L): English" OVER #0:Graphics (0.043 of the lower, 1 of the upper)
+   508 px at 4 s: "Chip: ← →   Hammer: Space   Pause: P   Mute: M" OVER wall (0.012 of the lower, 0.015 of the upper)
+== neighbours en usual 
+   26442 px at 0 s: "Bring down walls for seven days. Every brick builds the new house." OVER #0:Graphics (0.073 of the lower, 0.4 of the upper)
+   13001 px at 0 s: "Press Space or tap to start" OVER #0:Graphics (0.036 of the lower, 0.354 of the upper)
+   14912 px at 0 s: "Key 0 saves the log" OVER #0:Graphics (0.041 of the lower, 1 of the upper)
+   5629 px at 0 s: "v0.1.0" OVER #0:Graphics (0.016 of the lower, 1 of the upper)
+   16991 px at 0 s: "Language (L): English" OVER #0:Graphics (0.047 of the lower, 1 of the upper)
+   25 px at 0.5 s: "Key 0 saves the log" OVER wall (0.001 of the lower, 0.002 of the upper)
+   572 px at 4 s: "Chip: ← →   Hammer: Space   Pause: P   Mute: M" OVER wall (0.014 of the lower, 0.017 of the upper)
+== neighbours en wide 
+   24987 px at 0 s: "Bring down walls for seven days. Every brick builds the new house." OVER #0:Graphics (0.069 of the lower, 0.405 of the upper)
+   14474 px at 0 s: "Press Space or tap to start" OVER #0:Graphics (0.04 of the lower, 0.352 of the upper)
+   17104 px at 0 s: "Key 0 saves the log" OVER #0:Graphics (0.047 of the lower, 1 of the upper)
+   6434 px at 0 s: "v0.1.0" OVER #0:Graphics (0.018 of the lower, 1 of the upper)
+   18921 px at 0 s: "Language (L): English" OVER #0:Graphics (0.052 of the lower, 1 of the upper)
+   27 px at 0.5 s: "Key 0 saves the log" OVER wall (0.001 of the lower, 0.002 of the upper)
+   569 px at 4 s: "Chip: ← →   Hammer: Space   Pause: P   Mute: M" OVER wall (0.013 of the lower, 0.014 of the upper)
+== neighbours zh-Hans narrow 
+   16501 px at 0 s: "连续七天推倒旧墙，每一块砖都用来盖新房子。" OVER #0:Graphics (0.046 of the lower, 0.399 of the upper)
+   9970 px at 0 s: "按空格键或点击屏幕开始" OVER #0:Graphics (0.028 of the lower, 0.344 of the upper)
+   11160 px at 0 s: "按 0 键保存记录" OVER #0:Graphics (0.031 of the lower, 1 of the upper)
+   5214 px at 0 s: "v0.1.0" OVER #0:Graphics (0.014 of the lower, 1 of the upper)
+   12834 px at 0 s: "语言 (L)：简体中文" OVER #0:Graphics (0.036 of the lower, 1 of the upper)
+   513 px at 4 s: "凿墙：← →   锤子：空格   暂停：P   静音：M" OVER wall (0.012 of the lower, 0.018 of the upper)
+== neighbours zh-Hans usual 
+   17246 px at 0 s: "连续七天推倒旧墙，每一块砖都用来盖新房子。" OVER #0:Graphics (0.048 of the lower, 0.402 of the upper)
+   10907 px at 0 s: "按空格键或点击屏幕开始" OVER #0:Graphics (0.03 of the lower, 0.354 of the upper)
+   11659 px at 0 s: "按 0 键保存记录" OVER #0:Graphics (0.032 of the lower, 1 of the upper)
+   5629 px at 0 s: "v0.1.0" OVER #0:Graphics (0.016 of the lower, 1 of the upper)
+   13591 px at 0 s: "语言 (L)：简体中文" OVER #0:Graphics (0.038 of the lower, 1 of the upper)
+   27 px at 0.5 s: "按 0 键保存记录" OVER wall (0.001 of the lower, 0.002 of the upper)
+   567 px at 4 s: "凿墙：← →   锤子：空格   暂停：P   静音：M" OVER wall (0.013 of the lower, 0.019 of the upper)
+== neighbours zh-Hans wide 
+   17246 px at 0 s: "连续七天推倒旧墙，每一块砖都用来盖新房子。" OVER #0:Graphics (0.048 of the lower, 0.402 of the upper)
+   10669 px at 0 s: "按空格键或点击屏幕开始" OVER #0:Graphics (0.03 of the lower, 0.351 of the upper)
+   11961 px at 0 s: "按 0 键保存记录" OVER #0:Graphics (0.033 of the lower, 1 of the upper)
+   6434 px at 0 s: "v0.1.0" OVER #0:Graphics (0.018 of the lower, 1 of the upper)
+   14144 px at 0 s: "语言 (L)：简体中文" OVER #0:Graphics (0.039 of the lower, 1 of the upper)
+   27 px at 0.5 s: "按 0 键保存记录" OVER wall (0.001 of the lower, 0.002 of the upper)
+   569 px at 4 s: "凿墙：← →   锤子：空格   暂停：P   静音：M" OVER wall (0.013 of the lower, 0.018 of the upper)
+== potato en narrow 
+   23616 px at 0 s: "SAME POTATO" OVER #1:Image <potato> (0.14 of the lower, 1 of the upper)
+== potato en usual 
+   24016 px at 0 s: "SAME POTATO" OVER #1:Image <potato> (0.142 of the lower, 1 of the upper)
+== potato en wide 
+   24454 px at 0 s: "SAME POTATO" OVER #1:Image <potato> (0.145 of the lower, 1 of the upper)
+== potato zh-Hans narrow 
+   23616 px at 0 s: "SAME POTATO" OVER #1:Image <potato> (0.14 of the lower, 1 of the upper)
+== potato zh-Hans usual 
+   24016 px at 0 s: "SAME POTATO" OVER #1:Image <potato> (0.142 of the lower, 1 of the upper)
+== potato zh-Hans wide 
+   24454 px at 0 s: "SAME POTATO" OVER #1:Image <potato> (0.145 of the lower, 1 of the upper)
+== run en narrow 
+   22140 px at 0 s: "New: the one in the blue star hunts. / The mouse runs slower." OVER #0:Graphics (0.138 of the lower, 0.56 of the upper)
+   2856 px at 0 s: "Player 1   Run: W A S D   Pounce: Space" OVER #0:Graphics (0.018 of the lower, 0.104 of the upper)
+   15138 px at 0 s: "Press Enter or tap here" OVER #0:Graphics (0.095 of the lower, 0.463 of the upper)
+   13006 px at 0 s: "Player 2   Run: arrows   Pounce: Enter" OVER #0:Graphics (0.081 of the lower, 0.497 of the upper)
+   11806 px at 0 s: "Keyboard only   Pause: P   Mute: M" OVER #0:Graphics (0.074 of the lower, 0.49 of the upper)
+   14284 px at 0 s: "Language (L): English" OVER #0:Graphics (0.089 of the lower, 0.927 of the upper)
+   16 px at 0 s: "Now YOU Run!" OVER #2:Graphics (0 of the lower, 0 of the upper)
+   206 px at 0.5 s: "New: the one in the blue star hunts. / The mouse runs slower." OVER #3:Graphics (0.005 of the lower, 0.005 of the upper)
+   15453 px at 1.5 s: "Now YOU Run!" OVER #1:Graphics (0.294 of the lower, 0.363 of the upper)
+   12109 px at 1.5 s: "New: the one in the blue star hunts. / The mouse runs slower." OVER #1:Graphics (0.231 of the lower, 0.306 of the upper)
+== run en usual 
+   23547 px at 0 s: "New: the one in the blue star hunts. / The mouse runs slower." OVER #0:Graphics (0.147 of the lower, 0.542 of the upper)
+   2902 px at 0 s: "Player 1   Run: W A S D   Pounce: Space" OVER #0:Graphics (0.018 of the lower, 0.103 of the upper)
+   15638 px at 0 s: "Press Enter or tap here" OVER #0:Graphics (0.098 of the lower, 0.463 of the upper)
+   13483 px at 0 s: "Player 2   Run: arrows   Pounce: Enter" OVER #0:Graphics (0.084 of the lower, 0.497 of the upper)
+   12331 px at 0 s: "Keyboard only   Pause: P   Mute: M" OVER #0:Graphics (0.077 of the lower, 0.49 of the upper)
+   15475 px at 0 s: "Language (L): English" OVER #0:Graphics (0.097 of the lower, 0.911 of the upper)
+   419 px at 1 s: "New: the one in the blue star hunts. / The mouse runs slower." OVER #3:Graphics (0.01 of the lower, 0.01 of the upper)
+   16393 px at 1.5 s: "Now YOU Run!" OVER #1:Graphics (0.312 of the lower, 0.356 of the upper)
+   12887 px at 1.5 s: "New: the one in the blue star hunts. / The mouse runs slower." OVER #1:Graphics (0.245 of the lower, 0.296 of the upper)
+== run en wide 
+   27199 px at 0 s: "New: the one in the blue star hunts. / The mouse runs slower." OVER #0:Graphics (0.17 of the lower, 0.534 of the upper)
+   4624 px at 0 s: "Player 1   Run: W A S D   Pounce: Space" OVER #0:Graphics (0.029 of the lower, 0.141 of the upper)
+   18064 px at 0 s: "Press Enter or tap here" OVER #0:Graphics (0.113 of the lower, 0.461 of the upper)
+   15848 px at 0 s: "Player 2   Run: arrows   Pounce: Enter" OVER #0:Graphics (0.099 of the lower, 0.497 of the upper)
+   14449 px at 0 s: "Keyboard only   Pause: P   Mute: M" OVER #0:Graphics (0.09 of the lower, 0.491 of the upper)
+   16572 px at 0 s: "Language (L): English" OVER #0:Graphics (0.103 of the lower, 0.876 of the upper)
+   23 px at 0 s: "New: the one in the blue star hunts. / The mouse runs slower." OVER #2:Graphics (0.001 of the lower, 0 of the upper)
+   1307 px at 0 s: "New: the one in the blue star hunts. / The mouse runs slower." OVER #3:Graphics (0.032 of the lower, 0.026 of the upper)
+   53 px at 0 s: "Player 2   Run: arrows   Pounce: Enter" OVER "Player 1   Run: W A S D   Pounce: Space" (0.002 of the lower, 0.002 of the upper)
+   7 px at 0 s: the edge of the picture OVER "Player 1   Run: W A S D   Pounce: Space" (null of the lower, null of the upper)
+   564 px at 0 s: "Language (L): English" OVER "Keyboard only   Pause: P   Mute: M" (0.019 of the lower, 0.03 of the upper)
+   16241 px at 1.5 s: "Now YOU Run!" OVER #1:Graphics (0.309 of the lower, 0.318 of the upper)
+   12881 px at 1.5 s: "New: the one in the blue star hunts. / The mouse runs slower." OVER #1:Graphics (0.245 of the lower, 0.253 of the upper)
+== run zh-Hans narrow 
+   15193 px at 0 s: "新：在蓝星里的一方追。 / 老鼠跑得比以前慢。" OVER #0:Graphics (0.095 of the lower, 0.573 of the upper)
+   1122 px at 0 s: "玩家1   跑：W A S D   扑：空格" OVER #0:Graphics (0.007 of the lower, 0.054 of the upper)
+   12396 px at 0 s: "Enter 键或点击这里" OVER #0:Graphics (0.077 of the lower, 0.457 of the upper)
+   10030 px at 0 s: "玩家2   跑：方向键   扑：Enter" OVER #0:Graphics (0.063 of the lower, 0.496 of the upper)
+   9440 px at 0 s: "用键盘玩   暂停：P   静音：M" OVER #0:Graphics (0.059 of the lower, 0.487 of the upper)
+   12409 px at 0 s: "语言 (L)：简体中文" OVER #0:Graphics (0.077 of the lower, 0.967 of the upper)
+   15454 px at 2.5 s: "现在轮到你跑！" OVER #1:Graphics (0.294 of the lower, 0.37 of the upper)
+   12102 px at 2.5 s: "新：在蓝星里的一方追。 / 老鼠跑得比以前慢。" OVER #1:Graphics (0.23 of the lower, 0.457 of the upper)
+== run zh-Hans usual 
+   15878 px at 0 s: "新：在蓝星里的一方追。 / 老鼠跑得比以前慢。" OVER #0:Graphics (0.099 of the lower, 0.557 of the upper)
+   1130 px at 0 s: "玩家1   跑：W A S D   扑：空格" OVER #0:Graphics (0.007 of the lower, 0.054 of the upper)
+   12744 px at 0 s: "Enter 键或点击这里" OVER #0:Graphics (0.08 of the lower, 0.458 of the upper)
+   10334 px at 0 s: "玩家2   跑：方向键   扑：Enter" OVER #0:Graphics (0.065 of the lower, 0.496 of the upper)
+   9738 px at 0 s: "用键盘玩   暂停：P   静音：M" OVER #0:Graphics (0.061 of the lower, 0.487 of the upper)
+   13009 px at 0 s: "语言 (L)：简体中文" OVER #0:Graphics (0.081 of the lower, 0.957 of the upper)
+   16398 px at 1.5 s: "现在轮到你跑！" OVER #1:Graphics (0.312 of the lower, 0.367 of the upper)
+   12881 px at 1.5 s: "新：在蓝星里的一方追。 / 老鼠跑得比以前慢。" OVER #1:Graphics (0.245 of the lower, 0.452 of the upper)
+== run zh-Hans wide 
+   15878 px at 0 s: "新：在蓝星里的一方追。 / 老鼠跑得比以前慢。" OVER #0:Graphics (0.099 of the lower, 0.557 of the upper)
+   1581 px at 0 s: "玩家1   跑：W A S D   扑：空格" OVER #0:Graphics (0.01 of the lower, 0.068 of the upper)
+   13447 px at 0 s: "Enter 键或点击这里" OVER #0:Graphics (0.084 of the lower, 0.459 of the upper)
+   11193 px at 0 s: "玩家2   跑：方向键   扑：Enter" OVER #0:Graphics (0.07 of the lower, 0.496 of the upper)
+   10299 px at 0 s: "用键盘玩   暂停：P   静音：M" OVER #0:Graphics (0.064 of the lower, 0.488 of the upper)
+   13456 px at 0 s: "语言 (L)：简体中文" OVER #0:Graphics (0.084 of the lower, 0.951 of the upper)
+   19822 px at 2.5 s: "现在轮到你跑！" OVER #1:Graphics (0.315 of the lower, 0.448 of the upper)
+   15985 px at 2.5 s: "新：在蓝星里的一方追。 / 老鼠跑得比以前慢。" OVER #1:Graphics (0.254 of the lower, 0.561 of the upper)
+   73 px at 2.5 s: "1：一个人玩" OVER #1:Graphics (0.001 of the lower, 0.004 of the upper)
+   15 px at 2.5 s: "2：两个人玩" OVER #1:Graphics (0 of the lower, 0.001 of the upper)
+== ten en narrow 
+== ten en usual 
+== ten en wide 
+== ten zh-Hans narrow 
+== ten zh-Hans usual 
+== ten zh-Hans wide 

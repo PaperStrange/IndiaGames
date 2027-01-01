@@ -1,0 +1,805 @@
+{
+ "lift": {
+  "wordCount": 70,
+  "textCount": 12,
+  "textShare": 0.2865744357638889,
+  "pictures": [
+   {
+    "texture": "player-two-stand",
+    "share": 0.011539713541666666,
+    "box": [
+     742,
+     307,
+     838,
+     470
+    ]
+   },
+   {
+    "texture": "player-one-stand",
+    "share": 0.007779947916666667,
+    "box": [
+     483,
+     299,
+     542,
+     468
+    ]
+   },
+   {
+    "texture": "partner-sign",
+    "share": 0.004906684027777778,
+    "box": [
+     971,
+     572,
+     1046,
+     631
+    ]
+   },
+   {
+    "texture": "sound-on",
+    "share": 0.0007063802083333334,
+    "box": [
+     1112,
+     26,
+     1152,
+     61
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "text": "Lift Your End!",
+    "box": [
+     436,
+     14,
+     842,
+     64
+    ]
+   },
+   {
+    "text": "You two are one team. / Carry 3 whole panes of glass across in 60 seconds to win.",
+    "box": [
+     233,
+     86,
+     1046,
+     169
+    ]
+   },
+   {
+    "text": "New: try a pull first. Trucks are faster!",
+    "box": [
+     381,
+     241,
+     898,
+     290
+    ]
+   },
+   {
+    "text": "Both press to start",
+    "box": [
+     508,
+     186,
+     771,
+     235
+    ]
+   },
+   {
+    "text": "Press Space",
+    "box": [
+     46,
+     313,
+     283,
+     386
+    ]
+   },
+   {
+    "text": "Press Enter",
+    "box": [
+     1003,
+     313,
+     1226,
+     386
+    ]
+   },
+   {
+    "text": "Player 1 / Walk: W A S D / Lift: hold Space",
+    "box": [
+     52,
+     421,
+     277,
+     538
+    ]
+   },
+   {
+    "text": "Player 2 / Walk: arrows / Lift: hold Enter",
+    "box": [
+     1009,
+     421,
+     1220,
+     538
+    ]
+   },
+   {
+    "text": "Pause: P   Mute: M   0: save the log",
+    "box": [
+     397,
+     646,
+     882,
+     695
+    ]
+   },
+   {
+    "text": "v0.2.1",
+    "box": [
+     1161,
+     646,
+     1255,
+     695
+    ]
+   },
+   {
+    "text": "Language (L): English",
+    "box": [
+     24,
+     646,
+     339,
+     695
+    ]
+   },
+   {
+    "text": "C: play with / the computer",
+    "box": [
+     1055,
+     560,
+     1258,
+     643
+    ]
+   }
+  ]
+ },
+ "dare": {
+  "wordCount": 58,
+  "textCount": 13,
+  "textShare": 0.4065299479166667,
+  "pictures": [
+   {
+    "texture": "cat-ahead",
+    "share": 0.023761935763888888,
+    "box": [
+     42,
+     223,
+     193,
+     416
+    ]
+   },
+   {
+    "texture": "butler",
+    "share": 0.016682942708333332,
+    "box": [
+     1107,
+     221,
+     1232,
+     416
+    ]
+   },
+   {
+    "texture": "sound-on",
+    "share": 0.0044444444444444444,
+    "box": [
+     1100,
+     20,
+     1163,
+     83
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "text": "Don't You Dare!",
+    "box": [
+     247,
+     35,
+     1032,
+     209
+    ]
+   },
+   {
+    "text": "CAT: break 12 to win!",
+    "box": [
+     237,
+     200,
+     622,
+     267
+    ]
+   },
+   {
+    "text": "BUTLER: outlast the clock!",
+    "box": [
+     650,
+     203,
+     1049,
+     264
+    ]
+   },
+   {
+    "text": "Save the log: 0   v0.1.0",
+    "box": [
+     924,
+     646,
+     1255,
+     695
+    ]
+   },
+   {
+    "text": "1: Alone",
+    "box": [
+     383,
+     285,
+     556,
+     362
+    ]
+   },
+   {
+    "text": "2: Two players",
+    "box": [
+     671,
+     284,
+     948,
+     363
+    ]
+   },
+   {
+    "text": "Both players press to start",
+    "box": [
+     433,
+     373,
+     846,
+     433
+    ]
+   },
+   {
+    "text": "Press Space or tap here",
+    "box": [
+     94,
+     438,
+     545,
+     526
+    ]
+   },
+   {
+    "text": "Player 1   Run: A D   Act: Space",
+    "box": [
+     100,
+     536,
+     539,
+     586
+    ]
+   },
+   {
+    "text": "Press Enter or tap here",
+    "box": [
+     742,
+     438,
+     1177,
+     526
+    ]
+   },
+   {
+    "text": "Player 2   Run: ← →   Act: Enter",
+    "box": [
+     738,
+     536,
+     1181,
+     586
+    ]
+   },
+   {
+    "text": "Keyboard only   Pause: P   Mute: M",
+    "box": [
+     392,
+     588,
+     887,
+     638
+    ]
+   },
+   {
+    "text": "Language (L): English",
+    "box": [
+     22,
+     637,
+     354,
+     695
+    ]
+   }
+  ]
+ },
+ "run": {
+  "wordCount": 60,
+  "textCount": 12,
+  "textShare": 0.34423502604166667,
+  "pictures": [
+   {
+    "texture": "circle-row",
+    "share": 0.028559027777777777,
+    "box": [
+     448,
+     125,
+     831,
+     194
+    ]
+   },
+   {
+    "texture": "player-mouse",
+    "share": 0.019035373263888888,
+    "box": [
+     99,
+     236,
+     270,
+     405
+    ]
+   },
+   {
+    "texture": "player-two-elephant",
+    "share": 0.017999131944444444,
+    "box": [
+     1031,
+     241,
+     1177,
+     417
+    ]
+   },
+   {
+    "texture": "player-mouse",
+    "share": 0.0007183159722222222,
+    "box": [
+     42,
+     467,
+     74,
+     498
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "text": "Now YOU Run!",
+    "box": [
+     392,
+     5,
+     887,
+     124
+    ]
+   },
+   {
+    "text": "New: the one in the blue star hunts. / The mouse runs slower.",
+    "box": [
+     383,
+     197,
+     896,
+     294
+    ]
+   },
+   {
+    "text": "v0.2.0",
+    "box": [
+     1137,
+     646,
+     1255,
+     697
+    ]
+   },
+   {
+    "text": "1: Alone",
+    "box": [
+     383,
+     298,
+     556,
+     375
+    ]
+   },
+   {
+    "text": "2: Two players",
+    "box": [
+     673,
+     297,
+     946,
+     376
+    ]
+   },
+   {
+    "text": "Both players press to start",
+    "box": [
+     431,
+     379,
+     848,
+     442
+    ]
+   },
+   {
+    "text": "Press Space or tap here",
+    "box": [
+     93,
+     438,
+     546,
+     526
+    ]
+   },
+   {
+    "text": "Player 1   Run: W A S D   Pounce: Space",
+    "box": [
+     42,
+     531,
+     597,
+     591
+    ]
+   },
+   {
+    "text": "Press Enter or tap here",
+    "box": [
+     742,
+     438,
+     1177,
+     526
+    ]
+   },
+   {
+    "text": "Player 2   Run: arrows   Pounce: Enter",
+    "box": [
+     692,
+     532,
+     1227,
+     591
+    ]
+   },
+   {
+    "text": "Keyboard only   Pause: P   Mute: M",
+    "box": [
+     391,
+     590,
+     888,
+     648
+    ]
+   },
+   {
+    "text": "Language (L): English",
+    "box": [
+     22,
+     637,
+     357,
+     695
+    ]
+   }
+  ]
+ },
+ "potato": {
+  "wordCount": 66,
+  "textCount": 11,
+  "textShare": 0.25076280381944444,
+  "pictures": [
+   {
+    "texture": "potato",
+    "share": 0.18317057291666666,
+    "box": [
+     77,
+     35,
+     1219,
+     227
+    ]
+   },
+   {
+    "texture": "hand",
+    "share": 0.0008441840277777778,
+    "box": [
+     46,
+     473,
+     79,
+     503
+    ]
+   },
+   {
+    "texture": "sound-on",
+    "share": 0.0007063802083333334,
+    "box": [
+     1112,
+     34,
+     1152,
+     69
+    ]
+   },
+   {
+    "texture": "hand-two",
+    "share": 0.000693359375,
+    "box": [
+     694,
+     475,
+     728,
+     505
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "text": "SAME POTATO",
+    "box": [
+     237,
+     100,
+     1041,
+     187
+    ]
+   },
+   {
+    "text": "Resell the same potato for more. It bursts on somebody who already paid.",
+    "box": [
+     68,
+     300,
+     1211,
+     355
+    ]
+   },
+   {
+    "text": "Small Potatoes",
+    "box": [
+     493,
+     228,
+     786,
+     290
+    ]
+   },
+   {
+    "text": "v0.2.0",
+    "box": [
+     1174,
+     660,
+     1254,
+     681
+    ]
+   },
+   {
+    "text": "Both players press to start",
+    "box": [
+     427,
+     375,
+     852,
+     430
+    ]
+   },
+   {
+    "text": "Press Space or tap here",
+    "box": [
+     99,
+     451,
+     540,
+     528
+    ]
+   },
+   {
+    "text": "Player 1   Sell or buy: Space / Touch: left half   Gamepad 1: button A",
+    "box": [
+     73,
+     555,
+     566,
+     616
+    ]
+   },
+   {
+    "text": "Press Enter or tap here",
+    "box": [
+     747,
+     451,
+     1172,
+     528
+    ]
+   },
+   {
+    "text": "Player 2   Sell or buy: Enter / Touch: right half   Gamepad 2: button A",
+    "box": [
+     701,
+     555,
+     1218,
+     616
+    ]
+   },
+   {
+    "text": "Pause: P   Mute: M",
+    "box": [
+     518,
+     651,
+     760,
+     673
+    ]
+   },
+   {
+    "text": "Language (L): English",
+    "box": [
+     24,
+     646,
+     347,
+     695
+    ]
+   }
+  ]
+ },
+ "ten": {
+  "wordCount": 27,
+  "textCount": 6,
+  "textShare": 0.07545355902777778,
+  "pictures": [
+   {
+    "texture": "person-reader",
+    "share": 0.018125,
+    "box": [
+     940,
+     412,
+     1099,
+     535
+    ]
+   },
+   {
+    "texture": "person-baker",
+    "share": 0.017986111111111112,
+    "box": [
+     50,
+     412,
+     209,
+     535
+    ]
+   },
+   {
+    "texture": "alarm-ear",
+    "share": 0.01455078125,
+    "box": [
+     1113,
+     390,
+     1230,
+     541
+    ]
+   },
+   {
+    "texture": "person-reader",
+    "share": 0.013715277777777778,
+    "box": [
+     952,
+     332,
+     1103,
+     443
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "text": "Open After Ten",
+    "box": [
+     261,
+     126,
+     1015,
+     227
+    ]
+   },
+   {
+    "text": "v0.4.0",
+    "box": [
+     1174,
+     660,
+     1254,
+     681
+    ]
+   },
+   {
+    "text": "Press Space or tap to start",
+    "box": [
+     410,
+     439,
+     870,
+     474
+    ]
+   },
+   {
+    "text": "Turn: ← →   Cut: Space   Answer: ↑ ↓   Or tap   Pause: P   Mute: M",
+    "box": [
+     202,
+     572,
+     1076,
+     599
+    ]
+   },
+   {
+    "text": "Language (L): English",
+    "box": [
+     24,
+     646,
+     347,
+     695
+    ]
+   },
+   {
+    "text": "Look (C): Loud Slant",
+    "box": [
+     846,
+     646,
+     1149,
+     695
+    ]
+   }
+  ]
+ },
+ "neighbours": {
+  "wordCount": 37,
+  "textCount": 7,
+  "textShare": 0.27498697916666665,
+  "pictures": [
+   {
+    "texture": "sound-on",
+    "share": 0.0007052951388888889,
+    "box": [
+     1112,
+     34,
+     1152,
+     69
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "text": "MIND THE NEIGHBOURS",
+    "box": [
+     171,
+     14,
+     988,
+     153
+    ]
+   },
+   {
+    "text": "Bring down walls for seven days. Every brick builds the new house.",
+    "box": [
+     67,
+     152,
+     1212,
+     239
+    ]
+   },
+   {
+    "text": "Press Space or tap to start",
+    "box": [
+     360,
+     222,
+     919,
+     301
+    ]
+   },
+   {
+    "text": "Chip: ← →   Hammer: Space   Pause: P   Mute: M",
+    "box": [
+     301,
+     293,
+     978,
+     354
+    ]
+   },
+   {
+    "text": "Key 0 saves the log",
+    "box": [
+     532,
+     643,
+     826,
+     698
+    ]
+   },
+   {
+    "text": "v0.1.0",
+    "box": [
+     1145,
+     646,
+     1255,
+     697
+    ]
+   },
+   {
+    "text": "Language (L): English",
+    "box": [
+     22,
+     641,
+     357,
+     699
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,3 @@
+cat: marks in view before 0, 2 steps after the press 1, 30 steps later 0; cat x 250, butler x 544
+butler: marks in view before 0, 2 steps after the press 1, 30 steps later 0; cat x 250, butler x 544
+Problems: 0

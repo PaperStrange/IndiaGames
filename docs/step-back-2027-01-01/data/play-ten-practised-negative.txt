@@ -1,0 +1,105 @@
+round 1: 60.5 s; result screen: Open After Ten | Rent paid. Open tomorrow. | Night | Tools | Profit | Rent | Left | 1 | 0 | +158 | −40 | 128 | Wenna will be back. | Press Space or tap to go on
+round 2: 68.7 s; result screen: Open After Ten | Rent paid. Open tomorrow. | Night | Tools | Profit | Rent | Left | 1 | 0 | +158 | −40 | 128 | 2 | 0 | +120 | −65 | 183 | Wenna will be back. | Press Space or tap to go on
+round 3: 68.7 s; result screen: Open After Ten | Rent paid. Open tomorrow. | Night | Tools | Profit | Rent | Left | 1 | 0 | +158 | −40 | 128 | 2 | 0 | +120 | −65 | 183 | 3 | 0 | +147 | −80 | 250 | Wenna lost the hand. Under WILD, her box hides 9 fruit from the check. | Press Space or tap to go on
+textOnText: 0 of 398 moments (0%); 
+textOnPeople: 3 of 398 moments (1%); round 1, second 59.5: "+12" on person-stranger-2 45% ; round 2, second 30.0: "+5" on person-stranger-2 32% ; round 3, second 19.5: "+6" on person-stranger-2 32%
+thingOnText: 0 of 398 moments (0%); 
+ten-practised-negative: 137 frames, 404 samples, problems: none
+  5716 px (0.173 of lower, 0.337 of upper), 3 of 404 samples, play, round 1, second 47.5: "Light under half: 2 less" OVER #39:Image <rays-wild-full>
+  5716 px (0.173 of lower, 0.337 of upper), 1 of 404 samples, play, round 3, second 60.5: "Light under half: 2 less" OVER #40:Image <rays-sealed-full>
+  5211 px (0.026 of lower, 1 of upper), 3 of 404 samples, over, result 1: "Press Space or tap to go on" OVER #0:Layer
+  4715 px (0.271 of lower, 0.278 of upper), 1 of 404 samples, play, round 1, second 43.0: "Light under half: 2 less" OVER #40:Image <rays-sealed-end>
+  4715 px (0.271 of lower, 0.278 of upper), 3 of 404 samples, play, round 2, second 29.5: "Light under half: 2 less" OVER #39:Image <rays-wild-end>
+  4092 px (0.124 of lower, 0.546 of upper), 5 of 404 samples, play, round 1, second 3.5: "Stock −3" OVER #37:Image <rays-sealed-full>
+  3403 px (0.134 of lower, 0.631 of upper), 2 of 404 samples, play, round 2, second 44.5: "+0" OVER "Osric: I saw nothing here. Nice shop."
+  3088 px (0.177 of lower, 0.412 of upper), 3 of 404 samples, play, round 1, second 24.0: "Stock −3" OVER #37:Image <rays-sealed-end>
+  2997 px (0.116 of lower, 0.569 of upper), 3 of 404 samples, play, round 2, second 33.5: "+5" OVER "Mirrin: The smallest one. No. Smaller."
+  2710 px (0.096 of lower, 1 of upper), 64 of 404 samples, play, round 2, second 0.0: "SEALED" OVER #41:Container.0:Rectangle
+  2294 px (0.089 of lower, 1 of upper), 4 of 404 samples, play, round 1, second 35.0: "↑ SEALED" OVER answerPlates.0.list.0
+  2275 px (0.088 of lower, 1 of upper), 4 of 404 samples, play, round 2, second 43.0: "↓ SAY NO" OVER answerPlates.1.list.0
+  1950 px (0.066 of lower, 0.26 of upper), 2 of 404 samples, play, round 1, second 57.5: "Stock −3" OVER beam <beam>
+  1950 px (0.076 of lower, 1 of upper), 4 of 404 samples, play, round 2, second 43.0: "↑ GIVE IT" OVER answerPlates.0.list.0
+  1797 px (0.064 of lower, 1 of upper), 64 of 404 samples, play, round 2, second 0.0: "WILD" OVER #40:Container.0:Rectangle
+  1777 px (0.069 of lower, 1 of upper), 4 of 404 samples, play, round 1, second 35.0: "↓ WILD" OVER answerPlates.1.list.0
+  1360 px (0.664 of lower, 0.04 of upper), 3 of 404 samples, play, round 3, second 29.0: "One more wild sale calls the check" OVER #37:Image <window-frame>
+  1360 px (0.664 of lower, 0.041 of upper), 6 of 404 samples, play, round 2, second 30.5: "CHECK! Turn away from wild fruit" OVER #37:Image <window-frame>
+  1294 px (0.072 of lower, 0.173 of upper), 1 of 404 samples, play, round 1, second 49.0: "Stock −3" OVER #37:Image <rays-sealed-open>
+  976 px (0.477 of lower, 0.032 of upper), 1 of 404 samples, play, round 2, second 55.5: "The search light found nothing" OVER #38:Image <window-frame>
+  889 px (0.394 of lower, 0.032 of upper), 2 of 404 samples, play, round 2, second 43.0: "Osric: Meter check. One fruit. I pay later." OVER spot <spot>
+  877 px (0.386 of lower, 0.167 of upper), 3 of 404 samples, play, round 2, second 38.5: "+5" OVER spot <spot>
+  852 px (0.323 of lower, 0.05 of upper), 7 of 404 samples, play, round 2, second 27.5: "Light under half: 2 less" OVER sparks
+  794 px (0.35 of lower, 0.031 of upper), 3 of 404 samples, play, round 3, second 31.5: "Mirrin: The smallest one. No. Smaller." OVER spot <spot>
+  787 px (0.348 of lower, 0.028 of upper), 2 of 404 samples, play, round 3, second 49.5: "Lorcan: Sealed, please. I am still famous." OVER spot <spot>
+  783 px (0.346 of lower, 0.029 of upper), 5 of 404 samples, play, round 3, second 23.5: "Wenna: They took it. Have my roof fruit." OVER spot <spot>
+  778 px (0.346 of lower, 0.03 of upper), 4 of 404 samples, play, round 2, second 25.0: "Wenna: Odd. It just said my full name." OVER spot <spot>
+  640 px (0.455 of lower, 0.1 of upper), 10 of 404 samples, play, round 1, second 59.5: "+12" OVER leavingFigures.0.list.5 <person-stranger-2>
+  530 px (0.223 of lower, 0.071 of upper), 8 of 404 samples, play, round 1, second 3.5: "Stock −3" OVER sparks
+  456 px (0.016 of lower, 0.086 of upper), 1 of 404 samples, play, round 3, second 49.0: "+8" OVER "Lorcan: Sealed, please. I am still famous."
+  384 px (0.136 of lower, 0.015 of upper), 1 of 404 samples, play, round 2, second 33.5: "Mirrin: The smallest one. No. Smaller." OVER leavingFigures.0.list.5 <person-reseller>
+  368 px (0.102 of lower, 0.013 of upper), 1 of 404 samples, play, round 3, second 26.5: "Wenna: They took it. Have my roof fruit." OVER beamEdges.0 <beam-edge>
+  360 px (0.102 of lower, 0.014 of upper), 2 of 404 samples, play, round 2, second 32.5: "Mirrin: The smallest one. No. Smaller." OVER beamEdges.0 <beam-edge>
+  360 px (0.176 of lower, 0.068 of upper), 2 of 404 samples, play, round 3, second 49.0: "+8" OVER #38:Image <window-frame>
+  320 px (0.102 of lower, 0.013 of upper), 2 of 404 samples, play, round 2, second 44.0: "Osric: I saw nothing here. Nice shop." OVER beamEdges.0 <beam-edge>
+  320 px (0.102 of lower, 0.011 of upper), 4 of 404 samples, play, round 3, second 50.0: "Lorcan: Sealed, please. I am still famous." OVER beamEdges.0 <beam-edge>
+  256 px (0.082 of lower, 0.04 of upper), 2 of 404 samples, play, round 2, second 26.5: "+12" OVER beamEdges.0 <beam-edge>
+  192 px (0.068 of lower, 0.007 of upper), 4 of 404 samples, play, round 1, second 21.0: "Mirrin: The smallest one. No. Smaller." OVER neighbourFigures.2.list.5 <person-reseller>
+  168 px (1 of lower, 0.005 of upper), 12 of 404 samples, play, round 1, second 27.0: "One more wild sale calls the check" OVER #1:Image <head-at-home>
+  168 px (1 of lower, 0.005 of upper), 1 of 404 samples, play, round 1, second 33.5: "They took the wild fruit on your shelf" OVER #1:Image <head-at-home>
+  168 px (1 of lower, 0.005 of upper), 1 of 404 samples, play, round 1, second 35.0: "Wenna: My hand stops at ten. Sealed or wild?" OVER #1:Image <head-at-home>
+  168 px (1 of lower, 0.005 of upper), 2 of 404 samples, play, round 3, second 28.0: "Caught. They took the wild fruit" OVER #1:Image <head-at-home>
+  163 px (0.045 of lower, 0.022 of upper), 10 of 404 samples, play, round 1, second 57.5: "Stock −3" OVER glow <glow>
+  160 px (1 of lower, 0.03 of upper), 1 of 404 samples, play, round 2, second 64.0: "+3" OVER #1:Image <head-at-home>
+  144 px (1 of lower, 0.023 of upper), 72 of 404 samples, play, round 1, second 5.5: "+12" OVER #54:Image <coin>
+  144 px (1 of lower, 0.004 of upper), 33 of 404 samples, play, round 1, second 21.5: "One more wild sale calls the check" OVER #51:Image <coin>
+  144 px (1 of lower, 0.004 of upper), 36 of 404 samples, play, round 1, second 30.0: "CHECK! Turn away from wild fruit" OVER #52:Image <coin>
+  144 px (1 of lower, 0.005 of upper), 3 of 404 samples, play, round 2, second 27.5: "The search light found nothing" OVER #50:Image <coin>
+  144 px (1 of lower, 0.006 of upper), 2 of 404 samples, play, round 2, second 33.5: "Mirrin: The smallest one. No. Smaller." OVER #52:Image <coin>
+  144 px (1 of lower, 0.006 of upper), 4 of 404 samples, play, round 2, second 44.5: "Osric: I saw nothing here. Nice shop." OVER #53:Image <coin>
+  126 px (0.875 of lower, 0.033 of upper), 74 of 404 samples, play, round 1, second 60.0: "Coins 168" OVER #51:Image <coin>
+  93 px (0.646 of lower, 0.08 of upper), 17 of 404 samples, play, round 1, second 60.0: "Rent 40" OVER #54:Image <coin>
+  83 px (0.022 of lower, 0.576 of upper), 9 of 404 samples, play, round 1, second 21.5: #49:Image <coin> OVER "Pay the rent 7 nights in a row"
+  64 px (0.003 of lower, 0.002 of upper), 2 of 404 samples, play, round 3, second 49.0: "Lorcan: Sealed, please. I am still famous." OVER neighbourFigures.1.list.2 <person-poster>
+  53 px (0.024 of lower, 0.043 of upper), 1 of 404 samples, play, round 1, second 48.5: "C: Negative" OVER sparks
+  jump leavingFigures.0.list.0: 52 times, at most 48 px in one step
+  jump knife: 452 times, at most 429 px in one step
+  jump #0:Image: 3372 times, at most 664 px in one step
+  jump glow: 52 times, at most 976 px in one step
+  jump slices.0: 134 times, at most 946 px in one step
+  jump beam: 230 times, at most 54 px in one step
+  jump beamEdges.0: 460 times, at most 54 px in one step
+  jump neighbourFigures.0.list.0: 59 times, at most 72 px in one step
+  jump speech: 6 times, at most 96 px in one step
+  jump boardText: 2 times, at most 320 px in one step
+  texture #2:Image: changed 1379 times
+  texture #3:Image: changed 1379 times
+  texture meterDots.0: changed 37 times
+  texture knife: changed 234 times
+  texture #38:Image: changed 38 times
+  texture #36:Image: changed 30 times
+  texture slices.0: changed 5 times
+  texture slices.1: changed 5 times
+  texture #37:Image: changed 19 times
+  texture neighbourFigures.2.list.7: changed 52 times
+  texture #4:Image: changed 752 times
+  texture #5:Image: changed 594 times
+  texture leavingFigures.0.list.7: changed 51 times
+  texture #39:Image: changed 63 times
+  texture meterDots.1: changed 31 times
+  texture meterDots.2: changed 19 times
+  texture meterDots.3: changed 4 times
+  texture meterDots.4: changed 6 times
+  texture neighbourFigures.1.list.7: changed 52 times
+  texture meterDots.5: changed 4 times
+  texture neighbourFigures.0.list.0: changed 16 times
+  texture neighbourFigures.0.list.4: changed 6 times
+  texture neighbourFigures.0.list.2: changed 3 times
+  texture neighbourFigures.0.list.3: changed 3 times
+  texture neighbourFigures.0.list.7: changed 48 times
+  texture #6:Image: changed 232 times
+  texture #7:Image: changed 232 times
+  texture #40:Image: changed 24 times
+  texture leavingFigures.1.list.7: changed 2 times
+  texture neighbourFigures.1.list.0: changed 20 times
+  texture neighbourFigures.2.list.0: changed 15 times
+  texture leavingFigures.0.list.0: changed 3 times
+  texture farewellFigure: changed 2 times

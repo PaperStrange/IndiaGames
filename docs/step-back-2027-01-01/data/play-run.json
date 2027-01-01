@@ -1,0 +1,10452 @@
+{
+ "driverName": "run",
+ "parameters": {
+  "lang": "en",
+  "seed": "5"
+ },
+ "problems": [],
+ "sampleCount": 366,
+ "results": [
+  {
+   "steps": 3572,
+   "result": {
+    "reason": "timeUp",
+    "mode": "duo",
+    "players": [
+     {
+      "score": 18,
+      "catches": 1,
+      "cheeses": 15,
+      "turns": 9
+     },
+     {
+      "score": 34,
+      "catches": 8,
+      "cheeses": 10,
+      "turns": 10
+     }
+    ],
+    "leader": 1,
+    "inputs": [
+     "keys",
+     "keys"
+    ],
+    "roundNumber": 1,
+    "firstHunter": null
+   },
+   "texts": [
+    "Now YOU Run!",
+    "Time!",
+    "Player 2 wins",
+    "Player 1   Points 18   Catches 1   Cheese 15",
+    "Player 2   Points 34   Catches 8   Cheese 10",
+    "Rounds won   P1: 0   P2: 1   Ties: 0",
+    "Catch = 3, cheese = 1. Most points win!",
+    "Player 1 hunts first in the next round",
+    "Press Space or tap to play again",
+    "Title: T   New guests, count from 0: N   Save the session log: key 0"
+   ]
+  },
+  {
+   "steps": 3572,
+   "result": {
+    "reason": "timeUp",
+    "mode": "duo",
+    "players": [
+     {
+      "score": 22,
+      "catches": 2,
+      "cheeses": 16,
+      "turns": 10
+     },
+     {
+      "score": 34,
+      "catches": 7,
+      "cheeses": 13,
+      "turns": 17
+     }
+    ],
+    "leader": 1,
+    "inputs": [
+     "keys",
+     "keys"
+    ],
+    "roundNumber": 2,
+    "firstHunter": 0
+   },
+   "texts": [
+    "Now YOU Run!",
+    "Time!",
+    "Player 2 wins",
+    "Player 1   Points 22   Catches 2   Cheese 16",
+    "Player 2   Points 34   Catches 7   Cheese 13",
+    "Rounds won   P1: 0   P2: 2   Ties: 0",
+    "Catch = 3, cheese = 1. Most points win!",
+    "Player 1 hunts first in the next round",
+    "Press Space or tap to play again",
+    "Title: T   New guests, count from 0: N   Save the session log: key 0"
+   ]
+  },
+  {
+   "steps": 3572,
+   "result": {
+    "reason": "timeUp",
+    "mode": "duo",
+    "players": [
+     {
+      "score": 28,
+      "catches": 1,
+      "cheeses": 25,
+      "turns": 14
+     },
+     {
+      "score": 39,
+      "catches": 9,
+      "cheeses": 12,
+      "turns": 16
+     }
+    ],
+    "leader": 1,
+    "inputs": [
+     "keys",
+     "keys"
+    ],
+    "roundNumber": 3,
+    "firstHunter": 0
+   },
+   "texts": [
+    "Now YOU Run!",
+    "Time!",
+    "Player 2 wins",
+    "Player 1   Points 28   Catches 1   Cheese 25",
+    "Player 2   Points 39   Catches 9   Cheese 12",
+    "Rounds won   P1: 0   P2: 3   Ties: 0",
+    "Catch = 3, cheese = 1. Most points win!",
+    "Player 1 hunts first in the next round",
+    "Press Space or tap to play again",
+    "Title: T   New guests, count from 0: N   Save the session log: key 0"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "round": 1,
+   "second": 0,
+   "reasons": [
+    "scene play",
+    "text Catch = 3, cheese = 1. Most points win!",
+    "text RUN!",
+    "text CATCH!",
+    "text Who runs from whom?",
+    "text Time 57",
+    "text P1  0",
+    "text P2  0",
+    "text II",
+    "text W A S D: step on the floor star to hunt",
+    "text Arrows: run into the other one"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 1.8,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 2.6,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 2.7,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 4,
+   "reasons": [
+    "text Now YOU run!",
+    "text W A S D: run into the other one",
+    "text Arrows: step on the floor star to hunt"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 4.9,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 5,
+   "reasons": [
+    "text Now YOU run!",
+    "text Arrows: run into the other one"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 6,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 6.1,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 7.4,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 8.2,
+   "reasons": [
+    "text Now YOU run!",
+    "text W A S D: run into the other one"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 9.1,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 9.4,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 12.1,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 13.1,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 13.3,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 15.6,
+   "reasons": [
+    "text +3"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 16.1,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 17,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 17.5,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 18.6,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 19.5,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 19.6,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 20.5,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 21.4,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 22.6,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 23.5,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 25.3,
+   "reasons": [
+    "text +3"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 25.8,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 26.7,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 26.8,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 26.8,
+   "reasons": [
+    "text EAT!",
+    "text EAT!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 27.5,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 28.5,
+   "reasons": [
+    "text Now YOU run!",
+    "text CATCH!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 28.6,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 29.4,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 29.5,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 31.2,
+   "reasons": [
+    "text EAT!",
+    "text EAT!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 32,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 33.4,
+   "reasons": [
+    "text Now YOU run!",
+    "text CATCH!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 33.5,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 35.9,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 36.7,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 36.9,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 37.8,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 38,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 38.9,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 39.5,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 40.6,
+   "reasons": [
+    "text +3"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 41.1,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 42,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 42.4,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 43.5,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 44.4,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 45,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 46,
+   "reasons": [
+    "text +3"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 46.5,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 47.5,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 47.6,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 47.6,
+   "reasons": [
+    "text EAT!",
+    "text EAT!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 48.1,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 49,
+   "reasons": [
+    "text CATCH!",
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 49.5,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 50,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 50.3,
+   "reasons": [
+    "text +3"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 50.8,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 51.7,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 51.8,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 53.1,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 54,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 55.3,
+   "reasons": [
+    "text +3"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 55.8,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 56.8,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 57,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 59.5,
+   "reasons": [
+    "scene over",
+    "text Now YOU Run!",
+    "text Time!",
+    "text Player 2 wins",
+    "text Player 1   Points 18   Catches 1   Cheese 15",
+    "text Player 2   Points 34   Catches 8   Cheese 10",
+    "text Rounds won   P1: 0   P2: 1   Ties: 0",
+    "text Player 1 hunts first in the next round"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 0,
+   "reasons": [
+    "scene play",
+    "text CATCH!",
+    "text RUN!",
+    "text Who runs from whom?",
+    "text Time 57",
+    "text P1  0",
+    "text P2  0",
+    "text II",
+    "text W A S D: run into the other one",
+    "text Arrows: step on the floor star to hunt"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 1.8,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 2.1,
+   "reasons": [
+    "text W A S D: step on the floor star to hunt",
+    "text Arrows: run into the other one"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 2.2,
+   "reasons": [
+    "text EAT!",
+    "text EAT!",
+    "text Arrows: step on the floor star to hunt"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 2.9,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 4,
+   "reasons": [
+    "text Now YOU run!",
+    "text CATCH!",
+    "text Arrows: run into the other one"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 4.3,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 4.9,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 6.1,
+   "reasons": [
+    "text +3"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 6.6,
+   "reasons": [
+    "text Now YOU run!",
+    "text W A S D: run into the other one"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 7.5,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 8.8,
+   "reasons": [
+    "text Now YOU run!",
+    "text W A S D: step on the floor star to hunt"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 9.7,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 10,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 11,
+   "reasons": [
+    "text Now YOU run!",
+    "text W A S D: run into the other one"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 11.9,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 12.1,
+   "reasons": [
+    "text +3"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 12.6,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 13.5,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 15.4,
+   "reasons": [
+    "text +3"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 15.9,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 16.8,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 17.1,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 18.5,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 20.6,
+   "reasons": [
+    "text EAT!",
+    "text EAT!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 21.1,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 21.8,
+   "reasons": [
+    "text CATCH!",
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 22,
+   "reasons": [
+    "text EAT!",
+    "text EAT!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 22.5,
+   "reasons": [
+    "text Now YOU run!",
+    "text CATCH!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 23,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 23.4,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 23.6,
+   "reasons": [
+    "text EAT!",
+    "text EAT!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 24.6,
+   "reasons": [
+    "text Now YOU run!",
+    "text CATCH!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 25.5,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 26.5,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 27.2,
+   "reasons": [
+    "text +3"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 27.7,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 28.6,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 28.6,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 30.1,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 31,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 31.2,
+   "reasons": [
+    "text EAT!",
+    "text EAT!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 32,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 32.2,
+   "reasons": [
+    "text Now YOU run!",
+    "text CATCH!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 33.1,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 33.2,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 33.5,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 34.1,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 34.5,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 35.4,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 35.8,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 37.4,
+   "reasons": [
+    "text +3"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 37.9,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 38.8,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 38.9,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 38.9,
+   "reasons": [
+    "text EAT!",
+    "text EAT!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 40,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 41,
+   "reasons": [
+    "text Now YOU run!",
+    "text CATCH!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 41.9,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 42,
+   "reasons": [
+    "text +3"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 42.5,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 43.4,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 43.8,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 44.8,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 45.5,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 45.7,
+   "reasons": [
+    "text EAT!",
+    "text EAT!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 46.4,
+   "reasons": [
+    "text Now YOU run!",
+    "text CATCH!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 46.7,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 47.4,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 48,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 48.9,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 49.9,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 50,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 50,
+   "reasons": [
+    "text EAT!",
+    "text EAT!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 50.9,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 51.6,
+   "reasons": [
+    "text Now YOU run!",
+    "text CATCH!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 52.5,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 52.7,
+   "reasons": [
+    "text +3"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 53.2,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 54.1,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 54.2,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 54.3,
+   "reasons": [
+    "text EAT!",
+    "text EAT!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 54.6,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 55.6,
+   "reasons": [
+    "text CATCH!",
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 56.5,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 56.6,
+   "reasons": [
+    "text +3"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 57.1,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 58,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 58.7,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 59.5,
+   "reasons": [
+    "scene over",
+    "text Now YOU Run!",
+    "text Time!",
+    "text Player 2 wins",
+    "text Player 1   Points 22   Catches 2   Cheese 16",
+    "text Player 2   Points 34   Catches 7   Cheese 13",
+    "text Rounds won   P1: 0   P2: 2   Ties: 0",
+    "text Player 1 hunts first in the next round"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 0,
+   "reasons": [
+    "scene play",
+    "text CATCH!",
+    "text RUN!",
+    "text Cheese Party",
+    "text More cheese, and it comes back sooner",
+    "text Time 57",
+    "text P1  0",
+    "text P2  0",
+    "text II",
+    "text W A S D: run into the other one",
+    "text Arrows: step on the floor star to hunt"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 1.8,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 2.1,
+   "reasons": [
+    "text W A S D: step on the floor star to hunt",
+    "text Arrows: run into the other one"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 2.2,
+   "reasons": [
+    "text EAT!",
+    "text EAT!",
+    "text Arrows: step on the floor star to hunt"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 2.9,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 3.5,
+   "reasons": [
+    "text Now YOU run!",
+    "text CATCH!",
+    "text Arrows: run into the other one"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 4.2,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 4.5,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 5.3,
+   "reasons": [
+    "text Now YOU run!",
+    "text W A S D: run into the other one"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 6.2,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 7.5,
+   "reasons": [
+    "text Now YOU run!",
+    "text W A S D: step on the floor star to hunt"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 8.4,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 8.4,
+   "reasons": [
+    "text EAT!",
+    "text EAT!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 9.2,
+   "reasons": [
+    "text Now YOU run!",
+    "text CATCH!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 9.2,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 10.1,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 10.1,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 11,
+   "reasons": [
+    "text +3"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 11.5,
+   "reasons": [
+    "text Now YOU run!",
+    "text W A S D: run into the other one"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 12.4,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 12.6,
+   "reasons": [
+    "text EAT!",
+    "text EAT!",
+    "text +1",
+    "text W A S D: step on the floor star to hunt"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 14.1,
+   "reasons": [
+    "text Now YOU run!",
+    "text CATCH!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 15.1,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 15.7,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 16.4,
+   "reasons": [
+    "text Now YOU run!",
+    "text W A S D: run into the other one"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 17.2,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 17.3,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 17.6,
+   "reasons": [
+    "text EAT!",
+    "text EAT!",
+    "text W A S D: step on the floor star to hunt"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 18.1,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 19.7,
+   "reasons": [
+    "text Now YOU run!",
+    "text CATCH!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 20.6,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 20.8,
+   "reasons": [
+    "text EAT!",
+    "text EAT!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 21.1,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 22.6,
+   "reasons": [
+    "text Now YOU run!",
+    "text CATCH!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 23.6,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 23.8,
+   "reasons": [
+    "text +3"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 24.3,
+   "reasons": [
+    "text Now YOU run!",
+    "text W A S D: run into the other one"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 25.2,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 25.3,
+   "reasons": [
+    "text Now YOU run!",
+    "text W A S D: step on the floor star to hunt"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 25.3,
+   "reasons": [
+    "text EAT!",
+    "text EAT!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 25.9,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 27.6,
+   "reasons": [
+    "text CATCH!",
+    "text Now YOU run!",
+    "text W A S D: run into the other one"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 28.6,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 28.9,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 29.4,
+   "reasons": [
+    "text Now YOU run!",
+    "text W A S D: run into the other one"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 30.3,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 30.3,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 31.3,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 31.6,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 32.6,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 32.7,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 34.7,
+   "reasons": [
+    "text Now YOU run!",
+    "text W A S D: run into the other one"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 35.6,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 35.8,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 36.9,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 37.4,
+   "reasons": [
+    "text +3"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 37.8,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 37.9,
+   "reasons": [
+    "text Now YOU run!",
+    "text W A S D: run into the other one"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 38.8,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 39,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 39.9,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 40.5,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 42.2,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 43.1,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 43.2,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 44.5,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 45.3,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 45.9,
+   "reasons": [
+    "text +3"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 46.4,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 47.4,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 47.5,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 47.5,
+   "reasons": [
+    "text EAT!",
+    "text EAT!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 48.2,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 48.9,
+   "reasons": [
+    "text Now YOU run!",
+    "text CATCH!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 49.5,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 49.8,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 50.4,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 51.4,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 52.3,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 52.4,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 52.5,
+   "reasons": [
+    "text EAT!",
+    "text EAT!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 53.4,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 53.8,
+   "reasons": [
+    "text Now YOU run!",
+    "text CATCH!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 54.8,
+   "reasons": [
+    "text EAT!",
+    "text EAT!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 55,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 56,
+   "reasons": [
+    "text Now YOU run!",
+    "text CATCH!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 56.1,
+   "reasons": [
+    "text +1"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 57.4,
+   "reasons": [
+    "text RUN!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 57.6,
+   "reasons": [
+    "text Now YOU run!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 58.1,
+   "reasons": [
+    "text EAT!",
+    "text EAT!"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 59.5,
+   "reasons": [
+    "scene over",
+    "text Now YOU Run!",
+    "text Time!",
+    "text Player 2 wins",
+    "text Player 1   Points 28   Catches 1   Cheese 25",
+    "text Player 2   Points 39   Catches 9   Cheese 12",
+    "text Rounds won   P1: 0   P2: 3   Ties: 0",
+    "text Player 1 hunts first in the next round"
+   ]
+  }
+ ],
+ "overlaps": [
+  {
+   "under": "#3:Graphics",
+   "above": "\"Catch = 3, cheese = 1. Most points win!\"",
+   "kinds": "Graphics under text",
+   "pixels": 22155,
+   "shareOfUnder": 0.071,
+   "shareOfAbove": 0.776,
+   "scene": "play",
+   "moment": "round 1, second 45.5",
+   "count": 43
+  },
+  {
+   "under": "#3:Graphics",
+   "above": "\"Player 2 wins\"",
+   "kinds": "Graphics under text",
+   "pixels": 21086,
+   "shareOfUnder": 0.24,
+   "shareOfAbove": 0.796,
+   "scene": "over",
+   "moment": "result 1, early",
+   "count": 12
+  },
+  {
+   "under": "#2:Graphics",
+   "above": "\"W A S D: run into the other one\"",
+   "kinds": "Graphics under text",
+   "pixels": 20887,
+   "shareOfUnder": 0.09,
+   "shareOfAbove": 0.739,
+   "scene": "play",
+   "moment": "round 1, second 11.0",
+   "count": 65
+  },
+  {
+   "under": "#3:Graphics",
+   "above": "\"Time!\"",
+   "kinds": "Graphics under text",
+   "pixels": 18284,
+   "shareOfUnder": 0.208,
+   "shareOfAbove": 1,
+   "scene": "over",
+   "moment": "result 1, early",
+   "count": 6
+  },
+  {
+   "under": "#2:Graphics",
+   "above": "\"Now YOU run!\"",
+   "kinds": "Graphics under text",
+   "pixels": 17939,
+   "shareOfUnder": 0.072,
+   "shareOfAbove": 0.987,
+   "scene": "play",
+   "moment": "round 3, second 57.0",
+   "count": 84
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"Press Space or tap to play again\"",
+   "kinds": "Graphics under text",
+   "pixels": 17189,
+   "shareOfUnder": 0.107,
+   "shareOfAbove": 0.578,
+   "scene": "over",
+   "moment": "result 1",
+   "count": 3
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"Player 1 hunts first in the next round\"",
+   "kinds": "Graphics under text",
+   "pixels": 15521,
+   "shareOfUnder": 0.097,
+   "shareOfAbove": 0.589,
+   "scene": "over",
+   "moment": "result 1, early",
+   "count": 6
+  },
+  {
+   "under": "#1:Graphics",
+   "above": "\"W A S D: step on the floor star to hunt\"",
+   "kinds": "Graphics under text",
+   "pixels": 13421,
+   "shareOfUnder": 0.084,
+   "shareOfAbove": 0.463,
+   "scene": "play",
+   "moment": "round 1, second 0.0",
+   "count": 61
+  },
+  {
+   "under": "hunterStar <star-hunter>",
+   "above": "\"Now YOU run!\"",
+   "kinds": "Image under text",
+   "pixels": 13240,
+   "shareOfUnder": 0.331,
+   "shareOfAbove": 0.728,
+   "scene": "play",
+   "moment": "round 2, second 41.0",
+   "count": 24
+  },
+  {
+   "under": "#6:Graphics",
+   "above": "\"P2  20\"",
+   "kinds": "Graphics under text",
+   "pixels": 9976,
+   "shareOfUnder": 0.14,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 1, second 41.0",
+   "count": 729
+  },
+  {
+   "under": "#5:Graphics",
+   "above": "\"+3\"",
+   "kinds": "Graphics under text",
+   "pixels": 8874,
+   "shareOfUnder": 0.097,
+   "shareOfAbove": 0.991,
+   "scene": "play",
+   "moment": "round 3, second 29.0",
+   "count": 163
+  },
+  {
+   "under": "pads.3.star <star-pad>",
+   "above": "\"Now YOU run!\"",
+   "kinds": "Image under text",
+   "pixels": 8714,
+   "shareOfUnder": 0.524,
+   "shareOfAbove": 0.479,
+   "scene": "play",
+   "moment": "round 3, second 57.0",
+   "count": 16
+  },
+  {
+   "under": "#3:Graphics",
+   "above": "\"Now YOU Run!\"",
+   "kinds": "Graphics under text",
+   "pixels": 8556,
+   "shareOfUnder": 0.097,
+   "shareOfAbove": 0.415,
+   "scene": "over",
+   "moment": "result 1, early",
+   "count": 6
+  },
+  {
+   "under": "playerSprites.0 <player-elephant>",
+   "above": "\"Now YOU run!\"",
+   "kinds": "Image under text",
+   "pixels": 7617,
+   "shareOfUnder": 0.526,
+   "shareOfAbove": 0.418,
+   "scene": "play",
+   "moment": "round 1, second 49.0",
+   "count": 1
+  },
+  {
+   "under": "\"Catch = 3, cheese = 1. Most points win!\"",
+   "above": "hunterStar <star-hunter>",
+   "kinds": "text under Image",
+   "pixels": 6994,
+   "shareOfUnder": 0.245,
+   "shareOfAbove": 0.202,
+   "scene": "play",
+   "moment": "round 2, second 45.0",
+   "count": 13
+  },
+  {
+   "under": "#1:Graphics",
+   "above": "\"CATCH!\"",
+   "kinds": "Graphics under text",
+   "pixels": 6880,
+   "shareOfUnder": 0.043,
+   "shareOfAbove": 0.971,
+   "scene": "play",
+   "moment": "round 1, second 21.5",
+   "count": 393
+  },
+  {
+   "under": "playerSprites.0 <player-cat>",
+   "above": "\"CATCH!\"",
+   "kinds": "Image under text",
+   "pixels": 6649,
+   "shareOfUnder": 0.499,
+   "shareOfAbove": 0.938,
+   "scene": "play",
+   "moment": "round 2, second 41.0",
+   "count": 1
+  },
+  {
+   "under": "\"Now YOU run!\"",
+   "above": "\"+3\"",
+   "kinds": "text under text",
+   "pixels": 6641,
+   "shareOfUnder": 0.365,
+   "shareOfAbove": 0.741,
+   "scene": "play",
+   "moment": "round 1, second 8.5",
+   "count": 10
+  },
+  {
+   "under": "pads.2.star <star-pad>",
+   "above": "\"CATCH!\"",
+   "kinds": "Image under text",
+   "pixels": 6330,
+   "shareOfUnder": 0.392,
+   "shareOfAbove": 0.894,
+   "scene": "play",
+   "moment": "round 3, second 10.5",
+   "count": 28
+  },
+  {
+   "under": "pads.2.image <pad-elephant>",
+   "above": "\"Now YOU run!\"",
+   "kinds": "Image under text",
+   "pixels": 5738,
+   "shareOfUnder": 0.751,
+   "shareOfAbove": 0.316,
+   "scene": "play",
+   "moment": "round 2, second 41.0",
+   "count": 10
+  },
+  {
+   "under": "pads.2.image <pad-elephant>",
+   "above": "\"+3\"",
+   "kinds": "Image under text",
+   "pixels": 5507,
+   "shareOfUnder": 0.721,
+   "shareOfAbove": 0.615,
+   "scene": "play",
+   "moment": "round 3, second 38.0",
+   "count": 4
+  },
+  {
+   "under": "\"CATCH!\"",
+   "above": "\"+3\"",
+   "kinds": "text under text",
+   "pixels": 5377,
+   "shareOfUnder": 0.759,
+   "shareOfAbove": 0.6,
+   "scene": "play",
+   "moment": "round 1, second 25.5",
+   "count": 40
+  },
+  {
+   "under": "pads.3.image <pad-empty>",
+   "above": "\"Now YOU run!\"",
+   "kinds": "Image under text",
+   "pixels": 5371,
+   "shareOfUnder": 0.703,
+   "shareOfAbove": 0.295,
+   "scene": "play",
+   "moment": "round 3, second 57.0",
+   "count": 10
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"Title: T   New guests, count from 0: N   Save the session log: key 0\"",
+   "kinds": "Graphics under text",
+   "pixels": 5290,
+   "shareOfUnder": 0.033,
+   "shareOfAbove": 0.113,
+   "scene": "over",
+   "moment": "result 1",
+   "count": 3
+  },
+  {
+   "under": "playerSprites.1 <player-two-elephant>",
+   "above": "\"Now YOU run!\"",
+   "kinds": "Image under text",
+   "pixels": 5286,
+   "shareOfUnder": 0.457,
+   "shareOfAbove": 0.291,
+   "scene": "play",
+   "moment": "round 1, second 33.5",
+   "count": 3
+  },
+  {
+   "under": "\"Catch = 3, cheese = 1. Most points win!\"",
+   "above": "\"+3\"",
+   "kinds": "text under text",
+   "pixels": 5092,
+   "shareOfUnder": 0.178,
+   "shareOfAbove": 0.568,
+   "scene": "play",
+   "moment": "round 3, second 29.5",
+   "count": 15
+  },
+  {
+   "under": "#5:Graphics",
+   "above": "\"RUN!\"",
+   "kinds": "Graphics under text",
+   "pixels": 5022,
+   "shareOfUnder": 0.056,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 1, second 25.5",
+   "count": 133
+  },
+  {
+   "under": "hunterStar <star-hunter>",
+   "above": "\"RUN!\"",
+   "kinds": "Image under text",
+   "pixels": 5019,
+   "shareOfUnder": 0.207,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 2, second 52.5",
+   "count": 38
+  },
+  {
+   "under": "pads.2.star <star-pad>",
+   "above": "\"RUN!\"",
+   "kinds": "Image under text",
+   "pixels": 5013,
+   "shareOfUnder": 0.274,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 1, second 36.5",
+   "count": 6
+  },
+  {
+   "under": "playerSprites.0 <player-elephant-cooling>",
+   "above": "\"CATCH!\"",
+   "kinds": "Image under text",
+   "pixels": 5011,
+   "shareOfUnder": 0.542,
+   "shareOfAbove": 0.708,
+   "scene": "play",
+   "moment": "round 1, second 50.0",
+   "count": 4
+  },
+  {
+   "under": "playerSprites.1 <player-two-mouse-cooling>",
+   "above": "\"Now YOU run!\"",
+   "kinds": "Image under text",
+   "pixels": 4968,
+   "shareOfUnder": 0.791,
+   "shareOfAbove": 0.273,
+   "scene": "play",
+   "moment": "round 3, second 28.5",
+   "count": 1
+  },
+  {
+   "under": "pads.2.image <pad-elephant>",
+   "above": "\"CATCH!\"",
+   "kinds": "Image under text",
+   "pixels": 4735,
+   "shareOfUnder": 0.62,
+   "shareOfAbove": 0.669,
+   "scene": "play",
+   "moment": "round 3, second 44.5",
+   "count": 17
+  },
+  {
+   "under": "playerSprites.1 <player-two-mouse-cooling>",
+   "above": "\"CATCH!\"",
+   "kinds": "Image under text",
+   "pixels": 4715,
+   "shareOfUnder": 0.749,
+   "shareOfAbove": 0.665,
+   "scene": "play",
+   "moment": "round 3, second 54.5",
+   "count": 3
+  },
+  {
+   "under": "#2:Graphics",
+   "above": "\"EAT!\"",
+   "kinds": "Graphics under text",
+   "pixels": 4705,
+   "shareOfUnder": 0.062,
+   "shareOfAbove": 0.997,
+   "scene": "play",
+   "moment": "round 3, second 59.0",
+   "count": 39
+  },
+  {
+   "under": "pads.3.image <pad-mouse>",
+   "above": "\"CATCH!\"",
+   "kinds": "Image under text",
+   "pixels": 4506,
+   "shareOfUnder": 0.59,
+   "shareOfAbove": 0.635,
+   "scene": "play",
+   "moment": "round 3, second 54.5",
+   "count": 3
+  },
+  {
+   "under": "\"Now YOU run!\"",
+   "above": "\"CATCH!\"",
+   "kinds": "text under text",
+   "pixels": 4481,
+   "shareOfUnder": 0.246,
+   "shareOfAbove": 0.632,
+   "scene": "play",
+   "moment": "round 1, second 35.0",
+   "count": 1
+  },
+  {
+   "under": "pads.2.image <pad-empty>",
+   "above": "\"RUN!\"",
+   "kinds": "Image under text",
+   "pixels": 4323,
+   "shareOfUnder": 0.566,
+   "shareOfAbove": 0.862,
+   "scene": "play",
+   "moment": "round 1, second 36.5",
+   "count": 3
+  },
+  {
+   "under": "playerSprites.1 <player-two-cat>",
+   "above": "\"Now YOU run!\"",
+   "kinds": "Image under text",
+   "pixels": 4240,
+   "shareOfUnder": 0.428,
+   "shareOfAbove": 0.233,
+   "scene": "play",
+   "moment": "round 3, second 14.5",
+   "count": 2
+  },
+  {
+   "under": "playerSprites.1 <player-two-elephant-cooling>",
+   "above": "\"Now YOU run!\"",
+   "kinds": "Image under text",
+   "pixels": 4008,
+   "shareOfUnder": 0.54,
+   "shareOfAbove": 0.22,
+   "scene": "play",
+   "moment": "round 3, second 23.5",
+   "count": 6
+  },
+  {
+   "under": "pads.2.image <pad-empty>",
+   "above": "\"CATCH!\"",
+   "kinds": "Image under text",
+   "pixels": 3801,
+   "shareOfUnder": 0.498,
+   "shareOfAbove": 0.536,
+   "scene": "play",
+   "moment": "round 3, second 14.5",
+   "count": 15
+  },
+  {
+   "under": "pads.2.figure <player-elephant>",
+   "above": "\"Now YOU run!\"",
+   "kinds": "Image under text",
+   "pixels": 3637,
+   "shareOfUnder": 0.902,
+   "shareOfAbove": 0.2,
+   "scene": "play",
+   "moment": "round 3, second 56.0",
+   "count": 5
+  },
+  {
+   "under": "playerSprites.1 <player-two-mouse-cooling>",
+   "above": "\"RUN!\"",
+   "kinds": "Image under text",
+   "pixels": 3566,
+   "shareOfUnder": 0.572,
+   "shareOfAbove": 0.71,
+   "scene": "play",
+   "moment": "round 1, second 50.0",
+   "count": 2
+  },
+  {
+   "under": "pads.2.star <star-pad>",
+   "above": "\"EAT!\"",
+   "kinds": "Image under text",
+   "pixels": 3214,
+   "shareOfUnder": 0.192,
+   "shareOfAbove": 0.684,
+   "scene": "play",
+   "moment": "round 1, second 28.0",
+   "count": 5
+  },
+  {
+   "under": "hunterStar <star-hunter>",
+   "above": "\"+1\"",
+   "kinds": "Image under text",
+   "pixels": 3138,
+   "shareOfUnder": 0.129,
+   "shareOfAbove": 0.998,
+   "scene": "play",
+   "moment": "round 1, second 7.5",
+   "count": 46
+  },
+  {
+   "under": "playerSprites.1 <player-two-elephant>",
+   "above": "\"+1\"",
+   "kinds": "Image under text",
+   "pixels": 3096,
+   "shareOfUnder": 0.268,
+   "shareOfAbove": 0.99,
+   "scene": "play",
+   "moment": "round 1, second 33.5",
+   "count": 1
+  },
+  {
+   "under": "#6:Graphics",
+   "above": "\"II\"",
+   "kinds": "Graphics under text",
+   "pixels": 3026,
+   "shareOfUnder": 0.044,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 2, second 48.5",
+   "count": 432
+  },
+  {
+   "under": "hunterStar <star-hunter>",
+   "above": "\"W A S D: run into the other one\"",
+   "kinds": "Image under text",
+   "pixels": 2954,
+   "shareOfUnder": 0.072,
+   "shareOfAbove": 0.105,
+   "scene": "play",
+   "moment": "round 1, second 4.0",
+   "count": 2
+  },
+  {
+   "under": "\"RUN!\"",
+   "above": "\"+1\"",
+   "kinds": "text under text",
+   "pixels": 2941,
+   "shareOfUnder": 0.587,
+   "shareOfAbove": 0.938,
+   "scene": "play",
+   "moment": "round 1, second 8.0",
+   "count": 49
+  },
+  {
+   "under": "playerSprites.0 <player-elephant-cooling>",
+   "above": "\"RUN!\"",
+   "kinds": "Image under text",
+   "pixels": 2927,
+   "shareOfUnder": 0.315,
+   "shareOfAbove": 0.585,
+   "scene": "play",
+   "moment": "round 2, second 56.5",
+   "count": 2
+  },
+  {
+   "under": "pads.2.figure <player-elephant>",
+   "above": "\"RUN!\"",
+   "kinds": "Image under text",
+   "pixels": 2905,
+   "shareOfUnder": 0.72,
+   "shareOfAbove": 0.579,
+   "scene": "play",
+   "moment": "round 1, second 36.5",
+   "count": 1
+  },
+  {
+   "under": "playerSprites.0 <player-cat-cooling>",
+   "above": "\"EAT!\"",
+   "kinds": "Image under text",
+   "pixels": 2820,
+   "shareOfUnder": 0.33,
+   "shareOfAbove": 0.598,
+   "scene": "play",
+   "moment": "round 2, second 21.0",
+   "count": 1
+  },
+  {
+   "under": "playerSprites.1 <player-two-elephant-cooling>",
+   "above": "\"RUN!\"",
+   "kinds": "Image under text",
+   "pixels": 2806,
+   "shareOfUnder": 0.378,
+   "shareOfAbove": 0.559,
+   "scene": "play",
+   "moment": "round 2, second 52.5",
+   "count": 7
+  },
+  {
+   "under": "playerSprites.0 <player-cat>",
+   "above": "\"+1\"",
+   "kinds": "Image under text",
+   "pixels": 2789,
+   "shareOfUnder": 0.326,
+   "shareOfAbove": 0.887,
+   "scene": "play",
+   "moment": "round 3, second 21.5",
+   "count": 4
+  },
+  {
+   "under": "pads.2.figure <player-elephant>",
+   "above": "\"CATCH!\"",
+   "kinds": "Image under text",
+   "pixels": 2784,
+   "shareOfUnder": 0.69,
+   "shareOfAbove": 0.392,
+   "scene": "play",
+   "moment": "round 3, second 14.5",
+   "count": 10
+  },
+  {
+   "under": "\"Catch = 3, cheese = 1. Most points win!\"",
+   "above": "\"Now YOU run!\"",
+   "kinds": "text under text",
+   "pixels": 2741,
+   "shareOfUnder": 0.096,
+   "shareOfAbove": 0.151,
+   "scene": "play",
+   "moment": "round 1, second 23.5",
+   "count": 5
+  },
+  {
+   "under": "hunterStar <star-hunter>",
+   "above": "\"CATCH!\"",
+   "kinds": "Image under text",
+   "pixels": 2521,
+   "shareOfUnder": 0.063,
+   "shareOfAbove": 0.356,
+   "scene": "play",
+   "moment": "round 2, second 41.0",
+   "count": 76
+  },
+  {
+   "under": "playerSprites.0 <player-elephant-cooling>",
+   "above": "\"Now YOU run!\"",
+   "kinds": "Image under text",
+   "pixels": 2302,
+   "shareOfUnder": 0.248,
+   "shareOfAbove": 0.127,
+   "scene": "play",
+   "moment": "round 3, second 57.0",
+   "count": 1
+  },
+  {
+   "under": "pads.3.image <pad-mouse>",
+   "above": "\"Now YOU run!\"",
+   "kinds": "Image under text",
+   "pixels": 2287,
+   "shareOfUnder": 0.299,
+   "shareOfAbove": 0.126,
+   "scene": "play",
+   "moment": "round 2, second 30.5",
+   "count": 2
+  },
+  {
+   "under": "pads.2.image <pad-elephant>",
+   "above": "\"EAT!\"",
+   "kinds": "Image under text",
+   "pixels": 2285,
+   "shareOfUnder": 0.299,
+   "shareOfAbove": 0.487,
+   "scene": "play",
+   "moment": "round 3, second 55.0",
+   "count": 5
+  },
+  {
+   "under": "\"+1\"",
+   "above": "\"+3\"",
+   "kinds": "text under text",
+   "pixels": 2255,
+   "shareOfUnder": 0.72,
+   "shareOfAbove": 0.252,
+   "scene": "play",
+   "moment": "round 3, second 29.5",
+   "count": 10
+  },
+  {
+   "under": "pads.3.image <pad-mouse>",
+   "above": "\"+1\"",
+   "kinds": "Image under text",
+   "pixels": 2218,
+   "shareOfUnder": 0.29,
+   "shareOfAbove": 0.709,
+   "scene": "play",
+   "moment": "round 3, second 55.5",
+   "count": 2
+  },
+  {
+   "under": "\"EAT!\"",
+   "above": "\"+1\"",
+   "kinds": "text under text",
+   "pixels": 2185,
+   "shareOfUnder": 0.465,
+   "shareOfAbove": 0.697,
+   "scene": "play",
+   "moment": "round 2, second 39.0",
+   "count": 14
+  },
+  {
+   "under": "runnerDrops <runner-drops>",
+   "above": "\"W A S D: step on the floor star to hunt\"",
+   "kinds": "Image under text",
+   "pixels": 2111,
+   "shareOfUnder": 0.954,
+   "shareOfAbove": 0.073,
+   "scene": "play",
+   "moment": "round 3, second 23.5",
+   "count": 4
+  },
+  {
+   "under": "pads.3.figure <player-two-mouse>",
+   "above": "\"Now YOU run!\"",
+   "kinds": "Image under text",
+   "pixels": 2078,
+   "shareOfUnder": 0.762,
+   "shareOfAbove": 0.114,
+   "scene": "play",
+   "moment": "round 3, second 57.0",
+   "count": 1
+  },
+  {
+   "under": "playerSprites.1 <player-two-mouse-cooling>",
+   "above": "\"EAT!\"",
+   "kinds": "Image under text",
+   "pixels": 1832,
+   "shareOfUnder": 0.295,
+   "shareOfAbove": 0.389,
+   "scene": "play",
+   "moment": "round 3, second 55.0",
+   "count": 1
+  },
+  {
+   "under": "playerSprites.1 <player-two-elephant-cooling>",
+   "above": "\"+1\"",
+   "kinds": "Image under text",
+   "pixels": 1710,
+   "shareOfUnder": 0.233,
+   "shareOfAbove": 0.546,
+   "scene": "play",
+   "moment": "round 1, second 6.5",
+   "count": 3
+  },
+  {
+   "under": "playerSprites.0 <player-cat>",
+   "above": "\"EAT!\"",
+   "kinds": "Image under text",
+   "pixels": 1692,
+   "shareOfUnder": 0.199,
+   "shareOfAbove": 0.36,
+   "scene": "play",
+   "moment": "round 1, second 28.5",
+   "count": 2
+  },
+  {
+   "under": "pads.2.image <pad-elephant>",
+   "above": "\"Who runs from whom?\"",
+   "kinds": "Image under text",
+   "pixels": 1680,
+   "shareOfUnder": 0.22,
+   "shareOfAbove": 0.045,
+   "scene": "play",
+   "moment": "round 1, second 0.0",
+   "count": 8
+  },
+  {
+   "under": "pads.2.image <pad-elephant>",
+   "above": "\"Cheese Party\"",
+   "kinds": "Image under text",
+   "pixels": 1675,
+   "shareOfUnder": 0.219,
+   "shareOfAbove": 0.072,
+   "scene": "play",
+   "moment": "round 3, second 0.0",
+   "count": 4
+  },
+  {
+   "under": "pads.3.figure <player-mouse>",
+   "above": "\"RUN!\"",
+   "kinds": "Image under text",
+   "pixels": 1634,
+   "shareOfUnder": 0.48,
+   "shareOfAbove": 0.326,
+   "scene": "play",
+   "moment": "round 3, second 24.0",
+   "count": 1
+  },
+  {
+   "under": "playerSprites.0 <player-elephant-cooling>",
+   "above": "\"+3\"",
+   "kinds": "Image under text",
+   "pixels": 1601,
+   "shareOfUnder": 0.172,
+   "shareOfAbove": 0.179,
+   "scene": "play",
+   "moment": "round 3, second 29.0",
+   "count": 3
+  },
+  {
+   "under": "#0:Graphics",
+   "above": "\"Catch = 3, cheese = 1. Most points win!\"",
+   "kinds": "Graphics under text",
+   "pixels": 1589,
+   "shareOfUnder": 0.01,
+   "shareOfAbove": 0.056,
+   "scene": "over",
+   "moment": "result 1, early",
+   "count": 6
+  },
+  {
+   "under": "cheeseImages.0 <cheese-one>",
+   "above": "\"Now YOU run!\"",
+   "kinds": "Image under text",
+   "pixels": 1570,
+   "shareOfUnder": 1,
+   "shareOfAbove": 0.086,
+   "scene": "play",
+   "moment": "round 1, second 13.0",
+   "count": 8
+  },
+  {
+   "under": "playerSprites.0 <player-mouse>",
+   "above": "\"+1\"",
+   "kinds": "Image under text",
+   "pixels": 1558,
+   "shareOfUnder": 0.2,
+   "shareOfAbove": 0.499,
+   "scene": "play",
+   "moment": "round 3, second 9.5",
+   "count": 2
+  },
+  {
+   "under": "cheeseImages.0 <cheese-two>",
+   "above": "\"CATCH!\"",
+   "kinds": "Image under text",
+   "pixels": 1542,
+   "shareOfUnder": 0.99,
+   "shareOfAbove": 0.217,
+   "scene": "play",
+   "moment": "round 1, second 41.5",
+   "count": 14
+  },
+  {
+   "under": "cheeseImages.1 <cheese-two>",
+   "above": "\"Now YOU run!\"",
+   "kinds": "Image under text",
+   "pixels": 1539,
+   "shareOfUnder": 1,
+   "shareOfAbove": 0.085,
+   "scene": "play",
+   "moment": "round 3, second 38.0",
+   "count": 21
+  },
+  {
+   "under": "\"Catch = 3, cheese = 1. Most points win!\"",
+   "above": "playerSprites.0 <player-elephant>",
+   "kinds": "text under Image",
+   "pixels": 1474,
+   "shareOfUnder": 0.052,
+   "shareOfAbove": 0.159,
+   "scene": "play",
+   "moment": "round 2, second 45.5",
+   "count": 1
+  },
+  {
+   "under": "cheeseImages.2 <cheese-both>",
+   "above": "\"EAT!\"",
+   "kinds": "Image under text",
+   "pixels": 1400,
+   "shareOfUnder": 0.889,
+   "shareOfAbove": 0.297,
+   "scene": "play",
+   "moment": "round 3, second 26.5",
+   "count": 11
+  },
+  {
+   "under": "pads.3.figure <player-mouse>",
+   "above": "\"Now YOU run!\"",
+   "kinds": "Image under text",
+   "pixels": 1307,
+   "shareOfUnder": 0.384,
+   "shareOfAbove": 0.072,
+   "scene": "play",
+   "moment": "round 3, second 23.5",
+   "count": 1
+  },
+  {
+   "under": "cheeseImages.2 <cheese-one>",
+   "above": "\"CATCH!\"",
+   "kinds": "Image under text",
+   "pixels": 1258,
+   "shareOfUnder": 0.811,
+   "shareOfAbove": 0.177,
+   "scene": "play",
+   "moment": "round 3, second 7.5",
+   "count": 7
+  },
+  {
+   "under": "cheeseImages.0 <cheese-two>",
+   "above": "\"More cheese, and it comes back sooner\"",
+   "kinds": "Image under text",
+   "pixels": 1096,
+   "shareOfUnder": 0.699,
+   "shareOfAbove": 0.033,
+   "scene": "play",
+   "moment": "round 3, second 0.0",
+   "count": 4
+  },
+  {
+   "under": "playerSprites.0 <player-mouse-cooling>",
+   "above": "\"+3\"",
+   "kinds": "Image under text",
+   "pixels": 1065,
+   "shareOfUnder": 0.136,
+   "shareOfAbove": 0.119,
+   "scene": "play",
+   "moment": "round 2, second 37.5",
+   "count": 2
+  },
+  {
+   "under": "playerSprites.0 <player-cat-cooling>",
+   "above": "\"RUN!\"",
+   "kinds": "Image under text",
+   "pixels": 1050,
+   "shareOfUnder": 0.124,
+   "shareOfAbove": 0.209,
+   "scene": "play",
+   "moment": "round 2, second 12.0",
+   "count": 3
+  },
+  {
+   "under": "playerSprites.1 <player-two-cat>",
+   "above": "\"EAT!\"",
+   "kinds": "Image under text",
+   "pixels": 1013,
+   "shareOfUnder": 0.159,
+   "shareOfAbove": 0.215,
+   "scene": "play",
+   "moment": "round 1, second 28.5",
+   "count": 2
+  },
+  {
+   "under": "\"Catch = 3, cheese = 1. Most points win!\"",
+   "above": "scoreBar",
+   "kinds": "text under Graphics",
+   "pixels": 977,
+   "shareOfUnder": 0.034,
+   "shareOfAbove": 0.084,
+   "scene": "play",
+   "moment": "round 2, second 42.0",
+   "count": 360
+  },
+  {
+   "under": "\"Catch = 3, cheese = 1. Most points win!\"",
+   "above": "\"CATCH!\"",
+   "kinds": "text under text",
+   "pixels": 976,
+   "shareOfUnder": 0.034,
+   "shareOfAbove": 0.138,
+   "scene": "play",
+   "moment": "round 1, second 19.5",
+   "count": 5
+  },
+  {
+   "under": "runnerDrops <runner-drops>",
+   "above": "\"+1\"",
+   "kinds": "Image under text",
+   "pixels": 921,
+   "shareOfUnder": 0.42,
+   "shareOfAbove": 0.294,
+   "scene": "play",
+   "moment": "round 2, second 29.0",
+   "count": 8
+  },
+  {
+   "under": "runnerDrops <runner-drops>",
+   "above": "\"Arrows: run into the other one\"",
+   "kinds": "Image under text",
+   "pixels": 898,
+   "shareOfUnder": 0.405,
+   "shareOfAbove": 0.032,
+   "scene": "play",
+   "moment": "round 1, second 6.0",
+   "count": 1
+  },
+  {
+   "under": "cheeseImages.2 <cheese-two>",
+   "above": "\"RUN!\"",
+   "kinds": "Image under text",
+   "pixels": 898,
+   "shareOfUnder": 0.58,
+   "shareOfAbove": 0.179,
+   "scene": "play",
+   "moment": "round 3, second 7.0",
+   "count": 4
+  },
+  {
+   "under": "\"Catch = 3, cheese = 1. Most points win!\"",
+   "above": "\"EAT!\"",
+   "kinds": "text under text",
+   "pixels": 878,
+   "shareOfUnder": 0.031,
+   "shareOfAbove": 0.186,
+   "scene": "play",
+   "moment": "round 3, second 19.5",
+   "count": 5
+  },
+  {
+   "under": "\"Time 30\"",
+   "above": "scoreBar",
+   "kinds": "text under Graphics",
+   "pixels": 777,
+   "shareOfUnder": 0.063,
+   "shareOfAbove": 0.067,
+   "scene": "play",
+   "moment": "round 3, second 29.0",
+   "count": 360
+  },
+  {
+   "under": "playerSprites.1 <player-two-cat>",
+   "above": "\"+1\"",
+   "kinds": "Image under text",
+   "pixels": 775,
+   "shareOfUnder": 0.123,
+   "shareOfAbove": 0.247,
+   "scene": "play",
+   "moment": "round 3, second 18.5",
+   "count": 11
+  },
+  {
+   "under": "pads.2.figure <player-two-elephant>",
+   "above": "\"CATCH!\"",
+   "kinds": "Image under text",
+   "pixels": 718,
+   "shareOfUnder": 0.223,
+   "shareOfAbove": 0.101,
+   "scene": "play",
+   "moment": "round 2, second 44.5",
+   "count": 2
+  },
+  {
+   "under": "playerSprites.1 <player-two-mouse>",
+   "above": "\"+3\"",
+   "kinds": "Image under text",
+   "pixels": 674,
+   "shareOfUnder": 0.107,
+   "shareOfAbove": 0.075,
+   "scene": "play",
+   "moment": "round 2, second 12.5",
+   "count": 1
+  },
+  {
+   "under": "runnerDrops <runner-drops>",
+   "above": "\"CATCH!\"",
+   "kinds": "Image under text",
+   "pixels": 658,
+   "shareOfUnder": 0.296,
+   "shareOfAbove": 0.093,
+   "scene": "play",
+   "moment": "round 2, second 12.0",
+   "count": 1
+  },
+  {
+   "under": "pads.2.star <star-pad>",
+   "above": "\"+1\"",
+   "kinds": "Image under text",
+   "pixels": 655,
+   "shareOfUnder": 0.039,
+   "shareOfAbove": 0.209,
+   "scene": "play",
+   "moment": "round 1, second 28.0",
+   "count": 3
+  },
+  {
+   "under": "\"Catch = 3, cheese = 1. Most points win!\"",
+   "above": "runnerDrops <runner-drops>",
+   "kinds": "text under Image",
+   "pixels": 522,
+   "shareOfUnder": 0.018,
+   "shareOfAbove": 0.235,
+   "scene": "play",
+   "moment": "round 2, second 12.0",
+   "count": 4
+  },
+  {
+   "under": "playerSprites.0 <player-cat-cooling>",
+   "above": "\"Arrows: run into the other one\"",
+   "kinds": "Image under text",
+   "pixels": 423,
+   "shareOfUnder": 0.05,
+   "shareOfAbove": 0.015,
+   "scene": "play",
+   "moment": "round 1, second 6.0",
+   "count": 1
+  },
+  {
+   "under": "sparks",
+   "above": "\"Now YOU run!\"",
+   "kinds": "ParticleEmitter under text",
+   "pixels": 301,
+   "shareOfUnder": 0.229,
+   "shareOfAbove": 0.017,
+   "scene": "play",
+   "moment": "round 1, second 33.5",
+   "count": 8
+  },
+  {
+   "under": "playerSprites.0 <player-cat>",
+   "above": "\"RUN!\"",
+   "kinds": "Image under text",
+   "pixels": 276,
+   "shareOfUnder": 0.032,
+   "shareOfAbove": 0.055,
+   "scene": "play",
+   "moment": "round 2, second 12.5",
+   "count": 1
+  },
+  {
+   "under": "playerSprites.1 <player-two-cat-cooling>",
+   "above": "\"RUN!\"",
+   "kinds": "Image under text",
+   "pixels": 265,
+   "shareOfUnder": 0.041,
+   "shareOfAbove": 0.053,
+   "scene": "play",
+   "moment": "round 1, second 20.0",
+   "count": 2
+  },
+  {
+   "under": "#3:Graphics",
+   "above": "\"Player 1   Points 18   Catches 1   Cheese 15\"",
+   "kinds": "Graphics under text",
+   "pixels": 240,
+   "shareOfUnder": 0.003,
+   "shareOfAbove": 0.007,
+   "scene": "over",
+   "moment": "result 1, early",
+   "count": 6
+  },
+  {
+   "under": "sparks",
+   "above": "\"CATCH!\"",
+   "kinds": "ParticleEmitter under text",
+   "pixels": 222,
+   "shareOfUnder": 0.499,
+   "shareOfAbove": 0.031,
+   "scene": "play",
+   "moment": "round 3, second 54.5",
+   "count": 7
+  },
+  {
+   "under": "cheeseImages.2 <cheese-one>",
+   "above": "\"RUN!\"",
+   "kinds": "Image under text",
+   "pixels": 199,
+   "shareOfUnder": 0.126,
+   "shareOfAbove": 0.04,
+   "scene": "play",
+   "moment": "round 1, second 6.5",
+   "count": 1
+  },
+  {
+   "under": "#5:Graphics",
+   "above": "\"Time 47\"",
+   "kinds": "Graphics under text",
+   "pixels": 196,
+   "shareOfUnder": 0.002,
+   "shareOfAbove": 0.016,
+   "scene": "play",
+   "moment": "round 2, second 12.5",
+   "count": 1
+  },
+  {
+   "under": "sparks",
+   "above": "\"RUN!\"",
+   "kinds": "ParticleEmitter under text",
+   "pixels": 192,
+   "shareOfUnder": 0.211,
+   "shareOfAbove": 0.038,
+   "scene": "play",
+   "moment": "round 2, second 48.0",
+   "count": 5
+  },
+  {
+   "under": "runnerDrops <runner-drops>",
+   "above": "\"Now YOU run!\"",
+   "kinds": "Image under text",
+   "pixels": 153,
+   "shareOfUnder": 0.069,
+   "shareOfAbove": 0.008,
+   "scene": "play",
+   "moment": "round 1, second 49.5",
+   "count": 5
+  },
+  {
+   "under": "\"Catch = 3, cheese = 1. Most points win!\"",
+   "above": "playerSprites.1 <player-two-mouse-cooling>",
+   "kinds": "text under Image",
+   "pixels": 151,
+   "shareOfUnder": 0.005,
+   "shareOfAbove": 0.024,
+   "scene": "play",
+   "moment": "round 2, second 45.5",
+   "count": 2
+  },
+  {
+   "under": "\"+1\"",
+   "above": "scoreBar",
+   "kinds": "text under Graphics",
+   "pixels": 150,
+   "shareOfUnder": 0.048,
+   "shareOfAbove": 0.013,
+   "scene": "play",
+   "moment": "round 3, second 29.5",
+   "count": 2
+  },
+  {
+   "under": "playerSprites.1 <player-two-mouse>",
+   "above": "\"RUN!\"",
+   "kinds": "Image under text",
+   "pixels": 149,
+   "shareOfUnder": 0.015,
+   "shareOfAbove": 0.03,
+   "scene": "play",
+   "moment": "round 2, second 48.0",
+   "count": 1
+  },
+  {
+   "under": "playerSprites.1 <player-two-mouse>",
+   "above": "\"CATCH!\"",
+   "kinds": "Image under text",
+   "pixels": 147,
+   "shareOfUnder": 0.023,
+   "shareOfAbove": 0.021,
+   "scene": "play",
+   "moment": "round 2, second 12.0",
+   "count": 1
+  },
+  {
+   "under": "cheeseImages.3 <cheese-one>",
+   "above": "\"+3\"",
+   "kinds": "Image under text",
+   "pixels": 130,
+   "shareOfUnder": 0.084,
+   "shareOfAbove": 0.014,
+   "scene": "play",
+   "moment": "round 2, second 42.0",
+   "count": 1
+  },
+  {
+   "under": "sparks",
+   "above": "\"+1\"",
+   "kinds": "ParticleEmitter under text",
+   "pixels": 126,
+   "shareOfUnder": 0.096,
+   "shareOfAbove": 0.04,
+   "scene": "play",
+   "moment": "round 1, second 33.5",
+   "count": 2
+  },
+  {
+   "under": "pads.3.image <pad-mouse>",
+   "above": "\"EAT!\"",
+   "kinds": "Image under text",
+   "pixels": 120,
+   "shareOfUnder": 0.016,
+   "shareOfAbove": 0.025,
+   "scene": "play",
+   "moment": "round 3, second 13.5",
+   "count": 2
+  },
+  {
+   "under": "sparks",
+   "above": "\"EAT!\"",
+   "kinds": "ParticleEmitter under text",
+   "pixels": 110,
+   "shareOfUnder": 0.11,
+   "shareOfAbove": 0.023,
+   "scene": "play",
+   "moment": "round 2, second 22.0",
+   "count": 1
+  },
+  {
+   "under": "\"Catch = 3, cheese = 1. Most points win!\"",
+   "above": "playerSprites.0 <player-cat>",
+   "kinds": "text under Image",
+   "pixels": 94,
+   "shareOfUnder": 0.003,
+   "shareOfAbove": 0.011,
+   "scene": "play",
+   "moment": "round 3, second 27.5",
+   "count": 1
+  },
+  {
+   "under": "playerSprites.0 <player-cat-cooling>",
+   "above": "\"W A S D: step on the floor star to hunt\"",
+   "kinds": "Image under text",
+   "pixels": 88,
+   "shareOfUnder": 0.01,
+   "shareOfAbove": 0.003,
+   "scene": "play",
+   "moment": "round 3, second 24.0",
+   "count": 1
+  },
+  {
+   "under": "hunterStar <star-hunter>",
+   "above": "\"W A S D: step on the floor star to hunt\"",
+   "kinds": "Image under text",
+   "pixels": 73,
+   "shareOfUnder": 0.003,
+   "shareOfAbove": 0.003,
+   "scene": "play",
+   "moment": "round 2, second 6.5",
+   "count": 2
+  },
+  {
+   "under": "hunterStar <star-hunter>",
+   "above": "\"More cheese, and it comes back sooner\"",
+   "kinds": "Image under text",
+   "pixels": 66,
+   "shareOfUnder": 0.002,
+   "shareOfAbove": 0.002,
+   "scene": "play",
+   "moment": "round 3, second 0.0",
+   "count": 1
+  }
+ ],
+ "jumps": [
+  {
+   "step": 212,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "Now YOU run!",
+   "distance": 243,
+   "from": [
+    145,
+    179
+   ],
+   "to": [
+    145,
+    421
+   ]
+  },
+  {
+   "step": 217,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    920,
+    179
+   ],
+   "to": [
+    916,
+    423
+   ]
+  },
+  {
+   "step": 249,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "RUN!",
+   "distance": 244,
+   "from": [
+    214,
+    422
+   ],
+   "to": [
+    218,
+    177
+   ]
+  },
+  {
+   "step": 250,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    784,
+    423
+   ],
+   "to": [
+    780,
+    179
+   ]
+  },
+  {
+   "step": 305,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 215,
+   "from": [
+    560,
+    522
+   ],
+   "to": [
+    346,
+    540
+   ]
+  },
+  {
+   "step": 305,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 200,
+   "from": [
+    356,
+    529
+   ],
+   "to": [
+    556,
+    526
+   ]
+  },
+  {
+   "step": 367,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "RUN!",
+   "distance": 244,
+   "from": [
+    643,
+    176
+   ],
+   "to": [
+    647,
+    420
+   ]
+  },
+  {
+   "step": 368,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 218,
+   "from": [
+    468,
+    412
+   ],
+   "to": [
+    650,
+    293
+   ]
+  },
+  {
+   "step": 368,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 207,
+   "from": [
+    647,
+    296
+   ],
+   "to": [
+    472,
+    408
+   ]
+  },
+  {
+   "step": 381,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    644,
+    423
+   ],
+   "to": [
+    640,
+    179
+   ]
+  },
+  {
+   "step": 500,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "CATCH!",
+   "distance": 48,
+   "from": [
+    933,
+    258
+   ],
+   "to": [
+    981,
+    258
+   ]
+  },
+  {
+   "step": 526,
+   "name": "leadCrown",
+   "texture": "crown",
+   "text": null,
+   "distance": 594,
+   "from": [
+    218,
+    44
+   ],
+   "to": [
+    812,
+    44
+   ]
+  },
+  {
+   "step": 556,
+   "name": "#2:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 915,
+   "from": [
+    1112,
+    526
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 556,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 897,
+   "from": [
+    1097,
+    474
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 556,
+   "name": "playerSprites.0",
+   "texture": "player-elephant",
+   "text": null,
+   "distance": 915,
+   "from": [
+    1112,
+    526
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 556,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 73,
+   "from": [
+    1112,
+    526
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 556,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "CATCH!",
+   "distance": 915,
+   "from": [
+    1112,
+    402
+   ],
+   "to": [
+    200,
+    336
+   ]
+  },
+  {
+   "step": 638,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "RUN!",
+   "distance": 247,
+   "from": [
+    1156,
+    176
+   ],
+   "to": [
+    1154,
+    423
+   ]
+  },
+  {
+   "step": 641,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "RUN!",
+   "distance": 247,
+   "from": [
+    1149,
+    423
+   ],
+   "to": [
+    1146,
+    176
+   ]
+  },
+  {
+   "step": 642,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "CATCH!",
+   "distance": 246,
+   "from": [
+    363,
+    178
+   ],
+   "to": [
+    367,
+    423
+   ]
+  },
+  {
+   "step": 647,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "CATCH!",
+   "distance": 246,
+   "from": [
+    384,
+    424
+   ],
+   "to": [
+    388,
+    178
+   ]
+  },
+  {
+   "step": 794,
+   "name": "#2:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 763,
+   "from": [
+    962,
+    417
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 794,
+   "name": "#3:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 70,
+   "from": [
+    1014,
+    439
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 794,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 126,
+   "from": [
+    962,
+    417
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 794,
+   "name": "playerSprites.0",
+   "texture": "player-cat",
+   "text": null,
+   "distance": 763,
+   "from": [
+    962,
+    417
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 794,
+   "name": "playerSprites.1",
+   "texture": "player-two-elephant",
+   "text": null,
+   "distance": 70,
+   "from": [
+    1014,
+    439
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 794,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 814,
+   "from": [
+    1014,
+    439
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 794,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "Now YOU run!",
+   "distance": 726,
+   "from": [
+    924,
+    293
+   ],
+   "to": [
+    200,
+    336
+   ]
+  },
+  {
+   "step": 1000,
+   "name": "leadCrown",
+   "texture": "crown",
+   "text": null,
+   "distance": 596,
+   "from": [
+    216,
+    44
+   ],
+   "to": [
+    812,
+    44
+   ]
+  },
+  {
+   "step": 1030,
+   "name": "#3:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 868,
+   "from": [
+    213,
+    419
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 1030,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 43,
+   "from": [
+    213,
+    419
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 1030,
+   "name": "playerSprites.1",
+   "texture": "player-two-cat",
+   "text": null,
+   "distance": 868,
+   "from": [
+    213,
+    419
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 1030,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 910,
+   "from": [
+    170,
+    458
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 1030,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "CATCH!",
+   "distance": 72,
+   "from": [
+    128,
+    334
+   ],
+   "to": [
+    200,
+    336
+   ]
+  },
+  {
+   "step": 1030,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "Now YOU run!",
+   "distance": 826,
+   "from": [
+    255,
+    295
+   ],
+   "to": [
+    1080,
+    336
+   ]
+  },
+  {
+   "step": 1104,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "RUN!",
+   "distance": 243,
+   "from": [
+    1080,
+    179
+   ],
+   "to": [
+    1080,
+    422
+   ]
+  },
+  {
+   "step": 1116,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    362,
+    177
+   ],
+   "to": [
+    366,
+    421
+   ]
+  },
+  {
+   "step": 1141,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    464,
+    421
+   ],
+   "to": [
+    468,
+    177
+   ]
+  },
+  {
+   "step": 1144,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "RUN!",
+   "distance": 244,
+   "from": [
+    991,
+    423
+   ],
+   "to": [
+    987,
+    179
+   ]
+  },
+  {
+   "step": 1180,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 226,
+   "from": [
+    620,
+    453
+   ],
+   "to": [
+    845,
+    439
+   ]
+  },
+  {
+   "step": 1180,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 226,
+   "from": [
+    849,
+    435
+   ],
+   "to": [
+    624,
+    457
+   ]
+  },
+  {
+   "step": 1222,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "Now YOU run!",
+   "distance": 44,
+   "from": [
+    444,
+    225
+   ],
+   "to": [
+    487,
+    228
+   ]
+  },
+  {
+   "step": 1222,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    666,
+    177
+   ],
+   "to": [
+    608,
+    414
+   ]
+  },
+  {
+   "step": 1237,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    542,
+    423
+   ],
+   "to": [
+    538,
+    179
+   ]
+  },
+  {
+   "step": 1294,
+   "name": "#2:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 260,
+   "from": [
+    460,
+    475
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 1294,
+   "name": "#3:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 601,
+   "from": [
+    481,
+    420
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 1294,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 284,
+   "from": [
+    481,
+    420
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 1294,
+   "name": "playerSprites.0",
+   "texture": "player-cat",
+   "text": null,
+   "distance": 260,
+   "from": [
+    460,
+    475
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 1294,
+   "name": "playerSprites.1",
+   "texture": "player-two-mouse",
+   "text": null,
+   "distance": 601,
+   "from": [
+    481,
+    420
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 1294,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 621,
+   "from": [
+    460,
+    475
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 1294,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "CATCH!",
+   "distance": 260,
+   "from": [
+    460,
+    351
+   ],
+   "to": [
+    200,
+    336
+   ]
+  },
+  {
+   "step": 1294,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "Now YOU run!",
+   "distance": 601,
+   "from": [
+    481,
+    296
+   ],
+   "to": [
+    1080,
+    336
+   ]
+  },
+  {
+   "step": 1378,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    362,
+    177
+   ],
+   "to": [
+    367,
+    420
+   ]
+  },
+  {
+   "step": 1383,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "RUN!",
+   "distance": 244,
+   "from": [
+    920,
+    176
+   ],
+   "to": [
+    917,
+    421
+   ]
+  },
+  {
+   "step": 1423,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 197,
+   "from": [
+    582,
+    252
+   ],
+   "to": [
+    779,
+    251
+   ]
+  },
+  {
+   "step": 1423,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 167,
+   "from": [
+    764,
+    251
+   ],
+   "to": [
+    597,
+    252
+   ]
+  },
+  {
+   "step": 1451,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "CATCH!",
+   "distance": 245,
+   "from": [
+    897,
+    424
+   ],
+   "to": [
+    880,
+    179
+   ]
+  },
+  {
+   "step": 1457,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "Now YOU run!",
+   "distance": 248,
+   "from": [
+    656,
+    424
+   ],
+   "to": [
+    639,
+    176
+   ]
+  },
+  {
+   "step": 1611,
+   "name": "#2:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 56,
+   "from": [
+    167,
+    505
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 1611,
+   "name": "#3:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 892,
+   "from": [
+    188,
+    453
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 1611,
+   "name": "playerSprites.0",
+   "texture": "player-mouse",
+   "text": null,
+   "distance": 56,
+   "from": [
+    167,
+    505
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 1611,
+   "name": "playerSprites.1",
+   "texture": "player-two-elephant",
+   "text": null,
+   "distance": 892,
+   "from": [
+    188,
+    453
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 1611,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 914,
+   "from": [
+    167,
+    505
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 1611,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "CATCH!",
+   "distance": 56,
+   "from": [
+    167,
+    381
+   ],
+   "to": [
+    200,
+    336
+   ]
+  },
+  {
+   "step": 1611,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "Now YOU run!",
+   "distance": 892,
+   "from": [
+    188,
+    329
+   ],
+   "to": [
+    1080,
+    336
+   ]
+  },
+  {
+   "step": 1674,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 739,
+   "from": [
+    271,
+    528
+   ],
+   "to": [
+    1010,
+    530
+   ]
+  },
+  {
+   "step": 1674,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 739,
+   "from": [
+    1014,
+    526
+   ],
+   "to": [
+    275,
+    532
+   ]
+  },
+  {
+   "step": 1731,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "EAT!",
+   "distance": 244,
+   "from": [
+    929,
+    176
+   ],
+   "to": [
+    925,
+    420
+   ]
+  },
+  {
+   "step": 1783,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "Now YOU run!",
+   "distance": 78,
+   "from": [
+    820,
+    227
+   ],
+   "to": [
+    898,
+    227
+   ]
+  },
+  {
+   "step": 1783,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "CATCH!",
+   "distance": 243,
+   "from": [
+    728,
+    417
+   ],
+   "to": [
+    676,
+    180
+   ]
+  },
+  {
+   "step": 1822,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "Now YOU run!",
+   "distance": 42,
+   "from": [
+    1122,
+    185
+   ],
+   "to": [
+    1080,
+    183
+   ]
+  },
+  {
+   "step": 1822,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "CATCH!",
+   "distance": 249,
+   "from": [
+    900,
+    178
+   ],
+   "to": [
+    950,
+    422
+   ]
+  },
+  {
+   "step": 1825,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "Now YOU run!",
+   "distance": 251,
+   "from": [
+    1088,
+    177
+   ],
+   "to": [
+    1136,
+    423
+   ]
+  },
+  {
+   "step": 1825,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "CATCH!",
+   "distance": 45,
+   "from": [
+    958,
+    414
+   ],
+   "to": [
+    914,
+    410
+   ]
+  },
+  {
+   "step": 1833,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "CATCH!",
+   "distance": 83,
+   "from": [
+    914,
+    390
+   ],
+   "to": [
+    996,
+    386
+   ]
+  },
+  {
+   "step": 1847,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "RUN!",
+   "distance": 243,
+   "from": [
+    1188,
+    424
+   ],
+   "to": [
+    1190,
+    180
+   ]
+  },
+  {
+   "step": 1857,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    1090,
+    422
+   ],
+   "to": [
+    1094,
+    178
+   ]
+  },
+  {
+   "step": 2001,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "EAT!",
+   "distance": 248,
+   "from": [
+    977,
+    179
+   ],
+   "to": [
+    1020,
+    423
+   ]
+  },
+  {
+   "step": 2001,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "EAT!",
+   "distance": 51,
+   "from": [
+    1077,
+    200
+   ],
+   "to": [
+    1026,
+    197
+   ]
+  },
+  {
+   "step": 2007,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "EAT!",
+   "distance": 51,
+   "from": [
+    1001,
+    404
+   ],
+   "to": [
+    950,
+    400
+   ]
+  },
+  {
+   "step": 2007,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "EAT!",
+   "distance": 248,
+   "from": [
+    1007,
+    177
+   ],
+   "to": [
+    1050,
+    421
+   ]
+  },
+  {
+   "step": 2026,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "EAT!",
+   "distance": 250,
+   "from": [
+    872,
+    422
+   ],
+   "to": [
+    917,
+    176
+   ]
+  },
+  {
+   "step": 2026,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "EAT!",
+   "distance": 55,
+   "from": [
+    972,
+    375
+   ],
+   "to": [
+    918,
+    375
+   ]
+  },
+  {
+   "step": 2074,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "CATCH!",
+   "distance": 238,
+   "from": [
+    724,
+    418
+   ],
+   "to": [
+    735,
+    181
+   ]
+  },
+  {
+   "step": 2112,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 78,
+   "from": [
+    699,
+    488
+   ],
+   "to": [
+    643,
+    542
+   ]
+  },
+  {
+   "step": 2112,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 72,
+   "from": [
+    647,
+    546
+   ],
+   "to": [
+    695,
+    492
+   ]
+  },
+  {
+   "step": 2113,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "CATCH!",
+   "distance": 88,
+   "from": [
+    643,
+    418
+   ],
+   "to": [
+    555,
+    416
+   ]
+  },
+  {
+   "step": 2113,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "Now YOU run!",
+   "distance": 81,
+   "from": [
+    695,
+    368
+   ],
+   "to": [
+    777,
+    371
+   ]
+  },
+  {
+   "step": 2167,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 84,
+   "from": [
+    862,
+    540
+   ],
+   "to": [
+    946,
+    529
+   ]
+  },
+  {
+   "step": 2167,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 58,
+   "from": [
+    931,
+    529
+   ],
+   "to": [
+    873,
+    529
+   ]
+  },
+  {
+   "step": 2167,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "Now YOU run!",
+   "distance": 62,
+   "from": [
+    786,
+    416
+   ],
+   "to": [
+    846,
+    405
+   ]
+  },
+  {
+   "step": 2168,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "CATCH!",
+   "distance": 61,
+   "from": [
+    973,
+    405
+   ],
+   "to": [
+    1034,
+    405
+   ]
+  },
+  {
+   "step": 2173,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "Now YOU run!",
+   "distance": 75,
+   "from": [
+    863,
+    352
+   ],
+   "to": [
+    937,
+    341
+   ]
+  },
+  {
+   "step": 2173,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "CATCH!",
+   "distance": 48,
+   "from": [
+    1085,
+    405
+   ],
+   "to": [
+    1037,
+    405
+   ]
+  },
+  {
+   "step": 2270,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "RUN!",
+   "distance": 238,
+   "from": [
+    539,
+    186
+   ],
+   "to": [
+    528,
+    423
+   ]
+  },
+  {
+   "step": 2277,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    687,
+    180
+   ],
+   "to": [
+    683,
+    424
+   ]
+  },
+  {
+   "step": 2281,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 204,
+   "from": [
+    670,
+    288
+   ],
+   "to": [
+    467,
+    271
+   ]
+  },
+  {
+   "step": 2281,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 196,
+   "from": [
+    470,
+    267
+   ],
+   "to": [
+    665,
+    285
+   ]
+  },
+  {
+   "step": 2294,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    461,
+    422
+   ],
+   "to": [
+    465,
+    178
+   ]
+  },
+  {
+   "step": 2294,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "Now YOU run!",
+   "distance": 244,
+   "from": [
+    683,
+    422
+   ],
+   "to": [
+    687,
+    178
+   ]
+  },
+  {
+   "step": 2343,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 256,
+   "from": [
+    676,
+    498
+   ],
+   "to": [
+    925,
+    555
+   ]
+  },
+  {
+   "step": 2343,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 246,
+   "from": [
+    921,
+    552
+   ],
+   "to": [
+    680,
+    502
+   ]
+  },
+  {
+   "step": 2534,
+   "name": "#2:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 121,
+   "from": [
+    83,
+    490
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 2534,
+   "name": "#3:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 948,
+   "from": [
+    132,
+    463
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 2534,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 68,
+   "from": [
+    132,
+    463
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 2534,
+   "name": "playerSprites.0",
+   "texture": "player-elephant",
+   "text": null,
+   "distance": 121,
+   "from": [
+    83,
+    490
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 2534,
+   "name": "playerSprites.1",
+   "texture": "player-two-cat",
+   "text": null,
+   "distance": 948,
+   "from": [
+    132,
+    463
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 2534,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 981,
+   "from": [
+    100,
+    490
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 2534,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "CATCH!",
+   "distance": 154,
+   "from": [
+    49,
+    366
+   ],
+   "to": [
+    200,
+    336
+   ]
+  },
+  {
+   "step": 2534,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "Now YOU run!",
+   "distance": 905,
+   "from": [
+    176,
+    339
+   ],
+   "to": [
+    1080,
+    336
+   ]
+  },
+  {
+   "step": 2612,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "RUN!",
+   "distance": 245,
+   "from": [
+    1123,
+    178
+   ],
+   "to": [
+    1122,
+    423
+   ]
+  },
+  {
+   "step": 2619,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "RUN!",
+   "distance": 245,
+   "from": [
+    1108,
+    423
+   ],
+   "to": [
+    1105,
+    178
+   ]
+  },
+  {
+   "step": 2677,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 274,
+   "from": [
+    594,
+    513
+   ],
+   "to": [
+    868,
+    500
+   ]
+  },
+  {
+   "step": 2677,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 275,
+   "from": [
+    873,
+    500
+   ],
+   "to": [
+    599,
+    513
+   ]
+  },
+  {
+   "step": 2785,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "RUN!",
+   "distance": 244,
+   "from": [
+    173,
+    178
+   ],
+   "to": [
+    169,
+    423
+   ]
+  },
+  {
+   "step": 2788,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    351,
+    179
+   ],
+   "to": [
+    347,
+    422
+   ]
+  },
+  {
+   "step": 2799,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "RUN!",
+   "distance": 238,
+   "from": [
+    101,
+    421
+   ],
+   "to": [
+    90,
+    184
+   ]
+  },
+  {
+   "step": 2813,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    245,
+    421
+   ],
+   "to": [
+    241,
+    177
+   ]
+  },
+  {
+   "step": 2858,
+   "name": "#2:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 124,
+   "from": [
+    76,
+    464
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 2858,
+   "name": "#3:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 961,
+   "from": [
+    119,
+    423
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 2858,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 89,
+   "from": [
+    119,
+    423
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 2858,
+   "name": "playerSprites.0",
+   "texture": "player-mouse",
+   "text": null,
+   "distance": 124,
+   "from": [
+    76,
+    464
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 2858,
+   "name": "playerSprites.1",
+   "texture": "player-two-elephant",
+   "text": null,
+   "distance": 961,
+   "from": [
+    119,
+    423
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 2858,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 993,
+   "from": [
+    87,
+    464
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 2858,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "CATCH!",
+   "distance": 151,
+   "from": [
+    49,
+    340
+   ],
+   "to": [
+    200,
+    336
+   ]
+  },
+  {
+   "step": 2858,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "Now YOU run!",
+   "distance": 905,
+   "from": [
+    176,
+    299
+   ],
+   "to": [
+    1080,
+    336
+   ]
+  },
+  {
+   "step": 2921,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 739,
+   "from": [
+    271,
+    528
+   ],
+   "to": [
+    1010,
+    530
+   ]
+  },
+  {
+   "step": 2921,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 739,
+   "from": [
+    1014,
+    526
+   ],
+   "to": [
+    275,
+    532
+   ]
+  },
+  {
+   "step": 2989,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "EAT!",
+   "distance": 244,
+   "from": [
+    535,
+    177
+   ],
+   "to": [
+    539,
+    421
+   ]
+  },
+  {
+   "step": 3006,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "CATCH!",
+   "distance": 238,
+   "from": [
+    627,
+    421
+   ],
+   "to": [
+    638,
+    183
+   ]
+  },
+  {
+   "step": 3008,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 151,
+   "from": [
+    649,
+    318
+   ],
+   "to": [
+    664,
+    468
+   ]
+  },
+  {
+   "step": 3008,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 124,
+   "from": [
+    664,
+    453
+   ],
+   "to": [
+    659,
+    329
+   ]
+  },
+  {
+   "step": 3040,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "Now YOU run!",
+   "distance": 243,
+   "from": [
+    742,
+    180
+   ],
+   "to": [
+    742,
+    423
+   ]
+  },
+  {
+   "step": 3085,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "RUN!",
+   "distance": 45,
+   "from": [
+    949,
+    387
+   ],
+   "to": [
+    993,
+    390
+   ]
+  },
+  {
+   "step": 3085,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "CATCH!",
+   "distance": 247,
+   "from": [
+    903,
+    178
+   ],
+   "to": [
+    867,
+    423
+   ]
+  },
+  {
+   "step": 3115,
+   "name": "#2:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 777,
+   "from": [
+    953,
+    266
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 3115,
+   "name": "#3:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 236,
+   "from": [
+    907,
+    299
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 3115,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 726,
+   "from": [
+    907,
+    299
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 3115,
+   "name": "playerSprites.0",
+   "texture": "player-cat",
+   "text": null,
+   "distance": 777,
+   "from": [
+    953,
+    266
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 3115,
+   "name": "playerSprites.1",
+   "texture": "player-two-mouse",
+   "text": null,
+   "distance": 236,
+   "from": [
+    907,
+    299
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 3115,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 232,
+   "from": [
+    953,
+    266
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 3115,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "CATCH!",
+   "distance": 795,
+   "from": [
+    993,
+    390
+   ],
+   "to": [
+    200,
+    336
+   ]
+  },
+  {
+   "step": 3115,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "Now YOU run!",
+   "distance": 230,
+   "from": [
+    867,
+    423
+   ],
+   "to": [
+    1080,
+    336
+   ]
+  },
+  {
+   "step": 3244,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    557,
+    180
+   ],
+   "to": [
+    561,
+    423
+   ]
+  },
+  {
+   "step": 3252,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "RUN!",
+   "distance": 244,
+   "from": [
+    920,
+    176
+   ],
+   "to": [
+    917,
+    421
+   ]
+  },
+  {
+   "step": 3253,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 319,
+   "from": [
+    595,
+    265
+   ],
+   "to": [
+    913,
+    293
+   ]
+  },
+  {
+   "step": 3253,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 320,
+   "from": [
+    917,
+    297
+   ],
+   "to": [
+    599,
+    261
+   ]
+  },
+  {
+   "step": 3273,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "CATCH!",
+   "distance": 245,
+   "from": [
+    852,
+    421
+   ],
+   "to": [
+    830,
+    177
+   ]
+  },
+  {
+   "step": 3319,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "CATCH!",
+   "distance": 246,
+   "from": [
+    493,
+    177
+   ],
+   "to": [
+    488,
+    423
+   ]
+  },
+  {
+   "step": 3337,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "RUN!",
+   "distance": 244,
+   "from": [
+    237,
+    422
+   ],
+   "to": [
+    233,
+    177
+   ]
+  },
+  {
+   "step": 3343,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    392,
+    421
+   ],
+   "to": [
+    387,
+    177
+   ]
+  },
+  {
+   "step": 3375,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "RUN!",
+   "distance": 243,
+   "from": [
+    136,
+    179
+   ],
+   "to": [
+    138,
+    422
+   ]
+  },
+  {
+   "step": 3383,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "CATCH!",
+   "distance": 245,
+   "from": [
+    230,
+    180
+   ],
+   "to": [
+    259,
+    424
+   ]
+  },
+  {
+   "step": 3416,
+   "name": "#2:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 204,
+   "from": [
+    177,
+    257
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 3416,
+   "name": "#3:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 872,
+   "from": [
+    226,
+    285
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 3416,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 177,
+   "from": [
+    226,
+    285
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 3416,
+   "name": "playerSprites.0",
+   "texture": "player-cat",
+   "text": null,
+   "distance": 204,
+   "from": [
+    177,
+    257
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 3416,
+   "name": "playerSprites.1",
+   "texture": "player-two-mouse",
+   "text": null,
+   "distance": 872,
+   "from": [
+    226,
+    285
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 3416,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 926,
+   "from": [
+    177,
+    257
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 3416,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "CATCH!",
+   "distance": 77,
+   "from": [
+    138,
+    381
+   ],
+   "to": [
+    200,
+    336
+   ]
+  },
+  {
+   "step": 3416,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "Now YOU run!",
+   "distance": 819,
+   "from": [
+    264,
+    409
+   ],
+   "to": [
+    1080,
+    336
+   ]
+  },
+  {
+   "step": 3573,
+   "name": "signTexts.1",
+   "texture": "61a30a89-8f7c-47a2-a7ff-eda9cbc59d72",
+   "text": "RUN!",
+   "distance": 238,
+   "from": [
+    956,
+    179
+   ],
+   "to": [
+    967,
+    416
+   ]
+  },
+  {
+   "step": 3583,
+   "name": "signTexts.0",
+   "texture": "1d55858b-1833-4926-824a-e1103649fe61",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    769,
+    179
+   ],
+   "to": [
+    773,
+    423
+   ]
+  },
+  {
+   "step": 3935,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 739,
+   "from": [
+    271,
+    528
+   ],
+   "to": [
+    1010,
+    530
+   ]
+  },
+  {
+   "step": 3935,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 739,
+   "from": [
+    1014,
+    526
+   ],
+   "to": [
+    275,
+    532
+   ]
+  },
+  {
+   "step": 3988,
+   "name": "signTexts.0",
+   "texture": "3dee0d28-1c06-45f2-8303-814c0e7cf62c",
+   "text": "EAT!",
+   "distance": 244,
+   "from": [
+    341,
+    179
+   ],
+   "to": [
+    345,
+    424
+   ]
+  },
+  {
+   "step": 3992,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "EAT!",
+   "distance": 244,
+   "from": [
+    964,
+    178
+   ],
+   "to": [
+    960,
+    422
+   ]
+  },
+  {
+   "step": 4126,
+   "name": "signTexts.0",
+   "texture": "3dee0d28-1c06-45f2-8303-814c0e7cf62c",
+   "text": "RUN!",
+   "distance": 243,
+   "from": [
+    81,
+    423
+   ],
+   "to": [
+    79,
+    180
+   ]
+  },
+  {
+   "step": 4132,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "CATCH!",
+   "distance": 238,
+   "from": [
+    256,
+    416
+   ],
+   "to": [
+    245,
+    179
+   ]
+  },
+  {
+   "step": 4172,
+   "name": "leadCrown",
+   "texture": "crown",
+   "text": null,
+   "distance": 594,
+   "from": [
+    218,
+    44
+   ],
+   "to": [
+    812,
+    44
+   ]
+  },
+  {
+   "step": 4202,
+   "name": "#2:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 134,
+   "from": [
+    140,
+    580
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 4202,
+   "name": "#3:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 961,
+   "from": [
+    121,
+    524
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 4202,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 102,
+   "from": [
+    121,
+    524
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 4202,
+   "name": "playerSprites.0",
+   "texture": "player-cat",
+   "text": null,
+   "distance": 134,
+   "from": [
+    140,
+    580
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 4202,
+   "name": "playerSprites.1",
+   "texture": "player-two-mouse",
+   "text": null,
+   "distance": 961,
+   "from": [
+    121,
+    524
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 4202,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 948,
+   "from": [
+    140,
+    580
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 4202,
+   "name": "signTexts.0",
+   "texture": "3dee0d28-1c06-45f2-8303-814c0e7cf62c",
+   "text": "CATCH!",
+   "distance": 134,
+   "from": [
+    140,
+    456
+   ],
+   "to": [
+    200,
+    336
+   ]
+  },
+  {
+   "step": 4202,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "Now YOU run!",
+   "distance": 961,
+   "from": [
+    121,
+    400
+   ],
+   "to": [
+    1080,
+    336
+   ]
+  },
+  {
+   "step": 4324,
+   "name": "signTexts.0",
+   "texture": "3dee0d28-1c06-45f2-8303-814c0e7cf62c",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    566,
+    177
+   ],
+   "to": [
+    570,
+    421
+   ]
+  },
+  {
+   "step": 4327,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "RUN!",
+   "distance": 244,
+   "from": [
+    817,
+    176
+   ],
+   "to": [
+    814,
+    421
+   ]
+  },
+  {
+   "step": 4331,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 206,
+   "from": [
+    595,
+    272
+   ],
+   "to": [
+    801,
+    283
+   ]
+  },
+  {
+   "step": 4331,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 205,
+   "from": [
+    803,
+    286
+   ],
+   "to": [
+    600,
+    267
+   ]
+  },
+  {
+   "step": 4359,
+   "name": "signTexts.0",
+   "texture": "3dee0d28-1c06-45f2-8303-814c0e7cf62c",
+   "text": "Now YOU run!",
+   "distance": 244,
+   "from": [
+    404,
+    422
+   ],
+   "to": [
+    400,
+    178
+   ]
+  },
+  {
+   "step": 4359,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    677,
+    421
+   ],
+   "to": [
+    673,
+    177
+   ]
+  },
+  {
+   "step": 4467,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 148,
+   "from": [
+    255,
+    409
+   ],
+   "to": [
+    265,
+    557
+   ]
+  },
+  {
+   "step": 4467,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 143,
+   "from": [
+    260,
+    557
+   ],
+   "to": [
+    259,
+    413
+   ]
+  },
+  {
+   "step": 4506,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "Now YOU run!",
+   "distance": 244,
+   "from": [
+    398,
+    176
+   ],
+   "to": [
+    401,
+    420
+   ]
+  },
+  {
+   "step": 4530,
+   "name": "signTexts.0",
+   "texture": "3dee0d28-1c06-45f2-8303-814c0e7cf62c",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    530,
+    178
+   ],
+   "to": [
+    535,
+    422
+   ]
+  },
+  {
+   "step": 4560,
+   "name": "#2:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 372,
+   "from": [
+    535,
+    298
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 4560,
+   "name": "#3:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 614,
+   "from": [
+    505,
+    246
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 4560,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 569,
+   "from": [
+    535,
+    298
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 4560,
+   "name": "playerSprites.0",
+   "texture": "player-mouse",
+   "text": null,
+   "distance": 372,
+   "from": [
+    535,
+    298
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 4560,
+   "name": "playerSprites.1",
+   "texture": "player-two-cat",
+   "text": null,
+   "distance": 614,
+   "from": [
+    505,
+    246
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 4560,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 372,
+   "from": [
+    505,
+    246
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 4560,
+   "name": "signTexts.0",
+   "texture": "3dee0d28-1c06-45f2-8303-814c0e7cf62c",
+   "text": "Now YOU run!",
+   "distance": 345,
+   "from": [
+    535,
+    422
+   ],
+   "to": [
+    200,
+    336
+   ]
+  },
+  {
+   "step": 4560,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "CATCH!",
+   "distance": 576,
+   "from": [
+    505,
+    370
+   ],
+   "to": [
+    1080,
+    336
+   ]
+  },
+  {
+   "step": 4761,
+   "name": "#2:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 101,
+   "from": [
+    270,
+    533
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 4761,
+   "name": "#3:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 759,
+   "from": [
+    325,
+    533
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 4761,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 144,
+   "from": [
+    325,
+    533
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 4761,
+   "name": "playerSprites.0",
+   "texture": "player-cat",
+   "text": null,
+   "distance": 101,
+   "from": [
+    270,
+    533
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 4761,
+   "name": "playerSprites.1",
+   "texture": "player-two-mouse",
+   "text": null,
+   "distance": 759,
+   "from": [
+    325,
+    533
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 4761,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 813,
+   "from": [
+    270,
+    533
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 4761,
+   "name": "signTexts.0",
+   "texture": "3dee0d28-1c06-45f2-8303-814c0e7cf62c",
+   "text": "CATCH!",
+   "distance": 81,
+   "from": [
+    234,
+    409
+   ],
+   "to": [
+    200,
+    336
+   ]
+  },
+  {
+   "step": 4761,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "Now YOU run!",
+   "distance": 723,
+   "from": [
+    360,
+    409
+   ],
+   "to": [
+    1080,
+    336
+   ]
+  },
+  {
+   "step": 4905,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "RUN!",
+   "distance": 243,
+   "from": [
+    1074,
+    178
+   ],
+   "to": [
+    1074,
+    421
+   ]
+  },
+  {
+   "step": 4916,
+   "name": "signTexts.0",
+   "texture": "3dee0d28-1c06-45f2-8303-814c0e7cf62c",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    665,
+    179
+   ],
+   "to": [
+    670,
+    423
+   ]
+  },
+  {
+   "step": 4945,
+   "name": "signTexts.0",
+   "texture": "3dee0d28-1c06-45f2-8303-814c0e7cf62c",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    790,
+    421
+   ],
+   "to": [
+    794,
+    177
+   ]
+  },
+  {
+   "step": 4949,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "RUN!",
+   "distance": 244,
+   "from": [
+    995,
+    422
+   ],
+   "to": [
+    997,
+    178
+   ]
+  },
+  {
+   "step": 5470,
+   "name": "#2:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 72,
+   "from": [
+    196,
+    532
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 5470,
+   "name": "#3:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 864,
+   "from": [
+    216,
+    480
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 5470,
+   "name": "playerSprites.0",
+   "texture": "player-elephant",
+   "text": null,
+   "distance": 72,
+   "from": [
+    196,
+    532
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 5470,
+   "name": "playerSprites.1",
+   "texture": "player-two-cat",
+   "text": null,
+   "distance": 864,
+   "from": [
+    216,
+    480
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 5470,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 887,
+   "from": [
+    196,
+    532
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 5470,
+   "name": "signTexts.0",
+   "texture": "3dee0d28-1c06-45f2-8303-814c0e7cf62c",
+   "text": "CATCH!",
+   "distance": 72,
+   "from": [
+    196,
+    408
+   ],
+   "to": [
+    200,
+    336
+   ]
+  },
+  {
+   "step": 5470,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "Now YOU run!",
+   "distance": 864,
+   "from": [
+    216,
+    356
+   ],
+   "to": [
+    1080,
+    336
+   ]
+  },
+  {
+   "step": 5611,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 255,
+   "from": [
+    601,
+    525
+   ],
+   "to": [
+    855,
+    504
+   ]
+  },
+  {
+   "step": 5611,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 236,
+   "from": [
+    840,
+    504
+   ],
+   "to": [
+    605,
+    524
+   ]
+  },
+  {
+   "step": 5783,
+   "name": "signTexts.0",
+   "texture": "3dee0d28-1c06-45f2-8303-814c0e7cf62c",
+   "text": "Now YOU run!",
+   "distance": 238,
+   "from": [
+    602,
+    183
+   ],
+   "to": [
+    591,
+    420
+   ]
+  },
+  {
+   "step": 5791,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    700,
+    177
+   ],
+   "to": [
+    696,
+    420
+   ]
+  },
+  {
+   "step": 5796,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 185,
+   "from": [
+    679,
+    279
+   ],
+   "to": [
+    499,
+    237
+   ]
+  },
+  {
+   "step": 5796,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 175,
+   "from": [
+    504,
+    237
+   ],
+   "to": [
+    675,
+    275
+   ]
+  },
+  {
+   "step": 5814,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "Now YOU run!",
+   "distance": 245,
+   "from": [
+    719,
+    423
+   ],
+   "to": [
+    703,
+    179
+   ]
+  },
+  {
+   "step": 5821,
+   "name": "signTexts.0",
+   "texture": "3dee0d28-1c06-45f2-8303-814c0e7cf62c",
+   "text": "CATCH!",
+   "distance": 245,
+   "from": [
+    546,
+    420
+   ],
+   "to": [
+    529,
+    176
+   ]
+  },
+  {
+   "step": 5876,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 180,
+   "from": [
+    770,
+    520
+   ],
+   "to": [
+    950,
+    528
+   ]
+  },
+  {
+   "step": 5876,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 161,
+   "from": [
+    935,
+    528
+   ],
+   "to": [
+    774,
+    524
+   ]
+  },
+  {
+   "step": 6077,
+   "name": "#2:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 91,
+   "from": [
+    291,
+    448
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 6077,
+   "name": "#3:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 745,
+   "from": [
+    336,
+    483
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 6077,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 138,
+   "from": [
+    336,
+    483
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 6077,
+   "name": "playerSprites.0",
+   "texture": "player-elephant",
+   "text": null,
+   "distance": 91,
+   "from": [
+    291,
+    448
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 6077,
+   "name": "playerSprites.1",
+   "texture": "player-two-cat",
+   "text": null,
+   "distance": 745,
+   "from": [
+    336,
+    483
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 6077,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 789,
+   "from": [
+    291,
+    448
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 6077,
+   "name": "signTexts.0",
+   "texture": "3dee0d28-1c06-45f2-8303-814c0e7cf62c",
+   "text": "CATCH!",
+   "distance": 51,
+   "from": [
+    250,
+    324
+   ],
+   "to": [
+    200,
+    336
+   ]
+  },
+  {
+   "step": 6077,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "Now YOU run!",
+   "distance": 704,
+   "from": [
+    376,
+    359
+   ],
+   "to": [
+    1080,
+    336
+   ]
+  },
+  {
+   "step": 6206,
+   "name": "signTexts.0",
+   "texture": "3dee0d28-1c06-45f2-8303-814c0e7cf62c",
+   "text": "EAT!",
+   "distance": 243,
+   "from": [
+    503,
+    181
+   ],
+   "to": [
+    503,
+    424
+   ]
+  },
+  {
+   "step": 6253,
+   "name": "signTexts.0",
+   "texture": "3dee0d28-1c06-45f2-8303-814c0e7cf62c",
+   "text": "EAT!",
+   "distance": 244,
+   "from": [
+    563,
+    421
+   ],
+   "to": [
+    567,
+    177
+   ]
+  },
+  {
+   "step": 6263,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "EAT!",
+   "distance": 244,
+   "from": [
+    671,
+    178
+   ],
+   "to": [
+    641,
+    420
+   ]
+  },
+  {
+   "step": 6273,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "CATCH!",
+   "distance": 238,
+   "from": [
+    670,
+    421
+   ],
+   "to": [
+    680,
+    183
+   ]
+  },
+  {
+   "step": 6321,
+   "name": "signTexts.0",
+   "texture": "3dee0d28-1c06-45f2-8303-814c0e7cf62c",
+   "text": "RUN!",
+   "distance": 44,
+   "from": [
+    811,
+    473
+   ],
+   "to": [
+    767,
+    472
+   ]
+  },
+  {
+   "step": 6328,
+   "name": "#34:Text",
+   "texture": "68685ea3-c72c-47f2-821a-794cb03d9a3a",
+   "text": "+3",
+   "distance": 45,
+   "from": [
+    842,
+    453
+   ],
+   "to": [
+    842,
+    408
+   ]
+  },
+  {
+   "step": 6354,
+   "name": "#2:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 610,
+   "from": [
+    796,
+    590
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 6354,
+   "name": "#3:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 257,
+   "from": [
+    842,
+    559
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 6354,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 650,
+   "from": [
+    842,
+    559
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 6354,
+   "name": "playerSprites.0",
+   "texture": "player-cat",
+   "text": null,
+   "distance": 610,
+   "from": [
+    796,
+    590
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 6354,
+   "name": "playerSprites.1",
+   "texture": "player-two-mouse",
+   "text": null,
+   "distance": 257,
+   "from": [
+    842,
+    559
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 6354,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 312,
+   "from": [
+    796,
+    590
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 6354,
+   "name": "signTexts.0",
+   "texture": "3dee0d28-1c06-45f2-8303-814c0e7cf62c",
+   "text": "CATCH!",
+   "distance": 571,
+   "from": [
+    756,
+    466
+   ],
+   "to": [
+    200,
+    336
+   ]
+  },
+  {
+   "step": 6354,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "Now YOU run!",
+   "distance": 221,
+   "from": [
+    882,
+    435
+   ],
+   "to": [
+    1080,
+    336
+   ]
+  },
+  {
+   "step": 6488,
+   "name": "signTexts.0",
+   "texture": "3dee0d28-1c06-45f2-8303-814c0e7cf62c",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    603,
+    180
+   ],
+   "to": [
+    607,
+    424
+   ]
+  },
+  {
+   "step": 6488,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "RUN!",
+   "distance": 238,
+   "from": [
+    806,
+    180
+   ],
+   "to": [
+    816,
+    417
+   ]
+  },
+  {
+   "step": 6491,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 235,
+   "from": [
+    616,
+    291
+   ],
+   "to": [
+    849,
+    261
+   ]
+  },
+  {
+   "step": 6491,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 219,
+   "from": [
+    838,
+    272
+   ],
+   "to": [
+    620,
+    287
+   ]
+  },
+  {
+   "step": 6564,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "EAT!",
+   "distance": 243,
+   "from": [
+    639,
+    421
+   ],
+   "to": [
+    639,
+    179
+   ]
+  },
+  {
+   "step": 6566,
+   "name": "signTexts.0",
+   "texture": "3dee0d28-1c06-45f2-8303-814c0e7cf62c",
+   "text": "EAT!",
+   "distance": 244,
+   "from": [
+    328,
+    423
+   ],
+   "to": [
+    325,
+    179
+   ]
+  },
+  {
+   "step": 6575,
+   "name": "signTexts.0",
+   "texture": "3dee0d28-1c06-45f2-8303-814c0e7cf62c",
+   "text": "EAT!",
+   "distance": 244,
+   "from": [
+    293,
+    177
+   ],
+   "to": [
+    289,
+    421
+   ]
+  },
+  {
+   "step": 6643,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    457,
+    179
+   ],
+   "to": [
+    453,
+    423
+   ]
+  },
+  {
+   "step": 6659,
+   "name": "signTexts.0",
+   "texture": "3dee0d28-1c06-45f2-8303-814c0e7cf62c",
+   "text": "RUN!",
+   "distance": 243,
+   "from": [
+    131,
+    424
+   ],
+   "to": [
+    131,
+    181
+   ]
+  },
+  {
+   "step": 6662,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    378,
+    423
+   ],
+   "to": [
+    374,
+    179
+   ]
+  },
+  {
+   "step": 6709,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "CATCH!",
+   "distance": 55,
+   "from": [
+    121,
+    432
+   ],
+   "to": [
+    176,
+    436
+   ]
+  },
+  {
+   "step": 6742,
+   "name": "#2:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 198,
+   "from": [
+    60,
+    600
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 6742,
+   "name": "#3:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 982,
+   "from": [
+    104,
+    570
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 6742,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 146,
+   "from": [
+    104,
+    570
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 6742,
+   "name": "playerSprites.0",
+   "texture": "player-mouse",
+   "text": null,
+   "distance": 198,
+   "from": [
+    60,
+    600
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 6742,
+   "name": "playerSprites.1",
+   "texture": "player-two-elephant",
+   "text": null,
+   "distance": 982,
+   "from": [
+    104,
+    570
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 6742,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 995,
+   "from": [
+    95,
+    600
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 6742,
+   "name": "signTexts.0",
+   "texture": "3dee0d28-1c06-45f2-8303-814c0e7cf62c",
+   "text": "CATCH!",
+   "distance": 206,
+   "from": [
+    49,
+    476
+   ],
+   "to": [
+    200,
+    336
+   ]
+  },
+  {
+   "step": 6742,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "Now YOU run!",
+   "distance": 911,
+   "from": [
+    176,
+    446
+   ],
+   "to": [
+    1080,
+    336
+   ]
+  },
+  {
+   "step": 6805,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 739,
+   "from": [
+    271,
+    528
+   ],
+   "to": [
+    1010,
+    530
+   ]
+  },
+  {
+   "step": 6805,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 739,
+   "from": [
+    1014,
+    526
+   ],
+   "to": [
+    275,
+    532
+   ]
+  },
+  {
+   "step": 6885,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "EAT!",
+   "distance": 244,
+   "from": [
+    753,
+    177
+   ],
+   "to": [
+    749,
+    421
+   ]
+  },
+  {
+   "step": 6915,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "CATCH!",
+   "distance": 246,
+   "from": [
+    627,
+    423
+   ],
+   "to": [
+    622,
+    177
+   ]
+  },
+  {
+   "step": 6920,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "CATCH!",
+   "distance": 246,
+   "from": [
+    603,
+    177
+   ],
+   "to": [
+    598,
+    423
+   ]
+  },
+  {
+   "step": 6939,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "CATCH!",
+   "distance": 238,
+   "from": [
+    498,
+    420
+   ],
+   "to": [
+    487,
+    183
+   ]
+  },
+  {
+   "step": 6997,
+   "name": "#2:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 272,
+   "from": [
+    467,
+    510
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 6997,
+   "name": "#3:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 610,
+   "from": [
+    471,
+    454
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 6997,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 271,
+   "from": [
+    471,
+    454
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 6997,
+   "name": "playerSprites.0",
+   "texture": "player-mouse",
+   "text": null,
+   "distance": 272,
+   "from": [
+    467,
+    510
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 6997,
+   "name": "playerSprites.1",
+   "texture": "player-two-elephant",
+   "text": null,
+   "distance": 610,
+   "from": [
+    471,
+    454
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 6997,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 615,
+   "from": [
+    467,
+    510
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 6997,
+   "name": "signTexts.0",
+   "texture": "3dee0d28-1c06-45f2-8303-814c0e7cf62c",
+   "text": "CATCH!",
+   "distance": 272,
+   "from": [
+    467,
+    386
+   ],
+   "to": [
+    200,
+    336
+   ]
+  },
+  {
+   "step": 6997,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "Now YOU run!",
+   "distance": 610,
+   "from": [
+    471,
+    330
+   ],
+   "to": [
+    1080,
+    336
+   ]
+  },
+  {
+   "step": 7060,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 739,
+   "from": [
+    271,
+    528
+   ],
+   "to": [
+    1010,
+    530
+   ]
+  },
+  {
+   "step": 7060,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 739,
+   "from": [
+    1014,
+    526
+   ],
+   "to": [
+    275,
+    532
+   ]
+  },
+  {
+   "step": 7128,
+   "name": "signTexts.0",
+   "texture": "3dee0d28-1c06-45f2-8303-814c0e7cf62c",
+   "text": "EAT!",
+   "distance": 244,
+   "from": [
+    535,
+    177
+   ],
+   "to": [
+    539,
+    421
+   ]
+  },
+  {
+   "step": 7168,
+   "name": "signTexts.0",
+   "texture": "3dee0d28-1c06-45f2-8303-814c0e7cf62c",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    715,
+    421
+   ],
+   "to": [
+    719,
+    177
+   ]
+  },
+  {
+   "step": 7233,
+   "name": "#2:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 640,
+   "from": [
+    838,
+    512
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 7233,
+   "name": "#3:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 264,
+   "from": [
+    840,
+    569
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 7233,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 247,
+   "from": [
+    838,
+    512
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 7233,
+   "name": "playerSprites.0",
+   "texture": "player-mouse",
+   "text": null,
+   "distance": 640,
+   "from": [
+    838,
+    512
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 7233,
+   "name": "playerSprites.1",
+   "texture": "player-two-cat",
+   "text": null,
+   "distance": 264,
+   "from": [
+    840,
+    569
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 7233,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 649,
+   "from": [
+    840,
+    569
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 7233,
+   "name": "signTexts.0",
+   "texture": "3dee0d28-1c06-45f2-8303-814c0e7cf62c",
+   "text": "Now YOU run!",
+   "distance": 640,
+   "from": [
+    838,
+    388
+   ],
+   "to": [
+    200,
+    336
+   ]
+  },
+  {
+   "step": 7233,
+   "name": "signTexts.1",
+   "texture": "9f32a69b-2db1-4596-9bf7-89203e480afc",
+   "text": "CATCH!",
+   "distance": 264,
+   "from": [
+    840,
+    445
+   ],
+   "to": [
+    1080,
+    336
+   ]
+  },
+  {
+   "step": 7675,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 739,
+   "from": [
+    271,
+    528
+   ],
+   "to": [
+    1010,
+    530
+   ]
+  },
+  {
+   "step": 7675,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 739,
+   "from": [
+    1014,
+    526
+   ],
+   "to": [
+    275,
+    532
+   ]
+  },
+  {
+   "step": 7743,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "EAT!",
+   "distance": 243,
+   "from": [
+    415,
+    179
+   ],
+   "to": [
+    415,
+    421
+   ]
+  },
+  {
+   "step": 7744,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "EAT!",
+   "distance": 244,
+   "from": [
+    745,
+    179
+   ],
+   "to": [
+    741,
+    423
+   ]
+  },
+  {
+   "step": 7781,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    591,
+    422
+   ],
+   "to": [
+    587,
+    178
+   ]
+  },
+  {
+   "step": 7801,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "Now YOU run!",
+   "distance": 247,
+   "from": [
+    220,
+    423
+   ],
+   "to": [
+    216,
+    176
+   ]
+  },
+  {
+   "step": 7863,
+   "name": "#2:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 81,
+   "from": [
+    245,
+    527
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 7863,
+   "name": "#3:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 790,
+   "from": [
+    290,
+    489
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 7863,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 95,
+   "from": [
+    290,
+    489
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 7863,
+   "name": "playerSprites.0",
+   "texture": "player-cat",
+   "text": null,
+   "distance": 81,
+   "from": [
+    245,
+    527
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 7863,
+   "name": "playerSprites.1",
+   "texture": "player-two-mouse",
+   "text": null,
+   "distance": 790,
+   "from": [
+    290,
+    489
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 7863,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 837,
+   "from": [
+    245,
+    527
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 7863,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "CATCH!",
+   "distance": 68,
+   "from": [
+    205,
+    403
+   ],
+   "to": [
+    200,
+    336
+   ]
+  },
+  {
+   "step": 7863,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "Now YOU run!",
+   "distance": 750,
+   "from": [
+    331,
+    365
+   ],
+   "to": [
+    1080,
+    336
+   ]
+  },
+  {
+   "step": 7948,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    369,
+    180
+   ],
+   "to": [
+    373,
+    424
+   ]
+  },
+  {
+   "step": 7955,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "RUN!",
+   "distance": 244,
+   "from": [
+    904,
+    179
+   ],
+   "to": [
+    900,
+    423
+   ]
+  },
+  {
+   "step": 7993,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 199,
+   "from": [
+    590,
+    256
+   ],
+   "to": [
+    789,
+    253
+   ]
+  },
+  {
+   "step": 7993,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 169,
+   "from": [
+    774,
+    253
+   ],
+   "to": [
+    605,
+    256
+   ]
+  },
+  {
+   "step": 8017,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "Now YOU run!",
+   "distance": 244,
+   "from": [
+    683,
+    422
+   ],
+   "to": [
+    691,
+    177
+   ]
+  },
+  {
+   "step": 8019,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    884,
+    422
+   ],
+   "to": [
+    893,
+    179
+   ]
+  },
+  {
+   "step": 8048,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "RUN!",
+   "distance": 46,
+   "from": [
+    594,
+    317
+   ],
+   "to": [
+    639,
+    322
+   ]
+  },
+  {
+   "step": 8048,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "CATCH!",
+   "distance": 50,
+   "from": [
+    816,
+    292
+   ],
+   "to": [
+    765,
+    296
+   ]
+  },
+  {
+   "step": 8144,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "Now YOU run!",
+   "distance": 243,
+   "from": [
+    463,
+    177
+   ],
+   "to": [
+    463,
+    420
+   ]
+  },
+  {
+   "step": 8171,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "RUN!",
+   "distance": 238,
+   "from": [
+    482,
+    418
+   ],
+   "to": [
+    471,
+    181
+   ]
+  },
+  {
+   "step": 8207,
+   "name": "leadCrown",
+   "texture": "crown",
+   "text": null,
+   "distance": 594,
+   "from": [
+    218,
+    44
+   ],
+   "to": [
+    812,
+    44
+   ]
+  },
+  {
+   "step": 8237,
+   "name": "#2:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 207,
+   "from": [
+    399,
+    515
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 8237,
+   "name": "#3:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 636,
+   "from": [
+    449,
+    539
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 8237,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 262,
+   "from": [
+    449,
+    539
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 8237,
+   "name": "playerSprites.0",
+   "texture": "player-elephant",
+   "text": null,
+   "distance": 207,
+   "from": [
+    399,
+    515
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 8237,
+   "name": "playerSprites.1",
+   "texture": "player-two-cat",
+   "text": null,
+   "distance": 636,
+   "from": [
+    449,
+    539
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 8237,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 683,
+   "from": [
+    399,
+    515
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 8237,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "CATCH!",
+   "distance": 170,
+   "from": [
+    361,
+    391
+   ],
+   "to": [
+    200,
+    336
+   ]
+  },
+  {
+   "step": 8237,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "Now YOU run!",
+   "distance": 598,
+   "from": [
+    488,
+    415
+   ],
+   "to": [
+    1080,
+    336
+   ]
+  },
+  {
+   "step": 8381,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "EAT!",
+   "distance": 244,
+   "from": [
+    800,
+    178
+   ],
+   "to": [
+    798,
+    422
+   ]
+  },
+  {
+   "step": 8395,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "Now YOU run!",
+   "distance": 52,
+   "from": [
+    645,
+    399
+   ],
+   "to": [
+    593,
+    395
+   ]
+  },
+  {
+   "step": 8395,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "CATCH!",
+   "distance": 44,
+   "from": [
+    772,
+    377
+   ],
+   "to": [
+    815,
+    377
+   ]
+  },
+  {
+   "step": 8407,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "Now YOU run!",
+   "distance": 77,
+   "from": [
+    549,
+    358
+   ],
+   "to": [
+    627,
+    357
+   ]
+  },
+  {
+   "step": 8407,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "CATCH!",
+   "distance": 85,
+   "from": [
+    771,
+    413
+   ],
+   "to": [
+    686,
+    418
+   ]
+  },
+  {
+   "step": 8409,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    682,
+    422
+   ],
+   "to": [
+    678,
+    178
+   ]
+  },
+  {
+   "step": 8423,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "Now YOU run!",
+   "distance": 62,
+   "from": [
+    450,
+    356
+   ],
+   "to": [
+    389,
+    356
+   ]
+  },
+  {
+   "step": 8423,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "CATCH!",
+   "distance": 53,
+   "from": [
+    558,
+    298
+   ],
+   "to": [
+    611,
+    302
+   ]
+  },
+  {
+   "step": 8449,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "RUN!",
+   "distance": 44,
+   "from": [
+    266,
+    341
+   ],
+   "to": [
+    310,
+    337
+   ]
+  },
+  {
+   "step": 8449,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "CATCH!",
+   "distance": 52,
+   "from": [
+    488,
+    344
+   ],
+   "to": [
+    437,
+    340
+   ]
+  },
+  {
+   "step": 8530,
+   "name": "#2:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 78,
+   "from": [
+    151,
+    399
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 8530,
+   "name": "#3:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 888,
+   "from": [
+    196,
+    368
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 8530,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 92,
+   "from": [
+    196,
+    368
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 8530,
+   "name": "playerSprites.0",
+   "texture": "player-cat",
+   "text": null,
+   "distance": 78,
+   "from": [
+    151,
+    399
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 8530,
+   "name": "playerSprites.1",
+   "texture": "player-two-mouse",
+   "text": null,
+   "distance": 888,
+   "from": [
+    196,
+    368
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 8530,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 931,
+   "from": [
+    151,
+    399
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 8530,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "CATCH!",
+   "distance": 108,
+   "from": [
+    111,
+    275
+   ],
+   "to": [
+    200,
+    336
+   ]
+  },
+  {
+   "step": 8530,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "Now YOU run!",
+   "distance": 848,
+   "from": [
+    237,
+    244
+   ],
+   "to": [
+    1080,
+    336
+   ]
+  },
+  {
+   "step": 8701,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "EAT!",
+   "distance": 244,
+   "from": [
+    827,
+    179
+   ],
+   "to": [
+    823,
+    423
+   ]
+  },
+  {
+   "step": 8738,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "CATCH!",
+   "distance": 238,
+   "from": [
+    632,
+    417
+   ],
+   "to": [
+    621,
+    180
+   ]
+  },
+  {
+   "step": 8767,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "Now YOU run!",
+   "distance": 78,
+   "from": [
+    394,
+    391
+   ],
+   "to": [
+    316,
+    392
+   ]
+  },
+  {
+   "step": 8767,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "CATCH!",
+   "distance": 69,
+   "from": [
+    469,
+    332
+   ],
+   "to": [
+    538,
+    336
+   ]
+  },
+  {
+   "step": 8785,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "RUN!",
+   "distance": 42,
+   "from": [
+    237,
+    404
+   ],
+   "to": [
+    280,
+    404
+   ]
+  },
+  {
+   "step": 8785,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "CATCH!",
+   "distance": 53,
+   "from": [
+    459,
+    402
+   ],
+   "to": [
+    406,
+    403
+   ]
+  },
+  {
+   "step": 8880,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "EAT!",
+   "distance": 244,
+   "from": [
+    261,
+    180
+   ],
+   "to": [
+    265,
+    424
+   ]
+  },
+  {
+   "step": 8895,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "EAT!",
+   "distance": 244,
+   "from": [
+    555,
+    179
+   ],
+   "to": [
+    559,
+    423
+   ]
+  },
+  {
+   "step": 8903,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "EAT!",
+   "distance": 244,
+   "from": [
+    371,
+    421
+   ],
+   "to": [
+    375,
+    177
+   ]
+  },
+  {
+   "step": 8927,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    558,
+    424
+   ],
+   "to": [
+    554,
+    180
+   ]
+  },
+  {
+   "step": 8970,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "RUN!",
+   "distance": 50,
+   "from": [
+    565,
+    467
+   ],
+   "to": [
+    614,
+    467
+   ]
+  },
+  {
+   "step": 8970,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "CATCH!",
+   "distance": 40,
+   "from": [
+    528,
+    416
+   ],
+   "to": [
+    488,
+    420
+   ]
+  },
+  {
+   "step": 9001,
+   "name": "#2:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 398,
+   "from": [
+    576,
+    591
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 9001,
+   "name": "#3:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 551,
+   "from": [
+    536,
+    548
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 9001,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 347,
+   "from": [
+    536,
+    548
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 9001,
+   "name": "playerSprites.0",
+   "texture": "player-mouse",
+   "text": null,
+   "distance": 398,
+   "from": [
+    576,
+    591
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 9001,
+   "name": "playerSprites.1",
+   "texture": "player-two-elephant",
+   "text": null,
+   "distance": 551,
+   "from": [
+    536,
+    548
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 9001,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 521,
+   "from": [
+    576,
+    591
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 9001,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "CATCH!",
+   "distance": 439,
+   "from": [
+    619,
+    467
+   ],
+   "to": [
+    200,
+    336
+   ]
+  },
+  {
+   "step": 9001,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "Now YOU run!",
+   "distance": 594,
+   "from": [
+    493,
+    424
+   ],
+   "to": [
+    1080,
+    336
+   ]
+  },
+  {
+   "step": 9064,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 739,
+   "from": [
+    271,
+    528
+   ],
+   "to": [
+    1010,
+    530
+   ]
+  },
+  {
+   "step": 9064,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 739,
+   "from": [
+    1014,
+    526
+   ],
+   "to": [
+    275,
+    532
+   ]
+  },
+  {
+   "step": 9151,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "EAT!",
+   "distance": 245,
+   "from": [
+    399,
+    177
+   ],
+   "to": [
+    404,
+    422
+   ]
+  },
+  {
+   "step": 9172,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "EAT!",
+   "distance": 244,
+   "from": [
+    820,
+    178
+   ],
+   "to": [
+    816,
+    422
+   ]
+  },
+  {
+   "step": 9203,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "Now YOU run!",
+   "distance": 233,
+   "from": [
+    687,
+    422
+   ],
+   "to": [
+    687,
+    189
+   ]
+  },
+  {
+   "step": 9209,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "CATCH!",
+   "distance": 238,
+   "from": [
+    719,
+    416
+   ],
+   "to": [
+    730,
+    179
+   ]
+  },
+  {
+   "step": 9222,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 130,
+   "from": [
+    728,
+    357
+   ],
+   "to": [
+    644,
+    457
+   ]
+  },
+  {
+   "step": 9222,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 119,
+   "from": [
+    647,
+    453
+   ],
+   "to": [
+    724,
+    361
+   ]
+  },
+  {
+   "step": 9247,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "Now YOU run!",
+   "distance": 244,
+   "from": [
+    757,
+    180
+   ],
+   "to": [
+    759,
+    424
+   ]
+  },
+  {
+   "step": 9272,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    796,
+    178
+   ],
+   "to": [
+    800,
+    422
+   ]
+  },
+  {
+   "step": 9276,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "Now YOU run!",
+   "distance": 96,
+   "from": [
+    851,
+    351
+   ],
+   "to": [
+    947,
+    351
+   ]
+  },
+  {
+   "step": 9276,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "CATCH!",
+   "distance": 87,
+   "from": [
+    812,
+    409
+   ],
+   "to": [
+    725,
+    405
+   ]
+  },
+  {
+   "step": 9277,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "RUN!",
+   "distance": 43,
+   "from": [
+    947,
+    351
+   ],
+   "to": [
+    903,
+    353
+   ]
+  },
+  {
+   "step": 9277,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "CATCH!",
+   "distance": 52,
+   "from": [
+    725,
+    405
+   ],
+   "to": [
+    777,
+    401
+   ]
+  },
+  {
+   "step": 9308,
+   "name": "#2:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 703,
+   "from": [
+    864,
+    232
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 9308,
+   "name": "#3:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 317,
+   "from": [
+    824,
+    273
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 9308,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 651,
+   "from": [
+    824,
+    273
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 9308,
+   "name": "playerSprites.0",
+   "texture": "player-cat",
+   "text": null,
+   "distance": 703,
+   "from": [
+    864,
+    232
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 9308,
+   "name": "playerSprites.1",
+   "texture": "player-two-mouse",
+   "text": null,
+   "distance": 317,
+   "from": [
+    824,
+    273
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 9308,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 314,
+   "from": [
+    864,
+    232
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 9308,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "CATCH!",
+   "distance": 708,
+   "from": [
+    907,
+    356
+   ],
+   "to": [
+    200,
+    336
+   ]
+  },
+  {
+   "step": 9308,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "Now YOU run!",
+   "distance": 305,
+   "from": [
+    781,
+    397
+   ],
+   "to": [
+    1080,
+    336
+   ]
+  },
+  {
+   "step": 9433,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    540,
+    180
+   ],
+   "to": [
+    544,
+    423
+   ]
+  },
+  {
+   "step": 9434,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "RUN!",
+   "distance": 244,
+   "from": [
+    923,
+    179
+   ],
+   "to": [
+    919,
+    423
+   ]
+  },
+  {
+   "step": 9445,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 288,
+   "from": [
+    591,
+    253
+   ],
+   "to": [
+    879,
+    259
+   ]
+  },
+  {
+   "step": 9445,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 288,
+   "from": [
+    883,
+    263
+   ],
+   "to": [
+    595,
+    248
+   ]
+  },
+  {
+   "step": 9470,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "Now YOU run!",
+   "distance": 244,
+   "from": [
+    545,
+    423
+   ],
+   "to": [
+    541,
+    179
+   ]
+  },
+  {
+   "step": 9474,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    762,
+    423
+   ],
+   "to": [
+    758,
+    179
+   ]
+  },
+  {
+   "step": 9626,
+   "name": "#2:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 94,
+   "from": [
+    107,
+    474
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 9626,
+   "name": "#3:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 919,
+   "from": [
+    161,
+    490
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 9626,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 49,
+   "from": [
+    161,
+    490
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 9626,
+   "name": "playerSprites.0",
+   "texture": "player-cat",
+   "text": null,
+   "distance": 94,
+   "from": [
+    107,
+    474
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 9626,
+   "name": "playerSprites.1",
+   "texture": "player-two-mouse",
+   "text": null,
+   "distance": 919,
+   "from": [
+    161,
+    490
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 9626,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 973,
+   "from": [
+    107,
+    474
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 9626,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "CATCH!",
+   "distance": 130,
+   "from": [
+    71,
+    350
+   ],
+   "to": [
+    200,
+    336
+   ]
+  },
+  {
+   "step": 9626,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "Now YOU run!",
+   "distance": 883,
+   "from": [
+    197,
+    366
+   ],
+   "to": [
+    1080,
+    336
+   ]
+  },
+  {
+   "step": 9749,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    547,
+    179
+   ],
+   "to": [
+    551,
+    423
+   ]
+  },
+  {
+   "step": 9750,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "RUN!",
+   "distance": 244,
+   "from": [
+    864,
+    178
+   ],
+   "to": [
+    861,
+    422
+   ]
+  },
+  {
+   "step": 9760,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 230,
+   "from": [
+    594,
+    256
+   ],
+   "to": [
+    824,
+    262
+   ]
+  },
+  {
+   "step": 9760,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 230,
+   "from": [
+    828,
+    265
+   ],
+   "to": [
+    598,
+    252
+   ]
+  },
+  {
+   "step": 9771,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "Now YOU run!",
+   "distance": 235,
+   "from": [
+    580,
+    416
+   ],
+   "to": [
+    613,
+    183
+   ]
+  },
+  {
+   "step": 9771,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "CATCH!",
+   "distance": 45,
+   "from": [
+    802,
+    380
+   ],
+   "to": [
+    758,
+    391
+   ]
+  },
+  {
+   "step": 9775,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "CATCH!",
+   "distance": 238,
+   "from": [
+    726,
+    423
+   ],
+   "to": [
+    716,
+    185
+   ]
+  },
+  {
+   "step": 9787,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "Now YOU run!",
+   "distance": 94,
+   "from": [
+    637,
+    309
+   ],
+   "to": [
+    543,
+    311
+   ]
+  },
+  {
+   "step": 9787,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "CATCH!",
+   "distance": 101,
+   "from": [
+    665,
+    251
+   ],
+   "to": [
+    765,
+    255
+   ]
+  },
+  {
+   "step": 9815,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "RUN!",
+   "distance": 101,
+   "from": [
+    547,
+    311
+   ],
+   "to": [
+    647,
+    311
+   ]
+  },
+  {
+   "step": 9815,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "CATCH!",
+   "distance": 101,
+   "from": [
+    769,
+    260
+   ],
+   "to": [
+    668,
+    260
+   ]
+  },
+  {
+   "step": 9818,
+   "name": "#2:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 448,
+   "from": [
+    647,
+    435
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 9818,
+   "name": "#3:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 419,
+   "from": [
+    668,
+    384
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 9818,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 474,
+   "from": [
+    668,
+    384
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 9818,
+   "name": "playerSprites.0",
+   "texture": "player-elephant",
+   "text": null,
+   "distance": 448,
+   "from": [
+    647,
+    435
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 9818,
+   "name": "playerSprites.1",
+   "texture": "player-two-cat",
+   "text": null,
+   "distance": 419,
+   "from": [
+    668,
+    384
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 9818,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 433,
+   "from": [
+    647,
+    435
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 9818,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "CATCH!",
+   "distance": 448,
+   "from": [
+    647,
+    311
+   ],
+   "to": [
+    200,
+    336
+   ]
+  },
+  {
+   "step": 9818,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "Now YOU run!",
+   "distance": 419,
+   "from": [
+    668,
+    260
+   ],
+   "to": [
+    1080,
+    336
+   ]
+  },
+  {
+   "step": 9937,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "RUN!",
+   "distance": 243,
+   "from": [
+    984,
+    181
+   ],
+   "to": [
+    984,
+    424
+   ]
+  },
+  {
+   "step": 9940,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    528,
+    176
+   ],
+   "to": [
+    532,
+    420
+   ]
+  },
+  {
+   "step": 9951,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "RUN!",
+   "distance": 244,
+   "from": [
+    982,
+    421
+   ],
+   "to": [
+    986,
+    177
+   ]
+  },
+  {
+   "step": 9955,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    591,
+    420
+   ],
+   "to": [
+    595,
+    176
+   ]
+  },
+  {
+   "step": 10078,
+   "name": "#2:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 881,
+   "from": [
+    1080,
+    511
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 10078,
+   "name": "#3:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 90,
+   "from": [
+    1131,
+    534
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 10078,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 51,
+   "from": [
+    1080,
+    511
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 10078,
+   "name": "playerSprites.0",
+   "texture": "player-elephant",
+   "text": null,
+   "distance": 881,
+   "from": [
+    1080,
+    511
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 10078,
+   "name": "playerSprites.1",
+   "texture": "player-two-mouse",
+   "text": null,
+   "distance": 90,
+   "from": [
+    1131,
+    534
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 10078,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 934,
+   "from": [
+    1131,
+    534
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 10078,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "Now YOU run!",
+   "distance": 844,
+   "from": [
+    1042,
+    387
+   ],
+   "to": [
+    200,
+    336
+   ]
+  },
+  {
+   "step": 10078,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "CATCH!",
+   "distance": 116,
+   "from": [
+    1169,
+    410
+   ],
+   "to": [
+    1080,
+    336
+   ]
+  },
+  {
+   "step": 10332,
+   "name": "#2:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 123,
+   "from": [
+    86,
+    506
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 10332,
+   "name": "#3:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 940,
+   "from": [
+    140,
+    486
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 10332,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 65,
+   "from": [
+    140,
+    486
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 10332,
+   "name": "playerSprites.0",
+   "texture": "player-mouse",
+   "text": null,
+   "distance": 123,
+   "from": [
+    86,
+    506
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 10332,
+   "name": "playerSprites.1",
+   "texture": "player-two-elephant",
+   "text": null,
+   "distance": 940,
+   "from": [
+    140,
+    486
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 10332,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 977,
+   "from": [
+    104,
+    506
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 10332,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "CATCH!",
+   "distance": 157,
+   "from": [
+    50,
+    382
+   ],
+   "to": [
+    200,
+    336
+   ]
+  },
+  {
+   "step": 10332,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "Now YOU run!",
+   "distance": 904,
+   "from": [
+    176,
+    362
+   ],
+   "to": [
+    1080,
+    336
+   ]
+  },
+  {
+   "step": 10395,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 739,
+   "from": [
+    271,
+    528
+   ],
+   "to": [
+    1010,
+    530
+   ]
+  },
+  {
+   "step": 10395,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 739,
+   "from": [
+    1014,
+    526
+   ],
+   "to": [
+    275,
+    532
+   ]
+  },
+  {
+   "step": 10464,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "EAT!",
+   "distance": 244,
+   "from": [
+    745,
+    179
+   ],
+   "to": [
+    741,
+    423
+   ]
+  },
+  {
+   "step": 10491,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "Now YOU run!",
+   "distance": 244,
+   "from": [
+    340,
+    177
+   ],
+   "to": [
+    336,
+    421
+   ]
+  },
+  {
+   "step": 10527,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "Now YOU run!",
+   "distance": 244,
+   "from": [
+    173,
+    423
+   ],
+   "to": [
+    169,
+    179
+   ]
+  },
+  {
+   "step": 10529,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    469,
+    422
+   ],
+   "to": [
+    465,
+    178
+   ]
+  },
+  {
+   "step": 10608,
+   "name": "#35:Text",
+   "texture": "f6c32a29-a3d6-4d93-b6b1-fdc9072503dc",
+   "text": "+3",
+   "distance": 45,
+   "from": [
+    118,
+    502
+   ],
+   "to": [
+    118,
+    458
+   ]
+  },
+  {
+   "step": 10629,
+   "name": "#2:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 205,
+   "from": [
+    60,
+    610
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 10629,
+   "name": "#3:Graphics",
+   "texture": null,
+   "text": null,
+   "distance": 974,
+   "from": [
+    118,
+    610
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 10629,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 171,
+   "from": [
+    118,
+    610
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 10629,
+   "name": "playerSprites.0",
+   "texture": "player-mouse",
+   "text": null,
+   "distance": 205,
+   "from": [
+    60,
+    610
+   ],
+   "to": [
+    200,
+    460
+   ]
+  },
+  {
+   "step": 10629,
+   "name": "playerSprites.1",
+   "texture": "player-two-elephant",
+   "text": null,
+   "distance": 974,
+   "from": [
+    118,
+    610
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 10629,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 982,
+   "from": [
+    110,
+    610
+   ],
+   "to": [
+    1080,
+    460
+   ]
+  },
+  {
+   "step": 10629,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "CATCH!",
+   "distance": 213,
+   "from": [
+    49,
+    486
+   ],
+   "to": [
+    200,
+    336
+   ]
+  },
+  {
+   "step": 10629,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "Now YOU run!",
+   "distance": 917,
+   "from": [
+    176,
+    486
+   ],
+   "to": [
+    1080,
+    336
+   ]
+  },
+  {
+   "step": 10692,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 739,
+   "from": [
+    271,
+    528
+   ],
+   "to": [
+    1010,
+    530
+   ]
+  },
+  {
+   "step": 10692,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 739,
+   "from": [
+    1014,
+    526
+   ],
+   "to": [
+    275,
+    532
+   ]
+  },
+  {
+   "step": 10754,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "EAT!",
+   "distance": 245,
+   "from": [
+    450,
+    176
+   ],
+   "to": [
+    451,
+    421
+   ]
+  },
+  {
+   "step": 10761,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "EAT!",
+   "distance": 245,
+   "from": [
+    465,
+    421
+   ],
+   "to": [
+    469,
+    176
+   ]
+  },
+  {
+   "step": 10761,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "EAT!",
+   "distance": 244,
+   "from": [
+    745,
+    179
+   ],
+   "to": [
+    741,
+    423
+   ]
+  },
+  {
+   "step": 10782,
+   "name": "signTexts.1",
+   "texture": "b6346ee3-4d4a-4105-8e5f-f4ea2d5f6c72",
+   "text": "CATCH!",
+   "distance": 238,
+   "from": [
+    631,
+    421
+   ],
+   "to": [
+    620,
+    184
+   ]
+  },
+  {
+   "step": 10812,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 151,
+   "from": [
+    615,
+    459
+   ],
+   "to": [
+    618,
+    610
+   ]
+  },
+  {
+   "step": 10812,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 141,
+   "from": [
+    614,
+    604
+   ],
+   "to": [
+    619,
+    463
+   ]
+  },
+  {
+   "step": 10922,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "Now YOU run!",
+   "distance": 244,
+   "from": [
+    557,
+    179
+   ],
+   "to": [
+    561,
+    423
+   ]
+  },
+  {
+   "step": 10932,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 327,
+   "from": [
+    865,
+    468
+   ],
+   "to": [
+    602,
+    275
+   ]
+  },
+  {
+   "step": 10932,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 324,
+   "from": [
+    597,
+    275
+   ],
+   "to": [
+    861,
+    464
+   ]
+  },
+  {
+   "step": 10940,
+   "name": "signTexts.0",
+   "texture": "ad2946e1-eb25-48ae-bf4e-d754b286f222",
+   "text": "CATCH!",
+   "distance": 244,
+   "from": [
+    630,
+    420
+   ],
+   "to": [
+    634,
+    177
+   ]
+  },
+  {
+   "step": 11001,
+   "name": "hunterStar",
+   "texture": "star-hunter",
+   "text": null,
+   "distance": 194,
+   "from": [
+    682,
+    527
+   ],
+   "to": [
+    490,
+    556
+   ]
+  },
+  {
+   "step": 11001,
+   "name": "runnerDrops",
+   "texture": "runner-drops",
+   "text": null,
+   "distance": 185,
+   "from": [
+    496,
+    556
+   ],
+   "to": [
+    678,
+    524
+   ]
+  }
+ ],
+ "changes": [
+  [
+   "pads.0.image",
+   39
+  ],
+  [
+   "pads.1.image",
+   39
+  ],
+  [
+   "pads.2.image",
+   48
+  ],
+  [
+   "cheeseImages.0",
+   58
+  ],
+  [
+   "cheeseImages.1",
+   51
+  ],
+  [
+   "cheeseImages.2",
+   65
+  ],
+  [
+   "playerSprites.0",
+   128
+  ],
+  [
+   "scoreMarks.0",
+   55
+  ],
+  [
+   "#47:Image",
+   7
+  ],
+  [
+   "pads.3.image",
+   58
+  ],
+  [
+   "playerSprites.1",
+   134
+  ],
+  [
+   "scoreMarks.1",
+   59
+  ],
+  [
+   "#48:Image",
+   7
+  ],
+  [
+   "pads.3.figure",
+   3
+  ],
+  [
+   "cheeseImages.3",
+   50
+  ],
+  [
+   "pads.2.figure",
+   4
+  ],
+  [
+   "pads.0.figure",
+   3
+  ],
+  [
+   "pads.1.figure",
+   3
+  ],
+  [
+   "#46:Image",
+   2
+  ],
+  [
+   "cheeseImages.4",
+   12
+  ],
+  [
+   "#49:Image",
+   2
+  ],
+  [
+   "#50:Image",
+   1
+  ]
+ ]
+}

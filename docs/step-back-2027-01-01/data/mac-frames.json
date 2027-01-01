@@ -1,0 +1,51 @@
+{
+ "liftTruckBanner": [
+  "\"New: fast trucks! One walks up, one down: the glass turns\" OVER #14:Image <shop>: 3720",
+  "\"New: fast trucks! One walks up, one down: the glass turns\" OVER #15:Image <van>: 2811",
+  "\"Trucks: too tall!\" OVER street.truckSigns.0 <lane-sign-truck>: 3658",
+  "\"New: fast trucks! One walks up, one down: the glass turns\" OVER street.truckSigns.0 <lane-sign-truck>: 1006",
+  "\"Trucks: too tall!\" OVER street.truckSigns.2 <lane-sign-truck>: 3658",
+  "\"New: fast trucks! One walks up, one down: the glass turns\" OVER street.truckSigns.2 <lane-sign-truck>: 1006",
+  "\"Trucks: too tall!\" OVER #20:Image <lane-sign-car>: 1700",
+  "\"New: fast trucks! One walks up, one down: the glass turns\" OVER #20:Image <lane-sign-car>: 4462",
+  "\"New: fast trucks! One walks up, one down: the glass turns\" OVER #22:Image <lane-edge-tight>: 840",
+  "\"Trucks: too tall!\" OVER #23:Image <lane-edge-tight>: 1400",
+  "\"New: fast trucks! One walks up, one down: the glass turns\" OVER #23:Image <lane-edge-tight>: 840",
+  "\"Street goes easy: only one pane\" OVER #23:Image <lane-edge-tight>: 756",
+  "\"Trucks: too tall!\" OVER #26:Image <lane-edge-tight>: 1400",
+  "\"New: fast trucks! One walks up, one down: the glass turns\" OVER #26:Image <lane-edge-tight>: 840",
+  "\"Street goes easy: only one pane\" OVER #26:Image <lane-edge-tight>: 756",
+  "\"New: fast trucks! One walks up, one down: the glass turns\" OVER #27:Image <lane-edge-tight>: 840",
+  "\"New: fast trucks! One walks up, one down: the glass turns\" OVER street.waySigns.frames.right: 1337",
+  "\"Trucks: too tall!\" OVER street.arrows.0 <arrow>: 614",
+  "\"Trucks: too tall!\" OVER street.arrows.2 <arrow>: 614",
+  "\"Trucks: too tall!\" OVER street.vehicleImages.6 <vehicle-car-back>: 7212"
+ ],
+ "dare": [
+  "\"Time 56\" OVER #2:Graphics: 5713",
+  "\"P1  CAT\" OVER #2:Graphics: 4832",
+  "\"P2  BUTLER\" OVER #2:Graphics: 5943",
+  "\"II\" OVER #2:Graphics: 2332",
+  "\"Hold Space at the china: push!\" OVER #2:Graphics: 4217",
+  "\"Hold Enter under a wobble: save it!\" OVER #2:Graphics: 5272",
+  "\"P1\" OVER people.cat.figure <cat-right>: 46",
+  "\"P2\" OVER people.butler.figure <butler>: 1074",
+  "\"P1  CAT: break 12 to win!\" OVER people.butler.figure <butler>: 1149",
+  "\"P2\" OVER tray <tray>: 92"
+ ],
+ "run": [
+  "\"W A S D: step on the floor star to hunt\" OVER #1:Graphics: 13421",
+  "\"CATCH!\" OVER #3:Graphics: 3686",
+  "\"P1  0\" OVER #6:Graphics: 7805",
+  "\"P2  0\" OVER #6:Graphics: 8335",
+  "\"II\" OVER #6:Graphics: 3018",
+  "scoreBar OVER \"Catch = 3, cheese = 1. Most points win!\": 792",
+  "\"Who runs from whom?\" OVER pads.2.image <pad-elephant>: 1680",
+  "\"CATCH!\" OVER hunterStar <star-hunter>: 1119",
+  "scoreBar OVER \"Time 57\": 617"
+ ],
+ "potato": [
+  "\"11\" OVER potatoFigure <potato>: 413"
+ ],
+ "ten": []
+}

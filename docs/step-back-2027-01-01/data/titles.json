@@ -1,0 +1,1344 @@
+[
+ {
+  "game": "dare",
+  "lang": "en",
+  "font": "narrow",
+  "problems": [],
+  "overlaps": []
+ },
+ {
+  "game": "dare",
+  "lang": "en",
+  "font": "usual",
+  "problems": [],
+  "overlaps": []
+ },
+ {
+  "game": "dare",
+  "lang": "en",
+  "font": "wide",
+  "problems": [],
+  "overlaps": [
+   {
+    "under": "\"Keyboard only   Pause: P   Mute: M\"",
+    "above": "\"Language (L): English\"",
+    "kinds": "text under text",
+    "pixels": 114,
+    "shareOfUnder": 0.004,
+    "shareOfAbove": 0.006,
+    "scene": "title",
+    "atSeconds": 0
+   }
+  ]
+ },
+ {
+  "game": "dare",
+  "lang": "zh-Hans",
+  "font": "narrow",
+  "problems": [],
+  "overlaps": []
+ },
+ {
+  "game": "dare",
+  "lang": "zh-Hans",
+  "font": "usual",
+  "problems": [],
+  "overlaps": []
+ },
+ {
+  "game": "dare",
+  "lang": "zh-Hans",
+  "font": "wide",
+  "problems": [],
+  "overlaps": []
+ },
+ {
+  "game": "lift",
+  "lang": "en",
+  "font": "narrow",
+  "problems": [],
+  "overlaps": []
+ },
+ {
+  "game": "lift",
+  "lang": "en",
+  "font": "usual",
+  "problems": [],
+  "overlaps": []
+ },
+ {
+  "game": "lift",
+  "lang": "en",
+  "font": "wide",
+  "problems": [],
+  "overlaps": [
+   {
+    "under": "\"Pause: P   Mute: M   0: save the log\"",
+    "above": "\"Language (L): English\"",
+    "kinds": "text under text",
+    "pixels": 196,
+    "shareOfUnder": 0.008,
+    "shareOfAbove": 0.011,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "\"C: play with / the computer\"",
+    "above": "partnerSign <partner-sign>",
+    "kinds": "text under Image",
+    "pixels": 163,
+    "shareOfUnder": 0.009,
+    "shareOfAbove": 0.036,
+    "scene": "title",
+    "atSeconds": 0
+   }
+  ]
+ },
+ {
+  "game": "lift",
+  "lang": "zh-Hans",
+  "font": "narrow",
+  "problems": [],
+  "overlaps": []
+ },
+ {
+  "game": "lift",
+  "lang": "zh-Hans",
+  "font": "usual",
+  "problems": [],
+  "overlaps": []
+ },
+ {
+  "game": "lift",
+  "lang": "zh-Hans",
+  "font": "wide",
+  "problems": [],
+  "overlaps": []
+ },
+ {
+  "game": "neighbours",
+  "lang": "en",
+  "font": "narrow",
+  "problems": [],
+  "overlaps": [
+   {
+    "under": "#0:Graphics",
+    "above": "\"Bring down walls for seven days. Every brick builds the new house.\"",
+    "kinds": "Graphics under text",
+    "pixels": 25166,
+    "shareOfUnder": 0.07,
+    "shareOfAbove": 0.402,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"Press Space or tap to start\"",
+    "kinds": "Graphics under text",
+    "pixels": 11393,
+    "shareOfUnder": 0.032,
+    "shareOfAbove": 0.344,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"Key 0 saves the log\"",
+    "kinds": "Graphics under text",
+    "pixels": 14083,
+    "shareOfUnder": 0.039,
+    "shareOfAbove": 1,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"v0.1.0\"",
+    "kinds": "Graphics under text",
+    "pixels": 5214,
+    "shareOfUnder": 0.014,
+    "shareOfAbove": 1,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"Language (L): English\"",
+    "kinds": "Graphics under text",
+    "pixels": 15412,
+    "shareOfUnder": 0.043,
+    "shareOfAbove": 1,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "wall",
+    "above": "\"Chip: ← →   Hammer: Space   Pause: P   Mute: M\"",
+    "kinds": "Graphics under text",
+    "pixels": 508,
+    "shareOfUnder": 0.012,
+    "shareOfAbove": 0.015,
+    "scene": "title",
+    "atSeconds": 4
+   }
+  ]
+ },
+ {
+  "game": "neighbours",
+  "lang": "en",
+  "font": "usual",
+  "problems": [],
+  "overlaps": [
+   {
+    "under": "#0:Graphics",
+    "above": "\"Bring down walls for seven days. Every brick builds the new house.\"",
+    "kinds": "Graphics under text",
+    "pixels": 26442,
+    "shareOfUnder": 0.073,
+    "shareOfAbove": 0.4,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"Press Space or tap to start\"",
+    "kinds": "Graphics under text",
+    "pixels": 13001,
+    "shareOfUnder": 0.036,
+    "shareOfAbove": 0.354,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"Key 0 saves the log\"",
+    "kinds": "Graphics under text",
+    "pixels": 14912,
+    "shareOfUnder": 0.041,
+    "shareOfAbove": 1,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"v0.1.0\"",
+    "kinds": "Graphics under text",
+    "pixels": 5629,
+    "shareOfUnder": 0.016,
+    "shareOfAbove": 1,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"Language (L): English\"",
+    "kinds": "Graphics under text",
+    "pixels": 16991,
+    "shareOfUnder": 0.047,
+    "shareOfAbove": 1,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "wall",
+    "above": "\"Key 0 saves the log\"",
+    "kinds": "Graphics under text",
+    "pixels": 25,
+    "shareOfUnder": 0.001,
+    "shareOfAbove": 0.002,
+    "scene": "title",
+    "atSeconds": 0.5
+   },
+   {
+    "under": "wall",
+    "above": "\"Chip: ← →   Hammer: Space   Pause: P   Mute: M\"",
+    "kinds": "Graphics under text",
+    "pixels": 572,
+    "shareOfUnder": 0.014,
+    "shareOfAbove": 0.017,
+    "scene": "title",
+    "atSeconds": 4
+   }
+  ]
+ },
+ {
+  "game": "neighbours",
+  "lang": "en",
+  "font": "wide",
+  "problems": [],
+  "overlaps": [
+   {
+    "under": "#0:Graphics",
+    "above": "\"Bring down walls for seven days. Every brick builds the new house.\"",
+    "kinds": "Graphics under text",
+    "pixels": 24987,
+    "shareOfUnder": 0.069,
+    "shareOfAbove": 0.405,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"Press Space or tap to start\"",
+    "kinds": "Graphics under text",
+    "pixels": 14474,
+    "shareOfUnder": 0.04,
+    "shareOfAbove": 0.352,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"Key 0 saves the log\"",
+    "kinds": "Graphics under text",
+    "pixels": 17104,
+    "shareOfUnder": 0.047,
+    "shareOfAbove": 1,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"v0.1.0\"",
+    "kinds": "Graphics under text",
+    "pixels": 6434,
+    "shareOfUnder": 0.018,
+    "shareOfAbove": 1,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"Language (L): English\"",
+    "kinds": "Graphics under text",
+    "pixels": 18921,
+    "shareOfUnder": 0.052,
+    "shareOfAbove": 1,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "wall",
+    "above": "\"Key 0 saves the log\"",
+    "kinds": "Graphics under text",
+    "pixels": 27,
+    "shareOfUnder": 0.001,
+    "shareOfAbove": 0.002,
+    "scene": "title",
+    "atSeconds": 0.5
+   },
+   {
+    "under": "wall",
+    "above": "\"Chip: ← →   Hammer: Space   Pause: P   Mute: M\"",
+    "kinds": "Graphics under text",
+    "pixels": 569,
+    "shareOfUnder": 0.013,
+    "shareOfAbove": 0.014,
+    "scene": "title",
+    "atSeconds": 4
+   }
+  ]
+ },
+ {
+  "game": "neighbours",
+  "lang": "zh-Hans",
+  "font": "narrow",
+  "problems": [],
+  "overlaps": [
+   {
+    "under": "#0:Graphics",
+    "above": "\"连续七天推倒旧墙，每一块砖都用来盖新房子。\"",
+    "kinds": "Graphics under text",
+    "pixels": 16501,
+    "shareOfUnder": 0.046,
+    "shareOfAbove": 0.399,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"按空格键或点击屏幕开始\"",
+    "kinds": "Graphics under text",
+    "pixels": 9970,
+    "shareOfUnder": 0.028,
+    "shareOfAbove": 0.344,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"按 0 键保存记录\"",
+    "kinds": "Graphics under text",
+    "pixels": 11160,
+    "shareOfUnder": 0.031,
+    "shareOfAbove": 1,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"v0.1.0\"",
+    "kinds": "Graphics under text",
+    "pixels": 5214,
+    "shareOfUnder": 0.014,
+    "shareOfAbove": 1,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"语言 (L)：简体中文\"",
+    "kinds": "Graphics under text",
+    "pixels": 12834,
+    "shareOfUnder": 0.036,
+    "shareOfAbove": 1,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "wall",
+    "above": "\"凿墙：← →   锤子：空格   暂停：P   静音：M\"",
+    "kinds": "Graphics under text",
+    "pixels": 513,
+    "shareOfUnder": 0.012,
+    "shareOfAbove": 0.018,
+    "scene": "title",
+    "atSeconds": 4
+   }
+  ]
+ },
+ {
+  "game": "neighbours",
+  "lang": "zh-Hans",
+  "font": "usual",
+  "problems": [],
+  "overlaps": [
+   {
+    "under": "#0:Graphics",
+    "above": "\"连续七天推倒旧墙，每一块砖都用来盖新房子。\"",
+    "kinds": "Graphics under text",
+    "pixels": 17246,
+    "shareOfUnder": 0.048,
+    "shareOfAbove": 0.402,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"按空格键或点击屏幕开始\"",
+    "kinds": "Graphics under text",
+    "pixels": 10907,
+    "shareOfUnder": 0.03,
+    "shareOfAbove": 0.354,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"按 0 键保存记录\"",
+    "kinds": "Graphics under text",
+    "pixels": 11659,
+    "shareOfUnder": 0.032,
+    "shareOfAbove": 1,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"v0.1.0\"",
+    "kinds": "Graphics under text",
+    "pixels": 5629,
+    "shareOfUnder": 0.016,
+    "shareOfAbove": 1,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"语言 (L)：简体中文\"",
+    "kinds": "Graphics under text",
+    "pixels": 13591,
+    "shareOfUnder": 0.038,
+    "shareOfAbove": 1,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "wall",
+    "above": "\"按 0 键保存记录\"",
+    "kinds": "Graphics under text",
+    "pixels": 27,
+    "shareOfUnder": 0.001,
+    "shareOfAbove": 0.002,
+    "scene": "title",
+    "atSeconds": 0.5
+   },
+   {
+    "under": "wall",
+    "above": "\"凿墙：← →   锤子：空格   暂停：P   静音：M\"",
+    "kinds": "Graphics under text",
+    "pixels": 567,
+    "shareOfUnder": 0.013,
+    "shareOfAbove": 0.019,
+    "scene": "title",
+    "atSeconds": 4
+   }
+  ]
+ },
+ {
+  "game": "neighbours",
+  "lang": "zh-Hans",
+  "font": "wide",
+  "problems": [],
+  "overlaps": [
+   {
+    "under": "#0:Graphics",
+    "above": "\"连续七天推倒旧墙，每一块砖都用来盖新房子。\"",
+    "kinds": "Graphics under text",
+    "pixels": 17246,
+    "shareOfUnder": 0.048,
+    "shareOfAbove": 0.402,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"按空格键或点击屏幕开始\"",
+    "kinds": "Graphics under text",
+    "pixels": 10669,
+    "shareOfUnder": 0.03,
+    "shareOfAbove": 0.351,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"按 0 键保存记录\"",
+    "kinds": "Graphics under text",
+    "pixels": 11961,
+    "shareOfUnder": 0.033,
+    "shareOfAbove": 1,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"v0.1.0\"",
+    "kinds": "Graphics under text",
+    "pixels": 6434,
+    "shareOfUnder": 0.018,
+    "shareOfAbove": 1,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"语言 (L)：简体中文\"",
+    "kinds": "Graphics under text",
+    "pixels": 14144,
+    "shareOfUnder": 0.039,
+    "shareOfAbove": 1,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "wall",
+    "above": "\"按 0 键保存记录\"",
+    "kinds": "Graphics under text",
+    "pixels": 27,
+    "shareOfUnder": 0.001,
+    "shareOfAbove": 0.002,
+    "scene": "title",
+    "atSeconds": 0.5
+   },
+   {
+    "under": "wall",
+    "above": "\"凿墙：← →   锤子：空格   暂停：P   静音：M\"",
+    "kinds": "Graphics under text",
+    "pixels": 569,
+    "shareOfUnder": 0.013,
+    "shareOfAbove": 0.018,
+    "scene": "title",
+    "atSeconds": 4
+   }
+  ]
+ },
+ {
+  "game": "potato",
+  "lang": "en",
+  "font": "narrow",
+  "problems": [],
+  "overlaps": [
+   {
+    "under": "#1:Image <potato>",
+    "above": "\"SAME POTATO\"",
+    "kinds": "Image under text",
+    "pixels": 23616,
+    "shareOfUnder": 0.14,
+    "shareOfAbove": 1,
+    "scene": "title",
+    "atSeconds": 0
+   }
+  ]
+ },
+ {
+  "game": "potato",
+  "lang": "en",
+  "font": "usual",
+  "problems": [],
+  "overlaps": [
+   {
+    "under": "#1:Image <potato>",
+    "above": "\"SAME POTATO\"",
+    "kinds": "Image under text",
+    "pixels": 24016,
+    "shareOfUnder": 0.142,
+    "shareOfAbove": 1,
+    "scene": "title",
+    "atSeconds": 0
+   }
+  ]
+ },
+ {
+  "game": "potato",
+  "lang": "en",
+  "font": "wide",
+  "problems": [],
+  "overlaps": [
+   {
+    "under": "#1:Image <potato>",
+    "above": "\"SAME POTATO\"",
+    "kinds": "Image under text",
+    "pixels": 24454,
+    "shareOfUnder": 0.145,
+    "shareOfAbove": 1,
+    "scene": "title",
+    "atSeconds": 0
+   }
+  ]
+ },
+ {
+  "game": "potato",
+  "lang": "zh-Hans",
+  "font": "narrow",
+  "problems": [],
+  "overlaps": [
+   {
+    "under": "#1:Image <potato>",
+    "above": "\"SAME POTATO\"",
+    "kinds": "Image under text",
+    "pixels": 23616,
+    "shareOfUnder": 0.14,
+    "shareOfAbove": 1,
+    "scene": "title",
+    "atSeconds": 0
+   }
+  ]
+ },
+ {
+  "game": "potato",
+  "lang": "zh-Hans",
+  "font": "usual",
+  "problems": [],
+  "overlaps": [
+   {
+    "under": "#1:Image <potato>",
+    "above": "\"SAME POTATO\"",
+    "kinds": "Image under text",
+    "pixels": 24016,
+    "shareOfUnder": 0.142,
+    "shareOfAbove": 1,
+    "scene": "title",
+    "atSeconds": 0
+   }
+  ]
+ },
+ {
+  "game": "potato",
+  "lang": "zh-Hans",
+  "font": "wide",
+  "problems": [],
+  "overlaps": [
+   {
+    "under": "#1:Image <potato>",
+    "above": "\"SAME POTATO\"",
+    "kinds": "Image under text",
+    "pixels": 24454,
+    "shareOfUnder": 0.145,
+    "shareOfAbove": 1,
+    "scene": "title",
+    "atSeconds": 0
+   }
+  ]
+ },
+ {
+  "game": "run",
+  "lang": "en",
+  "font": "narrow",
+  "problems": [],
+  "overlaps": [
+   {
+    "under": "#0:Graphics",
+    "above": "\"New: the one in the blue star hunts. / The mouse runs slower.\"",
+    "kinds": "Graphics under text",
+    "pixels": 22140,
+    "shareOfUnder": 0.138,
+    "shareOfAbove": 0.56,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"Player 1   Run: W A S D   Pounce: Space\"",
+    "kinds": "Graphics under text",
+    "pixels": 2856,
+    "shareOfUnder": 0.018,
+    "shareOfAbove": 0.104,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"Press Enter or tap here\"",
+    "kinds": "Graphics under text",
+    "pixels": 15138,
+    "shareOfUnder": 0.095,
+    "shareOfAbove": 0.463,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"Player 2   Run: arrows   Pounce: Enter\"",
+    "kinds": "Graphics under text",
+    "pixels": 13006,
+    "shareOfUnder": 0.081,
+    "shareOfAbove": 0.497,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"Keyboard only   Pause: P   Mute: M\"",
+    "kinds": "Graphics under text",
+    "pixels": 11806,
+    "shareOfUnder": 0.074,
+    "shareOfAbove": 0.49,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"Language (L): English\"",
+    "kinds": "Graphics under text",
+    "pixels": 14284,
+    "shareOfUnder": 0.089,
+    "shareOfAbove": 0.927,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#2:Graphics",
+    "above": "\"Now YOU Run!\"",
+    "kinds": "Graphics under text",
+    "pixels": 16,
+    "shareOfUnder": 0,
+    "shareOfAbove": 0,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#3:Graphics",
+    "above": "\"New: the one in the blue star hunts. / The mouse runs slower.\"",
+    "kinds": "Graphics under text",
+    "pixels": 206,
+    "shareOfUnder": 0.005,
+    "shareOfAbove": 0.005,
+    "scene": "title",
+    "atSeconds": 0.5
+   },
+   {
+    "under": "#1:Graphics",
+    "above": "\"Now YOU Run!\"",
+    "kinds": "Graphics under text",
+    "pixels": 15453,
+    "shareOfUnder": 0.294,
+    "shareOfAbove": 0.363,
+    "scene": "title",
+    "atSeconds": 1.5
+   },
+   {
+    "under": "#1:Graphics",
+    "above": "\"New: the one in the blue star hunts. / The mouse runs slower.\"",
+    "kinds": "Graphics under text",
+    "pixels": 12109,
+    "shareOfUnder": 0.231,
+    "shareOfAbove": 0.306,
+    "scene": "title",
+    "atSeconds": 1.5
+   }
+  ]
+ },
+ {
+  "game": "run",
+  "lang": "en",
+  "font": "usual",
+  "problems": [],
+  "overlaps": [
+   {
+    "under": "#0:Graphics",
+    "above": "\"New: the one in the blue star hunts. / The mouse runs slower.\"",
+    "kinds": "Graphics under text",
+    "pixels": 23547,
+    "shareOfUnder": 0.147,
+    "shareOfAbove": 0.542,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"Player 1   Run: W A S D   Pounce: Space\"",
+    "kinds": "Graphics under text",
+    "pixels": 2902,
+    "shareOfUnder": 0.018,
+    "shareOfAbove": 0.103,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"Press Enter or tap here\"",
+    "kinds": "Graphics under text",
+    "pixels": 15638,
+    "shareOfUnder": 0.098,
+    "shareOfAbove": 0.463,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"Player 2   Run: arrows   Pounce: Enter\"",
+    "kinds": "Graphics under text",
+    "pixels": 13483,
+    "shareOfUnder": 0.084,
+    "shareOfAbove": 0.497,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"Keyboard only   Pause: P   Mute: M\"",
+    "kinds": "Graphics under text",
+    "pixels": 12331,
+    "shareOfUnder": 0.077,
+    "shareOfAbove": 0.49,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"Language (L): English\"",
+    "kinds": "Graphics under text",
+    "pixels": 15475,
+    "shareOfUnder": 0.097,
+    "shareOfAbove": 0.911,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#3:Graphics",
+    "above": "\"New: the one in the blue star hunts. / The mouse runs slower.\"",
+    "kinds": "Graphics under text",
+    "pixels": 419,
+    "shareOfUnder": 0.01,
+    "shareOfAbove": 0.01,
+    "scene": "title",
+    "atSeconds": 1
+   },
+   {
+    "under": "#1:Graphics",
+    "above": "\"Now YOU Run!\"",
+    "kinds": "Graphics under text",
+    "pixels": 16393,
+    "shareOfUnder": 0.312,
+    "shareOfAbove": 0.356,
+    "scene": "title",
+    "atSeconds": 1.5
+   },
+   {
+    "under": "#1:Graphics",
+    "above": "\"New: the one in the blue star hunts. / The mouse runs slower.\"",
+    "kinds": "Graphics under text",
+    "pixels": 12887,
+    "shareOfUnder": 0.245,
+    "shareOfAbove": 0.296,
+    "scene": "title",
+    "atSeconds": 1.5
+   }
+  ]
+ },
+ {
+  "game": "run",
+  "lang": "en",
+  "font": "wide",
+  "problems": [],
+  "overlaps": [
+   {
+    "under": "#0:Graphics",
+    "above": "\"New: the one in the blue star hunts. / The mouse runs slower.\"",
+    "kinds": "Graphics under text",
+    "pixels": 27199,
+    "shareOfUnder": 0.17,
+    "shareOfAbove": 0.534,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"Player 1   Run: W A S D   Pounce: Space\"",
+    "kinds": "Graphics under text",
+    "pixels": 4624,
+    "shareOfUnder": 0.029,
+    "shareOfAbove": 0.141,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"Press Enter or tap here\"",
+    "kinds": "Graphics under text",
+    "pixels": 18064,
+    "shareOfUnder": 0.113,
+    "shareOfAbove": 0.461,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"Player 2   Run: arrows   Pounce: Enter\"",
+    "kinds": "Graphics under text",
+    "pixels": 15848,
+    "shareOfUnder": 0.099,
+    "shareOfAbove": 0.497,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"Keyboard only   Pause: P   Mute: M\"",
+    "kinds": "Graphics under text",
+    "pixels": 14449,
+    "shareOfUnder": 0.09,
+    "shareOfAbove": 0.491,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"Language (L): English\"",
+    "kinds": "Graphics under text",
+    "pixels": 16572,
+    "shareOfUnder": 0.103,
+    "shareOfAbove": 0.876,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#2:Graphics",
+    "above": "\"New: the one in the blue star hunts. / The mouse runs slower.\"",
+    "kinds": "Graphics under text",
+    "pixels": 23,
+    "shareOfUnder": 0.001,
+    "shareOfAbove": 0,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#3:Graphics",
+    "above": "\"New: the one in the blue star hunts. / The mouse runs slower.\"",
+    "kinds": "Graphics under text",
+    "pixels": 1307,
+    "shareOfUnder": 0.032,
+    "shareOfAbove": 0.026,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "\"Player 1   Run: W A S D   Pounce: Space\"",
+    "above": "\"Player 2   Run: arrows   Pounce: Enter\"",
+    "kinds": "text under text",
+    "pixels": 53,
+    "shareOfUnder": 0.002,
+    "shareOfAbove": 0.002,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "\"Player 1   Run: W A S D   Pounce: Space\"",
+    "above": "the edge of the picture",
+    "kinds": "text past the edge",
+    "pixels": 7,
+    "shareOfUnder": null,
+    "shareOfAbove": null,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "\"Keyboard only   Pause: P   Mute: M\"",
+    "above": "\"Language (L): English\"",
+    "kinds": "text under text",
+    "pixels": 564,
+    "shareOfUnder": 0.019,
+    "shareOfAbove": 0.03,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#1:Graphics",
+    "above": "\"Now YOU Run!\"",
+    "kinds": "Graphics under text",
+    "pixels": 16241,
+    "shareOfUnder": 0.309,
+    "shareOfAbove": 0.318,
+    "scene": "title",
+    "atSeconds": 1.5
+   },
+   {
+    "under": "#1:Graphics",
+    "above": "\"New: the one in the blue star hunts. / The mouse runs slower.\"",
+    "kinds": "Graphics under text",
+    "pixels": 12881,
+    "shareOfUnder": 0.245,
+    "shareOfAbove": 0.253,
+    "scene": "title",
+    "atSeconds": 1.5
+   }
+  ]
+ },
+ {
+  "game": "run",
+  "lang": "zh-Hans",
+  "font": "narrow",
+  "problems": [],
+  "overlaps": [
+   {
+    "under": "#0:Graphics",
+    "above": "\"新：在蓝星里的一方追。 / 老鼠跑得比以前慢。\"",
+    "kinds": "Graphics under text",
+    "pixels": 15193,
+    "shareOfUnder": 0.095,
+    "shareOfAbove": 0.573,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"玩家1   跑：W A S D   扑：空格\"",
+    "kinds": "Graphics under text",
+    "pixels": 1122,
+    "shareOfUnder": 0.007,
+    "shareOfAbove": 0.054,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"Enter 键或点击这里\"",
+    "kinds": "Graphics under text",
+    "pixels": 12396,
+    "shareOfUnder": 0.077,
+    "shareOfAbove": 0.457,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"玩家2   跑：方向键   扑：Enter\"",
+    "kinds": "Graphics under text",
+    "pixels": 10030,
+    "shareOfUnder": 0.063,
+    "shareOfAbove": 0.496,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"用键盘玩   暂停：P   静音：M\"",
+    "kinds": "Graphics under text",
+    "pixels": 9440,
+    "shareOfUnder": 0.059,
+    "shareOfAbove": 0.487,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"语言 (L)：简体中文\"",
+    "kinds": "Graphics under text",
+    "pixels": 12409,
+    "shareOfUnder": 0.077,
+    "shareOfAbove": 0.967,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#1:Graphics",
+    "above": "\"现在轮到你跑！\"",
+    "kinds": "Graphics under text",
+    "pixels": 15454,
+    "shareOfUnder": 0.294,
+    "shareOfAbove": 0.37,
+    "scene": "title",
+    "atSeconds": 2.5
+   },
+   {
+    "under": "#1:Graphics",
+    "above": "\"新：在蓝星里的一方追。 / 老鼠跑得比以前慢。\"",
+    "kinds": "Graphics under text",
+    "pixels": 12102,
+    "shareOfUnder": 0.23,
+    "shareOfAbove": 0.457,
+    "scene": "title",
+    "atSeconds": 2.5
+   }
+  ]
+ },
+ {
+  "game": "run",
+  "lang": "zh-Hans",
+  "font": "usual",
+  "problems": [],
+  "overlaps": [
+   {
+    "under": "#0:Graphics",
+    "above": "\"新：在蓝星里的一方追。 / 老鼠跑得比以前慢。\"",
+    "kinds": "Graphics under text",
+    "pixels": 15878,
+    "shareOfUnder": 0.099,
+    "shareOfAbove": 0.557,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"玩家1   跑：W A S D   扑：空格\"",
+    "kinds": "Graphics under text",
+    "pixels": 1130,
+    "shareOfUnder": 0.007,
+    "shareOfAbove": 0.054,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"Enter 键或点击这里\"",
+    "kinds": "Graphics under text",
+    "pixels": 12744,
+    "shareOfUnder": 0.08,
+    "shareOfAbove": 0.458,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"玩家2   跑：方向键   扑：Enter\"",
+    "kinds": "Graphics under text",
+    "pixels": 10334,
+    "shareOfUnder": 0.065,
+    "shareOfAbove": 0.496,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"用键盘玩   暂停：P   静音：M\"",
+    "kinds": "Graphics under text",
+    "pixels": 9738,
+    "shareOfUnder": 0.061,
+    "shareOfAbove": 0.487,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"语言 (L)：简体中文\"",
+    "kinds": "Graphics under text",
+    "pixels": 13009,
+    "shareOfUnder": 0.081,
+    "shareOfAbove": 0.957,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#1:Graphics",
+    "above": "\"现在轮到你跑！\"",
+    "kinds": "Graphics under text",
+    "pixels": 16398,
+    "shareOfUnder": 0.312,
+    "shareOfAbove": 0.367,
+    "scene": "title",
+    "atSeconds": 1.5
+   },
+   {
+    "under": "#1:Graphics",
+    "above": "\"新：在蓝星里的一方追。 / 老鼠跑得比以前慢。\"",
+    "kinds": "Graphics under text",
+    "pixels": 12881,
+    "shareOfUnder": 0.245,
+    "shareOfAbove": 0.452,
+    "scene": "title",
+    "atSeconds": 1.5
+   }
+  ]
+ },
+ {
+  "game": "run",
+  "lang": "zh-Hans",
+  "font": "wide",
+  "problems": [],
+  "overlaps": [
+   {
+    "under": "#0:Graphics",
+    "above": "\"新：在蓝星里的一方追。 / 老鼠跑得比以前慢。\"",
+    "kinds": "Graphics under text",
+    "pixels": 15878,
+    "shareOfUnder": 0.099,
+    "shareOfAbove": 0.557,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"玩家1   跑：W A S D   扑：空格\"",
+    "kinds": "Graphics under text",
+    "pixels": 1581,
+    "shareOfUnder": 0.01,
+    "shareOfAbove": 0.068,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"Enter 键或点击这里\"",
+    "kinds": "Graphics under text",
+    "pixels": 13447,
+    "shareOfUnder": 0.084,
+    "shareOfAbove": 0.459,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"玩家2   跑：方向键   扑：Enter\"",
+    "kinds": "Graphics under text",
+    "pixels": 11193,
+    "shareOfUnder": 0.07,
+    "shareOfAbove": 0.496,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"用键盘玩   暂停：P   静音：M\"",
+    "kinds": "Graphics under text",
+    "pixels": 10299,
+    "shareOfUnder": 0.064,
+    "shareOfAbove": 0.488,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#0:Graphics",
+    "above": "\"语言 (L)：简体中文\"",
+    "kinds": "Graphics under text",
+    "pixels": 13456,
+    "shareOfUnder": 0.084,
+    "shareOfAbove": 0.951,
+    "scene": "title",
+    "atSeconds": 0
+   },
+   {
+    "under": "#1:Graphics",
+    "above": "\"现在轮到你跑！\"",
+    "kinds": "Graphics under text",
+    "pixels": 19822,
+    "shareOfUnder": 0.315,
+    "shareOfAbove": 0.448,
+    "scene": "title",
+    "atSeconds": 2.5
+   },
+   {
+    "under": "#1:Graphics",
+    "above": "\"新：在蓝星里的一方追。 / 老鼠跑得比以前慢。\"",
+    "kinds": "Graphics under text",
+    "pixels": 15985,
+    "shareOfUnder": 0.254,
+    "shareOfAbove": 0.561,
+    "scene": "title",
+    "atSeconds": 2.5
+   },
+   {
+    "under": "#1:Graphics",
+    "above": "\"1：一个人玩\"",
+    "kinds": "Graphics under text",
+    "pixels": 73,
+    "shareOfUnder": 0.001,
+    "shareOfAbove": 0.004,
+    "scene": "title",
+    "atSeconds": 2.5
+   },
+   {
+    "under": "#1:Graphics",
+    "above": "\"2：两个人玩\"",
+    "kinds": "Graphics under text",
+    "pixels": 15,
+    "shareOfUnder": 0,
+    "shareOfAbove": 0.001,
+    "scene": "title",
+    "atSeconds": 2.5
+   }
+  ]
+ },
+ {
+  "game": "ten",
+  "lang": "en",
+  "font": "narrow",
+  "problems": [],
+  "overlaps": []
+ },
+ {
+  "game": "ten",
+  "lang": "en",
+  "font": "usual",
+  "problems": [],
+  "overlaps": []
+ },
+ {
+  "game": "ten",
+  "lang": "en",
+  "font": "wide",
+  "problems": [],
+  "overlaps": []
+ },
+ {
+  "game": "ten",
+  "lang": "zh-Hans",
+  "font": "narrow",
+  "problems": [],
+  "overlaps": []
+ },
+ {
+  "game": "ten",
+  "lang": "zh-Hans",
+  "font": "usual",
+  "problems": [],
+  "overlaps": []
+ },
+ {
+  "game": "ten",
+  "lang": "zh-Hans",
+  "font": "wide",
+  "problems": [],
+  "overlaps": []
+ }
+]

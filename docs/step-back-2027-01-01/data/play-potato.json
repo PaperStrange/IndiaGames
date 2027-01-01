@@ -1,0 +1,10369 @@
+{
+ "driverName": "potato",
+ "parameters": {
+  "lang": "en",
+  "seed": "5"
+ },
+ "problems": [],
+ "sampleCount": 463,
+ "results": [
+  {
+   "steps": 4563,
+   "result": {
+    "reason": "bell",
+    "mode": "duo",
+    "players": [
+     {
+      "coins": 659,
+      "trades": 25,
+      "bursts": 6
+     },
+     {
+      "coins": 1341,
+      "trades": 37,
+      "bursts": 3
+     }
+    ],
+    "leader": 1,
+    "inputs": [
+     "keys",
+     "keys"
+    ]
+   },
+   "texts": [
+    "SAME POTATO",
+    "The bell!",
+    "2 players",
+    "Player 2 wins",
+    "Player 1   Coins 659   Trades 25   Burst in hand 6",
+    "Player 2   Coins 1341   Trades 37   Burst in hand 3",
+    "To play again: Space, Enter, gamepad button A or a tap"
+   ]
+  },
+  {
+   "steps": 4551,
+   "result": {
+    "reason": "bell",
+    "mode": "duo",
+    "players": [
+     {
+      "coins": 1122,
+      "trades": 30,
+      "bursts": 3
+     },
+     {
+      "coins": 878,
+      "trades": 33,
+      "bursts": 8
+     }
+    ],
+    "leader": 0,
+    "inputs": [
+     "keys",
+     "keys"
+    ]
+   },
+   "texts": [
+    "SAME POTATO",
+    "The bell!",
+    "2 players",
+    "Player 1 wins",
+    "Player 1   Coins 1122   Trades 30   Burst in hand 3",
+    "Player 2   Coins 878   Trades 33   Burst in hand 8",
+    "To play again: Space, Enter, gamepad button A or a tap"
+   ]
+  },
+  {
+   "steps": 4551,
+   "result": {
+    "reason": "bell",
+    "mode": "duo",
+    "players": [
+     {
+      "coins": 1001,
+      "trades": 31,
+      "bursts": 8
+     },
+     {
+      "coins": 999,
+      "trades": 30,
+      "bursts": 5
+     }
+    ],
+    "leader": 0,
+    "inputs": [
+     "keys",
+     "keys"
+    ]
+   },
+   "texts": [
+    "SAME POTATO",
+    "The bell!",
+    "2 players",
+    "Player 1 wins",
+    "Player 1   Coins 1001   Trades 31   Burst in hand 8",
+    "Player 2   Coins 999   Trades 30   Burst in hand 5",
+    "To play again: Space, Enter, gamepad button A or a tap"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "round": 1,
+   "second": 0,
+   "reasons": [
+    "scene play",
+    "text 11",
+    "text 75",
+    "text 1000",
+    "text 1000"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 0.5,
+   "reasons": [
+    "text +13",
+    "text −13"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 6.3,
+   "reasons": [
+    "text −81",
+    "text +81"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 9.8,
+   "reasons": [
+    "text −12",
+    "text +12"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 15.7,
+   "reasons": [
+    "text −81",
+    "text +81"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 19.8,
+   "reasons": [
+    "text +13",
+    "text −13"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 25.6,
+   "reasons": [
+    "text −12",
+    "text +12"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 31.5,
+   "reasons": [
+    "text −81",
+    "text +81"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 33.9,
+   "reasons": [
+    "text +13",
+    "text −13"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 39.9,
+   "reasons": [
+    "text −81",
+    "text +81"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 44,
+   "reasons": [
+    "text +13",
+    "text −13"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 50,
+   "reasons": [
+    "text −81",
+    "text +81"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 52.6,
+   "reasons": [
+    "text +13",
+    "text −13"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 58.6,
+   "reasons": [
+    "text −81",
+    "text +81"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 62.7,
+   "reasons": [
+    "text +13",
+    "text −13"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 66.7,
+   "reasons": [
+    "text −12",
+    "text +12"
+   ]
+  },
+  {
+   "round": 1,
+   "second": 76,
+   "reasons": [
+    "scene over",
+    "text SAME POTATO",
+    "text The bell!",
+    "text 2 players",
+    "text Player 2 wins",
+    "text Player 1   Coins 659   Trades 25   Burst in hand 6",
+    "text Player 2   Coins 1341   Trades 37   Burst in hand 3"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 0,
+   "reasons": [
+    "scene play",
+    "text 11",
+    "text 75",
+    "text 1000",
+    "text 1000"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 0.3,
+   "reasons": [
+    "text +13",
+    "text −13"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 6.2,
+   "reasons": [
+    "text −81",
+    "text +81"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 9.2,
+   "reasons": [
+    "text −12",
+    "text +12"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 14.9,
+   "reasons": [
+    "text −58"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 16.8,
+   "reasons": [
+    "text −12",
+    "text +12"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 20.9,
+   "reasons": [
+    "text +13",
+    "text −13"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 26.6,
+   "reasons": [
+    "text −12",
+    "text +12"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 31.4,
+   "reasons": [
+    "text −12",
+    "text +12"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 34.9,
+   "reasons": [
+    "text −12",
+    "text +12"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 40.8,
+   "reasons": [
+    "text −81",
+    "text +81"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 43.8,
+   "reasons": [
+    "text −12",
+    "text +12"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 49.7,
+   "reasons": [
+    "text −81",
+    "text +81"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 52.1,
+   "reasons": [
+    "text +13",
+    "text −13"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 58.1,
+   "reasons": [
+    "text −81",
+    "text +81"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 61.1,
+   "reasons": [
+    "text −12",
+    "text +12"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 67,
+   "reasons": [
+    "text −81",
+    "text +81"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 71,
+   "reasons": [
+    "text +10",
+    "text −10"
+   ]
+  },
+  {
+   "round": 2,
+   "second": 75.8,
+   "reasons": [
+    "scene over",
+    "text SAME POTATO",
+    "text The bell!",
+    "text 2 players",
+    "text Player 1 wins",
+    "text Player 1   Coins 1122   Trades 30   Burst in hand 3",
+    "text Player 2   Coins 878   Trades 33   Burst in hand 8"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 0,
+   "reasons": [
+    "scene play",
+    "text 11",
+    "text 75",
+    "text 1000",
+    "text 1000"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 0.3,
+   "reasons": [
+    "text −13",
+    "text +13"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 5.2,
+   "reasons": [
+    "text −34"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 7.1,
+   "reasons": [
+    "text −12",
+    "text +12"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 13,
+   "reasons": [
+    "text −81",
+    "text +81"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 16.3,
+   "reasons": [
+    "text −12",
+    "text +12"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 22,
+   "reasons": [
+    "text +13",
+    "text −13"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 26.9,
+   "reasons": [
+    "text +13",
+    "text −13"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 31.8,
+   "reasons": [
+    "text +13",
+    "text −13"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 37.8,
+   "reasons": [
+    "text −81",
+    "text +81"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 40.9,
+   "reasons": [
+    "text −12",
+    "text +12"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 46.6,
+   "reasons": [
+    "text +13",
+    "text −13"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 50.6,
+   "reasons": [
+    "text −12",
+    "text +12"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 56.8,
+   "reasons": [
+    "text +13",
+    "text −13"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 61,
+   "reasons": [
+    "text −12",
+    "text +12"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 67.2,
+   "reasons": [
+    "text +13",
+    "text −13"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 73.6,
+   "reasons": [
+    "text +10",
+    "text −10"
+   ]
+  },
+  {
+   "round": 3,
+   "second": 75.8,
+   "reasons": [
+    "scene over",
+    "text SAME POTATO",
+    "text The bell!",
+    "text 2 players",
+    "text Player 1 wins",
+    "text Player 1   Coins 1001   Trades 31   Burst in hand 8",
+    "text Player 2   Coins 999   Trades 30   Burst in hand 5"
+   ]
+  }
+ ],
+ "overlaps": [
+  {
+   "under": "potatoFigure <potato-burst>",
+   "above": "\"200\"",
+   "kinds": "Image under text",
+   "pixels": 15469,
+   "shareOfUnder": 0.13,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 1, second 18.0",
+   "count": 99
+  },
+  {
+   "under": "potatoFigure <potato>",
+   "above": "\"190\"",
+   "kinds": "Image under text",
+   "pixels": 12933,
+   "shareOfUnder": 0.109,
+   "shareOfAbove": 1,
+   "scene": "play",
+   "moment": "round 1, second 17.5",
+   "count": 353
+  },
+  {
+   "under": "#1:Image <potato>",
+   "above": "\"The bell!\"",
+   "kinds": "Image under text",
+   "pixels": 6777,
+   "shareOfUnder": 0.054,
+   "shareOfAbove": 1,
+   "scene": "over",
+   "moment": "result 1, early",
+   "count": 6
+  },
+  {
+   "under": "\"200\"",
+   "above": "shreds",
+   "kinds": "text under ParticleEmitter",
+   "pixels": 3160,
+   "shareOfUnder": 0.207,
+   "shareOfAbove": 0.325,
+   "scene": "play",
+   "moment": "round 1, second 42.0",
+   "count": 17
+  },
+  {
+   "under": "#1:Image <potato>",
+   "above": "\"SAME POTATO\"",
+   "kinds": "Image under text",
+   "pixels": 1148,
+   "shareOfUnder": 0.009,
+   "shareOfAbove": 0.056,
+   "scene": "over",
+   "moment": "result 1, early",
+   "count": 6
+  },
+  {
+   "under": "\"968\"",
+   "above": "#21:Image <coin>",
+   "kinds": "text under Image",
+   "pixels": 483,
+   "shareOfUnder": 0.233,
+   "shareOfAbove": 0.72,
+   "scene": "play",
+   "moment": "round 1, second 17.5",
+   "count": 307
+  },
+  {
+   "under": "#21:Image <coin>",
+   "above": "\"−109\"",
+   "kinds": "Image under text",
+   "pixels": 457,
+   "shareOfUnder": 0.678,
+   "shareOfAbove": 0.326,
+   "scene": "play",
+   "moment": "round 2, second 42.0",
+   "count": 79
+  },
+  {
+   "under": "#23:Image <coin>",
+   "above": "\"+150\"",
+   "kinds": "Image under text",
+   "pixels": 394,
+   "shareOfUnder": 0.604,
+   "shareOfAbove": 0.296,
+   "scene": "play",
+   "moment": "round 1, second 18.0",
+   "count": 19
+  },
+  {
+   "under": "shreds",
+   "above": "\"−24\"",
+   "kinds": "ParticleEmitter under text",
+   "pixels": 154,
+   "shareOfUnder": 0.022,
+   "shareOfAbove": 0.066,
+   "scene": "play",
+   "moment": "round 1, second 65.0",
+   "count": 5
+  },
+  {
+   "under": "shreds",
+   "above": "\"878\"",
+   "kinds": "ParticleEmitter under text",
+   "pixels": 92,
+   "shareOfUnder": 0.02,
+   "shareOfAbove": 0.051,
+   "scene": "play",
+   "moment": "round 2, second 75.0",
+   "count": 1
+  }
+ ],
+ "jumps": [
+  {
+   "step": 86,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 44,
+   "from": [
+    260,
+    370
+   ],
+   "to": [
+    304,
+    370
+   ]
+  },
+  {
+   "step": 86,
+   "name": "priceText",
+   "texture": "27f28b50-c3e1-4401-a923-55fb4df7b0b5",
+   "text": "13",
+   "distance": 44,
+   "from": [
+    260,
+    370
+   ],
+   "to": [
+    304,
+    370
+   ]
+  },
+  {
+   "step": 88,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 40,
+   "from": [
+    344,
+    370
+   ],
+   "to": [
+    384,
+    370
+   ]
+  },
+  {
+   "step": 88,
+   "name": "priceText",
+   "texture": "27f28b50-c3e1-4401-a923-55fb4df7b0b5",
+   "text": "13",
+   "distance": 40,
+   "from": [
+    344,
+    370
+   ],
+   "to": [
+    384,
+    370
+   ]
+  },
+  {
+   "step": 94,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 55,
+   "from": [
+    881,
+    48
+   ],
+   "to": [
+    826,
+    48
+   ]
+  },
+  {
+   "step": 100,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 67,
+   "from": [
+    722,
+    48
+   ],
+   "to": [
+    656,
+    48
+   ]
+  },
+  {
+   "step": 104,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 47,
+   "from": [
+    595,
+    48
+   ],
+   "to": [
+    548,
+    48
+   ]
+  },
+  {
+   "step": 116,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 72,
+   "from": [
+    261,
+    48
+   ],
+   "to": [
+    189,
+    48
+   ]
+  },
+  {
+   "step": 146,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 113,
+   "from": [
+    258,
+    48
+   ],
+   "to": [
+    372,
+    48
+   ]
+  },
+  {
+   "step": 156,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 43,
+   "from": [
+    589,
+    48
+   ],
+   "to": [
+    632,
+    48
+   ]
+  },
+  {
+   "step": 157,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 45,
+   "from": [
+    632,
+    48
+   ],
+   "to": [
+    677,
+    48
+   ]
+  },
+  {
+   "step": 159,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 45,
+   "from": [
+    677,
+    48
+   ],
+   "to": [
+    722,
+    48
+   ]
+  },
+  {
+   "step": 206,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 146,
+   "from": [
+    688,
+    48
+   ],
+   "to": [
+    542,
+    48
+   ]
+  },
+  {
+   "step": 206,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 128,
+   "from": [
+    758,
+    48
+   ],
+   "to": [
+    629,
+    48
+   ]
+  },
+  {
+   "step": 207,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 42,
+   "from": [
+    542,
+    48
+   ],
+   "to": [
+    500,
+    48
+   ]
+  },
+  {
+   "step": 207,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 40,
+   "from": [
+    629,
+    48
+   ],
+   "to": [
+    589,
+    48
+   ]
+  },
+  {
+   "step": 209,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 51,
+   "from": [
+    473,
+    48
+   ],
+   "to": [
+    422,
+    48
+   ]
+  },
+  {
+   "step": 209,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 57,
+   "from": [
+    561,
+    48
+   ],
+   "to": [
+    504,
+    48
+   ]
+  },
+  {
+   "step": 213,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 42,
+   "from": [
+    414,
+    48
+   ],
+   "to": [
+    371,
+    48
+   ]
+  },
+  {
+   "step": 214,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 43,
+   "from": [
+    371,
+    48
+   ],
+   "to": [
+    329,
+    48
+   ]
+  },
+  {
+   "step": 236,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 44,
+   "from": [
+    149,
+    48
+   ],
+   "to": [
+    193,
+    48
+   ]
+  },
+  {
+   "step": 255,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 42,
+   "from": [
+    533,
+    48
+   ],
+   "to": [
+    575,
+    48
+   ]
+  },
+  {
+   "step": 259,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 45,
+   "from": [
+    632,
+    48
+   ],
+   "to": [
+    676,
+    48
+   ]
+  },
+  {
+   "step": 259,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 51,
+   "from": [
+    528,
+    48
+   ],
+   "to": [
+    579,
+    48
+   ]
+  },
+  {
+   "step": 436,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 66,
+   "from": [
+    134,
+    48
+   ],
+   "to": [
+    200,
+    48
+   ]
+  },
+  {
+   "step": 618,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 217,
+   "from": [
+    909,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 618,
+   "name": "priceText",
+   "texture": "27f28b50-c3e1-4401-a923-55fb4df7b0b5",
+   "text": "10",
+   "distance": 217,
+   "from": [
+    909,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 644,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 41,
+   "from": [
+    1066,
+    370
+   ],
+   "to": [
+    1025,
+    370
+   ]
+  },
+  {
+   "step": 644,
+   "name": "priceText",
+   "texture": "27f28b50-c3e1-4401-a923-55fb4df7b0b5",
+   "text": "12",
+   "distance": 41,
+   "from": [
+    1066,
+    370
+   ],
+   "to": [
+    1025,
+    370
+   ]
+  },
+  {
+   "step": 645,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 46,
+   "from": [
+    1025,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 645,
+   "name": "priceText",
+   "texture": "27f28b50-c3e1-4401-a923-55fb4df7b0b5",
+   "text": "12",
+   "distance": 46,
+   "from": [
+    1025,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 645,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 72,
+   "from": [
+    135,
+    48
+   ],
+   "to": [
+    206,
+    48
+   ]
+  },
+  {
+   "step": 746,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 42,
+   "from": [
+    953,
+    370
+   ],
+   "to": [
+    912,
+    370
+   ]
+  },
+  {
+   "step": 746,
+   "name": "priceText",
+   "texture": "27f28b50-c3e1-4401-a923-55fb4df7b0b5",
+   "text": "23",
+   "distance": 42,
+   "from": [
+    953,
+    370
+   ],
+   "to": [
+    912,
+    370
+   ]
+  },
+  {
+   "step": 765,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 253,
+   "from": [
+    196,
+    48
+   ],
+   "to": [
+    449,
+    48
+   ]
+  },
+  {
+   "step": 766,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 83,
+   "from": [
+    449,
+    48
+   ],
+   "to": [
+    533,
+    48
+   ]
+  },
+  {
+   "step": 996,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 51,
+   "from": [
+    135,
+    48
+   ],
+   "to": [
+    186,
+    48
+   ]
+  },
+  {
+   "step": 1014,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 43,
+   "from": [
+    404,
+    48
+   ],
+   "to": [
+    448,
+    48
+   ]
+  },
+  {
+   "step": 1071,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    653,
+    48
+   ],
+   "to": [
+    611,
+    48
+   ]
+  },
+  {
+   "step": 1074,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    590,
+    48
+   ],
+   "to": [
+    549,
+    48
+   ]
+  },
+  {
+   "step": 1106,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 54,
+   "from": [
+    148,
+    48
+   ],
+   "to": [
+    202,
+    48
+   ]
+  },
+  {
+   "step": 1106,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 40,
+   "from": [
+    134,
+    48
+   ],
+   "to": [
+    174,
+    48
+   ]
+  },
+  {
+   "step": 1116,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 360,
+   "from": [
+    279,
+    48
+   ],
+   "to": [
+    639,
+    48
+   ]
+  },
+  {
+   "step": 1116,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 335,
+   "from": [
+    238,
+    48
+   ],
+   "to": [
+    574,
+    48
+   ]
+  },
+  {
+   "step": 1116,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 324,
+   "from": [
+    226,
+    48
+   ],
+   "to": [
+    550,
+    48
+   ]
+  },
+  {
+   "step": 1116,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 280,
+   "from": [
+    188,
+    48
+   ],
+   "to": [
+    468,
+    48
+   ]
+  },
+  {
+   "step": 1116,
+   "name": "#22:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 172,
+   "from": [
+    132,
+    48
+   ],
+   "to": [
+    303,
+    48
+   ]
+  },
+  {
+   "step": 1116,
+   "name": "#23:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 147,
+   "from": [
+    126,
+    48
+   ],
+   "to": [
+    273,
+    48
+   ]
+  },
+  {
+   "step": 1116,
+   "name": "#24:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 110,
+   "from": [
+    123,
+    48
+   ],
+   "to": [
+    233,
+    48
+   ]
+  },
+  {
+   "step": 1116,
+   "name": "#25:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 128,
+   "from": [
+    124,
+    48
+   ],
+   "to": [
+    251,
+    48
+   ]
+  },
+  {
+   "step": 1117,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 199,
+   "from": [
+    639,
+    48
+   ],
+   "to": [
+    838,
+    48
+   ]
+  },
+  {
+   "step": 1117,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 223,
+   "from": [
+    574,
+    48
+   ],
+   "to": [
+    796,
+    48
+   ]
+  },
+  {
+   "step": 1117,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 231,
+   "from": [
+    550,
+    48
+   ],
+   "to": [
+    781,
+    48
+   ]
+  },
+  {
+   "step": 1117,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 253,
+   "from": [
+    468,
+    48
+   ],
+   "to": [
+    721,
+    48
+   ]
+  },
+  {
+   "step": 1117,
+   "name": "#22:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 233,
+   "from": [
+    303,
+    48
+   ],
+   "to": [
+    536,
+    48
+   ]
+  },
+  {
+   "step": 1117,
+   "name": "#23:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 216,
+   "from": [
+    273,
+    48
+   ],
+   "to": [
+    490,
+    48
+   ]
+  },
+  {
+   "step": 1117,
+   "name": "#24:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 192,
+   "from": [
+    233,
+    48
+   ],
+   "to": [
+    426,
+    48
+   ]
+  },
+  {
+   "step": 1117,
+   "name": "#25:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 204,
+   "from": [
+    251,
+    48
+   ],
+   "to": [
+    455,
+    48
+   ]
+  },
+  {
+   "step": 1118,
+   "name": "#22:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 42,
+   "from": [
+    536,
+    48
+   ],
+   "to": [
+    578,
+    48
+   ]
+  },
+  {
+   "step": 1118,
+   "name": "#23:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    490,
+    48
+   ],
+   "to": [
+    531,
+    48
+   ]
+  },
+  {
+   "step": 1136,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 71,
+   "from": [
+    835,
+    48
+   ],
+   "to": [
+    906,
+    48
+   ]
+  },
+  {
+   "step": 1136,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 80,
+   "from": [
+    808,
+    48
+   ],
+   "to": [
+    888,
+    48
+   ]
+  },
+  {
+   "step": 1136,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 93,
+   "from": [
+    762,
+    48
+   ],
+   "to": [
+    855,
+    48
+   ]
+  },
+  {
+   "step": 1136,
+   "name": "#22:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 87,
+   "from": [
+    784,
+    48
+   ],
+   "to": [
+    871,
+    48
+   ]
+  },
+  {
+   "step": 1207,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 230,
+   "from": [
+    384,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 1207,
+   "name": "priceText",
+   "texture": "27f28b50-c3e1-4401-a923-55fb4df7b0b5",
+   "text": "10",
+   "distance": 230,
+   "from": [
+    384,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 1243,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 41,
+   "from": [
+    301,
+    370
+   ],
+   "to": [
+    341,
+    370
+   ]
+  },
+  {
+   "step": 1243,
+   "name": "priceText",
+   "texture": "27f28b50-c3e1-4401-a923-55fb4df7b0b5",
+   "text": "13",
+   "distance": 41,
+   "from": [
+    301,
+    370
+   ],
+   "to": [
+    341,
+    370
+   ]
+  },
+  {
+   "step": 1244,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 41,
+   "from": [
+    341,
+    370
+   ],
+   "to": [
+    382,
+    370
+   ]
+  },
+  {
+   "step": 1244,
+   "name": "priceText",
+   "texture": "27f28b50-c3e1-4401-a923-55fb4df7b0b5",
+   "text": "13",
+   "distance": 41,
+   "from": [
+    341,
+    370
+   ],
+   "to": [
+    382,
+    370
+   ]
+  },
+  {
+   "step": 1246,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 40,
+   "from": [
+    422,
+    370
+   ],
+   "to": [
+    462,
+    370
+   ]
+  },
+  {
+   "step": 1246,
+   "name": "priceText",
+   "texture": "27f28b50-c3e1-4401-a923-55fb4df7b0b5",
+   "text": "13",
+   "distance": 40,
+   "from": [
+    422,
+    370
+   ],
+   "to": [
+    462,
+    370
+   ]
+  },
+  {
+   "step": 1566,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 152,
+   "from": [
+    974,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 1566,
+   "name": "priceText",
+   "texture": "27f28b50-c3e1-4401-a923-55fb4df7b0b5",
+   "text": "10",
+   "distance": 152,
+   "from": [
+    974,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 1592,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 41,
+   "from": [
+    1066,
+    370
+   ],
+   "to": [
+    1025,
+    370
+   ]
+  },
+  {
+   "step": 1592,
+   "name": "priceText",
+   "texture": "27f28b50-c3e1-4401-a923-55fb4df7b0b5",
+   "text": "12",
+   "distance": 41,
+   "from": [
+    1066,
+    370
+   ],
+   "to": [
+    1025,
+    370
+   ]
+  },
+  {
+   "step": 1593,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 46,
+   "from": [
+    1025,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 1593,
+   "name": "priceText",
+   "texture": "27f28b50-c3e1-4401-a923-55fb4df7b0b5",
+   "text": "12",
+   "distance": 46,
+   "from": [
+    1025,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 1593,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 99,
+   "from": [
+    123,
+    48
+   ],
+   "to": [
+    222,
+    48
+   ]
+  },
+  {
+   "step": 1602,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 44,
+   "from": [
+    341,
+    48
+   ],
+   "to": [
+    385,
+    48
+   ]
+  },
+  {
+   "step": 1606,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 46,
+   "from": [
+    420,
+    48
+   ],
+   "to": [
+    466,
+    48
+   ]
+  },
+  {
+   "step": 1821,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 69,
+   "from": [
+    365,
+    48
+   ],
+   "to": [
+    434,
+    48
+   ]
+  },
+  {
+   "step": 1944,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 101,
+   "from": [
+    134,
+    48
+   ],
+   "to": [
+    235,
+    48
+   ]
+  },
+  {
+   "step": 1946,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 99,
+   "from": [
+    257,
+    48
+   ],
+   "to": [
+    356,
+    48
+   ]
+  },
+  {
+   "step": 1952,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 48,
+   "from": [
+    463,
+    48
+   ],
+   "to": [
+    510,
+    48
+   ]
+  },
+  {
+   "step": 1953,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    510,
+    48
+   ],
+   "to": [
+    552,
+    48
+   ]
+  },
+  {
+   "step": 1954,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    552,
+    48
+   ],
+   "to": [
+    592,
+    48
+   ]
+  },
+  {
+   "step": 1956,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 68,
+   "from": [
+    614,
+    48
+   ],
+   "to": [
+    682,
+    48
+   ]
+  },
+  {
+   "step": 1956,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 47,
+   "from": [
+    254,
+    48
+   ],
+   "to": [
+    301,
+    48
+   ]
+  },
+  {
+   "step": 1960,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 44,
+   "from": [
+    715,
+    48
+   ],
+   "to": [
+    759,
+    48
+   ]
+  },
+  {
+   "step": 1960,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 44,
+   "from": [
+    329,
+    48
+   ],
+   "to": [
+    373,
+    48
+   ]
+  },
+  {
+   "step": 1968,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    529,
+    48
+   ],
+   "to": [
+    570,
+    48
+   ]
+  },
+  {
+   "step": 1976,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 93,
+   "from": [
+    753,
+    48
+   ],
+   "to": [
+    846,
+    48
+   ]
+  },
+  {
+   "step": 1976,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 122,
+   "from": [
+    631,
+    48
+   ],
+   "to": [
+    753,
+    48
+   ]
+  },
+  {
+   "step": 1976,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 122,
+   "from": [
+    631,
+    48
+   ],
+   "to": [
+    753,
+    48
+   ]
+  },
+  {
+   "step": 1976,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 129,
+   "from": [
+    597,
+    48
+   ],
+   "to": [
+    726,
+    48
+   ]
+  },
+  {
+   "step": 2055,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 191,
+   "from": [
+    345,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 2055,
+   "name": "priceText",
+   "texture": "27f28b50-c3e1-4401-a923-55fb4df7b0b5",
+   "text": "10",
+   "distance": 191,
+   "from": [
+    345,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 2089,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 40,
+   "from": [
+    220,
+    370
+   ],
+   "to": [
+    260,
+    370
+   ]
+  },
+  {
+   "step": 2089,
+   "name": "priceText",
+   "texture": "27f28b50-c3e1-4401-a923-55fb4df7b0b5",
+   "text": "13",
+   "distance": 40,
+   "from": [
+    220,
+    370
+   ],
+   "to": [
+    260,
+    370
+   ]
+  },
+  {
+   "step": 2090,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 46,
+   "from": [
+    260,
+    370
+   ],
+   "to": [
+    306,
+    370
+   ]
+  },
+  {
+   "step": 2090,
+   "name": "priceText",
+   "texture": "27f28b50-c3e1-4401-a923-55fb4df7b0b5",
+   "text": "13",
+   "distance": 46,
+   "from": [
+    260,
+    370
+   ],
+   "to": [
+    306,
+    370
+   ]
+  },
+  {
+   "step": 2090,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 68,
+   "from": [
+    969,
+    48
+   ],
+   "to": [
+    901,
+    48
+   ]
+  },
+  {
+   "step": 2449,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 60,
+   "from": [
+    121,
+    48
+   ],
+   "to": [
+    180,
+    48
+   ]
+  },
+  {
+   "step": 2453,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 47,
+   "from": [
+    211,
+    48
+   ],
+   "to": [
+    258,
+    48
+   ]
+  },
+  {
+   "step": 2485,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 56,
+   "from": [
+    426,
+    48
+   ],
+   "to": [
+    482,
+    48
+   ]
+  },
+  {
+   "step": 2508,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 57,
+   "from": [
+    869,
+    48
+   ],
+   "to": [
+    813,
+    48
+   ]
+  },
+  {
+   "step": 2508,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 48,
+   "from": [
+    901,
+    48
+   ],
+   "to": [
+    853,
+    48
+   ]
+  },
+  {
+   "step": 2508,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    919,
+    48
+   ],
+   "to": [
+    878,
+    48
+   ]
+  },
+  {
+   "step": 2573,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 64,
+   "from": [
+    342,
+    48
+   ],
+   "to": [
+    406,
+    48
+   ]
+  },
+  {
+   "step": 2573,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 57,
+   "from": [
+    292,
+    48
+   ],
+   "to": [
+    348,
+    48
+   ]
+  },
+  {
+   "step": 2573,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 54,
+   "from": [
+    275,
+    48
+   ],
+   "to": [
+    328,
+    48
+   ]
+  },
+  {
+   "step": 2573,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 44,
+   "from": [
+    223,
+    48
+   ],
+   "to": [
+    267,
+    48
+   ]
+  },
+  {
+   "step": 2576,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 148,
+   "from": [
+    458,
+    48
+   ],
+   "to": [
+    606,
+    48
+   ]
+  },
+  {
+   "step": 2576,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 138,
+   "from": [
+    395,
+    48
+   ],
+   "to": [
+    533,
+    48
+   ]
+  },
+  {
+   "step": 2576,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 133,
+   "from": [
+    373,
+    48
+   ],
+   "to": [
+    506,
+    48
+   ]
+  },
+  {
+   "step": 2576,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 114,
+   "from": [
+    303,
+    48
+   ],
+   "to": [
+    418,
+    48
+   ]
+  },
+  {
+   "step": 2576,
+   "name": "#22:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 106,
+   "from": [
+    277,
+    48
+   ],
+   "to": [
+    384,
+    48
+   ]
+  },
+  {
+   "step": 2576,
+   "name": "#23:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 88,
+   "from": [
+    225,
+    48
+   ],
+   "to": [
+    313,
+    48
+   ]
+  },
+  {
+   "step": 2576,
+   "name": "#24:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 73,
+   "from": [
+    193,
+    48
+   ],
+   "to": [
+    267,
+    48
+   ]
+  },
+  {
+   "step": 2576,
+   "name": "#25:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 61,
+   "from": [
+    171,
+    48
+   ],
+   "to": [
+    232,
+    48
+   ]
+  },
+  {
+   "step": 2597,
+   "name": "#24:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 42,
+   "from": [
+    528,
+    48
+   ],
+   "to": [
+    570,
+    48
+   ]
+  },
+  {
+   "step": 2599,
+   "name": "#24:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 40,
+   "from": [
+    570,
+    48
+   ],
+   "to": [
+    610,
+    48
+   ]
+  },
+  {
+   "step": 2599,
+   "name": "#25:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    506,
+    48
+   ],
+   "to": [
+    547,
+    48
+   ]
+  },
+  {
+   "step": 2601,
+   "name": "#24:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 42,
+   "from": [
+    610,
+    48
+   ],
+   "to": [
+    652,
+    48
+   ]
+  },
+  {
+   "step": 2601,
+   "name": "#25:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 46,
+   "from": [
+    547,
+    48
+   ],
+   "to": [
+    593,
+    48
+   ]
+  },
+  {
+   "step": 2606,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 47,
+   "from": [
+    895,
+    48
+   ],
+   "to": [
+    942,
+    48
+   ]
+  },
+  {
+   "step": 2606,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 52,
+   "from": [
+    884,
+    48
+   ],
+   "to": [
+    936,
+    48
+   ]
+  },
+  {
+   "step": 2606,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 71,
+   "from": [
+    835,
+    48
+   ],
+   "to": [
+    906,
+    48
+   ]
+  },
+  {
+   "step": 2606,
+   "name": "#22:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 79,
+   "from": [
+    811,
+    48
+   ],
+   "to": [
+    890,
+    48
+   ]
+  },
+  {
+   "step": 2606,
+   "name": "#23:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 97,
+   "from": [
+    746,
+    48
+   ],
+   "to": [
+    843,
+    48
+   ]
+  },
+  {
+   "step": 2606,
+   "name": "#24:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 112,
+   "from": [
+    688,
+    48
+   ],
+   "to": [
+    799,
+    48
+   ]
+  },
+  {
+   "step": 2606,
+   "name": "#25:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 124,
+   "from": [
+    632,
+    48
+   ],
+   "to": [
+    756,
+    48
+   ]
+  },
+  {
+   "step": 2660,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 230,
+   "from": [
+    384,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 2660,
+   "name": "priceText",
+   "texture": "27f28b50-c3e1-4401-a923-55fb4df7b0b5",
+   "text": "10",
+   "distance": 230,
+   "from": [
+    384,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 2695,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 46,
+   "from": [
+    260,
+    370
+   ],
+   "to": [
+    306,
+    370
+   ]
+  },
+  {
+   "step": 2695,
+   "name": "priceText",
+   "texture": "27f28b50-c3e1-4401-a923-55fb4df7b0b5",
+   "text": "13",
+   "distance": 46,
+   "from": [
+    260,
+    370
+   ],
+   "to": [
+    306,
+    370
+   ]
+  },
+  {
+   "step": 2695,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 62,
+   "from": [
+    966,
+    48
+   ],
+   "to": [
+    904,
+    48
+   ]
+  },
+  {
+   "step": 3054,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 101,
+   "from": [
+    122,
+    48
+   ],
+   "to": [
+    223,
+    48
+   ]
+  },
+  {
+   "step": 3177,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 197,
+   "from": [
+    351,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 3177,
+   "name": "priceText",
+   "texture": "27f28b50-c3e1-4401-a923-55fb4df7b0b5",
+   "text": "10",
+   "distance": 197,
+   "from": [
+    351,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 3212,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 46,
+   "from": [
+    260,
+    370
+   ],
+   "to": [
+    306,
+    370
+   ]
+  },
+  {
+   "step": 3212,
+   "name": "priceText",
+   "texture": "27f28b50-c3e1-4401-a923-55fb4df7b0b5",
+   "text": "13",
+   "distance": 46,
+   "from": [
+    260,
+    370
+   ],
+   "to": [
+    306,
+    370
+   ]
+  },
+  {
+   "step": 3212,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 81,
+   "from": [
+    965,
+    48
+   ],
+   "to": [
+    884,
+    48
+   ]
+  },
+  {
+   "step": 3416,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    957,
+    48
+   ],
+   "to": [
+    916,
+    48
+   ]
+  },
+  {
+   "step": 3439,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 48,
+   "from": [
+    700,
+    48
+   ],
+   "to": [
+    652,
+    48
+   ]
+  },
+  {
+   "step": 3439,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 43,
+   "from": [
+    758,
+    48
+   ],
+   "to": [
+    716,
+    48
+   ]
+  },
+  {
+   "step": 3439,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 40,
+   "from": [
+    782,
+    48
+   ],
+   "to": [
+    741,
+    48
+   ]
+  },
+  {
+   "step": 3444,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 57,
+   "from": [
+    573,
+    48
+   ],
+   "to": [
+    516,
+    48
+   ]
+  },
+  {
+   "step": 3444,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 53,
+   "from": [
+    644,
+    48
+   ],
+   "to": [
+    591,
+    48
+   ]
+  },
+  {
+   "step": 3444,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 50,
+   "from": [
+    673,
+    48
+   ],
+   "to": [
+    622,
+    48
+   ]
+  },
+  {
+   "step": 3445,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 75,
+   "from": [
+    516,
+    48
+   ],
+   "to": [
+    440,
+    48
+   ]
+  },
+  {
+   "step": 3445,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 80,
+   "from": [
+    591,
+    48
+   ],
+   "to": [
+    511,
+    48
+   ]
+  },
+  {
+   "step": 3445,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 78,
+   "from": [
+    622,
+    48
+   ],
+   "to": [
+    544,
+    48
+   ]
+  },
+  {
+   "step": 3571,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 95,
+   "from": [
+    122,
+    48
+   ],
+   "to": [
+    216,
+    48
+   ]
+  },
+  {
+   "step": 3593,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 42,
+   "from": [
+    552,
+    48
+   ],
+   "to": [
+    594,
+    48
+   ]
+  },
+  {
+   "step": 3595,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 48,
+   "from": [
+    594,
+    48
+   ],
+   "to": [
+    642,
+    48
+   ]
+  },
+  {
+   "step": 3782,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 230,
+   "from": [
+    384,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 3782,
+   "name": "priceText",
+   "texture": "27f28b50-c3e1-4401-a923-55fb4df7b0b5",
+   "text": "10",
+   "distance": 230,
+   "from": [
+    384,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 3816,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 40,
+   "from": [
+    220,
+    370
+   ],
+   "to": [
+    260,
+    370
+   ]
+  },
+  {
+   "step": 3816,
+   "name": "priceText",
+   "texture": "27f28b50-c3e1-4401-a923-55fb4df7b0b5",
+   "text": "13",
+   "distance": 40,
+   "from": [
+    220,
+    370
+   ],
+   "to": [
+    260,
+    370
+   ]
+  },
+  {
+   "step": 3817,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 46,
+   "from": [
+    260,
+    370
+   ],
+   "to": [
+    306,
+    370
+   ]
+  },
+  {
+   "step": 3817,
+   "name": "priceText",
+   "texture": "27f28b50-c3e1-4401-a923-55fb4df7b0b5",
+   "text": "13",
+   "distance": 46,
+   "from": [
+    260,
+    370
+   ],
+   "to": [
+    306,
+    370
+   ]
+  },
+  {
+   "step": 3817,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 66,
+   "from": [
+    969,
+    48
+   ],
+   "to": [
+    903,
+    48
+   ]
+  },
+  {
+   "step": 3835,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 54,
+   "from": [
+    630,
+    48
+   ],
+   "to": [
+    576,
+    48
+   ]
+  },
+  {
+   "step": 3866,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 41,
+   "from": [
+    890,
+    370
+   ],
+   "to": [
+    849,
+    370
+   ]
+  },
+  {
+   "step": 3866,
+   "name": "priceText",
+   "texture": "27f28b50-c3e1-4401-a923-55fb4df7b0b5",
+   "text": "17",
+   "distance": 41,
+   "from": [
+    890,
+    370
+   ],
+   "to": [
+    849,
+    370
+   ]
+  },
+  {
+   "step": 3866,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 841,
+   "from": [
+    121,
+    48
+   ],
+   "to": [
+    962,
+    48
+   ]
+  },
+  {
+   "step": 4028,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 112,
+   "from": [
+    1014,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 4028,
+   "name": "priceText",
+   "texture": "27f28b50-c3e1-4401-a923-55fb4df7b0b5",
+   "text": "10",
+   "distance": 112,
+   "from": [
+    1014,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 4054,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 41,
+   "from": [
+    1066,
+    370
+   ],
+   "to": [
+    1025,
+    370
+   ]
+  },
+  {
+   "step": 4054,
+   "name": "priceText",
+   "texture": "27f28b50-c3e1-4401-a923-55fb4df7b0b5",
+   "text": "12",
+   "distance": 41,
+   "from": [
+    1066,
+    370
+   ],
+   "to": [
+    1025,
+    370
+   ]
+  },
+  {
+   "step": 4055,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 46,
+   "from": [
+    1025,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 4055,
+   "name": "priceText",
+   "texture": "27f28b50-c3e1-4401-a923-55fb4df7b0b5",
+   "text": "12",
+   "distance": 46,
+   "from": [
+    1025,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 4055,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 80,
+   "from": [
+    121,
+    48
+   ],
+   "to": [
+    201,
+    48
+   ]
+  },
+  {
+   "step": 4060,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 46,
+   "from": [
+    248,
+    48
+   ],
+   "to": [
+    294,
+    48
+   ]
+  },
+  {
+   "step": 4109,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 41,
+   "from": [
+    272,
+    370
+   ],
+   "to": [
+    313,
+    370
+   ]
+  },
+  {
+   "step": 4109,
+   "name": "priceText",
+   "texture": "27f28b50-c3e1-4401-a923-55fb4df7b0b5",
+   "text": "17",
+   "distance": 41,
+   "from": [
+    272,
+    370
+   ],
+   "to": [
+    313,
+    370
+   ]
+  },
+  {
+   "step": 4124,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 45,
+   "from": [
+    864,
+    48
+   ],
+   "to": [
+    820,
+    48
+   ]
+  },
+  {
+   "step": 4415,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 81,
+   "from": [
+    962,
+    48
+   ],
+   "to": [
+    882,
+    48
+   ]
+  },
+  {
+   "step": 4415,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 48,
+   "from": [
+    968,
+    48
+   ],
+   "to": [
+    920,
+    48
+   ]
+  },
+  {
+   "step": 4415,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 48,
+   "from": [
+    968,
+    48
+   ],
+   "to": [
+    920,
+    48
+   ]
+  },
+  {
+   "step": 4435,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    517,
+    48
+   ],
+   "to": [
+    476,
+    48
+   ]
+  },
+  {
+   "step": 4435,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    610,
+    48
+   ],
+   "to": [
+    569,
+    48
+   ]
+  },
+  {
+   "step": 4435,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    610,
+    48
+   ],
+   "to": [
+    569,
+    48
+   ]
+  },
+  {
+   "step": 4490,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 42,
+   "from": [
+    422,
+    48
+   ],
+   "to": [
+    464,
+    48
+   ]
+  },
+  {
+   "step": 4492,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 54,
+   "from": [
+    464,
+    48
+   ],
+   "to": [
+    518,
+    48
+   ]
+  },
+  {
+   "step": 4492,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 49,
+   "from": [
+    398,
+    48
+   ],
+   "to": [
+    447,
+    48
+   ]
+  },
+  {
+   "step": 4492,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 45,
+   "from": [
+    353,
+    48
+   ],
+   "to": [
+    398,
+    48
+   ]
+  },
+  {
+   "step": 4492,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 40,
+   "from": [
+    306,
+    48
+   ],
+   "to": [
+    346,
+    48
+   ]
+  },
+  {
+   "step": 4496,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 137,
+   "from": [
+    580,
+    48
+   ],
+   "to": [
+    716,
+    48
+   ]
+  },
+  {
+   "step": 4496,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 149,
+   "from": [
+    504,
+    48
+   ],
+   "to": [
+    654,
+    48
+   ]
+  },
+  {
+   "step": 4496,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 151,
+   "from": [
+    451,
+    48
+   ],
+   "to": [
+    602,
+    48
+   ]
+  },
+  {
+   "step": 4496,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 143,
+   "from": [
+    394,
+    48
+   ],
+   "to": [
+    537,
+    48
+   ]
+  },
+  {
+   "step": 4496,
+   "name": "#22:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 129,
+   "from": [
+    339,
+    48
+   ],
+   "to": [
+    468,
+    48
+   ]
+  },
+  {
+   "step": 4497,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 42,
+   "from": [
+    537,
+    48
+   ],
+   "to": [
+    580,
+    48
+   ]
+  },
+  {
+   "step": 4497,
+   "name": "#22:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    468,
+    48
+   ],
+   "to": [
+    509,
+    48
+   ]
+  },
+  {
+   "step": 4504,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 43,
+   "from": [
+    658,
+    48
+   ],
+   "to": [
+    701,
+    48
+   ]
+  },
+  {
+   "step": 4504,
+   "name": "#22:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 48,
+   "from": [
+    593,
+    48
+   ],
+   "to": [
+    641,
+    48
+   ]
+  },
+  {
+   "step": 4507,
+   "name": "#22:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    641,
+    48
+   ],
+   "to": [
+    682,
+    48
+   ]
+  },
+  {
+   "step": 4817,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 46,
+   "from": [
+    260,
+    370
+   ],
+   "to": [
+    306,
+    370
+   ]
+  },
+  {
+   "step": 4817,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "13",
+   "distance": 46,
+   "from": [
+    260,
+    370
+   ],
+   "to": [
+    306,
+    370
+   ]
+  },
+  {
+   "step": 4817,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 92,
+   "from": [
+    971,
+    48
+   ],
+   "to": [
+    879,
+    48
+   ]
+  },
+  {
+   "step": 4884,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 50,
+   "from": [
+    286,
+    48
+   ],
+   "to": [
+    337,
+    48
+   ]
+  },
+  {
+   "step": 4937,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 215,
+   "from": [
+    910,
+    48
+   ],
+   "to": [
+    695,
+    48
+   ]
+  },
+  {
+   "step": 5038,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 40,
+   "from": [
+    739,
+    48
+   ],
+   "to": [
+    699,
+    48
+   ]
+  },
+  {
+   "step": 5167,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 111,
+   "from": [
+    134,
+    48
+   ],
+   "to": [
+    245,
+    48
+   ]
+  },
+  {
+   "step": 5178,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 44,
+   "from": [
+    405,
+    48
+   ],
+   "to": [
+    449,
+    48
+   ]
+  },
+  {
+   "step": 5184,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 46,
+   "from": [
+    536,
+    48
+   ],
+   "to": [
+    583,
+    48
+   ]
+  },
+  {
+   "step": 5189,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 111,
+   "from": [
+    686,
+    48
+   ],
+   "to": [
+    798,
+    48
+   ]
+  },
+  {
+   "step": 5189,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 110,
+   "from": [
+    291,
+    48
+   ],
+   "to": [
+    401,
+    48
+   ]
+  },
+  {
+   "step": 5189,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 99,
+   "from": [
+    255,
+    48
+   ],
+   "to": [
+    354,
+    48
+   ]
+  },
+  {
+   "step": 5189,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 91,
+   "from": [
+    233,
+    48
+   ],
+   "to": [
+    324,
+    48
+   ]
+  },
+  {
+   "step": 5189,
+   "name": "#22:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 78,
+   "from": [
+    202,
+    48
+   ],
+   "to": [
+    279,
+    48
+   ]
+  },
+  {
+   "step": 5196,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 46,
+   "from": [
+    518,
+    48
+   ],
+   "to": [
+    564,
+    48
+   ]
+  },
+  {
+   "step": 5196,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 43,
+   "from": [
+    461,
+    48
+   ],
+   "to": [
+    504,
+    48
+   ]
+  },
+  {
+   "step": 5196,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    425,
+    48
+   ],
+   "to": [
+    465,
+    48
+   ]
+  },
+  {
+   "step": 5219,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 49,
+   "from": [
+    888,
+    48
+   ],
+   "to": [
+    937,
+    48
+   ]
+  },
+  {
+   "step": 5219,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 61,
+   "from": [
+    860,
+    48
+   ],
+   "to": [
+    921,
+    48
+   ]
+  },
+  {
+   "step": 5219,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 69,
+   "from": [
+    839,
+    48
+   ],
+   "to": [
+    907,
+    48
+   ]
+  },
+  {
+   "step": 5219,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 82,
+   "from": [
+    798,
+    48
+   ],
+   "to": [
+    880,
+    48
+   ]
+  },
+  {
+   "step": 5219,
+   "name": "#22:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 44,
+   "from": [
+    956,
+    48
+   ],
+   "to": [
+    912,
+    48
+   ]
+  },
+  {
+   "step": 5237,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 47,
+   "from": [
+    722,
+    48
+   ],
+   "to": [
+    675,
+    48
+   ]
+  },
+  {
+   "step": 5237,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 42,
+   "from": [
+    774,
+    48
+   ],
+   "to": [
+    733,
+    48
+   ]
+  },
+  {
+   "step": 5249,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 118,
+   "from": [
+    418,
+    48
+   ],
+   "to": [
+    299,
+    48
+   ]
+  },
+  {
+   "step": 5249,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 132,
+   "from": [
+    481,
+    48
+   ],
+   "to": [
+    349,
+    48
+   ]
+  },
+  {
+   "step": 5249,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 147,
+   "from": [
+    561,
+    48
+   ],
+   "to": [
+    414,
+    48
+   ]
+  },
+  {
+   "step": 5249,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 138,
+   "from": [
+    722,
+    48
+   ],
+   "to": [
+    584,
+    48
+   ]
+  },
+  {
+   "step": 5249,
+   "name": "#22:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 123,
+   "from": [
+    778,
+    48
+   ],
+   "to": [
+    655,
+    48
+   ]
+  },
+  {
+   "step": 5249,
+   "name": "#23:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 131,
+   "from": [
+    747,
+    48
+   ],
+   "to": [
+    616,
+    48
+   ]
+  },
+  {
+   "step": 5255,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 48,
+   "from": [
+    495,
+    48
+   ],
+   "to": [
+    447,
+    48
+   ]
+  },
+  {
+   "step": 5255,
+   "name": "#22:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 52,
+   "from": [
+    570,
+    48
+   ],
+   "to": [
+    518,
+    48
+   ]
+  },
+  {
+   "step": 5255,
+   "name": "#23:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 50,
+   "from": [
+    527,
+    48
+   ],
+   "to": [
+    477,
+    48
+   ]
+  },
+  {
+   "step": 5262,
+   "name": "#22:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 44,
+   "from": [
+    386,
+    48
+   ],
+   "to": [
+    342,
+    48
+   ]
+  },
+  {
+   "step": 5262,
+   "name": "#23:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    353,
+    48
+   ],
+   "to": [
+    312,
+    48
+   ]
+  },
+  {
+   "step": 5267,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    237,
+    48
+   ],
+   "to": [
+    196,
+    48
+   ]
+  },
+  {
+   "step": 5267,
+   "name": "#22:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 49,
+   "from": [
+    281,
+    48
+   ],
+   "to": [
+    232,
+    48
+   ]
+  },
+  {
+   "step": 5267,
+   "name": "#23:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 44,
+   "from": [
+    255,
+    48
+   ],
+   "to": [
+    211,
+    48
+   ]
+  },
+  {
+   "step": 5324,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 210,
+   "from": [
+    916,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 5324,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "10",
+   "distance": 210,
+   "from": [
+    916,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 5350,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 41,
+   "from": [
+    1066,
+    370
+   ],
+   "to": [
+    1025,
+    370
+   ]
+  },
+  {
+   "step": 5350,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "12",
+   "distance": 41,
+   "from": [
+    1066,
+    370
+   ],
+   "to": [
+    1025,
+    370
+   ]
+  },
+  {
+   "step": 5351,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 46,
+   "from": [
+    1025,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 5351,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "12",
+   "distance": 46,
+   "from": [
+    1025,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 5351,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 82,
+   "from": [
+    135,
+    48
+   ],
+   "to": [
+    216,
+    48
+   ]
+  },
+  {
+   "step": 5459,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 814,
+   "from": [
+    145,
+    48
+   ],
+   "to": [
+    959,
+    48
+   ]
+  },
+  {
+   "step": 5780,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 178,
+   "from": [
+    948,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 5780,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "10",
+   "distance": 178,
+   "from": [
+    948,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 5806,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 41,
+   "from": [
+    1066,
+    370
+   ],
+   "to": [
+    1025,
+    370
+   ]
+  },
+  {
+   "step": 5806,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "12",
+   "distance": 41,
+   "from": [
+    1066,
+    370
+   ],
+   "to": [
+    1025,
+    370
+   ]
+  },
+  {
+   "step": 5807,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 46,
+   "from": [
+    1025,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 5807,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "12",
+   "distance": 46,
+   "from": [
+    1025,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 5807,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 77,
+   "from": [
+    135,
+    48
+   ],
+   "to": [
+    212,
+    48
+   ]
+  },
+  {
+   "step": 5927,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 278,
+   "from": [
+    246,
+    48
+   ],
+   "to": [
+    524,
+    48
+   ]
+  },
+  {
+   "step": 5928,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 56,
+   "from": [
+    524,
+    48
+   ],
+   "to": [
+    579,
+    48
+   ]
+  },
+  {
+   "step": 5937,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 49,
+   "from": [
+    739,
+    48
+   ],
+   "to": [
+    788,
+    48
+   ]
+  },
+  {
+   "step": 5939,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 76,
+   "from": [
+    820,
+    48
+   ],
+   "to": [
+    896,
+    48
+   ]
+  },
+  {
+   "step": 6018,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 106,
+   "from": [
+    260,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 6018,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "10",
+   "distance": 106,
+   "from": [
+    260,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 6054,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 41,
+   "from": [
+    301,
+    370
+   ],
+   "to": [
+    342,
+    370
+   ]
+  },
+  {
+   "step": 6054,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "13",
+   "distance": 41,
+   "from": [
+    301,
+    370
+   ],
+   "to": [
+    342,
+    370
+   ]
+  },
+  {
+   "step": 6055,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 40,
+   "from": [
+    342,
+    370
+   ],
+   "to": [
+    382,
+    370
+   ]
+  },
+  {
+   "step": 6055,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "13",
+   "distance": 40,
+   "from": [
+    342,
+    370
+   ],
+   "to": [
+    382,
+    370
+   ]
+  },
+  {
+   "step": 6056,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 40,
+   "from": [
+    382,
+    370
+   ],
+   "to": [
+    422,
+    370
+   ]
+  },
+  {
+   "step": 6056,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "13",
+   "distance": 40,
+   "from": [
+    382,
+    370
+   ],
+   "to": [
+    422,
+    370
+   ]
+  },
+  {
+   "step": 6059,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 40,
+   "from": [
+    502,
+    370
+   ],
+   "to": [
+    542,
+    370
+   ]
+  },
+  {
+   "step": 6059,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "13",
+   "distance": 40,
+   "from": [
+    502,
+    370
+   ],
+   "to": [
+    542,
+    370
+   ]
+  },
+  {
+   "step": 6167,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 241,
+   "from": [
+    893,
+    48
+   ],
+   "to": [
+    652,
+    48
+   ]
+  },
+  {
+   "step": 6167,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 195,
+   "from": [
+    926,
+    48
+   ],
+   "to": [
+    731,
+    48
+   ]
+  },
+  {
+   "step": 6176,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 42,
+   "from": [
+    479,
+    48
+   ],
+   "to": [
+    437,
+    48
+   ]
+  },
+  {
+   "step": 6176,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 46,
+   "from": [
+    574,
+    48
+   ],
+   "to": [
+    528,
+    48
+   ]
+  },
+  {
+   "step": 6364,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 145,
+   "from": [
+    981,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 6364,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "10",
+   "distance": 145,
+   "from": [
+    981,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 6390,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 41,
+   "from": [
+    1066,
+    370
+   ],
+   "to": [
+    1025,
+    370
+   ]
+  },
+  {
+   "step": 6390,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "12",
+   "distance": 41,
+   "from": [
+    1066,
+    370
+   ],
+   "to": [
+    1025,
+    370
+   ]
+  },
+  {
+   "step": 6391,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 46,
+   "from": [
+    1025,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 6391,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "12",
+   "distance": 46,
+   "from": [
+    1025,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 6391,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 96,
+   "from": [
+    130,
+    48
+   ],
+   "to": [
+    225,
+    48
+   ]
+  },
+  {
+   "step": 6409,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 49,
+   "from": [
+    563,
+    48
+   ],
+   "to": [
+    612,
+    48
+   ]
+  },
+  {
+   "step": 6411,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 46,
+   "from": [
+    612,
+    48
+   ],
+   "to": [
+    658,
+    48
+   ]
+  },
+  {
+   "step": 6445,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 40,
+   "from": [
+    272,
+    370
+   ],
+   "to": [
+    312,
+    370
+   ]
+  },
+  {
+   "step": 6445,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "17",
+   "distance": 40,
+   "from": [
+    272,
+    370
+   ],
+   "to": [
+    312,
+    370
+   ]
+  },
+  {
+   "step": 6472,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 42,
+   "from": [
+    556,
+    48
+   ],
+   "to": [
+    514,
+    48
+   ]
+  },
+  {
+   "step": 6569,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 110,
+   "from": [
+    819,
+    48
+   ],
+   "to": [
+    709,
+    48
+   ]
+  },
+  {
+   "step": 6569,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 91,
+   "from": [
+    868,
+    48
+   ],
+   "to": [
+    776,
+    48
+   ]
+  },
+  {
+   "step": 6575,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 45,
+   "from": [
+    602,
+    48
+   ],
+   "to": [
+    557,
+    48
+   ]
+  },
+  {
+   "step": 6599,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 48,
+   "from": [
+    200,
+    48
+   ],
+   "to": [
+    152,
+    48
+   ]
+  },
+  {
+   "step": 6599,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 66,
+   "from": [
+    243,
+    48
+   ],
+   "to": [
+    178,
+    48
+   ]
+  },
+  {
+   "step": 6656,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 125,
+   "from": [
+    1001,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 6656,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "10",
+   "distance": 125,
+   "from": [
+    1001,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 6659,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 49,
+   "from": [
+    1115,
+    370
+   ],
+   "to": [
+    1066,
+    370
+   ]
+  },
+  {
+   "step": 6659,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "10",
+   "distance": 49,
+   "from": [
+    1115,
+    370
+   ],
+   "to": [
+    1066,
+    370
+   ]
+  },
+  {
+   "step": 6682,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 41,
+   "from": [
+    1066,
+    370
+   ],
+   "to": [
+    1025,
+    370
+   ]
+  },
+  {
+   "step": 6682,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "12",
+   "distance": 41,
+   "from": [
+    1066,
+    370
+   ],
+   "to": [
+    1025,
+    370
+   ]
+  },
+  {
+   "step": 6683,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 46,
+   "from": [
+    1025,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 6683,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "12",
+   "distance": 46,
+   "from": [
+    1025,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 6683,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 93,
+   "from": [
+    123,
+    48
+   ],
+   "to": [
+    216,
+    48
+   ]
+  },
+  {
+   "step": 6865,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 99,
+   "from": [
+    1027,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 6865,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "10",
+   "distance": 99,
+   "from": [
+    1027,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 6869,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 56,
+   "from": [
+    1122,
+    370
+   ],
+   "to": [
+    1066,
+    370
+   ]
+  },
+  {
+   "step": 6869,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "10",
+   "distance": 56,
+   "from": [
+    1122,
+    370
+   ],
+   "to": [
+    1066,
+    370
+   ]
+  },
+  {
+   "step": 6891,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 41,
+   "from": [
+    1066,
+    370
+   ],
+   "to": [
+    1025,
+    370
+   ]
+  },
+  {
+   "step": 6891,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "12",
+   "distance": 41,
+   "from": [
+    1066,
+    370
+   ],
+   "to": [
+    1025,
+    370
+   ]
+  },
+  {
+   "step": 6892,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 46,
+   "from": [
+    1025,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 6892,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "12",
+   "distance": 46,
+   "from": [
+    1025,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 6892,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 78,
+   "from": [
+    128,
+    48
+   ],
+   "to": [
+    206,
+    48
+   ]
+  },
+  {
+   "step": 7019,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 96,
+   "from": [
+    234,
+    48
+   ],
+   "to": [
+    329,
+    48
+   ]
+  },
+  {
+   "step": 7019,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 82,
+   "from": [
+    200,
+    48
+   ],
+   "to": [
+    282,
+    48
+   ]
+  },
+  {
+   "step": 7040,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 46,
+   "from": [
+    707,
+    48
+   ],
+   "to": [
+    753,
+    48
+   ]
+  },
+  {
+   "step": 7040,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 51,
+   "from": [
+    648,
+    48
+   ],
+   "to": [
+    699,
+    48
+   ]
+  },
+  {
+   "step": 7041,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 50,
+   "from": [
+    753,
+    48
+   ],
+   "to": [
+    803,
+    48
+   ]
+  },
+  {
+   "step": 7041,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 57,
+   "from": [
+    699,
+    48
+   ],
+   "to": [
+    756,
+    48
+   ]
+  },
+  {
+   "step": 7243,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 56,
+   "from": [
+    128,
+    48
+   ],
+   "to": [
+    183,
+    48
+   ]
+  },
+  {
+   "step": 7317,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    727,
+    48
+   ],
+   "to": [
+    686,
+    48
+   ]
+  },
+  {
+   "step": 7319,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 155,
+   "from": [
+    686,
+    48
+   ],
+   "to": [
+    531,
+    48
+   ]
+  },
+  {
+   "step": 7319,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 139,
+   "from": [
+    747,
+    48
+   ],
+   "to": [
+    608,
+    48
+   ]
+  },
+  {
+   "step": 7319,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 125,
+   "from": [
+    795,
+    48
+   ],
+   "to": [
+    671,
+    48
+   ]
+  },
+  {
+   "step": 7319,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 111,
+   "from": [
+    834,
+    48
+   ],
+   "to": [
+    723,
+    48
+   ]
+  },
+  {
+   "step": 7319,
+   "name": "#22:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 92,
+   "from": [
+    878,
+    48
+   ],
+   "to": [
+    786,
+    48
+   ]
+  },
+  {
+   "step": 7334,
+   "name": "#22:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    540,
+    48
+   ],
+   "to": [
+    499,
+    48
+   ]
+  },
+  {
+   "step": 7400,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 210,
+   "from": [
+    916,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 7400,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "10",
+   "distance": 210,
+   "from": [
+    916,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 7426,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 41,
+   "from": [
+    1066,
+    370
+   ],
+   "to": [
+    1025,
+    370
+   ]
+  },
+  {
+   "step": 7426,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "12",
+   "distance": 41,
+   "from": [
+    1066,
+    370
+   ],
+   "to": [
+    1025,
+    370
+   ]
+  },
+  {
+   "step": 7427,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 46,
+   "from": [
+    1025,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 7427,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "12",
+   "distance": 46,
+   "from": [
+    1025,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 7427,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 78,
+   "from": [
+    128,
+    48
+   ],
+   "to": [
+    206,
+    48
+   ]
+  },
+  {
+   "step": 7529,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 41,
+   "from": [
+    916,
+    370
+   ],
+   "to": [
+    875,
+    370
+   ]
+  },
+  {
+   "step": 7529,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "23",
+   "distance": 41,
+   "from": [
+    916,
+    370
+   ],
+   "to": [
+    875,
+    370
+   ]
+  },
+  {
+   "step": 7778,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 61,
+   "from": [
+    128,
+    48
+   ],
+   "to": [
+    188,
+    48
+   ]
+  },
+  {
+   "step": 7795,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 50,
+   "from": [
+    420,
+    48
+   ],
+   "to": [
+    469,
+    48
+   ]
+  },
+  {
+   "step": 7797,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 44,
+   "from": [
+    469,
+    48
+   ],
+   "to": [
+    514,
+    48
+   ]
+  },
+  {
+   "step": 7799,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 158,
+   "from": [
+    514,
+    48
+   ],
+   "to": [
+    671,
+    48
+   ]
+  },
+  {
+   "step": 7799,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 117,
+   "from": [
+    268,
+    48
+   ],
+   "to": [
+    385,
+    48
+   ]
+  },
+  {
+   "step": 7799,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 103,
+   "from": [
+    232,
+    48
+   ],
+   "to": [
+    335,
+    48
+   ]
+  },
+  {
+   "step": 7799,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 86,
+   "from": [
+    194,
+    48
+   ],
+   "to": [
+    279,
+    48
+   ]
+  },
+  {
+   "step": 7799,
+   "name": "#22:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 75,
+   "from": [
+    175,
+    48
+   ],
+   "to": [
+    250,
+    48
+   ]
+  },
+  {
+   "step": 7824,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    683,
+    48
+   ],
+   "to": [
+    724,
+    48
+   ]
+  },
+  {
+   "step": 7824,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 46,
+   "from": [
+    609,
+    48
+   ],
+   "to": [
+    655,
+    48
+   ]
+  },
+  {
+   "step": 7824,
+   "name": "#22:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 49,
+   "from": [
+    560,
+    48
+   ],
+   "to": [
+    609,
+    48
+   ]
+  },
+  {
+   "step": 7889,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 191,
+   "from": [
+    345,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 7889,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "10",
+   "distance": 191,
+   "from": [
+    345,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 7924,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 45,
+   "from": [
+    260,
+    370
+   ],
+   "to": [
+    306,
+    370
+   ]
+  },
+  {
+   "step": 7924,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "13",
+   "distance": 45,
+   "from": [
+    260,
+    370
+   ],
+   "to": [
+    306,
+    370
+   ]
+  },
+  {
+   "step": 7924,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 49,
+   "from": [
+    959,
+    48
+   ],
+   "to": [
+    910,
+    48
+   ]
+  },
+  {
+   "step": 7979,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 801,
+   "from": [
+    135,
+    48
+   ],
+   "to": [
+    936,
+    48
+   ]
+  },
+  {
+   "step": 8086,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 48,
+   "from": [
+    243,
+    48
+   ],
+   "to": [
+    291,
+    48
+   ]
+  },
+  {
+   "step": 8099,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 150,
+   "from": [
+    472,
+    48
+   ],
+   "to": [
+    623,
+    48
+   ]
+  },
+  {
+   "step": 8099,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 144,
+   "from": [
+    402,
+    48
+   ],
+   "to": [
+    546,
+    48
+   ]
+  },
+  {
+   "step": 8101,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 42,
+   "from": [
+    623,
+    48
+   ],
+   "to": [
+    664,
+    48
+   ]
+  },
+  {
+   "step": 8101,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 46,
+   "from": [
+    546,
+    48
+   ],
+   "to": [
+    592,
+    48
+   ]
+  },
+  {
+   "step": 8103,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 43,
+   "from": [
+    592,
+    48
+   ],
+   "to": [
+    635,
+    48
+   ]
+  },
+  {
+   "step": 8283,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 61,
+   "from": [
+    128,
+    48
+   ],
+   "to": [
+    189,
+    48
+   ]
+  },
+  {
+   "step": 8304,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 43,
+   "from": [
+    445,
+    48
+   ],
+   "to": [
+    488,
+    48
+   ]
+  },
+  {
+   "step": 8350,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    894,
+    48
+   ],
+   "to": [
+    853,
+    48
+   ]
+  },
+  {
+   "step": 8365,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 46,
+   "from": [
+    585,
+    48
+   ],
+   "to": [
+    539,
+    48
+   ]
+  },
+  {
+   "step": 8365,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    661,
+    48
+   ],
+   "to": [
+    620,
+    48
+   ]
+  },
+  {
+   "step": 8440,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 210,
+   "from": [
+    916,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 8440,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "10",
+   "distance": 210,
+   "from": [
+    916,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 8466,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 41,
+   "from": [
+    1066,
+    370
+   ],
+   "to": [
+    1025,
+    370
+   ]
+  },
+  {
+   "step": 8466,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "12",
+   "distance": 41,
+   "from": [
+    1066,
+    370
+   ],
+   "to": [
+    1025,
+    370
+   ]
+  },
+  {
+   "step": 8467,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 46,
+   "from": [
+    1025,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 8467,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "12",
+   "distance": 46,
+   "from": [
+    1025,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 8467,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 74,
+   "from": [
+    129,
+    48
+   ],
+   "to": [
+    202,
+    48
+   ]
+  },
+  {
+   "step": 8486,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 44,
+   "from": [
+    404,
+    48
+   ],
+   "to": [
+    448,
+    48
+   ]
+  },
+  {
+   "step": 8522,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 41,
+   "from": [
+    312,
+    370
+   ],
+   "to": [
+    353,
+    370
+   ]
+  },
+  {
+   "step": 8522,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "17",
+   "distance": 41,
+   "from": [
+    312,
+    370
+   ],
+   "to": [
+    353,
+    370
+   ]
+  },
+  {
+   "step": 8683,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 43,
+   "from": [
+    350,
+    48
+   ],
+   "to": [
+    393,
+    48
+   ]
+  },
+  {
+   "step": 8689,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 42,
+   "from": [
+    513,
+    48
+   ],
+   "to": [
+    554,
+    48
+   ]
+  },
+  {
+   "step": 8818,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 59,
+   "from": [
+    133,
+    48
+   ],
+   "to": [
+    192,
+    48
+   ]
+  },
+  {
+   "step": 8939,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 131,
+   "from": [
+    317,
+    48
+   ],
+   "to": [
+    448,
+    48
+   ]
+  },
+  {
+   "step": 8939,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 121,
+   "from": [
+    287,
+    48
+   ],
+   "to": [
+    408,
+    48
+   ]
+  },
+  {
+   "step": 8939,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 102,
+   "from": [
+    235,
+    48
+   ],
+   "to": [
+    336,
+    48
+   ]
+  },
+  {
+   "step": 8939,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 84,
+   "from": [
+    197,
+    48
+   ],
+   "to": [
+    281,
+    48
+   ]
+  },
+  {
+   "step": 8939,
+   "name": "#22:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 76,
+   "from": [
+    181,
+    48
+   ],
+   "to": [
+    257,
+    48
+   ]
+  },
+  {
+   "step": 8939,
+   "name": "#23:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 59,
+   "from": [
+    158,
+    48
+   ],
+   "to": [
+    217,
+    48
+   ]
+  },
+  {
+   "step": 8939,
+   "name": "#24:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 45,
+   "from": [
+    144,
+    48
+   ],
+   "to": [
+    188,
+    48
+   ]
+  },
+  {
+   "step": 8945,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 42,
+   "from": [
+    522,
+    48
+   ],
+   "to": [
+    563,
+    48
+   ]
+  },
+  {
+   "step": 8947,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 40,
+   "from": [
+    563,
+    48
+   ],
+   "to": [
+    604,
+    48
+   ]
+  },
+  {
+   "step": 8947,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 42,
+   "from": [
+    517,
+    48
+   ],
+   "to": [
+    559,
+    48
+   ]
+  },
+  {
+   "step": 8949,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    559,
+    48
+   ],
+   "to": [
+    599,
+    48
+   ]
+  },
+  {
+   "step": 8951,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    508,
+    48
+   ],
+   "to": [
+    549,
+    48
+   ]
+  },
+  {
+   "step": 8956,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 42,
+   "from": [
+    608,
+    48
+   ],
+   "to": [
+    650,
+    48
+   ]
+  },
+  {
+   "step": 8956,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 46,
+   "from": [
+    526,
+    48
+   ],
+   "to": [
+    573,
+    48
+   ]
+  },
+  {
+   "step": 8956,
+   "name": "#22:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 45,
+   "from": [
+    486,
+    48
+   ],
+   "to": [
+    531,
+    48
+   ]
+  },
+  {
+   "step": 8956,
+   "name": "#23:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 40,
+   "from": [
+    416,
+    48
+   ],
+   "to": [
+    456,
+    48
+   ]
+  },
+  {
+   "step": 9029,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 230,
+   "from": [
+    384,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 9029,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "10",
+   "distance": 230,
+   "from": [
+    384,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 9056,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 40,
+   "from": [
+    260,
+    370
+   ],
+   "to": [
+    300,
+    370
+   ]
+  },
+  {
+   "step": 9056,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "12",
+   "distance": 40,
+   "from": [
+    260,
+    370
+   ],
+   "to": [
+    300,
+    370
+   ]
+  },
+  {
+   "step": 9056,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 53,
+   "from": [
+    959,
+    48
+   ],
+   "to": [
+    906,
+    48
+   ]
+  },
+  {
+   "step": 9274,
+   "name": "potatoFigure",
+   "texture": "potato-burst",
+   "text": null,
+   "distance": 65,
+   "from": [
+    916,
+    370
+   ],
+   "to": [
+    981,
+    370
+   ]
+  },
+  {
+   "step": 9274,
+   "name": "priceText",
+   "texture": "9f3f3fcd-fb30-4f75-bbcc-bf0f80b4e832",
+   "text": "46",
+   "distance": 65,
+   "from": [
+    916,
+    370
+   ],
+   "to": [
+    981,
+    370
+   ]
+  },
+  {
+   "step": 9548,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 46,
+   "from": [
+    1020,
+    370
+   ],
+   "to": [
+    974,
+    370
+   ]
+  },
+  {
+   "step": 9548,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "13",
+   "distance": 46,
+   "from": [
+    1020,
+    370
+   ],
+   "to": [
+    974,
+    370
+   ]
+  },
+  {
+   "step": 9548,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 94,
+   "from": [
+    135,
+    48
+   ],
+   "to": [
+    229,
+    48
+   ]
+  },
+  {
+   "step": 9560,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 136,
+   "from": [
+    384,
+    48
+   ],
+   "to": [
+    520,
+    48
+   ]
+  },
+  {
+   "step": 9668,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 170,
+   "from": [
+    202,
+    48
+   ],
+   "to": [
+    373,
+    48
+   ]
+  },
+  {
+   "step": 9674,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 46,
+   "from": [
+    442,
+    48
+   ],
+   "to": [
+    488,
+    48
+   ]
+  },
+  {
+   "step": 9677,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 42,
+   "from": [
+    528,
+    48
+   ],
+   "to": [
+    570,
+    48
+   ]
+  },
+  {
+   "step": 9929,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 165,
+   "from": [
+    961,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 9929,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "10",
+   "distance": 165,
+   "from": [
+    961,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 9955,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 41,
+   "from": [
+    1066,
+    370
+   ],
+   "to": [
+    1025,
+    370
+   ]
+  },
+  {
+   "step": 9955,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "12",
+   "distance": 41,
+   "from": [
+    1066,
+    370
+   ],
+   "to": [
+    1025,
+    370
+   ]
+  },
+  {
+   "step": 9956,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 46,
+   "from": [
+    1025,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 9956,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "12",
+   "distance": 46,
+   "from": [
+    1025,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 9956,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 91,
+   "from": [
+    129,
+    48
+   ],
+   "to": [
+    220,
+    48
+   ]
+  },
+  {
+   "step": 9974,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 54,
+   "from": [
+    471,
+    48
+   ],
+   "to": [
+    525,
+    48
+   ]
+  },
+  {
+   "step": 9976,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 47,
+   "from": [
+    525,
+    48
+   ],
+   "to": [
+    572,
+    48
+   ]
+  },
+  {
+   "step": 9978,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 40,
+   "from": [
+    572,
+    48
+   ],
+   "to": [
+    612,
+    48
+   ]
+  },
+  {
+   "step": 10010,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 44,
+   "from": [
+    272,
+    370
+   ],
+   "to": [
+    316,
+    370
+   ]
+  },
+  {
+   "step": 10010,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "17",
+   "distance": 44,
+   "from": [
+    272,
+    370
+   ],
+   "to": [
+    316,
+    370
+   ]
+  },
+  {
+   "step": 10010,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 822,
+   "from": [
+    957,
+    48
+   ],
+   "to": [
+    135,
+    48
+   ]
+  },
+  {
+   "step": 10129,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    740,
+    48
+   ],
+   "to": [
+    699,
+    48
+   ]
+  },
+  {
+   "step": 10186,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 44,
+   "from": [
+    582,
+    48
+   ],
+   "to": [
+    626,
+    48
+   ]
+  },
+  {
+   "step": 10188,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 43,
+   "from": [
+    694,
+    48
+   ],
+   "to": [
+    737,
+    48
+   ]
+  },
+  {
+   "step": 10188,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 49,
+   "from": [
+    626,
+    48
+   ],
+   "to": [
+    675,
+    48
+   ]
+  },
+  {
+   "step": 10188,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 51,
+   "from": [
+    445,
+    48
+   ],
+   "to": [
+    496,
+    48
+   ]
+  },
+  {
+   "step": 10307,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 74,
+   "from": [
+    135,
+    48
+   ],
+   "to": [
+    208,
+    48
+   ]
+  },
+  {
+   "step": 10389,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    884,
+    48
+   ],
+   "to": [
+    843,
+    48
+   ]
+  },
+  {
+   "step": 10478,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 217,
+   "from": [
+    909,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 10478,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "10",
+   "distance": 217,
+   "from": [
+    909,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 10504,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 41,
+   "from": [
+    1066,
+    370
+   ],
+   "to": [
+    1025,
+    370
+   ]
+  },
+  {
+   "step": 10504,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "12",
+   "distance": 41,
+   "from": [
+    1066,
+    370
+   ],
+   "to": [
+    1025,
+    370
+   ]
+  },
+  {
+   "step": 10505,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 46,
+   "from": [
+    1025,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 10505,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "12",
+   "distance": 46,
+   "from": [
+    1025,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 10505,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 53,
+   "from": [
+    132,
+    48
+   ],
+   "to": [
+    185,
+    48
+   ]
+  },
+  {
+   "step": 10506,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 40,
+   "from": [
+    979,
+    370
+   ],
+   "to": [
+    939,
+    370
+   ]
+  },
+  {
+   "step": 10506,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "12",
+   "distance": 40,
+   "from": [
+    979,
+    370
+   ],
+   "to": [
+    939,
+    370
+   ]
+  },
+  {
+   "step": 10610,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 819,
+   "from": [
+    134,
+    48
+   ],
+   "to": [
+    953,
+    48
+   ]
+  },
+  {
+   "step": 10730,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 115,
+   "from": [
+    308,
+    48
+   ],
+   "to": [
+    423,
+    48
+   ]
+  },
+  {
+   "step": 10730,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 106,
+   "from": [
+    279,
+    48
+   ],
+   "to": [
+    385,
+    48
+   ]
+  },
+  {
+   "step": 10730,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 94,
+   "from": [
+    242,
+    48
+   ],
+   "to": [
+    336,
+    48
+   ]
+  },
+  {
+   "step": 10745,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 221,
+   "from": [
+    607,
+    48
+   ],
+   "to": [
+    828,
+    48
+   ]
+  },
+  {
+   "step": 10745,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 238,
+   "from": [
+    562,
+    48
+   ],
+   "to": [
+    800,
+    48
+   ]
+  },
+  {
+   "step": 10745,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 259,
+   "from": [
+    498,
+    48
+   ],
+   "to": [
+    758,
+    48
+   ]
+  },
+  {
+   "step": 10816,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 145,
+   "from": [
+    299,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 10816,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "10",
+   "distance": 145,
+   "from": [
+    299,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 10820,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 57,
+   "from": [
+    157,
+    370
+   ],
+   "to": [
+    214,
+    370
+   ]
+  },
+  {
+   "step": 10820,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "10",
+   "distance": 57,
+   "from": [
+    157,
+    370
+   ],
+   "to": [
+    214,
+    370
+   ]
+  },
+  {
+   "step": 10850,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 40,
+   "from": [
+    219,
+    370
+   ],
+   "to": [
+    259,
+    370
+   ]
+  },
+  {
+   "step": 10850,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "13",
+   "distance": 40,
+   "from": [
+    219,
+    370
+   ],
+   "to": [
+    259,
+    370
+   ]
+  },
+  {
+   "step": 10851,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 48,
+   "from": [
+    259,
+    370
+   ],
+   "to": [
+    306,
+    370
+   ]
+  },
+  {
+   "step": 10851,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "13",
+   "distance": 48,
+   "from": [
+    259,
+    370
+   ],
+   "to": [
+    306,
+    370
+   ]
+  },
+  {
+   "step": 10851,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 90,
+   "from": [
+    959,
+    48
+   ],
+   "to": [
+    868,
+    48
+   ]
+  },
+  {
+   "step": 10879,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    537,
+    48
+   ],
+   "to": [
+    496,
+    48
+   ]
+  },
+  {
+   "step": 10910,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 791,
+   "from": [
+    165,
+    48
+   ],
+   "to": [
+    956,
+    48
+   ]
+  },
+  {
+   "step": 11110,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 125,
+   "from": [
+    279,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 11110,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "10",
+   "distance": 125,
+   "from": [
+    279,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 11144,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 40,
+   "from": [
+    218,
+    370
+   ],
+   "to": [
+    258,
+    370
+   ]
+  },
+  {
+   "step": 11144,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "13",
+   "distance": 40,
+   "from": [
+    218,
+    370
+   ],
+   "to": [
+    258,
+    370
+   ]
+  },
+  {
+   "step": 11145,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 48,
+   "from": [
+    258,
+    370
+   ],
+   "to": [
+    306,
+    370
+   ]
+  },
+  {
+   "step": 11145,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "13",
+   "distance": 48,
+   "from": [
+    258,
+    370
+   ],
+   "to": [
+    306,
+    370
+   ]
+  },
+  {
+   "step": 11145,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 151,
+   "from": [
+    959,
+    48
+   ],
+   "to": [
+    808,
+    48
+   ]
+  },
+  {
+   "step": 11265,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 167,
+   "from": [
+    896,
+    48
+   ],
+   "to": [
+    729,
+    48
+   ]
+  },
+  {
+   "step": 11265,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 135,
+   "from": [
+    925,
+    48
+   ],
+   "to": [
+    791,
+    48
+   ]
+  },
+  {
+   "step": 11267,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 48,
+   "from": [
+    729,
+    48
+   ],
+   "to": [
+    681,
+    48
+   ]
+  },
+  {
+   "step": 11267,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    791,
+    48
+   ],
+   "to": [
+    750,
+    48
+   ]
+  },
+  {
+   "step": 11402,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 125,
+   "from": [
+    279,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 11402,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "10",
+   "distance": 125,
+   "from": [
+    279,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 11436,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 40,
+   "from": [
+    219,
+    370
+   ],
+   "to": [
+    259,
+    370
+   ]
+  },
+  {
+   "step": 11436,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "13",
+   "distance": 40,
+   "from": [
+    219,
+    370
+   ],
+   "to": [
+    259,
+    370
+   ]
+  },
+  {
+   "step": 11437,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 47,
+   "from": [
+    259,
+    370
+   ],
+   "to": [
+    306,
+    370
+   ]
+  },
+  {
+   "step": 11437,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "13",
+   "distance": 47,
+   "from": [
+    259,
+    370
+   ],
+   "to": [
+    306,
+    370
+   ]
+  },
+  {
+   "step": 11437,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 59,
+   "from": [
+    954,
+    48
+   ],
+   "to": [
+    895,
+    48
+   ]
+  },
+  {
+   "step": 11483,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 41,
+   "from": [
+    1008,
+    370
+   ],
+   "to": [
+    967,
+    370
+   ]
+  },
+  {
+   "step": 11483,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "17",
+   "distance": 41,
+   "from": [
+    1008,
+    370
+   ],
+   "to": [
+    967,
+    370
+   ]
+  },
+  {
+   "step": 11540,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 826,
+   "from": [
+    957,
+    48
+   ],
+   "to": [
+    130,
+    48
+   ]
+  },
+  {
+   "step": 11540,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 824,
+   "from": [
+    959,
+    48
+   ],
+   "to": [
+    135,
+    48
+   ]
+  },
+  {
+   "step": 11796,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 102,
+   "from": [
+    135,
+    48
+   ],
+   "to": [
+    236,
+    48
+   ]
+  },
+  {
+   "step": 11806,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 46,
+   "from": [
+    387,
+    48
+   ],
+   "to": [
+    434,
+    48
+   ]
+  },
+  {
+   "step": 11810,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 148,
+   "from": [
+    471,
+    48
+   ],
+   "to": [
+    619,
+    48
+   ]
+  },
+  {
+   "step": 11810,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 70,
+   "from": [
+    186,
+    48
+   ],
+   "to": [
+    256,
+    48
+   ]
+  },
+  {
+   "step": 11810,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 60,
+   "from": [
+    170,
+    48
+   ],
+   "to": [
+    230,
+    48
+   ]
+  },
+  {
+   "step": 11810,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 47,
+   "from": [
+    152,
+    48
+   ],
+   "to": [
+    199,
+    48
+   ]
+  },
+  {
+   "step": 11829,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 54,
+   "from": [
+    484,
+    48
+   ],
+   "to": [
+    538,
+    48
+   ]
+  },
+  {
+   "step": 11829,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 50,
+   "from": [
+    438,
+    48
+   ],
+   "to": [
+    488,
+    48
+   ]
+  },
+  {
+   "step": 11829,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 46,
+   "from": [
+    380,
+    48
+   ],
+   "to": [
+    426,
+    48
+   ]
+  },
+  {
+   "step": 11829,
+   "name": "#22:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    328,
+    48
+   ],
+   "to": [
+    369,
+    48
+   ]
+  },
+  {
+   "step": 11839,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 71,
+   "from": [
+    660,
+    48
+   ],
+   "to": [
+    732,
+    48
+   ]
+  },
+  {
+   "step": 11839,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 77,
+   "from": [
+    615,
+    48
+   ],
+   "to": [
+    692,
+    48
+   ]
+  },
+  {
+   "step": 11839,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 85,
+   "from": [
+    547,
+    48
+   ],
+   "to": [
+    632,
+    48
+   ]
+  },
+  {
+   "step": 11839,
+   "name": "#22:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 86,
+   "from": [
+    479,
+    48
+   ],
+   "to": [
+    566,
+    48
+   ]
+  },
+  {
+   "step": 11840,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 101,
+   "from": [
+    732,
+    48
+   ],
+   "to": [
+    833,
+    48
+   ]
+  },
+  {
+   "step": 11840,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 111,
+   "from": [
+    692,
+    48
+   ],
+   "to": [
+    802,
+    48
+   ]
+  },
+  {
+   "step": 11840,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 124,
+   "from": [
+    632,
+    48
+   ],
+   "to": [
+    756,
+    48
+   ]
+  },
+  {
+   "step": 11840,
+   "name": "#22:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 137,
+   "from": [
+    566,
+    48
+   ],
+   "to": [
+    703,
+    48
+   ]
+  },
+  {
+   "step": 11841,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    833,
+    48
+   ],
+   "to": [
+    873,
+    48
+   ]
+  },
+  {
+   "step": 11841,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 46,
+   "from": [
+    802,
+    48
+   ],
+   "to": [
+    848,
+    48
+   ]
+  },
+  {
+   "step": 11841,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 52,
+   "from": [
+    756,
+    48
+   ],
+   "to": [
+    808,
+    48
+   ]
+  },
+  {
+   "step": 11841,
+   "name": "#21:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 59,
+   "from": [
+    703,
+    48
+   ],
+   "to": [
+    762,
+    48
+   ]
+  },
+  {
+   "step": 11953,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 210,
+   "from": [
+    916,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 11953,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "10",
+   "distance": 210,
+   "from": [
+    916,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 11979,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 41,
+   "from": [
+    1066,
+    370
+   ],
+   "to": [
+    1025,
+    370
+   ]
+  },
+  {
+   "step": 11979,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "12",
+   "distance": 41,
+   "from": [
+    1066,
+    370
+   ],
+   "to": [
+    1025,
+    370
+   ]
+  },
+  {
+   "step": 11980,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 46,
+   "from": [
+    1025,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 11980,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "12",
+   "distance": 46,
+   "from": [
+    1025,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 11980,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 125,
+   "from": [
+    131,
+    48
+   ],
+   "to": [
+    255,
+    48
+   ]
+  },
+  {
+   "step": 12080,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 41,
+   "from": [
+    991,
+    370
+   ],
+   "to": [
+    949,
+    370
+   ]
+  },
+  {
+   "step": 12080,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "23",
+   "distance": 41,
+   "from": [
+    991,
+    370
+   ],
+   "to": [
+    949,
+    370
+   ]
+  },
+  {
+   "step": 12082,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 120,
+   "from": [
+    167,
+    48
+   ],
+   "to": [
+    287,
+    48
+   ]
+  },
+  {
+   "step": 12082,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 69,
+   "from": [
+    138,
+    48
+   ],
+   "to": [
+    207,
+    48
+   ]
+  },
+  {
+   "step": 12085,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 40,
+   "from": [
+    326,
+    48
+   ],
+   "to": [
+    367,
+    48
+   ]
+  },
+  {
+   "step": 12086,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 44,
+   "from": [
+    367,
+    48
+   ],
+   "to": [
+    411,
+    48
+   ]
+  },
+  {
+   "step": 12094,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 42,
+   "from": [
+    520,
+    48
+   ],
+   "to": [
+    561,
+    48
+   ]
+  },
+  {
+   "step": 12096,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 44,
+   "from": [
+    561,
+    48
+   ],
+   "to": [
+    606,
+    48
+   ]
+  },
+  {
+   "step": 12096,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 40,
+   "from": [
+    419,
+    48
+   ],
+   "to": [
+    459,
+    48
+   ]
+  },
+  {
+   "step": 12110,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 91,
+   "from": [
+    760,
+    48
+   ],
+   "to": [
+    851,
+    48
+   ]
+  },
+  {
+   "step": 12110,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 120,
+   "from": [
+    639,
+    48
+   ],
+   "to": [
+    760,
+    48
+   ]
+  },
+  {
+   "step": 12113,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 40,
+   "from": [
+    796,
+    48
+   ],
+   "to": [
+    836,
+    48
+   ]
+  },
+  {
+   "step": 12116,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 49,
+   "from": [
+    881,
+    48
+   ],
+   "to": [
+    930,
+    48
+   ]
+  },
+  {
+   "step": 12163,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 48,
+   "from": [
+    684,
+    48
+   ],
+   "to": [
+    636,
+    48
+   ]
+  },
+  {
+   "step": 12163,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 44,
+   "from": [
+    732,
+    48
+   ],
+   "to": [
+    688,
+    48
+   ]
+  },
+  {
+   "step": 12168,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 59,
+   "from": [
+    552,
+    48
+   ],
+   "to": [
+    493,
+    48
+   ]
+  },
+  {
+   "step": 12168,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 59,
+   "from": [
+    611,
+    48
+   ],
+   "to": [
+    552,
+    48
+   ]
+  },
+  {
+   "step": 12170,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 123,
+   "from": [
+    458,
+    48
+   ],
+   "to": [
+    335,
+    48
+   ]
+  },
+  {
+   "step": 12170,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 135,
+   "from": [
+    515,
+    48
+   ],
+   "to": [
+    380,
+    48
+   ]
+  },
+  {
+   "step": 12175,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 53,
+   "from": [
+    261,
+    48
+   ],
+   "to": [
+    208,
+    48
+   ]
+  },
+  {
+   "step": 12175,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 61,
+   "from": [
+    298,
+    48
+   ],
+   "to": [
+    237,
+    48
+   ]
+  },
+  {
+   "step": 12176,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 65,
+   "from": [
+    208,
+    48
+   ],
+   "to": [
+    143,
+    48
+   ]
+  },
+  {
+   "step": 12176,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 83,
+   "from": [
+    237,
+    48
+   ],
+   "to": [
+    154,
+    48
+   ]
+  },
+  {
+   "step": 12291,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 145,
+   "from": [
+    299,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 12291,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "10",
+   "distance": 145,
+   "from": [
+    299,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 12326,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 46,
+   "from": [
+    260,
+    370
+   ],
+   "to": [
+    306,
+    370
+   ]
+  },
+  {
+   "step": 12326,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "13",
+   "distance": 46,
+   "from": [
+    260,
+    370
+   ],
+   "to": [
+    306,
+    370
+   ]
+  },
+  {
+   "step": 12326,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 136,
+   "from": [
+    954,
+    48
+   ],
+   "to": [
+    817,
+    48
+   ]
+  },
+  {
+   "step": 12350,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 146,
+   "from": [
+    521,
+    48
+   ],
+   "to": [
+    375,
+    48
+   ]
+  },
+  {
+   "step": 12381,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 78,
+   "from": [
+    174,
+    48
+   ],
+   "to": [
+    253,
+    48
+   ]
+  },
+  {
+   "step": 12382,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 141,
+   "from": [
+    253,
+    48
+   ],
+   "to": [
+    394,
+    48
+   ]
+  },
+  {
+   "step": 12537,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 112,
+   "from": [
+    1014,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 12537,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "10",
+   "distance": 112,
+   "from": [
+    1014,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 12563,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 40,
+   "from": [
+    1065,
+    370
+   ],
+   "to": [
+    1025,
+    370
+   ]
+  },
+  {
+   "step": 12563,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "12",
+   "distance": 40,
+   "from": [
+    1065,
+    370
+   ],
+   "to": [
+    1025,
+    370
+   ]
+  },
+  {
+   "step": 12564,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 46,
+   "from": [
+    1025,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 12564,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "12",
+   "distance": 46,
+   "from": [
+    1025,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 12564,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 154,
+   "from": [
+    134,
+    48
+   ],
+   "to": [
+    288,
+    48
+   ]
+  },
+  {
+   "step": 12585,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    618,
+    48
+   ],
+   "to": [
+    660,
+    48
+   ]
+  },
+  {
+   "step": 12620,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 42,
+   "from": [
+    350,
+    370
+   ],
+   "to": [
+    392,
+    370
+   ]
+  },
+  {
+   "step": 12620,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "17",
+   "distance": 42,
+   "from": [
+    350,
+    370
+   ],
+   "to": [
+    392,
+    370
+   ]
+  },
+  {
+   "step": 12680,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 53,
+   "from": [
+    152,
+    48
+   ],
+   "to": [
+    205,
+    48
+   ]
+  },
+  {
+   "step": 12680,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 40,
+   "from": [
+    139,
+    48
+   ],
+   "to": [
+    180,
+    48
+   ]
+  },
+  {
+   "step": 12706,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 59,
+   "from": [
+    435,
+    48
+   ],
+   "to": [
+    494,
+    48
+   ]
+  },
+  {
+   "step": 12706,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 54,
+   "from": [
+    381,
+    48
+   ],
+   "to": [
+    435,
+    48
+   ]
+  },
+  {
+   "step": 12902,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 152,
+   "from": [
+    306,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 12902,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "10",
+   "distance": 152,
+   "from": [
+    306,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 12936,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 40,
+   "from": [
+    218,
+    370
+   ],
+   "to": [
+    258,
+    370
+   ]
+  },
+  {
+   "step": 12936,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "13",
+   "distance": 40,
+   "from": [
+    218,
+    370
+   ],
+   "to": [
+    258,
+    370
+   ]
+  },
+  {
+   "step": 12937,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 48,
+   "from": [
+    258,
+    370
+   ],
+   "to": [
+    306,
+    370
+   ]
+  },
+  {
+   "step": 12937,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "13",
+   "distance": 48,
+   "from": [
+    258,
+    370
+   ],
+   "to": [
+    306,
+    370
+   ]
+  },
+  {
+   "step": 12937,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 72,
+   "from": [
+    960,
+    48
+   ],
+   "to": [
+    888,
+    48
+   ]
+  },
+  {
+   "step": 12983,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 42,
+   "from": [
+    1007,
+    370
+   ],
+   "to": [
+    966,
+    370
+   ]
+  },
+  {
+   "step": 12983,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "17",
+   "distance": 42,
+   "from": [
+    1007,
+    370
+   ],
+   "to": [
+    966,
+    370
+   ]
+  },
+  {
+   "step": 13010,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 146,
+   "from": [
+    513,
+    48
+   ],
+   "to": [
+    659,
+    48
+   ]
+  },
+  {
+   "step": 13011,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 42,
+   "from": [
+    659,
+    48
+   ],
+   "to": [
+    702,
+    48
+   ]
+  },
+  {
+   "step": 13012,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 177,
+   "from": [
+    702,
+    48
+   ],
+   "to": [
+    878,
+    48
+   ]
+  },
+  {
+   "step": 13070,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 155,
+   "from": [
+    656,
+    48
+   ],
+   "to": [
+    500,
+    48
+   ]
+  },
+  {
+   "step": 13070,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 141,
+   "from": [
+    724,
+    48
+   ],
+   "to": [
+    583,
+    48
+   ]
+  },
+  {
+   "step": 13071,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 110,
+   "from": [
+    500,
+    48
+   ],
+   "to": [
+    390,
+    48
+   ]
+  },
+  {
+   "step": 13071,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 122,
+   "from": [
+    583,
+    48
+   ],
+   "to": [
+    461,
+    48
+   ]
+  },
+  {
+   "step": 13072,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 164,
+   "from": [
+    390,
+    48
+   ],
+   "to": [
+    226,
+    48
+   ]
+  },
+  {
+   "step": 13072,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 191,
+   "from": [
+    461,
+    48
+   ],
+   "to": [
+    271,
+    48
+   ]
+  },
+  {
+   "step": 13162,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 112,
+   "from": [
+    1014,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 13162,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "10",
+   "distance": 112,
+   "from": [
+    1014,
+    370
+   ],
+   "to": [
+    1126,
+    370
+   ]
+  },
+  {
+   "step": 13188,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 40,
+   "from": [
+    1064,
+    370
+   ],
+   "to": [
+    1024,
+    370
+   ]
+  },
+  {
+   "step": 13188,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "12",
+   "distance": 40,
+   "from": [
+    1064,
+    370
+   ],
+   "to": [
+    1024,
+    370
+   ]
+  },
+  {
+   "step": 13189,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 44,
+   "from": [
+    1024,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 13189,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "12",
+   "distance": 44,
+   "from": [
+    1024,
+    370
+   ],
+   "to": [
+    979,
+    370
+   ]
+  },
+  {
+   "step": 13189,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 180,
+   "from": [
+    134,
+    48
+   ],
+   "to": [
+    314,
+    48
+   ]
+  },
+  {
+   "step": 13190,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 117,
+   "from": [
+    314,
+    48
+   ],
+   "to": [
+    431,
+    48
+   ]
+  },
+  {
+   "step": 13194,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 42,
+   "from": [
+    516,
+    48
+   ],
+   "to": [
+    557,
+    48
+   ]
+  },
+  {
+   "step": 13195,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 40,
+   "from": [
+    557,
+    48
+   ],
+   "to": [
+    598,
+    48
+   ]
+  },
+  {
+   "step": 13196,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 70,
+   "from": [
+    598,
+    48
+   ],
+   "to": [
+    668,
+    48
+   ]
+  },
+  {
+   "step": 13198,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 52,
+   "from": [
+    668,
+    48
+   ],
+   "to": [
+    720,
+    48
+   ]
+  },
+  {
+   "step": 13199,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 56,
+   "from": [
+    720,
+    48
+   ],
+   "to": [
+    776,
+    48
+   ]
+  },
+  {
+   "step": 13201,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 80,
+   "from": [
+    776,
+    48
+   ],
+   "to": [
+    857,
+    48
+   ]
+  },
+  {
+   "step": 13243,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 41,
+   "from": [
+    272,
+    370
+   ],
+   "to": [
+    314,
+    370
+   ]
+  },
+  {
+   "step": 13243,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "17",
+   "distance": 41,
+   "from": [
+    272,
+    370
+   ],
+   "to": [
+    314,
+    370
+   ]
+  },
+  {
+   "step": 13302,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 56,
+   "from": [
+    337,
+    48
+   ],
+   "to": [
+    394,
+    48
+   ]
+  },
+  {
+   "step": 13302,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 45,
+   "from": [
+    258,
+    48
+   ],
+   "to": [
+    302,
+    48
+   ]
+  },
+  {
+   "step": 13304,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 45,
+   "from": [
+    425,
+    48
+   ],
+   "to": [
+    470,
+    48
+   ]
+  },
+  {
+   "step": 13305,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 44,
+   "from": [
+    470,
+    48
+   ],
+   "to": [
+    514,
+    48
+   ]
+  },
+  {
+   "step": 13307,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 96,
+   "from": [
+    514,
+    48
+   ],
+   "to": [
+    609,
+    48
+   ]
+  },
+  {
+   "step": 13307,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 86,
+   "from": [
+    401,
+    48
+   ],
+   "to": [
+    487,
+    48
+   ]
+  },
+  {
+   "step": 13309,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 46,
+   "from": [
+    609,
+    48
+   ],
+   "to": [
+    655,
+    48
+   ]
+  },
+  {
+   "step": 13309,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 50,
+   "from": [
+    487,
+    48
+   ],
+   "to": [
+    537,
+    48
+   ]
+  },
+  {
+   "step": 13310,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 119,
+   "from": [
+    655,
+    48
+   ],
+   "to": [
+    774,
+    48
+   ]
+  },
+  {
+   "step": 13310,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 143,
+   "from": [
+    537,
+    48
+   ],
+   "to": [
+    679,
+    48
+   ]
+  },
+  {
+   "step": 13311,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 48,
+   "from": [
+    679,
+    48
+   ],
+   "to": [
+    727,
+    48
+   ]
+  },
+  {
+   "step": 13312,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 72,
+   "from": [
+    813,
+    48
+   ],
+   "to": [
+    885,
+    48
+   ]
+  },
+  {
+   "step": 13312,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 94,
+   "from": [
+    727,
+    48
+   ],
+   "to": [
+    821,
+    48
+   ]
+  },
+  {
+   "step": 13313,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 72,
+   "from": [
+    885,
+    48
+   ],
+   "to": [
+    957,
+    48
+   ]
+  },
+  {
+   "step": 13313,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 119,
+   "from": [
+    821,
+    48
+   ],
+   "to": [
+    940,
+    48
+   ]
+  },
+  {
+   "step": 13370,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 115,
+   "from": [
+    787,
+    48
+   ],
+   "to": [
+    672,
+    48
+   ]
+  },
+  {
+   "step": 13370,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 102,
+   "from": [
+    830,
+    48
+   ],
+   "to": [
+    728,
+    48
+   ]
+  },
+  {
+   "step": 13371,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 189,
+   "from": [
+    672,
+    48
+   ],
+   "to": [
+    483,
+    48
+   ]
+  },
+  {
+   "step": 13371,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 177,
+   "from": [
+    728,
+    48
+   ],
+   "to": [
+    551,
+    48
+   ]
+  },
+  {
+   "step": 13372,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 118,
+   "from": [
+    483,
+    48
+   ],
+   "to": [
+    365,
+    48
+   ]
+  },
+  {
+   "step": 13372,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 130,
+   "from": [
+    551,
+    48
+   ],
+   "to": [
+    421,
+    48
+   ]
+  },
+  {
+   "step": 13376,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 43,
+   "from": [
+    362,
+    48
+   ],
+   "to": [
+    318,
+    48
+   ]
+  },
+  {
+   "step": 13400,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 46,
+   "from": [
+    148,
+    48
+   ],
+   "to": [
+    193,
+    48
+   ]
+  },
+  {
+   "step": 13525,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 152,
+   "from": [
+    306,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 13525,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "10",
+   "distance": 152,
+   "from": [
+    306,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 13560,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 41,
+   "from": [
+    261,
+    370
+   ],
+   "to": [
+    301,
+    370
+   ]
+  },
+  {
+   "step": 13560,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "13",
+   "distance": 41,
+   "from": [
+    261,
+    370
+   ],
+   "to": [
+    301,
+    370
+   ]
+  },
+  {
+   "step": 13562,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 40,
+   "from": [
+    341,
+    370
+   ],
+   "to": [
+    382,
+    370
+   ]
+  },
+  {
+   "step": 13562,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "13",
+   "distance": 40,
+   "from": [
+    341,
+    370
+   ],
+   "to": [
+    382,
+    370
+   ]
+  },
+  {
+   "step": 13563,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 40,
+   "from": [
+    382,
+    370
+   ],
+   "to": [
+    422,
+    370
+   ]
+  },
+  {
+   "step": 13563,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "13",
+   "distance": 40,
+   "from": [
+    382,
+    370
+   ],
+   "to": [
+    422,
+    370
+   ]
+  },
+  {
+   "step": 13580,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 102,
+   "from": [
+    831,
+    48
+   ],
+   "to": [
+    730,
+    48
+   ]
+  },
+  {
+   "step": 13610,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 86,
+   "from": [
+    302,
+    48
+   ],
+   "to": [
+    215,
+    48
+   ]
+  },
+  {
+   "step": 13614,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 86,
+   "from": [
+    221,
+    48
+   ],
+   "to": [
+    307,
+    48
+   ]
+  },
+  {
+   "step": 13616,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 47,
+   "from": [
+    326,
+    48
+   ],
+   "to": [
+    373,
+    48
+   ]
+  },
+  {
+   "step": 13619,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 42,
+   "from": [
+    391,
+    48
+   ],
+   "to": [
+    434,
+    48
+   ]
+  },
+  {
+   "step": 13621,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 46,
+   "from": [
+    434,
+    48
+   ],
+   "to": [
+    479,
+    48
+   ]
+  },
+  {
+   "step": 13624,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 46,
+   "from": [
+    519,
+    48
+   ],
+   "to": [
+    566,
+    48
+   ]
+  },
+  {
+   "step": 13626,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 62,
+   "from": [
+    566,
+    48
+   ],
+   "to": [
+    627,
+    48
+   ]
+  },
+  {
+   "step": 13730,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 145,
+   "from": [
+    426,
+    48
+   ],
+   "to": [
+    570,
+    48
+   ]
+  },
+  {
+   "step": 13730,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 128,
+   "from": [
+    355,
+    48
+   ],
+   "to": [
+    484,
+    48
+   ]
+  },
+  {
+   "step": 13760,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 53,
+   "from": [
+    886,
+    48
+   ],
+   "to": [
+    939,
+    48
+   ]
+  },
+  {
+   "step": 13760,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 71,
+   "from": [
+    843,
+    48
+   ],
+   "to": [
+    914,
+    48
+   ]
+  },
+  {
+   "step": 13760,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    949,
+    48
+   ],
+   "to": [
+    908,
+    48
+   ]
+  },
+  {
+   "step": 13788,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 47,
+   "from": [
+    571,
+    48
+   ],
+   "to": [
+    525,
+    48
+   ]
+  },
+  {
+   "step": 13788,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    662,
+    48
+   ],
+   "to": [
+    620,
+    48
+   ]
+  },
+  {
+   "step": 13789,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 45,
+   "from": [
+    525,
+    48
+   ],
+   "to": [
+    480,
+    48
+   ]
+  },
+  {
+   "step": 13789,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 44,
+   "from": [
+    620,
+    48
+   ],
+   "to": [
+    576,
+    48
+   ]
+  },
+  {
+   "step": 13790,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 129,
+   "from": [
+    480,
+    48
+   ],
+   "to": [
+    351,
+    48
+   ]
+  },
+  {
+   "step": 13790,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 147,
+   "from": [
+    576,
+    48
+   ],
+   "to": [
+    429,
+    48
+   ]
+  },
+  {
+   "step": 13820,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 63,
+   "from": [
+    173,
+    48
+   ],
+   "to": [
+    235,
+    48
+   ]
+  },
+  {
+   "step": 13820,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 46,
+   "from": [
+    150,
+    48
+   ],
+   "to": [
+    196,
+    48
+   ]
+  },
+  {
+   "step": 13850,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 116,
+   "from": [
+    690,
+    48
+   ],
+   "to": [
+    807,
+    48
+   ]
+  },
+  {
+   "step": 13850,
+   "name": "#19:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 134,
+   "from": [
+    613,
+    48
+   ],
+   "to": [
+    748,
+    48
+   ]
+  },
+  {
+   "step": 13850,
+   "name": "#20:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 143,
+   "from": [
+    574,
+    48
+   ],
+   "to": [
+    716,
+    48
+   ]
+  },
+  {
+   "step": 13917,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 165,
+   "from": [
+    319,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 13917,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "10",
+   "distance": 165,
+   "from": [
+    319,
+    370
+   ],
+   "to": [
+    154,
+    370
+   ]
+  },
+  {
+   "step": 13943,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 41,
+   "from": [
+    214,
+    370
+   ],
+   "to": [
+    255,
+    370
+   ]
+  },
+  {
+   "step": 13943,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "12",
+   "distance": 41,
+   "from": [
+    214,
+    370
+   ],
+   "to": [
+    255,
+    370
+   ]
+  },
+  {
+   "step": 13944,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 46,
+   "from": [
+    255,
+    370
+   ],
+   "to": [
+    301,
+    370
+   ]
+  },
+  {
+   "step": 13944,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "12",
+   "distance": 46,
+   "from": [
+    255,
+    370
+   ],
+   "to": [
+    301,
+    370
+   ]
+  },
+  {
+   "step": 13944,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 84,
+   "from": [
+    959,
+    48
+   ],
+   "to": [
+    875,
+    48
+   ]
+  },
+  {
+   "step": 13967,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 41,
+   "from": [
+    547,
+    48
+   ],
+   "to": [
+    505,
+    48
+   ]
+  },
+  {
+   "step": 13969,
+   "name": "#18:Image",
+   "texture": "coin",
+   "text": null,
+   "distance": 43,
+   "from": [
+    505,
+    48
+   ],
+   "to": [
+    462,
+    48
+   ]
+  },
+  {
+   "step": 14000,
+   "name": "potatoFigure",
+   "texture": "potato",
+   "text": null,
+   "distance": 42,
+   "from": [
+    930,
+    370
+   ],
+   "to": [
+    888,
+    370
+   ]
+  },
+  {
+   "step": 14000,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "17",
+   "distance": 42,
+   "from": [
+    930,
+    370
+   ],
+   "to": [
+    888,
+    370
+   ]
+  },
+  {
+   "step": 14005,
+   "name": "potatoFigure",
+   "texture": "potato-burst",
+   "text": null,
+   "distance": 495,
+   "from": [
+    735,
+    370
+   ],
+   "to": [
+    240,
+    370
+   ]
+  },
+  {
+   "step": 14005,
+   "name": "priceText",
+   "texture": "d011a43a-d59e-4e70-a0f9-92b1ab9aad08",
+   "text": "18",
+   "distance": 495,
+   "from": [
+    735,
+    370
+   ],
+   "to": [
+    240,
+    370
+   ]
+  }
+ ],
+ "changes": [
+  [
+   "hands.1",
+   375
+  ],
+  [
+   "hands.0",
+   347
+  ],
+  [
+   "potatoFigure",
+   63
+  ]
+ ]
+}

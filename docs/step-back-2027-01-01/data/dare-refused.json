@@ -1,0 +1,38 @@
+[
+ {
+  "who": "cat",
+  "before": {
+   "catX": 250,
+   "butlerX": 544,
+   "visibleMarks": 0
+  },
+  "after": {
+   "catX": 250,
+   "butlerX": 544,
+   "visibleMarks": 1
+  },
+  "later": {
+   "catX": 250,
+   "butlerX": 544,
+   "visibleMarks": 0
+  }
+ },
+ {
+  "who": "butler",
+  "before": {
+   "catX": 250,
+   "butlerX": 544,
+   "visibleMarks": 0
+  },
+  "after": {
+   "catX": 250,
+   "butlerX": 544,
+   "visibleMarks": 1
+  },
+  "later": {
+   "catX": 250,
+   "butlerX": 544,
+   "visibleMarks": 0
+  }
+ }
+]

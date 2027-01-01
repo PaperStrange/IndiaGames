@@ -1,0 +1,16 @@
+Shops a cell: 200. {"parts":6,"prices":[50,75,100,125,150,200],"rents":[40,60,75,90,105,120,135]}. Sum of the prices: 700. No tools are bought.
+
+| Hand | Sign | Coins kept back | Shops closed for good | First part owned by the morning of night 3 | Parts owned on the morning of night 7, middle shop | Whole shop owned: morning of night, middle shop (10% to 90%) | Owned before night 7 | Parts taken back a shop |
+|---|---|---|---|---|---|---|---|---|
+| practised | reads the news | 0 | 0% | 100% | 6 | 7 (7 to 7) | 0% | 0.0 |
+| practised | reads the news | 40 | 0% | 100% | 6 | 7 (7 to 8) | 0% | 0.0 |
+| practised | follows the money line | 0 | 0% | 100% | 5 | 8 (8 to 8) | 0% | 0.0 |
+| practised | follows the money line | 40 | 0% | 100% | 5 | 8 (8 to 9) | 0% | 0.0 |
+| practised | always wild | 0 | 0% | 100% | 5 | 8 (7 to 8) | 0% | 0.0 |
+| practised | always wild | 40 | 0% | 100% | 5 | 8 (8 to 9) | 0% | 0.0 |
+| newcomer | reads the news | 0 | 0% | 100% | 4 | 12 (11 to 13) | 0% | 0.0 |
+| newcomer | reads the news | 40 | 0% | 100% | 3 | 13 (12 to 15) | 0% | 0.0 |
+| newcomer | follows the money line | 0 | 1% | 100% | 3 | 13 (11 to 15) | 0% | 0.1 |
+| newcomer | follows the money line | 40 | 1% | 99% | 3 | 15 (14 to 19) | 0% | 0.0 |
+| newcomer | always wild | 0 | 1% | 100% | 3 | 14 (12 to 16) | 0% | 0.0 |
+| newcomer | always wild | 40 | 8% | 68% | 2 | 16 (14 to 20) | 0% | 0.1 |

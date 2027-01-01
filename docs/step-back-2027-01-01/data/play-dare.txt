@@ -1,0 +1,105 @@
+round 1: 60.0 s; result screen: Don't You Dare! | The butler wins! | Player 2 takes the round | Broken 9 of 12   Saved 5 | P1  0 : 1  P2 | Now you swap! | Player 1  BUTLER: outlast the clock! | Player 2  CAT: break 12 to win! | Press Space or Enter for the next round | Title: T   New guests, count from 0: N   Save the log: 0
+round 2: 60.0 s; result screen: Don't You Dare! | The butler wins! | Player 1 takes the round | Broken 8 of 12   Saved 5 | P1  1 : 1  P2 | Now you swap! | Player 1  CAT: break 10 to win! | Player 2  BUTLER: outlast the clock! | Press Space or Enter for the next round | Title: T   New guests, count from 0: N   Save the log: 0
+round 3: 60.0 s; result screen: Don't You Dare! | The butler wins! | Player 2 takes the round | Broken 5 of 10   Saved 7 | P1  1 : 2  P2 | Now you swap! | Player 1  BUTLER: outlast the clock! | Player 2  CAT: break 12 to win! | Press Space or Enter for the next round | Title: T   New guests, count from 0: N   Save the log: 0
+textOnText: 9 of 360 moments (3%); round 1, second 49.0: "×2" on "P1" 28% ; round 1, second 49.5: "LAST 10 SECONDS: EVERY BREAK COUNTS ×2!" on "P1" 32% ; round 1, second 50.0: "LAST 10 SECONDS: EVERY BREAK COUNTS ×2!" on "P1" 23% ; round 2, second 49.0: "×2" on "P2" 28% ; round 2, second 49.5: "×2" on "P2" 28% ; round 2, second 50.0: "×2" on "P2" 28%
+textOnPeople: 0 of 360 moments (0%); 
+thingOnText: 0 of 360 moments (0%); 
+dare: 105 frames, 366 samples, problems: none
+  33285 px (0.076 of lower, 1 of upper), 28 of 366 samples, play, round 2, second 0.0: "Hold Space under a wobble: save it!" OVER #0:Graphics
+  32504 px (0.075 of lower, 1 of upper), 292 of 366 samples, play, round 1, second 17.0: "Hold Enter under a wobble: save it!" OVER #0:Graphics
+  30191 px (0.069 of lower, 1 of upper), 32 of 366 samples, play, round 1, second 5.5: "Wobbling? Let Space go: it falls!" OVER #0:Graphics
+  29471 px (0.067 of lower, 1 of upper), 28 of 366 samples, play, round 2, second 4.5: "Wobbling? Let Enter go: it falls!" OVER #0:Graphics
+  28693 px (0.066 of lower, 1 of upper), 42 of 366 samples, play, round 1, second 0.0: "Hold Space at the china: push!" OVER #0:Graphics
+  27991 px (0.064 of lower, 1 of upper), 56 of 366 samples, play, round 2, second 7.0: "A D: stand under it and catch!" OVER #0:Graphics
+  27910 px (0.064 of lower, 1 of upper), 18 of 366 samples, play, round 2, second 0.0: "Hold Enter at the china: push!" OVER #0:Graphics
+  18764 px (0.043 of lower, 0.414 of upper), 12 of 366 samples, play, round 1, second 0.0: "The Good China" OVER #0:Graphics
+  17592 px (0.04 of lower, 0.37 of upper), 12 of 366 samples, play, round 1, second 49.0: "LAST 10 SECONDS: EVERY BREAK COUNTS ×2!" OVER #0:Graphics
+  12899 px (0.187 of lower, 0.76 of upper), 22 of 366 samples, play, round 2, second 28.0: "CAUGHT!" OVER shelf
+  11710 px (0.027 of lower, 0.381 of upper), 18 of 366 samples, play, round 2, second 0.0: "P2  CAT: break 12 to win!" OVER #0:Graphics
+  10960 px (0.025 of lower, 0.388 of upper), 18 of 366 samples, play, round 1, second 0.0: "P2  BUTLER: outlast the clock!" OVER #0:Graphics
+  10573 px (0.024 of lower, 0.623 of upper), 20 of 366 samples, play, round 1, second 9.0: "CAUGHT!" OVER #0:Graphics
+  10147 px (0.023 of lower, 0.277 of upper), 6 of 366 samples, play, round 3, second 0.0: "Soft Landing" OVER #0:Graphics
+  9779 px (0.14 of lower, 0.565 of upper), 8 of 366 samples, play, round 2, second 3.5: "GO!" OVER shelf
+  9544 px (0.022 of lower, 0.302 of upper), 6 of 366 samples, play, round 3, second 0.0: "A cushion! Nothing breaks on it" OVER #0:Graphics
+  8929 px (0.069 of lower, 0.723 of upper), 720 of 366 samples, play, round 2, second 52.0: "P1  BUTLER" OVER #2:Graphics
+  8798 px (0.02 of lower, 0.682 of upper), 8 of 366 samples, play, round 3, second 59.5: "SMASH! ×2" OVER #0:Graphics
+  8788 px (0.02 of lower, 0.886 of upper), 38 of 366 samples, play, round 2, second 44.0: "SMASH!" OVER #0:Graphics
+  7094 px (0.016 of lower, 1 of upper), 60 of 366 samples, play, round 3, second 42.0: "!" OVER #0:Graphics
+  7066 px (0.052 of lower, 0.645 of upper), 360 of 366 samples, play, round 1, second 55.0: "Time 4" OVER #2:Graphics
+  6862 px (0.1 of lower, 0.748 of upper), 18 of 366 samples, play, round 3, second 45.0: "SAVED!" OVER shelf
+  6269 px (0.046 of lower, 0.716 of upper), 720 of 366 samples, play, round 1, second 54.5: "P1  CAT" OVER #2:Graphics
+  6038 px (0.289 of lower, 0.127 of upper), 1 of 366 samples, play, round 1, second 50.5: "LAST 10 SECONDS: EVERY BREAK COUNTS ×2!" OVER people.cat.figure <cat-right>
+  5950 px (0.014 of lower, 0.765 of upper), 3 of 366 samples, play, round 3, second 53.0: "SOFT!" OVER #0:Graphics
+  5673 px (0.272 of lower, 0.119 of upper), 11 of 366 samples, play, round 1, second 50.0: "LAST 10 SECONDS: EVERY BREAK COUNTS ×2!" OVER people.cat.figure <cat-left>
+  4979 px (0.011 of lower, 0.536 of upper), 16 of 366 samples, play, round 2, second 49.5: "SAVED!" OVER #0:Graphics
+  4537 px (0.261 of lower, 0.351 of upper), 3 of 366 samples, play, round 1, second 54.5: "SMASH! ×2" OVER people.butler.figure <butler>
+  3566 px (0.626 of lower, 0.206 of upper), 8 of 366 samples, play, round 3, second 4.0: "GO!" OVER chinaImages.2 <china-cup-steady>
+  3494 px (0.199 of lower, 0.353 of upper), 2 of 366 samples, play, round 1, second 29.0: "SMASH!" OVER people.butler.figure <butler>
+  3346 px (0.008 of lower, 1 of upper), 555 of 366 samples, play, round 1, second 6.5: "P2" OVER #0:Graphics
+  3295 px (0.008 of lower, 0.825 of upper), 132 of 366 samples, play, round 3, second 49.0: "×2" OVER #0:Graphics
+  2990 px (0.022 of lower, 0.99 of upper), 720 of 366 samples, play, round 1, second 54.5: "II" OVER #2:Graphics
+  2194 px (0.032 of lower, 0.261 of upper), 53 of 366 samples, play, round 1, second 15.0: "!" OVER shelf
+  2150 px (0.103 of lower, 0.124 of upper), 1 of 366 samples, play, round 3, second 3.5: "GO!" OVER people.cat.figure <cat-ahead>
+  2140 px (0.123 of lower, 0.073 of upper), 6 of 366 samples, play, round 2, second 0.0: "P1  BUTLER: outlast the clock!" OVER people.butler.figure <butler>
+  1779 px (0.026 of lower, 0.056 of upper), 6 of 366 samples, play, round 3, second 0.0: "A cushion! Nothing breaks on it" OVER shelf
+  1748 px (0.544 of lower, 0.522 of upper), 13 of 366 samples, play, round 1, second 37.5: "P2" OVER shadows.1
+  1680 px (0.08 of lower, 0.1 of upper), 1 of 366 samples, play, round 1, second 9.5: "CAUGHT!" OVER people.cat.figure <cat-left>
+  1400 px (0.174 of lower, 0.08 of upper), 2 of 366 samples, play, round 3, second 18.0: people.butler.figure <butler> OVER "!"
+  1297 px (0.228 of lower, 0.076 of upper), 2 of 366 samples, play, round 2, second 28.0: "CAUGHT!" OVER chinaImages.2 <china-cup-steady>
+  1287 px (0.153 of lower, 0.222 of upper), 2 of 366 samples, play, round 1, second 41.0: chinaImages.2 <china-cup-loose> OVER "!"
+  1210 px (0.069 of lower, 0.04 of upper), 12 of 366 samples, play, round 3, second 0.0: "P1  CAT: break 10 to win!" OVER people.butler.figure <butler>
+  1176 px (0.381 of lower, 0.025 of upper), 10 of 366 samples, play, round 3, second 50.0: "LAST 10 SECONDS: EVERY BREAK COUNTS ×2!" OVER "P1"
+  1168 px (0.426 of lower, 0.349 of upper), 75 of 366 samples, play, round 1, second 57.0: "P2" OVER shards.1 <china-teapot-shards>
+  1150 px (0.411 of lower, 0.344 of upper), 31 of 366 samples, play, round 1, second 35.5: "P2" OVER shards.0 <china-vase-shards>
+  1145 px (0.396 of lower, 0.344 of upper), 27 of 366 samples, play, round 1, second 48.0: "P2" OVER shards.3 <china-cup-shards>
+  1099 px (0.063 of lower, 0.328 of upper), 360 of 366 samples, play, round 1, second 12.0: "P2" OVER people.butler.figure <butler>
+  1077 px (0.185 of lower, 0.139 of upper), 3 of 366 samples, play, round 1, second 26.5: "!" OVER chinaImages.2 <china-cup-loose>
+  1059 px (0.15 of lower, 0.131 of upper), 4 of 366 samples, play, round 3, second 18.0: "!" OVER chinaImages.4 <china-jug-loose>
+  942 px (0.283 of lower, 0.236 of upper), 6 of 366 samples, play, round 2, second 49.0: "×2" OVER "P2"
+  935 px (0.133 of lower, 0.111 of upper), 2 of 366 samples, play, round 1, second 15.0: "!" OVER chinaImages.0 <china-teapot-loose>
+  916 px (0.132 of lower, 0.054 of upper), 1 of 366 samples, play, round 1, second 15.5: "CAUGHT!" OVER chinaImages.4 <china-jug-steady>
+  909 px (0.044 of lower, 0.054 of upper), 1 of 366 samples, play, round 3, second 38.5: "CAUGHT!" OVER people.cat.figure <cat-right>
+  838 px (0.108 of lower, 0.174 of upper), 2 of 366 samples, play, round 2, second 58.5: chinaImages.5 <china-bowl-loose> OVER "!"
+  813 px (0.115 of lower, 0.1 of upper), 4 of 366 samples, play, round 3, second 42.0: chinaImages.3 <china-plate-loose> OVER "!"
+  646 px (0.093 of lower, 0.07 of upper), 1 of 366 samples, play, round 3, second 32.0: "SAVED!" OVER chinaImages.4 <china-jug-steady>
+  573 px (0.084 of lower, 0.081 of upper), 5 of 366 samples, play, round 3, second 58.0: chinaImages.0 <china-teapot-loose> OVER "!"
+  484 px (0.07 of lower, 0.029 of upper), 1 of 366 samples, play, round 1, second 34.0: "CAUGHT!" OVER chinaImages.0 <china-teapot-steady>
+  478 px (0.023 of lower, 0.028 of upper), 2 of 366 samples, play, round 1, second 3.5: "GO!" OVER people.cat.figure <cat-right>
+  457 px (0.095 of lower, 0.073 of upper), 2 of 366 samples, play, round 2, second 14.5: "!" OVER chinaImages.5 <china-bowl-loose>
+  407 px (0.074 of lower, 0.032 of upper), 2 of 366 samples, play, round 1, second 54.5: "SMASH! ×2" OVER tray <tray>
+  383 px (0.064 of lower, 0.063 of upper), 1 of 366 samples, play, round 1, second 23.0: chinaImages.1 <china-vase-loose> OVER "!"
+  339 px (0.016 of lower, 0.02 of upper), 1 of 366 samples, play, round 3, second 9.0: "CAUGHT!" OVER people.cat.figure <cat-ahead>
+  274 px (0.034 of lower, 0.089 of upper), 1 of 366 samples, play, round 2, second 20.5: "P1" OVER chinaImages.3 <china-plate-loose>
+  250 px (0.031 of lower, 0.049 of upper), 3 of 366 samples, play, round 2, second 17.5: "!" OVER chinaImages.3 <china-plate-loose>
+  215 px (0.038 of lower, 0.022 of upper), 1 of 366 samples, play, round 1, second 29.0: "SMASH!" OVER tray <tray>
+  213 px (0.064 of lower, 0.248 of upper), 85 of 366 samples, play, round 2, second 51.5: marks.5 <mark-broken> OVER "P2"
+  168 px (0.362 of lower, 0.05 of upper), 2 of 366 samples, play, round 1, second 14.5: "P2" OVER sparks
+  142 px (0.032 of lower, 0.02 of upper), 2 of 366 samples, play, round 1, second 49.5: chinaImages.4 <china-jug-loose> OVER "!"
+  141 px (0.046 of lower, 0.095 of upper), 43 of 366 samples, play, round 3, second 52.0: #51:Image <cat-ahead> OVER "P1"
+  140 px (0.023 of lower, 0.015 of upper), 1 of 366 samples, play, round 2, second 13.5: "SAVED!" OVER chinaImages.1 <china-vase-steady>
+  125 px (0.041 of lower, 0.1 of upper), 221 of 366 samples, play, round 1, second 17.0: marks.3 <mark-whole> OVER "P1"
+  116 px (0.399 of lower, 0.012 of upper), 4 of 366 samples, play, round 3, second 16.0: "SMASH!" OVER sparks
+  110 px (0.019 of lower, 0.036 of upper), 332 of 366 samples, play, round 2, second 28.5: "P1" OVER tray <tray>
+  106 px (0.005 of lower, 0.011 of upper), 1 of 366 samples, play, round 3, second 32.0: "SAVED!" OVER people.cat.figure <cat-ahead>
+  89 px (0.004 of lower, 0.027 of upper), 166 of 366 samples, play, round 2, second 28.5: "P2" OVER people.cat.figure <cat-left>
+  84 px (0.004 of lower, 0.025 of upper), 145 of 366 samples, play, round 2, second 22.0: "P2" OVER people.cat.figure <cat-right>
+  74 px (0.004 of lower, 0.022 of upper), 49 of 366 samples, play, round 2, second 5.0: "P2" OVER people.cat.figure <cat-ahead>
+  44 px (0.004 of lower, 0.035 of upper), 7 of 366 samples, play, round 1, second 17.0: marks.4 <mark-whole> OVER "Time 42"
+  32 px (0.148 of lower, 0.001 of upper), 1 of 366 samples, play, round 1, second 47.5: "Hold Enter under a wobble: save it!" OVER sparks
+  jump chinaImages.0: 13 times, at most 308 px in one step
+  texture people.cat.figure: changed 84 times
+  texture chinaImages.3: changed 11 times
+  texture chinaImages.1: changed 10 times
+  texture marks.0: changed 3 times
+  texture chinaImages.4: changed 13 times
+  texture chinaImages.0: changed 12 times
+  texture marks.1: changed 3 times
+  texture chinaImages.2: changed 7 times
+  texture marks.2: changed 3 times
+  texture marks.3: changed 3 times
+  texture marks.4: changed 3 times
+  texture marks.5: changed 2 times
+  texture marks.6: changed 2 times
+  texture marks.7: changed 2 times
+  texture marks.8: changed 1 times
+  texture chinaImages.5: changed 6 times

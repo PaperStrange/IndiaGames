@@ -1,0 +1,280 @@
+day 1: 60.733333333333334 s
+  stand, chisel resting: 12.2 s, 20%
+  stand: 15.3 s, 25%
+  swing: 5.5 s, 9%
+  dust: 11.0 s, 18%
+  walk: 16.7 s, 27%
+  the worker changes his place in one step 22 times: 244 px
+  walks: 11, facing backwards 7; the street moves 1350 px in a walk, at most 1350 px a second; lamps appear or vanish 0 times; the sky flashes 0 times
+  walk from 2.47, at 2.47: the worker stands in front of plots.0.container.list.6 125 px (0.04 of him)
+  walk from 2.47, at 2.53: the worker stands in front of plots.0.container.list.6 187 px (0.07 of him)
+  walk from 2.47, at 2.60: the worker stands in front of plots.0.container.list.6 660 px (0.26 of him)
+  walk from 2.47, at 2.67: the worker stands in front of plots.0.container.list.6 1438 px (0.58 of him)
+  walk from 2.47, at 2.73: the worker stands in front of plots.0.container.list.6 1483 px (0.56 of him)
+  walk from 2.47, at 2.80: the worker stands in front of plots.0.container.list.6 1142 px (0.39 of him)
+  walk from 2.47, at 2.93: the worker stands in front of plots.0.container.list.2 472 px (0.17 of him)
+  walk from 2.47, at 3.00: the worker stands in front of plots.0.container.list.2 2553 px (1 of him)
+  walk from 2.47, at 3.07: the worker stands in front of plots.0.container.list.2 2132 px (0.84 of him)
+  walk from 2.47, at 3.53: the worker stands in front of plots.1.container.list.1 131 px (0.05 of him)
+  walk from 2.47, at 3.60: the worker stands in front of plots.1.container.list.1 3032 px (1 of him)
+  walk from 2.47, at 3.67: the worker stands in front of plots.1.container.list.1 3013 px (1 of him)
+  walk from 2.47, at 3.73: the worker stands in front of plots.1.container.list.1 1792 px (0.65 of him)
+  walk from 2.47, at 3.87: the worker stands in front of plots.1.container.list.0 9 px (0 of him)
+  walk from 2.47, at 3.93: the worker stands in front of plots.1.container.list.0 141 px (0.05 of him)
+  walk from 2.47, at 3.00: plots.1.container.list.1 behind slots 1571 px
+  walk from 2.47, at 3.07: plots.1.container.list.1 behind slots 5698 px
+  walk from 2.47, at 3.13: plots.1.container.list.1 behind hammer 2967 px, plots.1.container.list.1 behind slots 8060 px
+  walk from 2.47, at 3.20: plots.1.container.list.1 behind hammer 2538 px, plots.1.container.list.1 behind slots 5591 px, −8 behind hammer 621 px
+  walk from 2.47, at 3.27: plots.1.container.list.1 behind slots 899 px, plots.1.figure behind hammer 1948 px, plots.1.figure behind slots 4013 px
+  walk from 2.47, at 3.33: plots.1.figure behind hammer 8815 px, plots.1.figure behind slots 8295 px, plots.1.figure behind hammerText 3458 px
+  walk from 2.47, at 3.40: plots.1.container.list.0 behind slots 345 px, plots.1.figure behind hammer 14020 px, plots.1.figure behind slots 6714 px, plots.1.figure behind hammerText 4502 px, plots.1.figure behind keyText 421 px
+  walk from 2.47, at 3.47: plots.1.container.list.0 behind hammer 892 px, plots.1.container.list.0 behind slots 346 px, plots.1.container.list.0 behind hammerText 448 px, plots.1.container.list.2 behind slots 3189 px, plots.1.figure behind hammer 5771 px, plots.1.figure behind slots 2735 px, plots.1.figure behind hammerText 888 px
+  walk from 2.47, at 3.53: plots.1.container.list.0 behind hammer 1133 px, plots.1.container.list.0 behind hammerText 658 px, plots.1.container.list.2 behind slots 7168 px
+  walk from 2.47, at 3.60: plots.1.container.list.0 behind hammer 625 px, plots.1.container.list.2 behind hammer 3597 px, plots.1.container.list.2 behind slots 8149 px, −8 behind hammer 727 px
+  walk from 2.47, at 3.67: plots.1.container.list.2 behind hammer 2825 px, plots.1.container.list.2 behind slots 6004 px
+  walk from 2.47, at 3.73: plots.1.container.list.2 behind hammer 1724 px, plots.1.container.list.2 behind slots 3383 px
+  walk from 2.47, at 3.80: plots.1.container.list.2 behind slots 1387 px
+  walk from 7.57, at 7.77: the worker stands in front of plots.1.container.list.2 19 px (0.01 of him)
+  walk from 7.57, at 7.83: the worker stands in front of plots.1.container.list.2 2548 px (0.97 of him)
+  walk from 7.57, at 7.90: the worker stands in front of plots.1.container.list.2 2888 px (1 of him)
+  walk from 7.57, at 7.97: the worker stands in front of plots.1.container.list.2 2493 px (0.84 of him)
+  walk from 7.57, at 8.50: the worker stands in front of plots.0.container.list.1 2634 px (1 of him)
+  walk from 7.57, at 8.57: the worker stands in front of plots.0.container.list.1 2606 px (1 of him)
+  walk from 7.57, at 8.70: the worker stands in front of plots.0.container.list.0 70 px, plots.0.figure 1798 px (0.6 of him)
+  walk from 7.57, at 8.77: the worker stands in front of plots.0.figure 2987 px (1 of him)
+  walk from 7.57, at 8.83: the worker stands in front of plots.0.figure 2645 px (0.96 of him)
+  walk from 7.57, at 8.90: the worker stands in front of plots.0.figure 1042 px (0.42 of him)
+  walk from 7.57, at 8.97: the worker stands in front of plots.0.container.list.0 154 px, plots.0.figure 90 px (0.06 of him)
+  walk from 7.57, at 9.03: the worker stands in front of plots.0.container.list.0 174 px, plots.0.figure 4 px (0.06 of him)
+  walk from 7.57, at 8.10: plots.0.container.list.1 behind slots 1571 px
+  walk from 7.57, at 8.17: plots.0.container.list.1 behind slots 5698 px
+  walk from 7.57, at 8.23: plots.0.container.list.0 behind hammer 836 px, plots.0.container.list.1 behind hammer 2967 px, plots.0.container.list.1 behind slots 8060 px
+  walk from 7.57, at 8.30: plots.0.container.list.0 behind hammer 1060 px, plots.0.container.list.0 behind slots 352 px, plots.0.container.list.0 behind hammerText 642 px, plots.0.container.list.1 behind hammer 2538 px, plots.0.container.list.1 behind slots 5591 px, −8 behind hammer 621 px, plots.0.figure behind hammer 1234 px, plots.0.figure behind slots 475 px
+  walk from 7.57, at 8.37: plots.0.container.list.0 behind hammer 925 px, plots.0.container.list.1 behind slots 899 px, plots.0.figure behind hammer 7430 px, plots.0.figure behind slots 4987 px, plots.0.figure behind hammerText 2463 px, plots.0.figure behind keyText 354 px
+  walk from 7.57, at 8.43: plots.0.container.list.0 behind slots 348 px, plots.0.figure behind hammer 13296 px, plots.0.figure behind slots 7547 px, plots.0.figure behind hammerText 4800 px, plots.0.figure behind keyText 395 px
+  walk from 7.57, at 8.50: plots.0.figure behind hammer 7524 px, plots.0.figure behind slots 5876 px, plots.0.figure behind hammerText 367 px
+  walk from 7.57, at 8.57: plots.0.container.list.2 behind slots 3189 px, plots.0.figure behind slots 1760 px
+  walk from 7.57, at 8.63: plots.0.container.list.2 behind slots 7168 px
+  walk from 7.57, at 8.70: plots.0.container.list.2 behind hammer 3597 px, plots.0.container.list.2 behind slots 8149 px, −8 behind hammer 727 px
+  walk from 7.57, at 8.77: plots.0.container.list.2 behind hammer 2825 px, plots.0.container.list.2 behind slots 6004 px
+  walk from 7.57, at 8.83: plots.0.container.list.2 behind hammer 1724 px, plots.0.container.list.2 behind slots 3383 px
+  walk from 7.57, at 8.90: plots.0.container.list.2 behind slots 1387 px
+  walk from 12.78, at 12.98: the worker stands in front of plots.0.container.list.2 79 px (0.03 of him)
+  walk from 12.78, at 13.05: the worker stands in front of plots.0.container.list.2 2912 px (0.98 of him)
+  walk from 12.78, at 13.12: the worker stands in front of plots.0.container.list.2 2926 px (1 of him)
+  walk from 12.78, at 13.18: the worker stands in front of plots.0.container.list.2 2381 px (0.88 of him)
+  walk from 12.78, at 13.72: the worker stands in front of plots.1.container.list.1 2689 px (1 of him)
+  walk from 12.78, at 13.78: the worker stands in front of plots.1.container.list.1 2926 px (1 of him)
+  walk from 12.78, at 13.92: the worker stands in front of plots.1.container.list.0 54 px, plots.1.figure 1308 px (0.46 of him)
+  walk from 12.78, at 13.98: the worker stands in front of plots.1.figure 2547 px (1 of him)
+  walk from 12.78, at 14.05: the worker stands in front of plots.1.figure 2456 px (0.99 of him)
+  walk from 12.78, at 14.12: the worker stands in front of plots.1.figure 1365 px (0.52 of him)
+  walk from 12.78, at 14.18: the worker stands in front of plots.1.container.list.0 152 px, plots.1.figure 105 px (0.05 of him)
+  walk from 12.78, at 14.25: the worker stands in front of plots.1.container.list.0 179 px, plots.1.figure 10 px (0.06 of him)
+  walk from 12.78, at 13.32: plots.1.container.list.1 behind slots 1571 px
+  walk from 12.78, at 13.38: plots.1.container.list.1 behind slots 5698 px
+  walk from 12.78, at 13.45: plots.1.container.list.1 behind hammer 2967 px, plots.1.container.list.1 behind slots 8060 px
+  walk from 12.78, at 13.52: plots.1.container.list.1 behind hammer 2538 px, plots.1.container.list.1 behind slots 5591 px, −8 behind hammer 621 px, plots.1.figure behind hammer 621 px
+  walk from 12.78, at 13.58: plots.1.container.list.0 behind hammer 478 px, plots.1.container.list.1 behind slots 899 px, plots.1.figure behind hammer 5951 px, plots.1.figure behind slots 4725 px, plots.1.figure behind hammerText 2050 px
+  walk from 12.78, at 13.65: plots.1.figure behind hammer 13729 px, plots.1.figure behind slots 7449 px, plots.1.figure behind hammerText 5609 px
+  walk from 12.78, at 13.72: plots.1.figure behind hammer 9465 px, plots.1.figure behind slots 5939 px, plots.1.figure behind hammerText 1653 px
+  walk from 12.78, at 13.78: plots.1.container.list.2 behind slots 3189 px, plots.1.figure behind slots 1922 px
+  walk from 12.78, at 13.85: plots.1.container.list.2 behind slots 7168 px
+  walk from 12.78, at 13.92: plots.1.container.list.2 behind hammer 3597 px, plots.1.container.list.2 behind slots 8149 px, −8 behind hammer 727 px
+  walk from 12.78, at 13.98: plots.1.container.list.2 behind hammer 2825 px, plots.1.container.list.2 behind slots 6004 px
+  walk from 12.78, at 14.05: plots.1.container.list.2 behind hammer 1724 px, plots.1.container.list.2 behind slots 3383 px
+  walk from 12.78, at 14.12: plots.1.container.list.2 behind slots 1387 px
+  walk from 17.87, at 17.87: the worker stands in front of plots.1.container.list.6 43 px (0.02 of him)
+  walk from 17.87, at 17.93: the worker stands in front of plots.1.container.list.6 74 px (0.03 of him)
+  walk from 17.87, at 18.00: the worker stands in front of plots.1.container.list.6 630 px (0.25 of him)
+  walk from 17.87, at 18.07: the worker stands in front of plots.1.container.list.6 1620 px (0.58 of him)
+  walk from 17.87, at 18.13: the worker stands in front of plots.1.container.list.6 1485 px (0.5 of him)
+  walk from 17.87, at 18.20: the worker stands in front of plots.1.container.list.6 1167 px (0.39 of him)
+  walk from 17.87, at 18.33: the worker stands in front of plots.1.container.list.2 441 px (0.17 of him)
+  walk from 17.87, at 18.40: the worker stands in front of plots.1.container.list.2 2643 px (1 of him)
+  walk from 17.87, at 18.47: the worker stands in front of plots.1.container.list.2 2461 px (0.85 of him)
+  walk from 17.87, at 18.93: the worker stands in front of plots.0.container.list.1 131 px (0.04 of him)
+  walk from 17.87, at 19.00: the worker stands in front of plots.0.container.list.1 2893 px (1 of him)
+  walk from 17.87, at 19.07: the worker stands in front of plots.0.container.list.1 2624 px (1 of him)
+  walk from 17.87, at 19.13: the worker stands in front of plots.0.container.list.1 1596 px (0.64 of him)
+  walk from 17.87, at 19.27: the worker stands in front of plots.0.container.list.0 9 px (0 of him)
+  walk from 17.87, at 19.33: the worker stands in front of plots.0.container.list.0 144 px (0.05 of him)
+  walk from 17.87, at 18.40: plots.0.container.list.1 behind slots 1571 px
+  walk from 17.87, at 18.47: plots.0.container.list.1 behind slots 5698 px
+  walk from 17.87, at 18.53: plots.0.container.list.1 behind hammer 2967 px, plots.0.container.list.1 behind slots 8060 px
+  walk from 17.87, at 18.60: plots.0.container.list.1 behind hammer 2538 px, plots.0.container.list.1 behind slots 5591 px, −8 behind hammer 621 px
+  walk from 17.87, at 18.67: plots.0.container.list.1 behind slots 899 px, plots.0.figure behind hammer 1766 px, plots.0.figure behind slots 3993 px
+  walk from 17.87, at 18.73: plots.0.figure behind hammer 8423 px, plots.0.figure behind slots 8308 px, plots.0.figure behind hammerText 3308 px
+  walk from 17.87, at 18.80: plots.0.container.list.0 behind slots 356 px, plots.0.figure behind hammer 14043 px, plots.0.figure behind slots 6759 px, plots.0.figure behind hammerText 4535 px, plots.0.figure behind keyText 461 px
+  walk from 17.87, at 18.87: plots.0.container.list.0 behind hammer 924 px, plots.0.container.list.0 behind slots 358 px, plots.0.container.list.0 behind hammerText 460 px, plots.0.container.list.2 behind slots 3189 px, plots.0.figure behind hammer 6067 px, plots.0.figure behind slots 2760 px, plots.0.figure behind hammerText 1003 px
+  walk from 17.87, at 18.93: plots.0.container.list.0 behind hammer 1174 px, plots.0.container.list.0 behind hammerText 679 px, plots.0.container.list.2 behind slots 7168 px
+  walk from 17.87, at 19.00: plots.0.container.list.0 behind hammer 653 px, plots.0.container.list.2 behind hammer 3597 px, plots.0.container.list.2 behind slots 8149 px, −8 behind hammer 727 px
+  walk from 17.87, at 19.07: plots.0.container.list.2 behind hammer 2825 px, plots.0.container.list.2 behind slots 6004 px
+  walk from 17.87, at 19.13: plots.0.container.list.2 behind hammer 1724 px, plots.0.container.list.2 behind slots 3383 px
+  walk from 17.87, at 19.20: plots.0.container.list.2 behind slots 1387 px
+  presses during stand, chisel resting: ArrowLeft 2932 px changed; ArrowRight 10067 px changed; Space 9064 px changed
+  presses during swing: ArrowLeft 0 px changed; ArrowRight 0 px changed; Space 0 px changed
+  presses during dust: ArrowLeft 0 px changed; ArrowRight 0 px changed; Space 0 px changed
+  presses during walk: ArrowLeft 0 px changed; ArrowRight 0 px changed; Space 0 px changed
+day 2: 60.733333333333334 s
+  stand, chisel resting: 8.1 s, 13%
+  stand: 8.9 s, 15%
+  swing: 2.8 s, 5%
+  dust: 8.0 s, 13%
+  walk: 32.5 s, 54%
+  fall: 0.4 s, 1%
+  the worker changes his place in one step 13 times: 244 px
+  walks: 8, facing backwards 4; the street moves 3600 px in a walk, at most 1350 px a second; lamps appear or vanish 49 times; the sky flashes 1 times
+  walk from 2.47, at 2.80: the worker stands in front of plots.0.container.list.2 396 px (0.14 of him)
+  walk from 2.47, at 2.87: the worker stands in front of plots.0.container.list.2 2722 px (0.92 of him)
+  walk from 2.47, at 2.93: the worker stands in front of plots.0.container.list.2 2781 px (1 of him)
+  walk from 2.47, at 3.00: the worker stands in front of plots.0.container.list.2 2545 px (1 of him)
+  walk from 2.47, at 3.07: the worker stands in front of plots.0.container.list.2 2545 px (1 of him)
+  walk from 2.47, at 3.13: the worker stands in front of plots.0.container.list.2 204 px (0.07 of him)
+  walk from 2.47, at 5.53: the worker stands in front of plots.1.container.list.1 545 px (0.19 of him)
+  walk from 2.47, at 5.60: the worker stands in front of plots.1.container.list.1 3011 px (1 of him)
+  walk from 2.47, at 5.67: the worker stands in front of plots.1.container.list.1 2921 px (1 of him)
+  walk from 2.47, at 5.73: the worker stands in front of plots.1.container.list.1 1079 px (0.4 of him)
+  walk from 2.47, at 5.87: the worker stands in front of plots.1.container.list.0 270 px, plots.1.figure 182 px (0.1 of him)
+  walk from 2.47, at 5.93: the worker stands in front of plots.1.figure 2936 px (0.97 of him)
+  walk from 2.47, at 6.00: the worker stands in front of plots.1.figure 3078 px (1 of him)
+  walk from 2.47, at 6.07: the worker stands in front of plots.1.figure 2876 px (0.98 of him)
+  walk from 2.47, at 6.13: the worker stands in front of plots.1.figure 2523 px (0.96 of him)
+  walk from 2.47, at 6.20: the worker stands in front of plots.1.figure 1067 px (0.42 of him)
+  walk from 2.47, at 6.27: the worker stands in front of plots.1.container.list.0 109 px, plots.1.figure 188 px (0.07 of him)
+  walk from 2.47, at 6.33: the worker stands in front of plots.1.container.list.0 207 px, plots.1.figure 56 px (0.07 of him)
+  walk from 2.47, at 6.40: the worker stands in front of plots.1.container.list.0 190 px, plots.1.figure 10 px (0.06 of him)
+  walk from 2.47, at 6.47: the worker stands in front of plots.1.container.list.0 155 px (0.06 of him)
+  walk from 2.47, at 5.13: plots.1.container.list.1 behind slots 2903 px
+  walk from 2.47, at 5.20: plots.1.container.list.1 behind slots 6613 px
+  walk from 2.47, at 5.27: plots.1.container.list.0 behind hammer 888 px, plots.1.container.list.1 behind hammer 3373 px, plots.1.container.list.1 behind slots 8111 px, plots.1.container.list.1 behind keyText 317 px
+  walk from 2.47, at 5.33: plots.1.container.list.0 behind hammer 988 px, plots.1.container.list.0 behind slots 332 px, plots.1.container.list.0 behind hammerText 595 px, plots.1.container.list.1 behind hammer 2679 px, plots.1.container.list.1 behind slots 5825 px, −8 behind hammer 815 px, plots.1.figure behind hammer 862 px
+  walk from 2.47, at 5.40: plots.1.container.list.0 behind hammer 1123 px, plots.1.container.list.0 behind slots 327 px, plots.1.container.list.1 behind hammer 541 px, plots.1.container.list.1 behind slots 2232 px, plots.1.figure behind hammer 4823 px, plots.1.figure behind slots 3675 px, plots.1.figure behind hammerText 1389 px
+  walk from 2.47, at 5.47: plots.1.figure behind hammer 11400 px, plots.1.figure behind slots 7205 px, plots.1.figure behind hammerText 4601 px, plots.1.figure behind keyText 448 px
+  walk from 2.47, at 5.53: plots.1.figure behind hammer 12932 px, plots.1.figure behind slots 7715 px, plots.1.figure behind hammerText 4152 px
+  walk from 2.47, at 5.60: plots.1.figure behind hammer 8121 px, plots.1.figure behind slots 5939 px, plots.1.figure behind hammerText 769 px
+  walk from 2.47, at 5.67: plots.1.container.list.2 behind slots 2375 px, plots.1.figure behind hammer 765 px, plots.1.figure behind slots 2979 px
+  walk from 2.47, at 5.73: plots.1.container.list.0 behind hammer 559 px, plots.1.container.list.2 behind slots 5021 px
+  walk from 2.47, at 5.80: plots.1.container.list.2 behind slots 7598 px, plots.1.container.list.2 behind keyText 304 px
+  walk from 2.47, at 5.87: plots.1.container.list.2 behind hammer 2992 px, plots.1.container.list.2 behind slots 8142 px, plots.1.container.list.2 behind keyText 302 px
+  walk from 2.47, at 5.93: plots.1.container.list.2 behind hammer 3432 px, plots.1.container.list.2 behind slots 7931 px, −8 behind hammer 1281 px
+  walk from 2.47, at 6.00: plots.1.container.list.2 behind hammer 2725 px, plots.1.container.list.2 behind slots 5839 px
+  walk from 2.47, at 6.07: plots.1.container.list.2 behind hammer 2010 px, plots.1.container.list.2 behind slots 4111 px
+  walk from 2.47, at 6.13: plots.1.container.list.2 behind hammer 1032 px, plots.1.container.list.2 behind slots 2750 px
+  walk from 2.47, at 6.20: plots.1.container.list.2 behind slots 1366 px
+  walk from 10.07, at 10.07: the worker stands in front of plots.1.container.list.6 21 px (0.01 of him)
+  walk from 10.07, at 10.13: the worker stands in front of plots.1.container.list.6 34 px (0.01 of him)
+  walk from 10.07, at 10.20: the worker stands in front of plots.1.container.list.6 214 px (0.08 of him)
+  walk from 10.07, at 10.27: the worker stands in front of plots.1.container.list.6 781 px (0.27 of him)
+  walk from 10.07, at 10.33: the worker stands in front of plots.1.container.list.6 1467 px (0.5 of him)
+  walk from 10.07, at 10.40: the worker stands in front of plots.1.container.list.6 1624 px (0.59 of him)
+  walk from 10.07, at 10.47: the worker stands in front of plots.1.container.list.6 1243 px (0.49 of him)
+  walk from 10.07, at 10.53: the worker stands in front of plots.1.container.list.6 1848 px (0.73 of him)
+  walk from 10.07, at 10.60: the worker stands in front of plots.1.container.list.6 1073 px (0.39 of him)
+  walk from 10.07, at 10.80: the worker stands in front of plots.1.container.list.2 1171 px (0.41 of him)
+  walk from 10.07, at 10.87: the worker stands in front of plots.1.container.list.2 2635 px (1 of him)
+  walk from 10.07, at 10.93: the worker stands in front of plots.1.container.list.2 2645 px (1 of him)
+  walk from 10.07, at 11.00: the worker stands in front of plots.1.container.list.2 506 px (0.18 of him)
+  walk from 10.07, at 13.40: the worker stands in front of plots.0.container.list.1 207 px (0.07 of him)
+  walk from 10.07, at 13.47: the worker stands in front of plots.0.container.list.1 3088 px (1 of him)
+  walk from 10.07, at 13.53: the worker stands in front of plots.0.container.list.1 2914 px (1 of him)
+  walk from 10.07, at 13.60: the worker stands in front of plots.0.container.list.1 2643 px (1 of him)
+  walk from 10.07, at 13.67: the worker stands in front of plots.0.container.list.1 2363 px (0.91 of him)
+  walk from 10.07, at 13.73: the worker stands in front of plots.0.container.list.1 285 px (0.1 of him)
+  walk from 10.07, at 13.93: the worker stands in front of plots.0.container.list.0 75 px (0.03 of him)
+  walk from 10.07, at 14.00: the worker stands in front of plots.0.container.list.0 136 px (0.05 of him)
+  walk from 10.07, at 14.07: the worker stands in front of plots.0.container.list.0 146 px (0.06 of him)
+  walk from 10.07, at 12.73: plots.0.container.list.1 behind slots 2903 px
+  walk from 10.07, at 12.80: plots.0.container.list.1 behind slots 6613 px
+  walk from 10.07, at 12.87: plots.0.container.list.1 behind hammer 3373 px, plots.0.container.list.1 behind slots 8111 px, plots.0.container.list.1 behind keyText 317 px
+  walk from 10.07, at 12.93: plots.0.container.list.1 behind hammer 2679 px, plots.0.container.list.1 behind slots 5825 px, −8 behind hammer 815 px
+  walk from 10.07, at 13.00: plots.0.container.list.1 behind hammer 541 px, plots.0.container.list.1 behind slots 2232 px, plots.0.figure behind hammer 1377 px, plots.0.figure behind slots 3051 px
+  walk from 10.07, at 13.07: plots.0.figure behind hammer 5691 px, plots.0.figure behind slots 6418 px, plots.0.figure behind hammerText 2100 px
+  walk from 10.07, at 13.13: plots.0.container.list.0 behind slots 335 px, plots.0.figure behind hammer 13400 px, plots.0.figure behind slots 7628 px, plots.0.figure behind hammerText 5194 px
+  walk from 10.07, at 13.20: plots.0.figure behind hammer 13569 px, plots.0.figure behind slots 6577 px, plots.0.figure behind hammerText 4204 px
+  walk from 10.07, at 13.27: plots.0.container.list.2 behind slots 2375 px, plots.0.figure behind hammer 7833 px, plots.0.figure behind slots 3581 px, plots.0.figure behind hammerText 1418 px
+  walk from 10.07, at 13.33: plots.0.container.list.0 behind hammer 958 px, plots.0.container.list.2 behind slots 5021 px, plots.0.figure behind hammer 1317 px, plots.0.figure behind slots 790 px
+  walk from 10.07, at 13.40: plots.0.container.list.2 behind slots 7598 px, plots.0.container.list.2 behind keyText 304 px
+  walk from 10.07, at 13.47: plots.0.container.list.2 behind hammer 2992 px, plots.0.container.list.2 behind slots 8142 px, plots.0.container.list.2 behind keyText 302 px
+  walk from 10.07, at 13.53: plots.0.container.list.2 behind hammer 3432 px, plots.0.container.list.2 behind slots 7931 px, −8 behind hammer 1281 px
+  walk from 10.07, at 13.60: plots.0.container.list.2 behind hammer 2725 px, plots.0.container.list.2 behind slots 5839 px
+  walk from 10.07, at 13.67: plots.0.container.list.2 behind hammer 2010 px, plots.0.container.list.2 behind slots 4111 px
+  walk from 10.07, at 13.73: plots.0.container.list.2 behind hammer 1032 px, plots.0.container.list.2 behind slots 2750 px
+  walk from 10.07, at 13.80: plots.0.container.list.2 behind slots 1366 px
+  walk from 17.65, at 17.98: the worker stands in front of plots.0.container.list.2 210 px (0.08 of him)
+  walk from 17.65, at 18.05: the worker stands in front of plots.0.container.list.2 2443 px (0.92 of him)
+  walk from 17.65, at 18.12: the worker stands in front of plots.0.container.list.2 2953 px (1 of him)
+  walk from 17.65, at 18.18: the worker stands in front of plots.0.container.list.2 3012 px (1 of him)
+  walk from 17.65, at 18.25: the worker stands in front of plots.0.container.list.2 2858 px (1 of him)
+  walk from 17.65, at 18.32: the worker stands in front of plots.0.container.list.2 205 px (0.08 of him)
+  walk from 17.65, at 20.72: the worker stands in front of plots.1.container.list.1 403 px (0.16 of him)
+  walk from 17.65, at 20.78: the worker stands in front of plots.1.container.list.1 2684 px (1 of him)
+  walk from 17.65, at 20.85: the worker stands in front of plots.1.container.list.1 2983 px (1 of him)
+  walk from 17.65, at 20.92: the worker stands in front of plots.1.container.list.1 1277 px (0.42 of him)
+  walk from 17.65, at 21.05: the worker stands in front of plots.1.container.list.0 244 px, plots.1.figure 7 px (0.09 of him)
+  walk from 17.65, at 21.12: the worker stands in front of plots.1.figure 2495 px (0.96 of him)
+  walk from 17.65, at 21.18: the worker stands in front of plots.1.figure 2724 px (1 of him)
+  walk from 17.65, at 21.25: the worker stands in front of plots.1.figure 2953 px (0.99 of him)
+  walk from 17.65, at 21.32: the worker stands in front of plots.1.figure 2880 px (0.96 of him)
+  walk from 17.65, at 21.38: the worker stands in front of plots.1.figure 1393 px (0.49 of him)
+  walk from 17.65, at 21.45: the worker stands in front of plots.1.container.list.0 109 px, plots.1.figure 204 px (0.08 of him)
+  walk from 17.65, at 21.52: the worker stands in front of plots.1.container.list.0 205 px, plots.1.figure 62 px (0.08 of him)
+  walk from 17.65, at 21.58: the worker stands in front of plots.1.container.list.0 189 px, plots.1.figure 14 px (0.07 of him)
+  walk from 17.65, at 21.65: the worker stands in front of plots.1.container.list.0 154 px, plots.1.figure 1 px (0.05 of him)
+  walk from 17.65, at 20.32: plots.1.container.list.1 behind slots 2903 px
+  walk from 17.65, at 20.38: plots.1.container.list.1 behind slots 6613 px
+  walk from 17.65, at 20.45: plots.1.container.list.1 behind hammer 3373 px, plots.1.container.list.1 behind slots 8111 px, plots.1.container.list.1 behind keyText 317 px
+  walk from 17.65, at 20.52: plots.1.container.list.1 behind hammer 2679 px, plots.1.container.list.1 behind slots 5825 px, −8 behind hammer 815 px, plots.1.figure behind hammer 399 px
+  walk from 17.65, at 20.58: plots.1.container.list.0 behind hammer 426 px, plots.1.container.list.1 behind hammer 541 px, plots.1.container.list.1 behind slots 2232 px, plots.1.figure behind hammer 4204 px, plots.1.figure behind slots 3486 px, plots.1.figure behind hammerText 1117 px
+  walk from 17.65, at 20.65: plots.1.figure behind hammer 11020 px, plots.1.figure behind slots 7013 px, plots.1.figure behind hammerText 4333 px
+  walk from 17.65, at 20.72: plots.1.figure behind hammer 13807 px, plots.1.figure behind slots 7628 px, plots.1.figure behind hammerText 4812 px
+  walk from 17.65, at 20.78: plots.1.figure behind hammer 9549 px, plots.1.figure behind slots 5979 px, plots.1.figure behind hammerText 1695 px
+  walk from 17.65, at 20.85: plots.1.container.list.2 behind slots 2375 px, plots.1.figure behind hammer 2200 px, plots.1.figure behind slots 3019 px
+  walk from 17.65, at 20.92: plots.1.container.list.0 behind hammer 559 px, plots.1.container.list.2 behind slots 5021 px
+  walk from 17.65, at 20.98: plots.1.container.list.2 behind slots 7598 px, plots.1.container.list.2 behind keyText 304 px
+  walk from 17.65, at 21.05: plots.1.container.list.2 behind hammer 2992 px, plots.1.container.list.2 behind slots 8142 px, plots.1.container.list.2 behind keyText 302 px
+  walk from 17.65, at 21.12: plots.1.container.list.2 behind hammer 3432 px, plots.1.container.list.2 behind slots 7931 px, −8 behind hammer 1281 px
+  walk from 17.65, at 21.18: plots.1.container.list.2 behind hammer 2725 px, plots.1.container.list.2 behind slots 5839 px
+  walk from 17.65, at 21.25: plots.1.container.list.2 behind hammer 2010 px, plots.1.container.list.2 behind slots 4111 px
+  walk from 17.65, at 21.32: plots.1.container.list.2 behind hammer 1032 px, plots.1.container.list.2 behind slots 2750 px
+  walk from 17.65, at 21.38: plots.1.container.list.2 behind slots 1366 px
+  walk from 25.22, at 25.62: the worker stands in front of plots.1.container.list.6 50 px (0.02 of him)
+  walk from 25.22, at 25.68: the worker stands in front of plots.1.container.list.6 553 px (0.19 of him)
+  walk from 25.22, at 25.75: the worker stands in front of plots.1.container.list.6 1409 px (0.52 of him)
+  walk from 25.22, at 25.82: the worker stands in front of plots.1.container.list.6 1642 px (0.63 of him)
+  walk from 25.22, at 25.88: the worker stands in front of plots.1.container.list.6 1833 px (0.68 of him)
+  walk from 25.22, at 25.95: the worker stands in front of plots.1.container.list.2 1248 px, plots.1.container.list.6 2423 px (0.81 of him)
+  walk from 25.22, at 26.02: the worker stands in front of plots.1.container.list.2 3094 px (1 of him)
+  walk from 25.22, at 26.08: the worker stands in front of plots.1.container.list.2 2984 px (1 of him)
+  walk from 25.22, at 26.15: the worker stands in front of plots.1.container.list.2 434 px (0.16 of him)
+  walk from 25.22, at 28.55: the worker stands in front of plots.0.container.list.1 207 px (0.08 of him)
+  walk from 25.22, at 28.62: the worker stands in front of plots.0.container.list.1 2657 px (1 of him)
+  walk from 25.22, at 28.68: the worker stands in front of plots.0.container.list.1 2910 px (1 of him)
+  walk from 25.22, at 28.75: the worker stands in front of plots.0.container.list.1 3053 px (1 of him)
+  walk from 25.22, at 28.82: the worker stands in front of plots.0.container.list.1 2741 px (0.92 of him)
+  walk from 25.22, at 28.88: the worker stands in front of plots.0.container.list.1 261 px (0.1 of him)
+  walk from 25.22, at 29.08: the worker stands in front of plots.0.container.list.0 74 px (0.03 of him)
+  walk from 25.22, at 29.15: the worker stands in front of plots.0.container.list.0 134 px (0.05 of him)
+  walk from 25.22, at 29.22: the worker stands in front of plots.0.container.list.0 149 px (0.05 of him)
+  walk from 25.22, at 27.88: plots.0.container.list.1 behind slots 2903 px
+  walk from 25.22, at 27.95: plots.0.container.list.1 behind slots 6613 px
+  walk from 25.22, at 28.02: plots.0.container.list.1 behind hammer 3373 px, plots.0.container.list.1 behind slots 8111 px, plots.0.container.list.1 behind keyText 317 px
+  walk from 25.22, at 28.08: plots.0.container.list.1 behind hammer 2679 px, plots.0.container.list.1 behind slots 5825 px, −8 behind hammer 815 px
+  walk from 25.22, at 28.15: plots.0.container.list.1 behind hammer 541 px, plots.0.container.list.1 behind slots 2232 px, plots.0.figure behind hammer 752 px, plots.0.figure behind slots 3005 px
+  walk from 25.22, at 28.22: plots.0.figure behind hammer 4910 px, plots.0.figure behind slots 6332 px, plots.0.figure behind hammerText 1597 px
+  walk from 25.22, at 28.28: plots.0.container.list.0 behind slots 360 px, plots.0.figure behind hammer 12546 px, plots.0.figure behind slots 7716 px, plots.0.figure behind hammerText 4706 px, plots.0.figure behind keyText 304 px
+  walk from 25.22, at 28.35: plots.0.container.list.0 behind slots 327 px, plots.0.figure behind hammer 13976 px, plots.0.figure behind slots 6731 px, plots.0.figure behind hammerText 4490 px, plots.0.figure behind keyText 369 px
+  walk from 25.22, at 28.42: plots.0.container.list.0 behind hammer 746 px, plots.0.container.list.0 behind slots 332 px, plots.0.container.list.2 behind slots 2375 px, plots.0.figure behind hammer 8982 px, plots.0.figure behind slots 3737 px, plots.0.figure behind hammerText 1845 px
+  walk from 25.22, at 28.48: plots.0.container.list.0 behind hammer 1750 px, plots.0.container.list.0 behind slots 320 px, plots.0.container.list.0 behind hammerText 547 px, plots.0.container.list.2 behind slots 5021 px, plots.0.figure behind hammer 1986 px, plots.0.figure behind slots 943 px
+  walk from 25.22, at 28.55: plots.0.container.list.0 behind hammer 1147 px, plots.0.container.list.0 behind hammerText 550 px, plots.0.container.list.2 behind slots 7598 px, plots.0.container.list.2 behind keyText 304 px
+  walk from 25.22, at 28.62: plots.0.container.list.0 behind hammer 943 px, plots.0.container.list.2 behind hammer 2992 px, plots.0.container.list.2 behind slots 8142 px, plots.0.container.list.2 behind keyText 302 px
+  walk from 25.22, at 28.68: plots.0.container.list.2 behind hammer 3432 px, plots.0.container.list.2 behind slots 7931 px, −8 behind hammer 1281 px
+  walk from 25.22, at 28.75: plots.0.container.list.2 behind hammer 2725 px, plots.0.container.list.2 behind slots 5839 px
+  walk from 25.22, at 28.82: plots.0.container.list.2 behind hammer 2010 px, plots.0.container.list.2 behind slots 4111 px
+  walk from 25.22, at 28.88: plots.0.container.list.2 behind hammer 1032 px, plots.0.container.list.2 behind slots 2750 px
+  walk from 25.22, at 28.95: plots.0.container.list.2 behind slots 1366 px
+  presses during stand, chisel resting: ArrowLeft 2932 px changed; ArrowRight 8547 px changed; Space 9807 px changed
+  presses during swing: ArrowLeft 0 px changed; ArrowRight 0 px changed; Space 0 px changed
+  presses during dust: ArrowLeft 0 px changed; ArrowRight 0 px changed; Space 0 px changed
+  presses during walk: ArrowLeft 0 px changed; ArrowRight 0 px changed; Space 0 px changed
+  presses during fall: ArrowLeft 0 px changed; ArrowRight 0 px changed; Space 0 px changed

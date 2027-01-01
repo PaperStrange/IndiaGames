@@ -1,0 +1,11 @@
+360 light: page errors 0, other requests 0, width of the page 360 of 360, height 7797, smallest text 14.0 px ("Keep, first"), lowest contrast of a text 6.77 ("You say yes or no"), of a mark on its ground 5.94, texts outside 0, texts on texts 0
+360 dark: page errors 0, other requests 0, width of the page 360 of 360, height 7797, smallest text 14.0 px ("Keep, first"), lowest contrast of a text 6.87 ("You say yes or no"), of a mark on its ground 7.53, texts outside 0, texts on texts 0
+844 light: page errors 0, other requests 0, width of the page 844 of 844, height 4598, smallest text 14.0 px ("Keep, first"), lowest contrast of a text 6.77 ("You say yes or no"), of a mark on its ground 5.94, texts outside 0, texts on texts 0
+844 dark: page errors 0, other requests 0, width of the page 844 of 844, height 4598, smallest text 14.0 px ("Keep, first"), lowest contrast of a text 6.87 ("You say yes or no"), of a mark on its ground 7.53, texts outside 0, texts on texts 0
+1280 light: page errors 0, other requests 0, width of the page 1280 of 1280, height 3310, smallest text 14.0 px ("Keep, first"), lowest contrast of a text 6.77 ("You say yes or no"), of a mark on its ground 5.94, texts outside 0, texts on texts 0
+1280 dark: page errors 0, other requests 0, width of the page 1280 of 1280, height 3310, smallest text 14.0 px ("Keep, first"), lowest contrast of a text 6.87 ("You say yes or no"), of a mark on its ground 7.53, texts outside 0, texts on texts 0
+Print Letter, light: 2 pages (page 1: Who wanted what, The three we go on with; page 2: What people saw, The gate from now on, Nine decisions), smallest text 7.5 pt, lowest contrast 6.77, texts outside 0, texts on texts 0
+Print Letter, dark: 2 pages (page 1: Who wanted what, The three we go on with; page 2: What people saw, The gate from now on, Nine decisions), smallest text 7.5 pt, lowest contrast 6.77, texts outside 0, texts on texts 0
+Print A4, light: 2 pages (page 1: Who wanted what, The three we go on with; page 2: What people saw, The gate from now on, Nine decisions), smallest text 7.5 pt, lowest contrast 6.77, texts outside 0, texts on texts 0
+Print A4, dark: 2 pages (page 1: Who wanted what, The three we go on with; page 2: What people saw, The gate from now on, Nine decisions), smallest text 7.5 pt, lowest contrast 6.77, texts outside 0, texts on texts 0
+Passed: no miss.

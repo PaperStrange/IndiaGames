@@ -1,0 +1,1031 @@
+[
+ {
+  "key": "0 stranger-3 5 to 8 blocks",
+  "steps": 241,
+  "moves": 27,
+  "stillSteps": 213,
+  "distances": [
+   [
+    "part 0 12 px",
+    11
+   ],
+   [
+    "part 2 12 px",
+    11
+   ],
+   [
+    "part 4 12 px",
+    11
+   ],
+   [
+    "part 7 12 px",
+    11
+   ],
+   [
+    "part 8 12 px",
+    11
+   ],
+   [
+    "part 3 12 px",
+    8
+   ],
+   [
+    "part 0 13 px",
+    2
+   ],
+   [
+    "part 2 13 px",
+    2
+   ],
+   [
+    "part 3 13 px",
+    2
+   ],
+   [
+    "part 4 13 px",
+    2
+   ],
+   [
+    "part 7 13 px",
+    2
+   ],
+   [
+    "part 8 13 px",
+    2
+   ],
+   [
+    "part 5 12 px",
+    7
+   ],
+   [
+    "part 5 13 px",
+    1
+   ],
+   [
+    "part 0 2 px",
+    1
+   ],
+   [
+    "part 2 6 px",
+    1
+   ],
+   [
+    "part 3 2 px",
+    1
+   ],
+   [
+    "part 4 6 px",
+    1
+   ],
+   [
+    "part 5 6 px",
+    1
+   ],
+   [
+    "part 7 2 px",
+    1
+   ],
+   [
+    "part 8 2 px",
+    1
+   ],
+   [
+    "part 2 4 px",
+    3
+   ],
+   [
+    "part 4 4 px",
+    3
+   ],
+   [
+    "part 5 4 px",
+    3
+   ]
+  ],
+  "frames": [
+   "arm-coral/__BASE",
+   "person-stranger-3/body-coral",
+   "person-stranger-3/head-down-coral",
+   "part-eye-wild-8/__BASE",
+   "want-wild/__BASE",
+   "person-stranger-3/hand-rest-coral",
+   "person-stranger-3/habit-down-coral",
+   "part-eye-wild-7/__BASE",
+   "part-eye-wild-6/__BASE",
+   "person-stranger-3/hand-tap-coral",
+   "person-stranger-3/habit-aside-coral",
+   "part-eye-wild-5/__BASE"
+  ],
+  "frameChanges": 19
+ },
+ {
+  "key": "2 stranger-0 5 to 8 blocks",
+  "steps": 420,
+  "moves": 82,
+  "stillSteps": 337,
+  "distances": [
+   [
+    "part 0 12 px",
+    11
+   ],
+   [
+    "part 4 12 px",
+    11
+   ],
+   [
+    "part 5 12 px",
+    11
+   ],
+   [
+    "part 7 12 px",
+    11
+   ],
+   [
+    "part 8 12 px",
+    11
+   ],
+   [
+    "part 2 12 px",
+    8
+   ],
+   [
+    "part 3 12 px",
+    8
+   ],
+   [
+    "part 0 13 px",
+    2
+   ],
+   [
+    "part 2 13 px",
+    2
+   ],
+   [
+    "part 3 13 px",
+    2
+   ],
+   [
+    "part 4 13 px",
+    2
+   ],
+   [
+    "part 5 13 px",
+    2
+   ],
+   [
+    "part 7 13 px",
+    2
+   ],
+   [
+    "part 8 13 px",
+    2
+   ],
+   [
+    "part 0 2 px",
+    1
+   ],
+   [
+    "part 2 2 px",
+    1
+   ],
+   [
+    "part 3 2 px",
+    1
+   ],
+   [
+    "part 4 2 px",
+    1
+   ],
+   [
+    "part 5 2 px",
+    1
+   ],
+   [
+    "part 7 2 px",
+    1
+   ],
+   [
+    "part 8 2 px",
+    1
+   ],
+   [
+    "part 5 4 px",
+    57
+   ],
+   [
+    "part 5 56 px",
+    3
+   ],
+   [
+    "part 2 4 px",
+    4
+   ],
+   [
+    "part 4 4 px",
+    4
+   ],
+   [
+    "part 5 60 px",
+    1
+   ],
+   [
+    "part 5 8 px",
+    1
+   ]
+  ],
+  "frames": [
+   "arm-mint/__BASE",
+   "person-stranger-0/head-left-mint",
+   "person-stranger-0/habit-drop-mint",
+   "part-eye-sealed-8/__BASE",
+   "want-sealed/__BASE",
+   "person-stranger-0/body-mint",
+   "person-stranger-0/hand-rest-mint",
+   "person-stranger-0/head-blink-mint",
+   "part-eye-sealed-7/__BASE",
+   "part-eye-sealed-6/__BASE",
+   "part-eye-sealed-5/__BASE"
+  ],
+  "frameChanges": 7
+ },
+ {
+  "key": "0 stranger-3 3 or 4 blocks",
+  "steps": 120,
+  "moves": 10,
+  "stillSteps": 110,
+  "distances": [
+   [
+    "part 2 4 px",
+    2
+   ],
+   [
+    "part 4 4 px",
+    2
+   ],
+   [
+    "part 5 4 px",
+    2
+   ]
+  ],
+  "frames": [
+   "arm-coral/__BASE",
+   "person-stranger-3/body-coral",
+   "person-stranger-3/hand-rest-coral",
+   "person-stranger-3/head-right-coral",
+   "person-stranger-3/habit-down-coral",
+   "part-eye-wild-4/__BASE",
+   "want-wild/__BASE",
+   "person-stranger-3/head-down-coral",
+   "part-eye-wild-3/__BASE",
+   "person-stranger-3/hand-tap-coral",
+   "person-stranger-3/habit-aside-coral"
+  ],
+  "frameChanges": 12
+ },
+ {
+  "key": "1 stranger-1 5 to 8 blocks",
+  "steps": 241,
+  "moves": 24,
+  "stillSteps": 216,
+  "distances": [
+   [
+    "part 0 12 px",
+    11
+   ],
+   [
+    "part 2 12 px",
+    11
+   ],
+   [
+    "part 4 12 px",
+    11
+   ],
+   [
+    "part 7 12 px",
+    11
+   ],
+   [
+    "part 8 12 px",
+    11
+   ],
+   [
+    "part 3 12 px",
+    8
+   ],
+   [
+    "part 0 13 px",
+    2
+   ],
+   [
+    "part 2 13 px",
+    2
+   ],
+   [
+    "part 3 13 px",
+    2
+   ],
+   [
+    "part 4 13 px",
+    2
+   ],
+   [
+    "part 7 13 px",
+    2
+   ],
+   [
+    "part 8 13 px",
+    2
+   ],
+   [
+    "part 5 12 px",
+    7
+   ],
+   [
+    "part 5 13 px",
+    1
+   ],
+   [
+    "part 0 2 px",
+    1
+   ],
+   [
+    "part 2 2 px",
+    1
+   ],
+   [
+    "part 3 2 px",
+    1
+   ],
+   [
+    "part 4 2 px",
+    1
+   ],
+   [
+    "part 5 2 px",
+    1
+   ],
+   [
+    "part 7 2 px",
+    1
+   ],
+   [
+    "part 8 2 px",
+    1
+   ],
+   [
+    "part 6 150.3 px",
+    1
+   ],
+   [
+    "part 2 4 px",
+    2
+   ],
+   [
+    "part 4 4 px",
+    2
+   ],
+   [
+    "part 5 4 px",
+    2
+   ],
+   [
+    "part 6 4 px",
+    1
+   ]
+  ],
+  "frames": [
+   "arm-coral/__BASE",
+   "person-stranger-1/body-coral",
+   "person-stranger-1/head-left-coral",
+   "part-leg-wild-8/__BASE",
+   "want-wild/__BASE",
+   "person-stranger-1/hand-rest-coral",
+   "person-stranger-1/habit-right-coral",
+   "person-stranger-1/habit-left-coral",
+   "person-stranger-1/bit-catBlink-coral",
+   "part-leg-wild-7/__BASE",
+   "part-leg-wild-6/__BASE",
+   "part-leg-wild-5/__BASE"
+  ],
+  "frameChanges": 9
+ },
+ {
+  "key": "0 stranger-3 1 or 2 blocks",
+  "steps": 120,
+  "moves": 18,
+  "stillSteps": 102,
+  "distances": [
+   [
+    "part 3 8 px",
+    1
+   ],
+   [
+    "part 4 4 px",
+    1
+   ],
+   [
+    "part 4 8 px",
+    16
+   ]
+  ],
+  "frames": [
+   "arm-coral/__BASE",
+   "person-stranger-3/body-coral",
+   "person-stranger-3/hand-rest-coral",
+   "person-stranger-3/head-worried-coral",
+   "person-stranger-3/habit-down-coral",
+   "part-eye-wild-2/__BASE",
+   "want-wild/__BASE",
+   "alarm-eye/__BASE",
+   "part-eye-wild-1/__BASE",
+   "person-stranger-3/head-worriedBlink-coral"
+  ],
+  "frameChanges": 7
+ },
+ {
+  "key": "0 stranger-2 5 to 8 blocks",
+  "steps": 241,
+  "moves": 31,
+  "stillSteps": 209,
+  "distances": [
+   [
+    "part 0 12 px",
+    11
+   ],
+   [
+    "part 4 12 px",
+    11
+   ],
+   [
+    "part 5 12 px",
+    11
+   ],
+   [
+    "part 7 12 px",
+    11
+   ],
+   [
+    "part 8 12 px",
+    11
+   ],
+   [
+    "part 2 12 px",
+    8
+   ],
+   [
+    "part 3 12 px",
+    8
+   ],
+   [
+    "part 0 13 px",
+    2
+   ],
+   [
+    "part 2 13 px",
+    2
+   ],
+   [
+    "part 3 13 px",
+    2
+   ],
+   [
+    "part 4 13 px",
+    2
+   ],
+   [
+    "part 5 13 px",
+    2
+   ],
+   [
+    "part 7 13 px",
+    2
+   ],
+   [
+    "part 8 13 px",
+    2
+   ],
+   [
+    "part 0 2 px",
+    1
+   ],
+   [
+    "part 2 6 px",
+    1
+   ],
+   [
+    "part 3 2 px",
+    1
+   ],
+   [
+    "part 4 6 px",
+    1
+   ],
+   [
+    "part 5 6 px",
+    1
+   ],
+   [
+    "part 7 2 px",
+    1
+   ],
+   [
+    "part 8 2 px",
+    1
+   ],
+   [
+    "part 2 4 px",
+    4
+   ],
+   [
+    "part 4 4 px",
+    4
+   ],
+   [
+    "part 5 4 px",
+    4
+   ]
+  ],
+  "frames": [
+   "arm-coral/__BASE",
+   "person-stranger-2/head-down-coral",
+   "person-stranger-2/habit-high-coral",
+   "part-eye-wild-8/__BASE",
+   "want-wild/__BASE",
+   "person-stranger-2/body-coral",
+   "person-stranger-2/hand-rest-coral",
+   "person-stranger-2/habit-low-coral",
+   "part-eye-wild-7/__BASE",
+   "person-stranger-2/head-blink-coral",
+   "part-eye-wild-6/__BASE",
+   "part-eye-wild-5/__BASE"
+  ],
+  "frameChanges": 16
+ },
+ {
+  "key": "1 stranger-1 3 or 4 blocks",
+  "steps": 120,
+  "moves": 8,
+  "stillSteps": 112,
+  "distances": [
+   [
+    "part 2 4 px",
+    2
+   ],
+   [
+    "part 4 4 px",
+    2
+   ],
+   [
+    "part 5 4 px",
+    2
+   ],
+   [
+    "part 6 4 px",
+    1
+   ]
+  ],
+  "frames": [
+   "arm-coral/__BASE",
+   "person-stranger-1/body-coral",
+   "person-stranger-1/hand-rest-coral",
+   "person-stranger-1/head-left-coral",
+   "person-stranger-1/habit-left-coral",
+   "part-leg-wild-4/__BASE",
+   "want-wild/__BASE",
+   "person-stranger-1/head-right-coral",
+   "person-stranger-1/habit-right-coral",
+   "part-leg-wild-3/__BASE",
+   "person-stranger-1/bit-catBlink-coral"
+  ],
+  "frameChanges": 7
+ },
+ {
+  "key": "2 stranger-0 3 or 4 blocks",
+  "steps": 210,
+  "moves": 41,
+  "stillSteps": 169,
+  "distances": [
+   [
+    "part 2 4 px",
+    4
+   ],
+   [
+    "part 4 4 px",
+    4
+   ],
+   [
+    "part 5 4 px",
+    31
+   ],
+   [
+    "part 5 56 px",
+    1
+   ],
+   [
+    "part 5 52 px",
+    1
+   ]
+  ],
+  "frames": [
+   "arm-mint/__BASE",
+   "person-stranger-0/body-mint",
+   "person-stranger-0/hand-rest-mint",
+   "person-stranger-0/head-blink-mint",
+   "person-stranger-0/habit-drop-mint",
+   "part-eye-sealed-4/__BASE",
+   "want-sealed/__BASE",
+   "person-stranger-0/head-left-mint",
+   "person-stranger-0/head-right-mint",
+   "part-eye-sealed-3/__BASE"
+  ],
+  "frameChanges": 10
+ },
+ {
+  "key": "1 stranger-1 1 or 2 blocks",
+  "steps": 120,
+  "moves": 20,
+  "stillSteps": 100,
+  "distances": [
+   [
+    "part 3 8 px",
+    1
+   ],
+   [
+    "part 4 4 px",
+    1
+   ],
+   [
+    "part 4 8 px",
+    16
+   ]
+  ],
+  "frames": [
+   "arm-coral/__BASE",
+   "alarm-leg/__BASE",
+   "person-stranger-1/body-coral",
+   "person-stranger-1/hand-rest-coral",
+   "person-stranger-1/head-worried-coral",
+   "person-stranger-1/habit-right-coral",
+   "part-leg-wild-2/__BASE",
+   "want-wild/__BASE",
+   "part-leg-wild-1/__BASE",
+   "person-stranger-1/head-worriedBlink-coral"
+  ],
+  "frameChanges": 6
+ },
+ {
+  "key": "0 stranger-2 3 or 4 blocks",
+  "steps": 120,
+  "moves": 10,
+  "stillSteps": 110,
+  "distances": [
+   [
+    "part 2 4 px",
+    3
+   ],
+   [
+    "part 4 4 px",
+    3
+   ],
+   [
+    "part 5 4 px",
+    3
+   ]
+  ],
+  "frames": [
+   "arm-coral/__BASE",
+   "person-stranger-2/body-coral",
+   "person-stranger-2/hand-rest-coral",
+   "person-stranger-2/head-blink-coral",
+   "person-stranger-2/habit-low-coral",
+   "part-eye-wild-4/__BASE",
+   "want-wild/__BASE",
+   "person-stranger-2/head-right-coral",
+   "person-stranger-2/habit-high-coral",
+   "person-stranger-2/head-down-coral",
+   "part-eye-wild-3/__BASE"
+  ],
+  "frameChanges": 12
+ },
+ {
+  "key": "2 stranger-0 1 or 2 blocks",
+  "steps": 210,
+  "moves": 32,
+  "stillSteps": 178,
+  "distances": [
+   [
+    "part 3 8 px",
+    1
+   ],
+   [
+    "part 4 4 px",
+    1
+   ],
+   [
+    "part 5 4 px",
+    1
+   ],
+   [
+    "part 4 8 px",
+    28
+   ],
+   [
+    "part 5 8 px",
+    28
+   ]
+  ],
+  "frames": [
+   "arm-mint/__BASE",
+   "alarm-eye/__BASE",
+   "person-stranger-0/body-mint",
+   "person-stranger-0/hand-rest-mint",
+   "person-stranger-0/head-worried-mint",
+   "person-stranger-0/habit-drop-mint",
+   "part-eye-sealed-2/__BASE",
+   "want-sealed/__BASE",
+   "part-eye-sealed-1/__BASE",
+   "person-stranger-0/head-worriedBlink-mint"
+  ],
+  "frameChanges": 5
+ },
+ {
+  "key": "1 stranger-3 5 to 8 blocks",
+  "steps": 333,
+  "moves": 30,
+  "stillSteps": 302,
+  "distances": [
+   [
+    "part 0 12 px",
+    11
+   ],
+   [
+    "part 2 12 px",
+    11
+   ],
+   [
+    "part 4 12 px",
+    11
+   ],
+   [
+    "part 7 12 px",
+    11
+   ],
+   [
+    "part 8 12 px",
+    11
+   ],
+   [
+    "part 3 12 px",
+    8
+   ],
+   [
+    "part 0 13 px",
+    2
+   ],
+   [
+    "part 2 13 px",
+    2
+   ],
+   [
+    "part 3 13 px",
+    2
+   ],
+   [
+    "part 4 13 px",
+    2
+   ],
+   [
+    "part 7 13 px",
+    2
+   ],
+   [
+    "part 8 13 px",
+    2
+   ],
+   [
+    "part 5 12 px",
+    7
+   ],
+   [
+    "part 5 13 px",
+    1
+   ],
+   [
+    "part 0 2 px",
+    1
+   ],
+   [
+    "part 2 2 px",
+    1
+   ],
+   [
+    "part 3 2 px",
+    1
+   ],
+   [
+    "part 4 2 px",
+    1
+   ],
+   [
+    "part 5 2 px",
+    1
+   ],
+   [
+    "part 7 2 px",
+    1
+   ],
+   [
+    "part 8 2 px",
+    1
+   ],
+   [
+    "part 2 4 px",
+    3
+   ],
+   [
+    "part 4 4 px",
+    3
+   ],
+   [
+    "part 5 4 px",
+    3
+   ]
+  ],
+  "frames": [
+   "arm-mint/__BASE",
+   "person-stranger-3/body-mint",
+   "person-stranger-3/head-left-mint",
+   "part-eye-sealed-8/__BASE",
+   "want-sealed/__BASE",
+   "person-stranger-3/hand-rest-mint",
+   "person-stranger-3/habit-down-mint",
+   "person-stranger-3/head-blink-mint",
+   "part-eye-sealed-7/__BASE",
+   "person-stranger-3/hand-tap-mint",
+   "person-stranger-3/habit-aside-mint",
+   "part-eye-sealed-6/__BASE",
+   "part-eye-sealed-5/__BASE"
+  ],
+  "frameChanges": 21
+ },
+ {
+  "key": "0 stranger-2 1 or 2 blocks",
+  "steps": 120,
+  "moves": 19,
+  "stillSteps": 101,
+  "distances": [
+   [
+    "part 3 8 px",
+    1
+   ],
+   [
+    "part 4 4 px",
+    1
+   ],
+   [
+    "part 5 4 px",
+    1
+   ],
+   [
+    "part 4 8 px",
+    16
+   ],
+   [
+    "part 5 8 px",
+    16
+   ]
+  ],
+  "frames": [
+   "arm-coral/__BASE",
+   "person-stranger-2/body-coral",
+   "person-stranger-2/hand-rest-coral",
+   "person-stranger-2/head-worried-coral",
+   "person-stranger-2/habit-high-coral",
+   "part-eye-wild-2/__BASE",
+   "want-wild/__BASE",
+   "alarm-eye/__BASE",
+   "person-stranger-2/head-worriedBlink-coral",
+   "part-eye-wild-1/__BASE"
+  ],
+  "frameChanges": 5
+ },
+ {
+  "key": "0 stranger-0 5 to 8 blocks",
+  "steps": 109,
+  "moves": 29,
+  "stillSteps": 79,
+  "distances": [
+   [
+    "part 0 12 px",
+    11
+   ],
+   [
+    "part 4 12 px",
+    11
+   ],
+   [
+    "part 5 12 px",
+    11
+   ],
+   [
+    "part 7 12 px",
+    11
+   ],
+   [
+    "part 8 12 px",
+    11
+   ],
+   [
+    "part 2 12 px",
+    8
+   ],
+   [
+    "part 3 12 px",
+    8
+   ],
+   [
+    "part 0 13 px",
+    2
+   ],
+   [
+    "part 2 13 px",
+    2
+   ],
+   [
+    "part 3 13 px",
+    2
+   ],
+   [
+    "part 4 13 px",
+    2
+   ],
+   [
+    "part 5 13 px",
+    2
+   ],
+   [
+    "part 7 13 px",
+    2
+   ],
+   [
+    "part 8 13 px",
+    2
+   ],
+   [
+    "part 0 2 px",
+    1
+   ],
+   [
+    "part 2 6 px",
+    1
+   ],
+   [
+    "part 3 2 px",
+    1
+   ],
+   [
+    "part 4 6 px",
+    1
+   ],
+   [
+    "part 5 2 px",
+    1
+   ],
+   [
+    "part 7 2 px",
+    1
+   ],
+   [
+    "part 8 2 px",
+    1
+   ],
+   [
+    "part 5 4 px",
+    13
+   ],
+   [
+    "part 5 56 px",
+    1
+   ],
+   [
+    "part 2 4 px",
+    1
+   ],
+   [
+    "part 4 4 px",
+    1
+   ]
+  ],
+  "frames": [
+   "arm-coral/__BASE",
+   "person-stranger-0/head-down-coral",
+   "person-stranger-0/habit-drop-coral",
+   "part-hand-wild-8/__BASE",
+   "want-wild/__BASE",
+   "person-stranger-0/body-coral",
+   "person-stranger-0/hand-rest-coral",
+   "part-hand-wild-7/__BASE"
+  ],
+  "frameChanges": 1
+ }
+]

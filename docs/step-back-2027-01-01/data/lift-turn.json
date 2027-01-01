@@ -1,0 +1,548 @@
+[
+ {
+  "name": "low",
+  "second": 0,
+  "degrees": 0,
+  "height": [
+   0,
+   0
+  ],
+  "paneBox": [
+   23,
+   381,
+   282,
+   472
+  ],
+  "manOneUnderArms": 32,
+  "manTwoUnderArms": 21,
+  "manOneUnderManTwo": 0,
+  "manTwoUnderManOne": 0,
+  "paneUnderMenAndArms": 16,
+  "frame": "lift-turn-low-second-0.0-1280x720.png"
+ },
+ {
+  "name": "low",
+  "second": 0.1,
+  "degrees": 6,
+  "height": [
+   0,
+   0
+  ],
+  "paneBox": [
+   23,
+   367,
+   282,
+   486
+  ],
+  "manOneUnderArms": 35,
+  "manTwoUnderArms": 21,
+  "manOneUnderManTwo": 0,
+  "manTwoUnderManOne": 0,
+  "paneUnderMenAndArms": 16,
+  "frame": null
+ },
+ {
+  "name": "low",
+  "second": 0.2,
+  "degrees": 17,
+  "height": [
+   0,
+   0
+  ],
+  "paneBox": [
+   27,
+   346,
+   278,
+   509
+  ],
+  "manOneUnderArms": 34,
+  "manTwoUnderArms": 21,
+  "manOneUnderManTwo": 0,
+  "manTwoUnderManOne": 0,
+  "paneUnderMenAndArms": 16,
+  "frame": null
+ },
+ {
+  "name": "low",
+  "second": 0.3,
+  "degrees": 28,
+  "height": [
+   0,
+   0
+  ],
+  "paneBox": [
+   36,
+   327,
+   269,
+   532
+  ],
+  "manOneUnderArms": 36,
+  "manTwoUnderArms": 23,
+  "manOneUnderManTwo": 0,
+  "manTwoUnderManOne": 0,
+  "paneUnderMenAndArms": 28,
+  "frame": "lift-turn-low-second-0.3-1280x720.png"
+ },
+ {
+  "name": "low",
+  "second": 0.4,
+  "degrees": 38,
+  "height": [
+   0,
+   0
+  ],
+  "paneBox": [
+   49,
+   310,
+   256,
+   552
+  ],
+  "manOneUnderArms": 35,
+  "manTwoUnderArms": 24,
+  "manOneUnderManTwo": 0,
+  "manTwoUnderManOne": 0,
+  "paneUnderMenAndArms": 32,
+  "frame": null
+ },
+ {
+  "name": "low",
+  "second": 0.5,
+  "degrees": 48,
+  "height": [
+   0,
+   0
+  ],
+  "paneBox": [
+   64,
+   297,
+   241,
+   567
+  ],
+  "manOneUnderArms": 34,
+  "manTwoUnderArms": 25,
+  "manOneUnderManTwo": 0,
+  "manTwoUnderManOne": 0,
+  "paneUnderMenAndArms": 38,
+  "frame": null
+ },
+ {
+  "name": "low",
+  "second": 0.6,
+  "degrees": 56,
+  "height": [
+   0,
+   0
+  ],
+  "paneBox": [
+   74,
+   288,
+   231,
+   579
+  ],
+  "manOneUnderArms": 34,
+  "manTwoUnderArms": 25,
+  "manOneUnderManTwo": 0,
+  "manTwoUnderManOne": 0,
+  "paneUnderMenAndArms": 47,
+  "frame": "lift-turn-low-second-0.6-1280x720.png"
+ },
+ {
+  "name": "low",
+  "second": 0.7,
+  "degrees": 63,
+  "height": [
+   0,
+   0
+  ],
+  "paneBox": [
+   83,
+   283,
+   222,
+   586
+  ],
+  "manOneUnderArms": 33,
+  "manTwoUnderArms": 26,
+  "manOneUnderManTwo": 0,
+  "manTwoUnderManOne": 0,
+  "paneUnderMenAndArms": 52,
+  "frame": null
+ },
+ {
+  "name": "low",
+  "second": 0.8,
+  "degrees": 69,
+  "height": [
+   0,
+   0
+  ],
+  "paneBox": [
+   90,
+   279,
+   215,
+   591
+  ],
+  "manOneUnderArms": 33,
+  "manTwoUnderArms": 26,
+  "manOneUnderManTwo": 0,
+  "manTwoUnderManOne": 0,
+  "paneUnderMenAndArms": 56,
+  "frame": null
+ },
+ {
+  "name": "low",
+  "second": 0.9,
+  "degrees": 73,
+  "height": [
+   0,
+   0
+  ],
+  "paneBox": [
+   97,
+   277,
+   208,
+   594
+  ],
+  "manOneUnderArms": 33,
+  "manTwoUnderArms": 26,
+  "manOneUnderManTwo": 0,
+  "manTwoUnderManOne": 0,
+  "paneUnderMenAndArms": 56,
+  "frame": "lift-turn-low-second-0.9-1280x720.png"
+ },
+ {
+  "name": "low",
+  "second": 1,
+  "degrees": 77,
+  "height": [
+   0,
+   0
+  ],
+  "paneBox": [
+   102,
+   276,
+   203,
+   596
+  ],
+  "manOneUnderArms": 32,
+  "manTwoUnderArms": 26,
+  "manOneUnderManTwo": 0,
+  "manTwoUnderManOne": 0,
+  "paneUnderMenAndArms": 55,
+  "frame": null
+ },
+ {
+  "name": "low",
+  "second": 1.1,
+  "degrees": 80,
+  "height": [
+   0,
+   0
+  ],
+  "paneBox": [
+   106,
+   276,
+   199,
+   598
+  ],
+  "manOneUnderArms": 32,
+  "manTwoUnderArms": 27,
+  "manOneUnderManTwo": 0,
+  "manTwoUnderManOne": 0,
+  "paneUnderMenAndArms": 55,
+  "frame": null
+ },
+ {
+  "name": "low",
+  "second": 1.2,
+  "degrees": 82,
+  "height": [
+   0,
+   0
+  ],
+  "paneBox": [
+   110,
+   275,
+   195,
+   598
+  ],
+  "manOneUnderArms": 32,
+  "manTwoUnderArms": 27,
+  "manOneUnderManTwo": 0,
+  "manTwoUnderManOne": 0,
+  "paneUnderMenAndArms": 56,
+  "frame": "lift-turn-low-second-1.2-1280x720.png"
+ },
+ {
+  "name": "raised",
+  "second": 0,
+  "degrees": 0,
+  "height": [
+   1,
+   1
+  ],
+  "paneBox": [
+   23,
+   278,
+   282,
+   472
+  ],
+  "manOneUnderArms": 26,
+  "manTwoUnderArms": 13,
+  "manOneUnderManTwo": 0,
+  "manTwoUnderManOne": 0,
+  "paneUnderMenAndArms": 18,
+  "frame": "lift-turn-raised-second-0.0-1280x720.png"
+ },
+ {
+  "name": "raised",
+  "second": 0.1,
+  "degrees": 5,
+  "height": [
+   1,
+   1
+  ],
+  "paneBox": [
+   23,
+   266,
+   282,
+   483
+  ],
+  "manOneUnderArms": 27,
+  "manTwoUnderArms": 13,
+  "manOneUnderManTwo": 0,
+  "manTwoUnderManOne": 0,
+  "paneUnderMenAndArms": 18,
+  "frame": null
+ },
+ {
+  "name": "raised",
+  "second": 0.2,
+  "degrees": 13,
+  "height": [
+   1,
+   1
+  ],
+  "paneBox": [
+   26,
+   249,
+   279,
+   502
+  ],
+  "manOneUnderArms": 28,
+  "manTwoUnderArms": 14,
+  "manOneUnderManTwo": 0,
+  "manTwoUnderManOne": 0,
+  "paneUnderMenAndArms": 17,
+  "frame": null
+ },
+ {
+  "name": "raised",
+  "second": 0.3,
+  "degrees": 22,
+  "height": [
+   1,
+   1
+  ],
+  "paneBox": [
+   32,
+   232,
+   273,
+   521
+  ],
+  "manOneUnderArms": 22,
+  "manTwoUnderArms": 11,
+  "manOneUnderManTwo": 0,
+  "manTwoUnderManOne": 0,
+  "paneUnderMenAndArms": 19,
+  "frame": "lift-turn-raised-second-0.3-1280x720.png"
+ },
+ {
+  "name": "raised",
+  "second": 0.4,
+  "degrees": 31,
+  "height": [
+   1,
+   1
+  ],
+  "paneBox": [
+   40,
+   217,
+   265,
+   538
+  ],
+  "manOneUnderArms": 21,
+  "manTwoUnderArms": 11,
+  "manOneUnderManTwo": 0,
+  "manTwoUnderManOne": 0,
+  "paneUnderMenAndArms": 19,
+  "frame": null
+ },
+ {
+  "name": "raised",
+  "second": 0.5,
+  "degrees": 39,
+  "height": [
+   1,
+   1
+  ],
+  "paneBox": [
+   51,
+   204,
+   254,
+   553
+  ],
+  "manOneUnderArms": 20,
+  "manTwoUnderArms": 11,
+  "manOneUnderManTwo": 0,
+  "manTwoUnderManOne": 0,
+  "paneUnderMenAndArms": 20,
+  "frame": null
+ },
+ {
+  "name": "raised",
+  "second": 0.6,
+  "degrees": 47,
+  "height": [
+   1,
+   1
+  ],
+  "paneBox": [
+   58,
+   194,
+   247,
+   566
+  ],
+  "manOneUnderArms": 21,
+  "manTwoUnderArms": 11,
+  "manOneUnderManTwo": 0,
+  "manTwoUnderManOne": 0,
+  "paneUnderMenAndArms": 20,
+  "frame": "lift-turn-raised-second-0.6-1280x720.png"
+ },
+ {
+  "name": "raised",
+  "second": 0.7,
+  "degrees": 54,
+  "height": [
+   1,
+   1
+  ],
+  "paneBox": [
+   65,
+   187,
+   240,
+   575
+  ],
+  "manOneUnderArms": 21,
+  "manTwoUnderArms": 12,
+  "manOneUnderManTwo": 0,
+  "manTwoUnderManOne": 0,
+  "paneUnderMenAndArms": 22,
+  "frame": null
+ },
+ {
+  "name": "raised",
+  "second": 0.8,
+  "degrees": 59,
+  "height": [
+   1,
+   1
+  ],
+  "paneBox": [
+   73,
+   181,
+   232,
+   582
+  ],
+  "manOneUnderArms": 21,
+  "manTwoUnderArms": 12,
+  "manOneUnderManTwo": 0,
+  "manTwoUnderManOne": 0,
+  "paneUnderMenAndArms": 26,
+  "frame": null
+ },
+ {
+  "name": "raised",
+  "second": 0.9,
+  "degrees": 64,
+  "height": [
+   1,
+   1
+  ],
+  "paneBox": [
+   80,
+   177,
+   225,
+   587
+  ],
+  "manOneUnderArms": 21,
+  "manTwoUnderArms": 12,
+  "manOneUnderManTwo": 0,
+  "manTwoUnderManOne": 0,
+  "paneUnderMenAndArms": 32,
+  "frame": "lift-turn-raised-second-0.9-1280x720.png"
+ },
+ {
+  "name": "raised",
+  "second": 1,
+  "degrees": 69,
+  "height": [
+   1,
+   1
+  ],
+  "paneBox": [
+   86,
+   175,
+   219,
+   591
+  ],
+  "manOneUnderArms": 21,
+  "manTwoUnderArms": 12,
+  "manOneUnderManTwo": 0,
+  "manTwoUnderManOne": 0,
+  "paneUnderMenAndArms": 38,
+  "frame": null
+ },
+ {
+  "name": "raised",
+  "second": 1.1,
+  "degrees": 72,
+  "height": [
+   1,
+   1
+  ],
+  "paneBox": [
+   92,
+   174,
+   213,
+   594
+  ],
+  "manOneUnderArms": 21,
+  "manTwoUnderArms": 12,
+  "manOneUnderManTwo": 0,
+  "manTwoUnderManOne": 0,
+  "paneUnderMenAndArms": 45,
+  "frame": null
+ },
+ {
+  "name": "raised",
+  "second": 1.2,
+  "degrees": 75,
+  "height": [
+   1,
+   1
+  ],
+  "paneBox": [
+   97,
+   173,
+   208,
+   596
+  ],
+  "manOneUnderArms": 22,
+  "manTwoUnderArms": 12,
+  "manOneUnderManTwo": 0,
+  "manTwoUnderManOne": 0,
+  "paneUnderMenAndArms": 52,
+  "frame": "lift-turn-raised-second-1.2-1280x720.png"
+ }
+]

@@ -1,0 +1,23 @@
+round 1: 76.0 s; result screen: SAME POTATO | The bell! | 2 players | Player 2 wins | Player 1   Coins 659   Trades 25   Burst in hand 6 | Player 2   Coins 1341   Trades 37   Burst in hand 3 | To play again: Space, Enter, gamepad button A or a tap
+round 2: 75.8 s; result screen: SAME POTATO | The bell! | 2 players | Player 1 wins | Player 1   Coins 1122   Trades 30   Burst in hand 3 | Player 2   Coins 878   Trades 33   Burst in hand 8 | To play again: Space, Enter, gamepad button A or a tap
+round 3: 75.8 s; result screen: SAME POTATO | The bell! | 2 players | Player 1 wins | Player 1   Coins 1001   Trades 31   Burst in hand 8 | Player 2   Coins 999   Trades 30   Burst in hand 5 | To play again: Space, Enter, gamepad button A or a tap
+textOnText: 0 of 457 moments (0%); 
+textOnPeople: 0 of 457 moments (0%); 
+thingOnText: 64 of 457 moments (14%); round 1, second 4.0: coin on "967" 23% ; round 1, second 7.5: coin on "940" 21% ; round 1, second 17.0: coin on "58" 27% ; round 1, second 17.5: coin on "968" 23% ; round 1, second 30.0: coin on "971" 30% ; round 1, second 31.5: coin on "948" 20%
+potato: 86 frames, 463 samples, problems: none
+  15469 px (0.13 of lower, 1 of upper), 99 of 463 samples, play, round 1, second 18.0: "200" OVER potatoFigure <potato-burst>
+  12933 px (0.109 of lower, 1 of upper), 353 of 463 samples, play, round 1, second 17.5: "190" OVER potatoFigure <potato>
+  6777 px (0.054 of lower, 1 of upper), 6 of 463 samples, over, result 1, early: "The bell!" OVER #1:Image <potato>
+  3160 px (0.207 of lower, 0.325 of upper), 17 of 463 samples, play, round 1, second 42.0: shreds OVER "200"
+  1148 px (0.009 of lower, 0.056 of upper), 6 of 463 samples, over, result 1, early: "SAME POTATO" OVER #1:Image <potato>
+  483 px (0.233 of lower, 0.72 of upper), 307 of 463 samples, play, round 1, second 17.5: #21:Image <coin> OVER "968"
+  457 px (0.678 of lower, 0.326 of upper), 79 of 463 samples, play, round 2, second 42.0: "−109" OVER #21:Image <coin>
+  394 px (0.604 of lower, 0.296 of upper), 19 of 463 samples, play, round 1, second 18.0: "+150" OVER #23:Image <coin>
+  154 px (0.022 of lower, 0.066 of upper), 5 of 463 samples, play, round 1, second 65.0: "−24" OVER shreds
+  92 px (0.02 of lower, 0.051 of upper), 1 of 463 samples, play, round 2, second 75.0: "878" OVER shreds
+  jump potatoFigure: 112 times, at most 495 px in one step
+  jump priceText: 112 times, at most 495 px in one step
+  jump #0:Image: 421 times, at most 841 px in one step
+  texture hands.1: changed 375 times
+  texture hands.0: changed 347 times
+  texture potatoFigure: changed 63 times

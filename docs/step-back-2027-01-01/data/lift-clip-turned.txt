@@ -1,0 +1,19 @@
+round 1, plainStreet: 3 of 3 panes, 0 smashed; carried 33.3 s
+  low pane drawn over a vehicle 1.0 s; raised 3.8 s; turned pane drawn over a truck 0.0 s, over a car 0.0 s; a body drawn over a vehicle 0.5 s; a man inside a vehicle after a smash 0.0 s; smashes without contact in the picture 0
+  low pane over car from 5.65 for 0.1 s, at most 4576 px lift-clip-turned-round-1-second-5.77-low-pane-over-car-1280x720.png
+  low pane over car from 7.77 for 0.1 s, at most 3895 px lift-clip-turned-round-1-second-7.88-low-pane-over-car-1280x720.png
+  low pane over car from 17.35 for 0.1 s, at most 3949 px lift-clip-turned-round-1-second-17.47-low-pane-over-car-1280x720.png
+  low pane over car from 27.48 for 0.1 s, at most 3971 px lift-clip-turned-round-1-second-27.60-low-pane-over-car-1280x720.png
+  low pane over car from 29.73 for 0.1 s, at most 3569 px lift-clip-turned-round-1-second-29.85-low-pane-over-car-1280x720.png
+  low pane over car from 30.20 for 0.1 s, at most 3560 px lift-clip-turned-round-1-second-30.32-low-pane-over-car-1280x720.png
+round 2, rushHour: 1 of 3 panes, 2 smashed; carried 58.3 s
+  low pane drawn over a vehicle 0.0 s; raised 0.0 s; turned pane drawn over a truck 0.0 s, over a car 1.1 s; a body drawn over a vehicle 0.6 s; a man inside a vehicle after a smash 0.0 s; smashes without contact in the picture 0
+  smash at 43.50: worker, pane drawn over the vehicle one step before: 0 px
+  smash at 47.92: worker, pane drawn over the vehicle one step before: 0 px
+  turned pane over car from 46.82 for 1.0 s, at most 3918 px lift-clip-turned-round-2-second-46.93-turned-pane-over-car-1280x720.png
+  player 1 jumps 176 px at 45.52
+  player 2 jumps 283 px at 45.52
+  player 1 jumps 294 px at 49.93
+  player 2 jumps 455 px at 49.93
+round 3, truckStreet: 2 of 2 panes, 0 smashed; carried 13.0 s
+  low pane drawn over a vehicle 0.0 s; raised 0.0 s; turned pane drawn over a truck 0.0 s, over a car 0.0 s; a body drawn over a vehicle 0.0 s; a man inside a vehicle after a smash 0.0 s; smashes without contact in the picture 0
