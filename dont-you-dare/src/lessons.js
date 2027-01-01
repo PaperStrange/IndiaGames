@@ -21,13 +21,22 @@ const BOTTOM_MARGIN = 4;
 const SIDE_MARGIN = 12;
 const LESSON_DEPTH = 10;
 
-// learned 是已经做到的 id 的 Set。返回 role 还没有做到的第一项，全部做到时返回 undefined
-export const nextLesson = (learned, role) => LESSONS.find((lesson) => lesson.role === role && !learned.has(lesson.id));
+// 一整局只有一项教学的角色，ONLY_LESSONS[mode][role] 是它的 id。
+// 电脑的猫一直推到瓷器掉下去，扶住的手救不回它，所以对电脑的一局里管家只读到怎样接住
+const ONLY_LESSONS = { solo: { butler: 'catch' } };
+
+// learned 是已经做到的 id 的 Set。返回 role 在 mode 里还没有做到的第一项，全部做到时返回 undefined。
+// 只有一项教学的角色始终得到这一项
+export function nextLesson(learned, role, mode) {
+  const onlyId = ONLY_LESSONS[mode]?.[role];
+  if (onlyId !== undefined) return LESSONS.find(({ id }) => id === onlyId);
+  return LESSONS.find((lesson) => lesson.role === role && !learned.has(lesson.id));
+}
 
 // labelKeys[index] 是玩家 index 的按键名称：{ steer, dash }，值是 locales.js 里的 key。roles[index] 是他的角色。
 // 返回 { texts, learn, learned, setHidden }：texts[index] 是玩家 index 的那一行；learn(index, id) 表示玩家 index 做到了 id；
 // learned(index) 是玩家 index 已经做到的全部 id；setHidden(true) 把两行让给同一个位置上的通知，setHidden(false) 让它们回来
-export function addLessons(scene, labelKeys, roles) {
+export function addLessons(scene, mode, labelKeys, roles) {
   const { width, height } = TUNING.view;
   const widestText = width / 2 - 2 * SIDE_MARGIN;
   const lessons = labelKeys.map((labels, index) => {
@@ -41,7 +50,7 @@ export function addLessons(scene, labelKeys, roles) {
   let isHidden = false;
 
   const show = ({ labels, role, text, learned }) => {
-    const next = nextLesson(learned, role);
+    const next = nextLesson(learned, role, mode);
     text.setVisible(next !== undefined && !isHidden);
     if (next === undefined) return;
     text.setText(t(next.textKey, { control: t(labels[next.control]) }));

@@ -187,7 +187,7 @@ export class PlayScene extends Phaser.Scene {
     this.sparks = addSparks(this).setDepth(DEPTHS.sparks);
     this.createHud();
     this.createIntro();
-    this.lessons = addLessons(this, KEY_LABEL_KEYS[data.mode], this.roles);
+    this.lessons = addLessons(this, data.mode, KEY_LABEL_KEYS[data.mode], this.roles);
     this.createInput();
     this.drawRound();
   }

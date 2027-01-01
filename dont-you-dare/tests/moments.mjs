@@ -13,7 +13,7 @@ const KEY_CODES = { KeyA: 65, KeyD: 68, Space: 32, ArrowLeft: 37, ArrowRight: 39
 export const installMoments = (page) =>
   page.addInitScript(`window.overlapDepth = ${overlapDepth}; (${startMoments})(${JSON.stringify({ SMALLEST_OVERLAP_PIXELS, LOWEST_ALPHA, KEY_CODES })});`);
 
-// 在页面里执行。window.moments 是 { look, findings, counts, ends, playRound, startAt }：
+// 在页面里执行。window.moments 是 { look, findings, counts, ends, lessonLines, playRound, startAt }：
 //   look()      量此刻的画面，每一步之后执行一次
 //   findings   { marks, signs, clock }，每一项是 Map：说明 → { rounds, steps, depth }，
 //               rounds 是出现过的局数，steps 是最长连续多少步，depth 是最多重叠多少像素
@@ -258,6 +258,8 @@ function startMoments({ SMALLEST_OVERLAP_PIXELS: smallestOverlap, LOWEST_ALPHA: 
     };
   };
 
+  // 前一局里时钟在走的每一步的教学，最后几秒的通知在它的位置上时是 null
+  const lessonLines = [];
   // 一局最多这么多步；结算画面的停留时间过去之后再开始下一局
   const MOST_ROUND_STEPS = 62 * 60;
   const RESULT_STEPS = 160;
@@ -277,12 +279,16 @@ function startMoments({ SMALLEST_OVERLAP_PIXELS: smallestOverlap, LOWEST_ALPHA: 
     const { tuning, roles } = play();
     const plans = { cat: catPlans[catPlan](tuning, random), butler: butlerPlans[butlerPlan](tuning, random) };
     let isEnding = false;
+    // 每个人的教学与最后几秒的通知用同一个位置；电脑没有教学，也不按键
+    const { texts } = play().lessons;
+    lessonLines.length = 0;
     for (let count = 0; isActive('play'); count += 1) {
       if (count > MOST_ROUND_STEPS) throw new Error('the result screen shows at the end of the round');
-      const { state } = play();
+      const { state, rushNotice } = play();
       const wanted = new Set();
       if (state.introSecondsLeft === 0 && state.winner === null) {
-        roles.forEach((role, index) => {
+        lessonLines.push(rushNotice.visible ? null : texts.map((text) => (text.visible ? text.text : '')).join(' | '));
+        roles.slice(0, texts.length).forEach((role, index) => {
           const { x, act } = plans[role](state);
           if (act) wanted.add(KEYS[index].act);
           if (x !== 0) wanted.add(x > 0 ? KEYS[index].right : KEYS[index].left);
@@ -309,6 +315,6 @@ function startMoments({ SMALLEST_OVERLAP_PIXELS: smallestOverlap, LOWEST_ALPHA: 
     play().state = { ...play().state, secondsLeft };
   };
 
-  window.moments = { look, findings, counts, ends, playRound, startAt };
+  window.moments = { look, findings, counts, ends, lessonLines, playRound, startAt };
   window.afterStep = look;
 }

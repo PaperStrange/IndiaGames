@@ -40,7 +40,7 @@ Both lines stand on the screen at the start of a round, with the number of that 
 
 Player 1 walks with A and D and acts with Space; player 2 with Left, Right and Enter. The action is held: the cat pushes the thing at her paw, the butler steadies the rocking thing above him. A person who holds the action with a thing in reach stands still. With nothing in reach the person walks on and a sign says so. The tray catches without a key. `README.md` names the keys for the pause, the sound and the language.
 
-One line at the lower edge tells each player the next thing to try. The cat reads how to push until something rocks, then that she can let a rocking thing go. The butler reads how to put a rocking thing back, then how to catch. Each line goes when its player has done it.
+One line at the lower edge tells each player the next thing to try. The cat reads how to push until something rocks, then that she can let a rocking thing go. The butler reads how to put a rocking thing back, then how to catch. Each line goes when its player has done it. Against the computer the butler reads how to catch for the whole round: the computer's cat pushes until the piece falls, so a hand on a rocking thing saves nothing there.
 
 ## Numbers of `src/tuning.js`
 

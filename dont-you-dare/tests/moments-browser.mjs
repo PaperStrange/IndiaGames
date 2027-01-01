@@ -1,22 +1,24 @@
-// 一个人真的用手玩的时候碰到的片刻：五项检查，动态效果开着，时间一步一步推进（先运行 npm run build:session）。
+// 一个人真的用手玩的时候碰到的片刻：六项检查，动态效果开着，时间一步一步推进（先运行 npm run build:session）。
 //   1  猫的玩家在每一件离开架子之后与碎掉之后 0.3 秒以内再按一次推的键，没有一个标记碰到事件的文字
 //   2  时钟走完的时候有瓷器在半空或者摇晃：0.2 秒以内、写出谁赢了之前它们都离开，之后没有东西碰到赢家的脸
 //   3  每种语言 100 局以上，猫让一件摇晃再推下旁边的一件：事件的文字互相不碰到，也不碰到时钟
 //   4  标题画面上两个选择各有自己的键帽；两个人玩的时候只有一个人按下，2 秒以内提示说明一个人怎样开始，照着做就开始一局
 //   5  结算画面上开始下一局的提示在每一刻的对比度至少 7 比 1，是谁赢了那一行以下最大的文字；回到标题的一行不碰到花边
+//   6  对电脑的一局里，管家那一行从第一步起一直写着怎样接住，扶住的那一行从不出现
 //
 // 用法：node tests/moments-browser.mjs [文件]。没有写文件时检查 dist-session/index.html
 import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
+import { LESSONS } from '../src/lessons.js';
 import { LOCALES, resources } from '../src/locales.js';
 import { TUNING } from '../src/tuning.js';
 import { PLAYER_KEYS } from './game.mjs';
 import { measureText } from './look-measures.mjs';
 import { installMoments } from './moments.mjs';
 import { followSteppedTime, openStepped, watch } from './page.mjs';
-import { assertBuildIsCurrent, builtFileUrl, chooseMode, isSceneActive, startRound, stepUntilPrompt } from './play.mjs';
+import { assertBuildIsCurrent, builtFileUrl, chooseMode, isSceneActive, lessonWords, startNextRound, startRound, stepUntilPrompt } from './play.mjs';
 
 const startedAt = performance.now();
 const [filePath] = process.argv.slice(2);
@@ -178,6 +180,29 @@ async function checkTitle(browser, lang) {
   return found;
 }
 
+// 一个人对电脑玩完整的一局管家：时钟在走的每一步，他那一行写着怎样接住
+async function checkSoloButler(browser, lang) {
+  const { context, page, stepper } = await openMoments(browser, lang, 'no-preference');
+  await startRound(page, stepper, 'solo');
+  await page.evaluate(() => window.endRound('timeUp'));
+  await stepper.stepUntil('the result shows', 3, () => window.game.scene.isActive('over'));
+  await stepUntilPrompt(stepper);
+  await startNextRound(page, stepper, 'solo');
+  const lines = await page.evaluate(() => {
+    window.moments.playRound('neighbours', 'tidy', 3000);
+    return window.moments.lessonLines;
+  });
+  await context.close();
+  const [catching, gloved] = ['catch', 'putBack'].map((lesson) => lessonWords(LESSONS.find(({ id }) => id === lesson), lang, 'solo', 0));
+  const shown = lines.filter((line) => line !== null);
+  const seconds = (line) => (shown.filter((other) => other === line).length / 60).toFixed(1);
+  const found = [];
+  if (shown.includes(gloved)) found.push(`${lang}: "${gloved}" shows for ${seconds(gloved)} s`);
+  if (shown[0] !== catching) found.push(`${lang}: the first step of play shows "${shown[0]}"`);
+  if (shown.some((line) => line !== catching)) found.push(`${lang}: "${catching}" shows for ${seconds(catching)} of ${(shown.length / 60).toFixed(1)} s`);
+  return found;
+}
+
 // 提示四周的两个画面，平常的，与换成另一种颜色的。WebGL 从最下面的一行开始数
 const readPrompt = (page) =>
   page.evaluate(() => {
@@ -256,11 +281,12 @@ async function checkResult(browser, lang) {
 
 const browser = await chromium.launch();
 try {
-  const [rounds, flights, titles, results] = await Promise.all([
+  const [rounds, flights, titles, results, soloButlers] = await Promise.all([
     Promise.all(LOCALES.map((lang) => playMoments(browser, lang))),
     Promise.all(MOTIONS.map((motion) => playFlights(browser, motion))),
     Promise.all(LOCALES.map((lang) => checkTitle(browser, lang))),
     Promise.all(LOCALES.map((lang) => checkResult(browser, lang))),
+    Promise.all(LOCALES.map((lang) => checkSoloButler(browser, lang))),
   ]);
   const ofEach = (read) => rounds.flatMap(read);
   const count = (ends) => ends.filter(({ inFlight }) => inFlight > 0).length;
@@ -277,6 +303,7 @@ try {
   report(3, 'event signs on the clock', ofEach(({ pressed, neighbours }) => [...pressed.clock, ...neighbours.clock]));
   report(4, 'ways in which a person alone waits at the title', titles.flat());
   report(5, `faults of the way on from the result (lowest contrast ${Math.min(...results.map(({ lowest }) => lowest)).toFixed(2)} to 1, the plate for T ${Math.min(...results.map(({ edgeGap }) => edgeGap)).toFixed(1)} px above the edge)`, results.flatMap(({ found }) => found));
+  report(6, "faults of the butler's line in a whole round against the computer", soloButlers.flat());
 
   // 检查看到了它要看的片刻
   for (const { lang, refusedCount, doubleCount } of rounds) assert.ok(refusedCount > 0 && doubleCount > 0, `${lang}: marks show, and two signs show at once`);

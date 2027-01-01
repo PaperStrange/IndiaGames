@@ -341,7 +341,7 @@ function assertRecordedRound(frames, mode, label) {
         assert.equal(lesson, null, `${at}: the computer has no lesson`);
         return;
       }
-      const next = nextLesson(done, role);
+      const next = nextLesson(done, role, mode);
       // 最后几秒的通知使用教学的位置，教学等它消失
       assert.equal(lesson.text, next === undefined || picture.rushNotice !== null ? null : lessonWords(next, 'en', mode, index), `${at}: the lesson of player ${index + 1} follows what the ${role} did`);
       if (next === undefined) return;
