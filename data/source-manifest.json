@@ -142,7 +142,7 @@
       "development_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/interaction-repairs-2026-12-02/HUMAN-HANDOFF.md",
       "development_version": "0.4.0",
       "development_preview_path": "development/small-hours/0.4.0/",
-      "development_preview_label": "Play 0.4.0 development",
+      "resting_since_utc": "2027-01-01",
       "development_status_label": "Development 0.4.0",
       "development_source_commit": "a41c0b1221fe8c30934fccea9e63d277d86ba2a6",
       "development_build_files": {
@@ -209,7 +209,6 @@
         "development_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/session-pack/README.md",
         "development_version": "0.3.0",
         "development_preview_path": "development/small-hours/0.3.0/",
-        "development_preview_label": "Play 0.3.0 development ↗",
         "development_status_label": "Development 0.3.0",
         "development_source_commit": "02f78b80c6760922a7738530fd309aecfc03238b",
         "development_build_files": {
@@ -513,7 +512,7 @@
       "current_design_plan": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/interaction-repairs-2026-12-02/PLAN.md",
       "current_design_status": "development_patch_verified_public_readback_in_delivery_pr",
       "development_preview_path": "development/keepers-frame/0.4.0/",
-      "development_preview_label": "Play 0.4.0 development",
+      "resting_since_utc": "2027-01-01",
       "development_status_label": "Development 0.4.0",
       "development_source_commit": "e23ca570cabd45db3df5ae13aaa86516026b19d3",
       "development_build_files": {
@@ -584,7 +583,6 @@
         "development_version": "0.3.0",
         "current_design_status": "development_preview_live_verified",
         "development_preview_path": "development/keepers-frame/0.3.0/",
-        "development_preview_label": "Play 0.3.0 development ↗",
         "development_status_label": "Development 0.3.0",
         "development_source_commit": "8eb9aa5622f9c0cbd7bbcb18d68546e0ace77b2c",
         "development_build_files": {
@@ -814,7 +812,7 @@
       "current_design_status": "development_verified_public_readback_in_delivery_pr",
       "development_preview_path": "development/thirteenth-bell/0.5.0/",
       "development_preview_query": "?mode=contrast",
-      "development_preview_label": "Play 0.5.0 development",
+      "resting_since_utc": "2027-01-01",
       "development_status_label": "Development 0.5.0",
       "development_source_commit": "9e87e1299eb0e198e573dc6abe67213244133e62",
       "development_build_files": {
@@ -872,7 +870,6 @@
         "current_design_status": "development_preview_live_verified",
         "development_preview_path": "development/thirteenth-bell/0.3.0/",
         "development_preview_query": "?mode=contrast",
-        "development_preview_label": "Play 0.3.0 development ↗",
         "development_status_label": "Development 0.3.0",
         "development_source_commit": "35a44619be7c0bc3df304bdf08de9d2c1788c74f",
         "development_build_files": {
@@ -948,7 +945,6 @@
         "development_version": "0.3.1",
         "development_preview_path": "development/thirteenth-bell/0.3.1/",
         "development_preview_query": "?mode=contrast",
-        "development_preview_label": "Play 0.3.1 development",
         "development_status_label": "Development 0.3.1",
         "development_source_commit": "5f05eb7a9d07803c0773b9531359f17d924552e2",
         "development_build_files": {
@@ -1038,7 +1034,7 @@
         "scope": "CI log reports matching build inventory. Artifact download returned 403; no downloaded artifact byte-verification claim."
       },
       "development_status_label": "Development 0.3.1",
-      "development_preview_label": "Play 0.3.1 development",
+      "resting_since_utc": "2027-01-01",
       "current_design_plan": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/interaction-repairs-2026-12-02/PLAN.md",
       "current_design_status": "development_patch_verified_public_readback_in_delivery_pr",
       "pre_redesign_engineering": {
@@ -1137,7 +1133,6 @@
         "development_source_commit": "28768ca864b07967871ad5a78a3633e92778e5d9",
         "development_manifest": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/builds/notebook-0.2.0.json",
         "development_status_label": "Development 0.2.0",
-        "development_preview_label": "Play 0.2.0 development ↗",
         "current_design_status": "development_preview_live_verified",
         "development_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/session-pack/README.md",
         "branch_ci": {

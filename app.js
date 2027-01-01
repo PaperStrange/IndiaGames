@@ -91,10 +91,27 @@ function setViewFromHash({ focus = false } = {}) {
   if (hash) requestAnimationFrame(() => target.scrollIntoView({ block: 'start', behavior: 'instant' }));
 }
 
+function isResting(source) {
+  return source.resting_since_utc !== undefined;
+}
+function gameStatusSummary(sources) {
+  const resting = sources.filter(isResting);
+  if (resting.length === sources.length) {
+    // 日期格式为 YYYY-MM-DD，字符串顺序等于时间顺序；从最晚的日期起，全部游戏都处于 resting 状态
+    const latestDate = resting.map(source => source.resting_since_utc).sort().at(-1);
+    return `The four games have been resting since ${shortDate(latestDate, true)}.`;
+  }
+  const previews = sources.filter(source => source.development_preview_path && !isResting(source)).length;
+  return `${previews}/4 development previews${resting.length ? `, ${resting.length}/4 games resting` : ''}.`;
+}
+function buildStatusLabel(source, localized) {
+  if (isResting(source)) return `Resting since ${shortDate(source.resting_since_utc, true)} · version ${source.development_version}`;
+  return source.development_status_label || (source.development_version ? 'Development ' + source.development_version : localized ? 'Language development' : (source.candidate_version ? 'Candidate ' + source.candidate_version : 'Baseline prepared'));
+}
+
 function renderProjects() {
-  const previews = manifest.sources.filter(source => source.development_preview_path).length;
-  el('preview-count').textContent = previews + '/4 development previews.';
-  el('ink-build-status').textContent = manifest.notebook_redesign?.experimental_build_status || 'Implementation underway';
+  el('preview-count').textContent = gameStatusSummary(manifest.sources);
+  el('ink-build-status').textContent = manifest.notebook_redesign.experimental_build_status;
   el('project-grid').replaceChildren(...LANES.map((lane, index) => {
     const source = manifest.sources.find(item => item.lane === lane);
     const display = presentation.projects.find(item => item.lane === lane);
@@ -114,20 +131,22 @@ function renderProjects() {
     const body = node('div', 'project-body');
     const kicker = node('p', 'project-kicker');
     const localized = source.implementation_status === 'multilingual_engineering_verified_human_qualification_pending';
-    const buildLabel = source.development_status_label || (source.development_version ? 'Development ' + source.development_version : localized ? 'Language development' : (source.candidate_version ? 'Candidate ' + source.candidate_version : 'Baseline prepared'));
-    kicker.append(node('span', '', '0' + (index + 1)), node('span', '', buildLabel));
-    const next = node('p', 'project-next');
-    next.append(node('strong', '', 'Next: '), document.createTextNode(display.next_action));
+    kicker.append(node('span', '', '0' + (index + 1)), node('span', '', buildStatusLabel(source, localized)));
+    const next = node('p', 'project-next', display.next_action);
     const links = node('div', 'project-links');
-    const setup = link(source.development_playtest_packet ? 'Give feedback ↗' : 'Study setup ↗', source.development_playtest_packet || source.human_playtest_packet);
-    setup.setAttribute('aria-label', source.development_playtest_packet ? `${LANE_NAMES[lane]}: give feedback and record a development playtest` : `${LANE_NAMES[lane]} study setup and recording forms`);
     const code = link('View source ↗', REPOSITORY + 'tree/' + source.reviewed_head);
     code.setAttribute('aria-label', `View source for ${LANE_NAMES[lane]} on GitHub`);
-    links.append(setup, code);
-    if (source.development_preview_path) {
-      const play = link(source.development_preview_label || 'Play development ↗', './' + source.development_preview_path + (source.development_preview_query || ''), 'play-link');
-      play.setAttribute('aria-label', `${LANE_NAMES[lane]}: ${source.development_preview_label || 'Play development'}, not an official release`);
-      links.prepend(play);
+    links.append(code);
+    if (!isResting(source)) {
+      next.prepend(node('strong', '', 'Next: '));
+      const setup = link(source.development_playtest_packet ? 'Give feedback ↗' : 'Study setup ↗', source.development_playtest_packet || source.human_playtest_packet);
+      setup.setAttribute('aria-label', source.development_playtest_packet ? `${LANE_NAMES[lane]}: give feedback and record a development playtest` : `${LANE_NAMES[lane]} study setup and recording forms`);
+      links.prepend(setup);
+      if (source.development_preview_path) {
+        const play = link('Play development ↗', './' + source.development_preview_path + (source.development_preview_query || ''), 'play-link');
+        play.setAttribute('aria-label', `${LANE_NAMES[lane]}: Play development, not an official release`);
+        links.prepend(play);
+      }
     }
     if (source.current_readiness_document) links.append(link(localized ? 'Development notes ↗' : 'Readiness notes ↗', source.current_readiness_document));
     body.append(kicker, node('h3', '', LANE_NAMES[lane]), node('p', 'project-promise', display.promise), next, links);
@@ -252,7 +271,7 @@ function renderReleases() {
   const names = { 'small-hours': 'Small Hours', 'keepers-frame': 'Vivid', 'thirteenth-bell': 'The Thirteenth Bell', 'toms-notebook': 'Tom’s Notebook' };
   if (!releaseRegistry.releases.length) {
     const empty = node('article', 'release-empty');
-    empty.append(node('strong', '', 'No official releases yet.'), node('p', '', 'Candidates await measured human playtests and independent approval.'));
+    empty.append(node('strong', '', 'No official releases yet.'), node('p', '', 'Releases need measured human playtests and independent approval.'));
     el('release-grid').replaceChildren(empty);
     return;
   }
@@ -395,6 +414,7 @@ function validateData(tasks, sources, visuals) {
       if (!source.development_preview_path.startsWith(prefix) || !/^\d+\.\d+\.\d+\/$/.test(version) || !/^[0-9a-f]{64}$/.test(source.development_build_sha256)) throw new Error('Invalid development preview');
     }
     if (source.development_preview_query !== undefined && (lane !== 'bell' || source.development_preview_query !== '?mode=contrast')) throw new Error('Invalid preview entry mode');
+    if (isResting(source) && (!validDate(source.resting_since_utc) || !/^\d+\.\d+\.\d+$/.test(source.development_version))) throw new Error('Invalid resting state');
   });
   const engineering = sources.release_preparation?.engineering;
   if (!Array.isArray(engineering) || engineering.length !== LANES.length || new Set(engineering.map(item => item.lane)).size !== LANES.length) throw new Error('Missing language build progress');

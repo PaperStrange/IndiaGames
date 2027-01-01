@@ -6,7 +6,7 @@
     {
       "lane": "memorable",
       "promise": "Two objects. One surprising shared scene.",
-      "next_action": "Try a real pair; watch who changes the result.",
+      "next_action": "Open question: did both people shape the result?",
       "image": {
         "src": "assets/hub/small-hours-opening-0-4-0.png",
         "alt": "Small Hours’ opening picture: a small jointed visitor and two pierced object puppets on rods, one green and one red, in front of an amber screen. Notes around it read “some moments don’t need a plan.”, “No perfect answers. Just a little time together.” and “a story only you two could make”.",
@@ -26,13 +26,13 @@
       "questions": {
         "why_play": "A short shared making activity may offer mutual authorship and a keepsake.",
         "differentiation": "A partner’s contribution changes the arrangement before a shared result is sealed.",
-        "unique_experience": "Test whether two people recognize their own contributions and value the resulting transformation."
+        "unique_experience": "Open question: whether two people recognize their own contributions and value the resulting transformation."
       }
     },
     {
       "lane": "vivid",
       "promise": "Guide a ferry. Make room for a visitor.",
-      "next_action": "Compare the two stories’ actions and consequences.",
+      "next_action": "Open question: do the stories feel different?",
       "image": {
         "src": "assets/hub/vivid-iona-opening-0-4-0.png",
         "alt": "Iona’s harbour in Vivid under the heading “The harbour answers your light”: the player’s lamp at the bottom, the western shoals and the eastern channel at the top, the last ferry waiting outside the harbour between them, and the home quay at the lower right.",
@@ -52,13 +52,13 @@
       "questions": {
         "why_play": "Changing a small world may make care feel tangible.",
         "differentiation": "The harbour signal and movable workshop ask for different interventions.",
-        "unique_experience": "Test whether the changed world and remembered arrangement feel personal enough to revisit."
+        "unique_experience": "Open question: whether the changed world and remembered arrangement feel personal enough to revisit."
       }
     },
     {
       "lane": "bell",
       "promise": "Remember the crossing. Change tomorrow.",
-      "next_action": "Observe an unaided return and intervention.",
+      "next_action": "Open question: do remembered events guide plans?",
       "image": {
         "src": "assets/hub/bell-town-0-5-0.png",
         "alt": "The town of The Thirteenth Bell on the first morning, drawn as one leaded-glass window, before any visit. Its six numbered districts are Bell Square, North Gate, Glassworks, Saint Orra’s Hospice, Flooded Archive and Underbell.",
@@ -78,13 +78,13 @@
       "questions": {
         "why_play": "Understanding a repeated event may create anticipation and a plan.",
         "differentiation": "Revisable costs and remembered causes support deliberate time-loop decisions.",
-        "unique_experience": "Test whether witnessing Mina’s crossing makes a later intervention feel earned."
+        "unique_experience": "Open question: whether witnessing Mina’s crossing makes a later intervention feel earned."
       }
     },
     {
       "lane": "notebook",
       "promise": "Your ink carries water, shelters and opens paths.",
-      "next_action": "Observe finger drawing and repair without coaching.",
+      "next_action": "Open question: is drawing discovery or tracing?",
       "image": {
         "src": "assets/hub/toms-notebook-opening-0-3-1.png",
         "alt": "The first page of The Margin Garden in Tom’s Notebook before the player’s first mark: a water drop at the left, a dark thirsty blot in the middle and a seed at the right.",
@@ -104,7 +104,7 @@
       "questions": {
         "why_play": "Making and repairing marks may support discovery and expressive mastery.",
         "differentiation": "Freehand geometry drives three distinct page rules, with recoverable edits.",
-        "unique_experience": "Test whether routing, enclosure and erasure feel like authorship rather than prescribed tracing."
+        "unique_experience": "Open question: whether routing, enclosure and erasure feel like authorship rather than prescribed tracing."
       }
     }
   ]
