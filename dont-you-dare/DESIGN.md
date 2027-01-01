@@ -19,9 +19,19 @@ Every sentence here on fun, laughter or understanding is a hypothesis, the first
 - Cat: "Break 12!" A row of 12 cup outlines; each break fills the next one with shards.
 - Butler: "Outlast the clock!" The clock, with the butler's face at its end. When it runs out, he has won.
 
-The title shows both lines beside the two roles, with the number of the round that comes next. The clock starts after 3 seconds in which the name of the round and both lines stand on the screen. The last mark ends the round for the cat; the end of the clock ends it for the butler. There is no draw. The result screen shows the count of the sitting for each player, and each win carries the sign of the role in which it was won.
+Both lines stand on the screen at the start of a round, with the number of that round, and on the result for the round that comes next. The clock starts after 3 seconds in which the name of the round and both lines stand on the screen. The last mark ends the round for the cat; the end of the clock ends it for the butler. There is no draw. The result screen shows the count of the sitting for each player, and each win carries the sign of the role in which it was won.
 
 **The last ten seconds.** Every break fills two marks. A notice says so when they begin, the sign "×2" stands beside the marks until the end, and each break then reads "SMASH! ×2".
+
+## What a guest sees
+
+- **The title.** The cat lies on the shelf with one paw on a cup and looks at the player. She covers 23.5% of the picture, the name 9.2%. Her eyes are the strongest contrast of her face. Below her stand the two seats with the role and the keys of each player as key caps, the choice of one or two players, and the line that starts the game. Beside the name stand 11 words.
+- **Faces stay free.** No text meets a face, nothing covers the cat's mouth, and nothing covers a fifth of a figure, a sign or another text for longer than a second. The words of an event stand on the floor beside the butler, the tag of each player goes with the figure, and the notice of the last ten seconds leaves the cat free.
+- **The faces tell the round.** The butler is calm, alarmed while china rocks unheld, falls or has just smashed, and proud after a save. The cat looks at the butler's side; at the end she is glad or she sulks.
+- **The result.** The winner stands large on the floor and the other one small, with the shards or the whole teapot beside the butler. The head of the next role stands beside each player's line.
+- **No note for the team.** The version, the key that saves the log and the key for new guests stand in `README.md`.
+
+`tests/guest-view-browser.mjs` measures these lines in every step of three rounds.
 
 ## Keys
 

@@ -13,7 +13,7 @@ A browser game for two people at one keyboard. The cat pushes china off a shelf,
 | Player 1 | A, D | Space |
 | Player 2 | Left, Right | Enter |
 
-Hold the action: the cat pushes the china at her paw, the butler steadies the rocking china above him. The tray catches without a key. P pauses, M mutes, the two keys to the right of 0 change the volume, L changes the language, T goes back to the title (from the result and from the pause), N starts the count again. A tap starts, pauses, goes on and restarts. In the session build the key 0 saves the log of the sitting as a file.
+Hold the action: the cat pushes the china at her paw, the butler steadies the rocking china above him. The tray catches without a key. P pauses, M mutes, the two keys to the right of 0 change the volume, L changes the language, T goes back to the title (from the result and from the pause), N starts the count again. A tap starts, pauses, goes on and restarts. In the session build the key 0 saves the log of the sitting as a file, and a "✓" answers it for a second. The screens name no key that serves the team: N and 0 stand here alone.
 
 `?change=goal11`, `?change=goal13` or `?change=falling1` after the address puts on one of three numbers for a second version (`src/tuning.js`).
 
@@ -27,6 +27,8 @@ Hold the action: the cat pushes the china at her paw, the butler steadies the ro
 | `npm run check` | Everything: unit tests, both builds and all browser suites |
 | `npm run balance` | Prints the tables of `model/TABLES.md` from the rules of the game, played by bots |
 | `npm run build:session` | Writes `dist-session/index.html`, one file that opens without a network |
+| `npm run browser:guest-view` | Checks the session build as a guest meets it: no text on a face, nothing on a fifth of a figure for longer than a second, at most 12 words beside the name, the cat as the largest figure of the title, no note for the team |
+| `npm run route -- <file>` | Plays one built file to its end in real time, with real keys and the network off: two rounds for two, and one round in each role against the computer |
 
 ## Where things are
 
