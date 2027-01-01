@@ -40,7 +40,7 @@ const { values: options, positionals } = parseArgs({ options: { short: { type: '
 const lookIds = positionals.length > 0 ? positionals : [GAME_LOOK_ID];
 const checkedLocales = options.short ? LOCALES.slice(0, 1) : LOCALES;
 // 画面上全部图标的 texture，标题画面与结算画面上每个角色的图形也在里面
-const signTextures = [...SIGN_TEXTURES, 'cat-ahead', 'butler'];
+const signTextures = [...SIGN_TEXTURES, 'title-cat', 'title-cup', 'cat-head', 'butler-head', 'cat-ahead', 'cat-glad', 'cat-sulk', 'butler-serving-calm', 'butler-serving-alarm', 'butler-serving-proud'];
 // 第一局里一名玩家的全部 texture：玩家 1 是猫，玩家 2 是管家
 const texturesOfPlayer = (index) => ROLE_TEXTURES[PLAYER_ROLES[index]];
 
@@ -367,7 +367,7 @@ async function measureLook(browser, look) {
 
   const overlaps = [];
   const onInks = [];
-  for (const lang of checkedLocales) {
+  const measureLanguage = async (lang) => {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' });
     const page = await context.newPage();
     await watch(page, `${look} ${lang}`);
@@ -426,7 +426,8 @@ async function measureLook(browser, look) {
     await visitRound(page, stepper, CHECKED_MODE, measureScreen, () => (lang === checkedLocales[0] ? measureRound() : stepToResult(stepper)));
     await visitEndings(page, stepper, CHECKED_MODE, measureScreen);
     await context.close();
-  }
+  };
+  await Promise.all(checkedLocales.map(measureLanguage));
   return { texts, players, marks, things, signs, overlaps, onInks };
 }
 
@@ -598,8 +599,8 @@ try {
   await checkTiltedImages(browser);
   const problems = [];
   for (const look of lookIds) {
-    problems.push(...report(look, await measureLook(browser, look)));
-    problems.push(...reportBreaks(look, await measureBreaks(browser, look)));
+    const [measures, breaks] = await Promise.all([measureLook(browser, look), measureBreaks(browser, look)]);
+    problems.push(...report(look, measures), ...reportBreaks(look, breaks));
   }
   assert.equal(problems.length, 0, `${problems.length} measures of the looks lie outside their limits:\n${problems.join('\n')}`);
   const seconds = ((performance.now() - startedAt) / 1000).toFixed(1);

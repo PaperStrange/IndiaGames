@@ -1,4 +1,4 @@
-// 一次有很多局的游玩（先运行 npm run build）：每一局之后交换角色、计数、第三局的垫子、输的玩家的跳跃、结算画面的停留时间、T 键与 N 键，
+// 一次有很多局的游玩（先运行 npm run build）：每一局之后交换角色、计数、第三局的垫子、每个玩家的跳跃、结算画面的停留时间、T 键与 N 键，
 // 以及一个人用两个角色对电脑的两局。时间由检查一步一步推进。用法：node tests/sitting-browser.mjs
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
@@ -113,19 +113,24 @@ async function checkSitting(browser) {
     // 下一局的角色与目标
     roles.forEach((role, index) => assertShows(shown, `${fullName('duo', index)}  ${goalWords(role === 'cat' ? 'butler' : 'cat', goalAfter(position))}`, `${label}, the next roles`));
 
-    // 停留时间里，只有输的玩家能让自己的图形跳起来，结算画面保持不变
+    // 停留时间里，每个玩家的每一个键都让他自己的图形跳起来，结算画面保持不变
     const before = await Promise.all([0, 1].map(portraitY));
-    await page.keyboard.press(PLAYER_KEYS.duo[leader].act);
-    await step(4);
-    assert.deepEqual(await Promise.all([0, 1].map(portraitY)), before, `${label}: the key of the winner moves no figure`);
-    await page.keyboard.press(PLAYER_KEYS.duo[1 - leader].act);
-    await step(4);
-    assert.ok((await portraitY(1 - leader)) < before[1 - leader], `${label}: the figure of the loser hops`);
-    assert.equal(await portraitY(leader), before[leader], `${label}: the figure of the winner stands`);
-    assert.ok(await isSceneActive(page, 'over'), `${label}: the result stays while it hops`);
+    let hopSteps = 0;
+    for (const index of [0, 1]) {
+      for (const code of Object.values(PLAYER_KEYS.duo[index])) {
+        await page.keyboard.press(code);
+        await step(4);
+        assert.ok((await portraitY(index)) < before[index], `${label}: ${code} makes the figure of player ${index + 1} hop`);
+        assert.equal(await portraitY(1 - index), before[1 - index], `${label}: the figure of player ${2 - index} stands`);
+        await step(12);
+        hopSteps += 16;
+        assert.deepEqual(await Promise.all([0, 1].map(portraitY)), before, `${label}: both figures stand again`);
+      }
+    }
+    assert.ok(await isSceneActive(page, 'over'), `${label}: the result stays while they hop`);
 
     // 一直连续按键的手留在结算画面上，停下 pressRestSeconds 之后的一次按下才开始下一局
-    for (let stepsLeft = HOLD_STEPS + 60; stepsLeft > 0; stepsLeft -= 12) {
+    for (let stepsLeft = HOLD_STEPS + 60 - hopSteps; stepsLeft > 0; stepsLeft -= 12) {
       await page.keyboard.press('Space');
       await step(12);
     }
@@ -133,12 +138,19 @@ async function checkSitting(browser) {
     await step(REST_STEPS);
   }
   const { goalBroken, cushionSlots } = tuneRound('cushions');
-  console.log(`ok   four rounds: the roles change after each, the count reads right, the third is ${texts.roundCushions} with ${goalBroken} marks and ${cushionSlots.length} cushion, and the loser hops`);
+  console.log(`ok   four rounds: the roles change after each, the count reads right, the third is ${texts.roundCushions} with ${goalBroken} marks and ${cushionSlots.length} cushion, and each key on the result makes its player hop`);
 
-  // T 保留计数，下一局接着数
+  // T 保留计数，下一局接着数。标题画面上每个 seat 的图形是这个玩家下一局的角色
+  const titleRoles = () =>
+    page.evaluate(() =>
+      window.game.scene
+        .getScene('title')
+        .seatViews.map(({ portraits }) => Object.entries(portraits).filter(([, { visible }]) => visible).map(([role]) => role))
+        .flat(),
+    );
   await page.keyboard.press('KeyT');
   await waitForScene('title');
-  assertShows(await shownTexts(page, 'title'), tallyWords('duo', [2, 2]), 'the title after T');
+  assert.deepEqual(await titleRoles(), ['cat', 'butler'], 'the seats on the title after T show the roles of the fifth round');
   await startRound(page, stepper, 'duo');
   assert.deepEqual((await readRound(page)).players.map(({ role }) => role), ['cat', 'butler'], 'after T the fifth round goes on with the change of roles');
   await page.evaluate(() => window.endRound('timeUp'));
@@ -146,12 +158,10 @@ async function checkSitting(browser) {
   assertShows(await shownTexts(page, 'over'), tallyWords('duo', [2, 3]), 'the fifth round, after T');
   await stepUntilPrompt(stepper);
 
-  // N 从 0 开始：标题画面上没有计数，下一局是第一局，玩家 1 做猫
+  // N 从 0 开始：下一局是第一局，玩家 1 做猫
   await page.keyboard.press('KeyN');
   await waitForScene('title');
-  const cleared = await shownTexts(page, 'title');
-  const [beforeCount] = tallyWords('duo', ['#', '#']).split('#');
-  assert.ok(!cleared.some((words) => words.startsWith(beforeCount)), `N clears the count (${cleared.join(' | ')})`);
+  assert.deepEqual(await titleRoles(), ['cat', 'butler'], 'the seats on the title after N show the roles of the first round');
   await startRound(page, stepper, 'duo');
   const first = await readRound(page);
   assert.deepEqual([first.roundName, first.catIndex], ['plain', 0], 'after N the first round starts with player 1 as the cat');
@@ -159,7 +169,7 @@ async function checkSitting(browser) {
   await stepToResult(stepper);
   assertShows(await shownTexts(page, 'over'), tallyWords('duo', [1, 0]), 'the first round after N');
 
-  // 暂停画面上的 T 离开这一局，这一局不计数。标题画面上写着接下来那一局的件数
+  // 暂停画面上的 T 离开这一局，这一局不计数，所以第二局重新开始，玩家 2 做猫
   await stepUntilPrompt(stepper);
   await startNextRound(page, stepper, 'duo');
   await page.keyboard.press('KeyP');
@@ -167,18 +177,18 @@ async function checkSitting(browser) {
   await page.keyboard.press('KeyT');
   await waitForScene('title');
   assert.ok(!(await isSceneActive(page, 'play')), 'T on the pause screen ends the round');
-  const left = await shownTexts(page, 'title');
-  assertShows(left, tallyWords('duo', [1, 0]), 'the title after T on the pause screen');
-  assertShows(left, goalWords('cat', TUNING.goalBroken), 'the title before the second round');
+  assert.deepEqual(await titleRoles(), ['butler', 'cat'], 'the seats on the title after T on the pause screen show the roles of the second round');
   await startRound(page, stepper, 'duo');
   await page.evaluate(() => window.endRound('timeUp'));
   await stepToResult(stepper);
+  assertShows(await shownTexts(page, 'over'), tallyWords('duo', [2, 0]), 'the second round after T on the pause screen');
   await stepUntilPrompt(stepper);
   await page.keyboard.press('KeyT');
   await waitForScene('title');
-  assertShows(await shownTexts(page, 'title'), goalWords('cat', goalBroken), 'the title before Soft Landing');
+  await startRound(page, stepper, 'duo');
+  assert.equal((await readRound(page)).roundName, 'cushions', 'after T the third round is Soft Landing');
   await page.close();
-  console.log('ok   T keeps the count and the order of the rounds, also from the pause screen, N starts both from the first round, and the title names the goal of the next round');
+  console.log('ok   T keeps the count and the order of the rounds, also from the pause screen, N starts both from the first round, and the title shows the role of each player in the next round');
 }
 
 // 一个人对电脑玩两局：第一局他是猫，第二局他是管家。两组按键都操作他，电脑做自己的角色的事

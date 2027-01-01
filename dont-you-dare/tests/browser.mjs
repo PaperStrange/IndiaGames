@@ -54,6 +54,8 @@ const passed = (label) => console.log(`ok   ${label}`);
 
 // 一件没有人碰的瓷器从摇晃到新的一件站好，最多经过这么多秒的游戏时间
 const LONGEST_CHINA_SECONDS = Math.ceil(TUNING.rockingSeconds + TUNING.fallingSeconds + TUNING.restockSeconds) + 1;
+// 接住的瓷器在 caught 的最后这么多秒里可以离开托盘
+const RETURNING_SECONDS = 0.35;
 
 const secondsToSteps = (seconds) => Math.ceil(seconds * STEPS_PER_SECOND);
 // 推这么多步的瓷器还没有开始摇晃
@@ -144,6 +146,9 @@ const seatPoint = (index) => ({ x: WORLD.width * (0.25 + index * 0.5), y: WORLD.
 
 const marksOf = (broken, goalBroken) => Array.from({ length: goalBroken }, (unused, index) => (index < broken ? MARK_TEXTURES.broken : MARK_TEXTURES.whole));
 
+// 在爪子的高度上，最窄的瓷器的侧面离中央 24 像素，爪尖的描边从那里向里盖住 8 像素
+const CHINA_SIDE = { nearest: 20, farthest: 30 };
+
 // 场地上的每个图形都符合规则。round 见 describeRound，picture 见 describePicture，restY 是瓷器站着时的高度
 function assertShownByRules(round, picture, tuning, restY, label) {
   assert.deepEqual(picture.marks, marksOf(round.broken, tuning.goalBroken), `${label}: ${round.broken} of the marks at the top are broken, from the left`);
@@ -153,7 +158,10 @@ function assertShownByRules(round, picture, tuning, restY, label) {
   assert.deepEqual(picture.figureX, { cat: round.cat.x, butler: round.butler.x }, `${label}: the cat and the butler stand where the rules say`);
   assert.equal(picture.paw.visible, round.cat.slot !== null, `${label}: the paw shows while the cat pushes`);
   assert.deepEqual([picture.arm.visible, picture.tray.visible], [round.butler.slot !== null, round.butler.slot === null], `${label}: the butler shows the arm while holding and the tray otherwise`);
-  if (round.cat.slot !== null) assert.equal(picture.paw.x, slotX(round.cat.slot, tuning), `${label}: the paw is on the pushed china`);
+  if (round.cat.slot !== null) {
+    const distance = Math.abs(picture.paw.x - slotX(round.cat.slot, tuning));
+    assert.ok(distance >= CHINA_SIDE.nearest && distance <= CHINA_SIDE.farthest, `${label}: the paw touches the side of the pushed china, ${distance} px from its middle`);
+  }
   if (round.butler.slot !== null) assert.equal(picture.arm.x, slotX(round.butler.slot, tuning), `${label}: the arm is under the held china`);
 
   round.china.forEach(({ state, pushSeconds, secondsLeft, holder }, slot) => {
@@ -170,8 +178,10 @@ function assertShownByRules(round, picture, tuning, restY, label) {
     }
     assert.equal(visible, true, `${at} and visible`);
     assert.equal(texture, CHINA_TEXTURES[kindOf(slot)][isLoose ? 'loose' : 'steady'], at);
-    if (holder === 'tray') assert.ok(Math.abs(x - round.butler.x) < tuning.butler.trayReach, `${at}, and it stands on the tray`);
-    else assert.equal(x, slotX(slot, tuning), `${at}, and its place`);
+    // 接住的瓷器在最后的一段时间里从托盘回到架子上
+    if (holder === 'tray') {
+      if (secondsLeft > RETURNING_SECONDS) assert.ok(Math.abs(x - round.butler.x) <= tuning.butler.trayReach, `${at}, and it stands on the tray`);
+    } else assert.equal(x, slotX(slot, tuning), `${at}, and its place`);
     // 滑回去的最后一刻，pushSeconds 只剩下取整的误差，瓷器已经在原来的位置
     const isAtRest = state === 'standing' || (state === 'pushed' && pushSeconds < SECONDS_PER_STEP / 1000);
     if (isAtRest) assert.deepEqual([Math.round(y * 1000) / 1000, angle], [restY, 0], `${at} at rest`);
@@ -264,7 +274,8 @@ function assertRecordedRound(frames, mode, label) {
         return;
       }
       const next = nextLesson(done, role);
-      assert.equal(lesson.text, next === undefined ? null : lessonWords(next, 'en', mode, index), `${at}: the lesson of player ${index + 1} follows what the ${role} did`);
+      // 最后几秒的通知使用教学的位置，教学等它消失
+      assert.equal(lesson.text, next === undefined || picture.rushNotice !== null ? null : lessonWords(next, 'en', mode, index), `${at}: the lesson of player ${index + 1} follows what the ${role} did`);
       if (next === undefined) return;
       assert.ok(lesson.left >= index * sideWidth && lesson.right <= (index + 1) * sideWidth, `${at}: the lesson stays on the side of player ${index + 1}`);
     });
@@ -338,7 +349,7 @@ async function checkTitle(browser) {
   }
   const titleTexts = await readTexts(page, 'title');
   assert.ok(titleTexts.includes(english.seatReady), 'the side of player 1 says that player 1 is ready');
-  assert.ok(titleTexts.includes(fillText(english.seatPress, { key: english[ACT_KEY_NAMES[1]] })), 'the side of player 2 still asks for the key');
+  for (const words of [shortName('duo', 1), english[ACT_KEY_NAMES[1]], english.startDuo]) assert.ok(titleTexts.includes(words), `the side of player 2 still shows "${words}" (${titleTexts.join(' | ')})`);
   for (const lang of ['ja', 'zh-Hans', 'en']) {
     await page.keyboard.press('KeyL');
     await waitForLanguage(lang);

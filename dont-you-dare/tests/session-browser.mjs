@@ -11,6 +11,7 @@ import { LOCALES, resources } from '../src/locales.js';
 import { MODE_CONTROLS_KEYS, MODE_PLAYER_COUNTS, OFFERED_MODES, PLAYER_ROLES, ROLE_GOAL_KEYS } from '../src/modes.js';
 import { TUNING } from '../src/tuning.js';
 import { END_REASONS, readResult } from './game.mjs';
+import { findTeamNotes } from './guest-view.mjs';
 import { openStepped, readAccessibilityTree, watch, watchAudio } from './page.mjs';
 import {
   assertBuildIsCurrent,
@@ -49,6 +50,8 @@ const goalWords = (role, lang) => fillText(resources[lang].translation[ROLE_GOAL
 function assertShows(shown, words, label) {
   assert.ok(shown.includes(words), `${label}: "${words}" shows (${shown.join(' | ')})`);
 }
+
+const assertNoTeamNotes = (shown, label) => assert.deepEqual(findTeamNotes(shown), [], `${label}: no note for the team shows`);
 
 // 画面上的文字都画在 canvas 上。屏幕阅读器读得到的是页面文字：游戏的名称，每个角色的目标与每个玩家的按键
 async function assertAccessibleWords(page, lang, label) {
@@ -125,29 +128,22 @@ async function checkPublicBuild(browser) {
   page.on('download', () => {
     downloadCount += 1;
   });
-  const { saveLog } = resources.en.translation;
-  const assertNoLogKey = async (sceneKey) => {
-    const shown = await readTexts(page, sceneKey);
-    assert.ok(shown.every((words) => !words.includes(saveLog)), `dist, ${sceneKey}: the public build names no key for the log (${shown.join(' | ')})`);
-  };
   const stepper = await openStepped(page, builtFileUrl('dist', { lang: 'en', seed: 1 }));
-  const titleTexts = await readTexts(page, 'title');
-  for (const role of PLAYER_ROLES) assertShows(titleTexts, goalWords(role, 'en'), 'dist, title screen');
-  await assertNoLogKey('title');
+  assertNoTeamNotes(await readTexts(page, 'title'), 'dist, title screen');
   await assertAccessibleWords(page, 'en', 'dist, title screen');
   await startRound(page, stepper);
   await page.waitForTimeout(300);
   assert.equal(audio.state, 'running', 'the sound runs in a page opened from a file');
   await playToEnd(page, stepper.step, { stepsPerDecision: STEPS_PER_DECISION });
   await stepUntilPrompt(stepper);
-  await assertNoLogKey('over');
+  assertNoTeamNotes(await readTexts(page, 'over'), 'dist, result screen');
   await page.keyboard.press(CHECKED_KEYS[0].act);
   await stepper.waitForScene('play');
   await page.keyboard.press('Digit0');
   await page.waitForTimeout(NO_DOWNLOAD_MILLISECONDS);
   assert.equal(downloadCount, 0, 'the public build saves no log');
   await page.close();
-  passed(`dist/index.html opened from its file:// address plays a round with ${CHECKED_MODE} from start to restart with sound, names no key for the log, and the key 0 does nothing`);
+  passed(`dist/index.html opened from its file:// address plays a round with ${CHECKED_MODE} from start to restart with sound, shows no note for the team, and the key 0 does nothing`);
 }
 
 // ---------- session build：标题画面 ----------
@@ -157,9 +153,8 @@ async function checkSessionTitle(browser, lang) {
   await watch(page, label);
   const { stepUntil } = await openStepped(page, builtFileUrl('dist-session', { lang }));
   const texts = await readTexts(page, 'title');
-  assertShows(texts, resources[lang].translation.title, label);
-  for (const role of PLAYER_ROLES) assertShows(texts, goalWords(role, lang), label);
-  assertShows(texts, `${resources[lang].translation.saveLog}   v${packageInfo.version}`, label);
+  for (const words of [resources[lang].translation.title, resources[lang].translation.startDuo]) assertShows(texts, words, label);
+  assertNoTeamNotes(texts, label);
   await assertAccessibleWords(page, lang, label);
 
   // 按 L 换成下一种语言，两种语言都在记录里
@@ -174,7 +169,7 @@ async function checkSessionTitle(browser, lang) {
 
 async function checkSessionTitles(browser) {
   await Promise.all(LOCALES.map((lang) => checkSessionTitle(browser, lang)));
-  passed(`the title screen of the session build shows the goal of each role and the key 0 in ${LOCALES.join(', ')}, and the log holds the language at the start and after a press of L`);
+  passed(`the title screen of the session build shows no note for the team in ${LOCALES.join(', ')}, the key 0 saves the log there, and the log holds the language at the start and after a press of L`);
 }
 
 // ---------- session build：每个角色的目标写在每一局的开始与每一个结算画面上 ----------
@@ -196,7 +191,9 @@ async function checkSessionGoals(browser, lang, mode, endReason) {
   PLAYER_ROLES.toReversed().forEach((role, index) => assertShows(shown, `${nameOf(index, 'playerName', 'computerName')}  ${goalWords(role, lang)}`, `${label}, result screen`));
   await assertAccessibleWords(page, lang, `${label}, result screen`);
   await stepUntilPrompt(stepper);
-  assertShows(await readTexts(page, 'over'), `${translation.leave}   ${translation.saveLog}`, `${label}, result screen with the prompt`);
+  const prompted = await readTexts(page, 'over');
+  assertShows(prompted, translation.leave, `${label}, result screen with the prompt`);
+  assertNoTeamNotes(prompted, `${label}, result screen with the prompt`);
   await page.close();
 }
 
@@ -206,7 +203,7 @@ async function checkAllSessionGoals(browser) {
       for (const mode of OFFERED_MODES) for (const endReason of END_REASONS) await checkSessionGoals(browser, lang, mode, endReason);
     }),
   );
-  passed(`the session build states the goal of each role at the start of a round and on the result screen after ${END_REASONS.join(' and ')}, with ${OFFERED_MODES.join(' and ')}, in ${LOCALES.join(', ')}, and the result screen names the key 0: ${PLAYER_ROLES.map((role) => `"${goalWords(role, 'en')}"`).join(' and ')}`);
+  passed(`the session build states the goal of each role at the start of a round and on the result screen after ${END_REASONS.join(' and ')}, with ${OFFERED_MODES.join(' and ')}, in ${LOCALES.join(', ')}, and the result screen shows no note for the team: ${PLAYER_ROLES.map((role) => `"${goalWords(role, 'en')}"`).join(' and ')}`);
   passed(`the accessibility tree holds the name of the game, the goals and the keys of each player in ${LOCALES.join(', ')}: on the title screen of both builds, after a press of L, during a round and on the result screen`);
 }
 

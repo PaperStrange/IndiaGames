@@ -1,6 +1,7 @@
 // 在页面里计算游戏的声音，由 sound-browser.mjs 通过 Vite 的开发服务器加载。
 // 声音与乐器来自 src/sounds.js，Tone.Offline 把它们计算成 samples，速度与机器的声音设备无关。
 import * as Tone from 'tone';
+import { takeRandom } from '../src/rules.js';
 import { createInstruments, SOUNDS, startMusic } from '../src/sounds.js';
 
 const SAMPLE_RATE = 48000;
@@ -93,10 +94,17 @@ export const measureSounds = async (sounds, { withMusic = false, renderedSeconds
   );
 
 // 噪声与瓷器声音的变化每一次都不同。把同样的声音计算 RENDERING_COUNT 次，返回响度在中间的那一次，hertz 取中间值，lengthSeconds 取最长的
+// 第几次计算决定那一次的随机数，所以两次调用比较的是同样的变化
 const RENDERING_COUNT = 9;
 export async function measureTypical(sounds) {
   const measured = [];
-  for (let count = 0; count < RENDERING_COUNT; count += 1) measured.push(await measureSounds(sounds));
+  const { random } = Math;
+  for (let count = 0; count < RENDERING_COUNT; count += 1) {
+    const holder = { randomSeed: count + 1 };
+    Math.random = () => takeRandom(holder);
+    measured.push(await measureSounds(sounds));
+  }
+  Math.random = random;
   const middleBy = (key) => measured.toSorted((first, second) => first[key] - second[key])[Math.floor(RENDERING_COUNT / 2)];
   return { ...middleBy('loudness'), hertz: middleBy('hertz').hertz, lengthSeconds: Math.max(...measured.map(({ lengthSeconds }) => lengthSeconds)) };
 }

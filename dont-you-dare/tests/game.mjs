@@ -2,6 +2,7 @@
 // 其他检查只使用这里的名称。
 import { BUTLER_PLANS, CAT_PLANS, COMPETENT, createComputer } from '../src/bots.js';
 import { KINDS } from '../src/china.js';
+import { WALK_FRAMES } from '../src/figures.js';
 import { TUNING } from '../src/tuning.js';
 
 // 每个 mode 里每个玩家的按键（KeyboardEvent.code），按玩家编号排列。act 是动作键：猫用它推，管家用它扶
@@ -18,8 +19,15 @@ export const LONGEST_ROUND_SECONDS = TUNING.introSeconds + TUNING.roundSeconds +
 // 一局能够结束的全部原因，见 src/rules.js 的 roundResult
 export const END_REASONS = ['timeUp', 'allBroken'];
 
-// 每个角色的图形的 texture。猫的眼睛看着管家所在的一侧
-export const ROLE_TEXTURES = { cat: ['cat-left', 'cat-ahead', 'cat-right'], butler: ['butler'] };
+// 每个角色的图形的 texture。停下来的猫的眼睛看着管家所在的一侧，推瓷器的时候有一侧的脚不在地上，胜负已定之后是 glad 或 sulk；
+// 管家有三种心情，把瓷器放回去的时候 (reach) 一只手臂向上伸；走路的图形有几张，轮流显示
+const walkTexturesOf = (name) => Array.from({ length: WALK_FRAMES }, (unused, frame) => `${name}-walk-${frame}`);
+const CAT_TEXTURES = ['cat-left', 'cat-ahead', 'cat-right'];
+const BUTLER_MOODS = ['calm', 'alarm', 'proud'];
+export const ROLE_TEXTURES = {
+  cat: [...CAT_TEXTURES, ...CAT_TEXTURES.flatMap((name) => [`${name}-push-left`, `${name}-push-right`]), 'cat-glad', 'cat-sulk', ...walkTexturesOf('cat')],
+  butler: BUTLER_MOODS.flatMap((mood) => [`butler-${mood}`, `butler-reach-${mood}`, ...walkTexturesOf(`butler-${mood}`)]),
+};
 
 // 画在玩家上面的标记的 texture。手边没有可以推或者可以扶的瓷器时按下动作键，被拒绝的标记显示出来
 export const MARK_TEXTURES = ['refused'];

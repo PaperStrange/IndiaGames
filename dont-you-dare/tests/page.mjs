@@ -149,6 +149,20 @@ export async function takeOverTime(page, stepsPerDrawing = STEPS_PER_SECOND) {
   return { step, stepUntil, waitForScene, resume };
 }
 
+// 在 takeOverTime 之后调用：Date.now 跟着游戏的步前进。Phaser 的 tween 按 Date.now 计算自己走了多久，
+// 所以文字与图形的移动和游戏的时间一致。每一步之后执行一次页面里的 window.afterStep
+export const followSteppedTime = (page) =>
+  page.evaluate((stepsPerSecond) => {
+    let now = Date.now();
+    Date.now = () => now;
+    const { stepGame } = window;
+    window.stepGame = () => {
+      now += 1000 / stepsPerSecond;
+      stepGame();
+      window.afterStep();
+    };
+  }, STEPS_PER_SECOND);
+
 // 停下游戏自己的循环，然后像一块每秒画 framesPerSecond 帧的屏幕那样推进游戏：每一帧调用一次 Phaser 的循环在每一帧调用的函数。
 // 返回的 step(count) 经过 count 步的时间，也就是 count / 60 秒，它必须是整数的帧。
 // 画一帧的时间随 look 增加，所以每一秒的游戏时间里只画出一步，其余的步只计算。
