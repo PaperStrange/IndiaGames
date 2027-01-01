@@ -113,6 +113,15 @@ const AIMING_SECONDS = 0.15;
 const CHINA_EXTENT = { left: 41, right: 49 };
 const PASSING_GAP = 6;
 const SIDESTEP_SHARE = 0.43;
+// 掉落的时间过了 TRAY_SHARE 的时候，它到了托盘的高度，从那时起它离托盘至少 PASSING_GAP。
+// 管家越晚离开，它让开得越快，在这两个速度之间（每秒的 world 像素）。落向垫子的瓷器让开得少，所以它仍然落在垫子上
+const TRAY_SHARE = 0.84;
+const SIDESTEP_SPEED = { slowest: 390, fastest: 960 };
+const LARGEST_SIDESTEP_ON_CUSHION = 56;
+// 掉落的瓷器倾斜的时候，离它的中央最远的一点，以及它低于底部中央的部分
+const TILTED_CHINA = { halfWidth: 58, below: 14 };
+// 管家的头与身体、他的手与托盘从他的中央向两侧多宽，从哪个高度开始
+const BUTLER_PARTS = [{ halfWidth: 50, top: 397 }, { halfWidth: 92, top: 525 }];
 // 托盘向上一抬，接住的瓷器在这么多秒里飞回架子上。它先到离管家的中央 TOSS_OFFSET 的外侧，从他的头的旁边经过；
 // TOSS_SPEED 大于 2，所以它飞得比架子高一点再落下来
 const RETURNING_SECONDS = 0.35;
@@ -200,6 +209,8 @@ export class PlayScene extends Phaser.Scene {
     this.trayShares = this.state.china.map(() => 0);
     // 掉落的瓷器为了从管家的旁边经过，向右让开多远，负数是向左
     this.sidesteps = this.state.china.map(() => 0);
+    // 掉落的瓷器从管家的前面还是后面经过
+    this.isInFront = this.state.china.map(() => false);
     // 每碎一件，地上多一堆碎片
     this.shards = [];
   }
@@ -324,10 +335,9 @@ export class PlayScene extends Phaser.Scene {
     }
     round.china.forEach(({ state, secondsLeft }, slot) => {
       // 管家这样走下去，瓷器落下来的时候他站在哪里
-      const landingSeconds = state === 'falling' ? secondsLeft : 0;
-      const butlerX = round.butler.x + this.directions.butler * this.tuning.butler.speed * landingSeconds;
-      const distance = slotX(slot, this.tuning) - butlerX;
-      const { trayReach } = this.tuning.butler;
+      const { trayReach, speed } = this.tuning.butler;
+      const distanceAfter = (seconds) => slotX(slot, this.tuning) - round.butler.x - this.directions.butler * speed * seconds;
+      const distance = distanceAfter(state === 'falling' ? secondsLeft : 0);
       const isAboveTray = Math.abs(distance) <= trayReach;
       const change = delta / (1000 * AIMING_SECONDS);
       if (state !== 'falling') {
@@ -336,10 +346,17 @@ export class PlayScene extends Phaser.Scene {
         return;
       }
       this.trayShares[slot] = clampShare(this.trayShares[slot] + (isAboveTray ? change : -change));
-      const extent = distance < 0 ? CHINA_EXTENT.right : CHINA_EXTENT.left;
-      const wanted = isAboveTray ? 0 : Math.sign(distance) * Math.max(0, trayReach + PASSING_GAP + extent - Math.abs(distance));
-      const largestChange = change * (PASSING_GAP + extent);
-      this.sidesteps[slot] += Phaser.Math.Clamp(wanted - this.sidesteps[slot], -largestChange, largestChange);
+      // 从托盘的高度到地面，他离瓷器最近的时候是这一段的开始或者结束
+      const secondsToTray = Math.max(0, secondsLeft - (1 - TRAY_SHARE) * this.tuning.fallingSeconds);
+      const side = Math.sign(distance);
+      const nearest = Math.min(side * distance, side * distanceAfter(secondsToTray));
+      const clearDistance = trayReach + PASSING_GAP + (side < 0 ? CHINA_EXTENT.right : CHINA_EXTENT.left);
+      const largest = this.tuning.cushionSlots.includes(slot) ? LARGEST_SIDESTEP_ON_CUSHION : clearDistance;
+      const wanted = isAboveTray ? 0 : side * Phaser.Math.Clamp(clearDistance - nearest, 0, largest);
+      const missing = wanted - this.sidesteps[slot];
+      const neededSpeed = Math.abs(missing) / Math.max(secondsToTray, delta / 1000);
+      const largestChange = (Phaser.Math.Clamp(neededSpeed, SIDESTEP_SPEED.slowest, SIDESTEP_SPEED.fastest) * delta) / 1000;
+      this.sidesteps[slot] += Phaser.Math.Clamp(missing, -largestChange, largestChange);
     });
     this.drawRound();
     for (const event of events) this.show(event);
@@ -429,7 +446,8 @@ export class PlayScene extends Phaser.Scene {
     image.setVisible(state !== 'empty' || isArriving).setScale(isArriving ? 1 - secondsLeft / ARRIVING_SECONDS : 1);
     // 管家的手套扶住它的时候，惊叹号消失
     this.warnings[slot].setVisible(state === 'rocking' && this.state.butler.slot !== slot);
-    this.shadows[slot].setVisible(state === 'falling').setScale(1.4 - secondsLeft / this.tuning.fallingSeconds);
+    // 垫子盖住它下面的地面，那里没有影子
+    this.shadows[slot].setVisible(state === 'falling' && !this.tuning.cushionSlots.includes(slot)).setScale(1.4 - secondsLeft / this.tuning.fallingSeconds);
 
     const { x, y, angle, depth } = this.placeChina(piece, slot);
     image.setPosition(x, y).setAngle(angle).setDepth(depth);
@@ -465,7 +483,10 @@ export class PlayScene extends Phaser.Scene {
       const y = mix(start.y, mix(FLOOR_Y, TRAY_Y, this.trayShares[slot]), share * share);
       const passingX = x + this.sidesteps[slot] * easeInOut(clampShare(share / SIDESTEP_SHARE));
       this.landings[slot] = { x: passingX, offset: passingX - butler.x, y, angle };
-      return { x: passingX, y, angle, depth: this.trayShares[slot] > 0.5 ? DEPTHS.falling : DEPTHS.missed };
+      // 瓷器只在不碰到管家的时候换到他的前面或者后面
+      const isClear = BUTLER_PARTS.every(({ halfWidth, top }) => y + TILTED_CHINA.below < top || Math.abs(passingX - butler.x) > halfWidth + TILTED_CHINA.halfWidth);
+      if (isClear) this.isInFront[slot] = this.trayShares[slot] > 0.5;
+      return { x: passingX, y, angle, depth: this.isInFront[slot] ? DEPTHS.falling : DEPTHS.missed };
     }
     if (state === 'caught') {
       const landing = this.landings[slot];

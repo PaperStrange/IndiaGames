@@ -57,7 +57,9 @@ const LONGEST_CHINA_SECONDS = Math.ceil(TUNING.rockingSeconds + TUNING.fallingSe
 // 接住的瓷器在 caught 的最后这么多秒里可以离开托盘
 const RETURNING_SECONDS = 0.35;
 // 从旁边经过管家的瓷器最多离开自己的位置这么远
-const LARGEST_SIDESTEP = 56;
+const LARGEST_SIDESTEP = 110;
+// 瓷器的底部在这个高度的时候到了托盘与手套的旁边
+const TRAY_TOUCH_Y = 525;
 // 管家抛回去的瓷器最多比它站着的时候高这么多
 const HIGHEST_TOSS = 20;
 
@@ -713,6 +715,54 @@ async function checkButler(browser) {
   await page.close();
 }
 
+// 管家站在掉落的瓷器的旁边 offset 远，过了 leaveAfter 步才向外跑开，所以它碎掉。
+// 瓷器只在不碰到他的时候换到他的前面或者后面；从托盘的高度到地面，它不碰到他。
+// 掉落一共 48 步。最后几步里瓷器已经到了托盘的边上，那时才离开的时候它擦过托盘，所以这里最晚的是第 40 步
+const LATE_EXITS = [
+  { offset: 0, leaveAfter: [14, 18, 22, 26] },
+  { offset: 50, leaveAfter: [20, 26, 30, 34] },
+  { offset: 80, leaveAfter: [26, 32, 38, 40] },
+];
+async function checkLateExits(browser, { offset, leaveAfter: exits }) {
+  const { page, stepper, hold, walkTo, untilChina } = await openDuel(browser, `late exits from ${offset} beside the piece`);
+  const { step } = stepper;
+  const place = 2;
+  const placeX = slotX(place, TUNING);
+  await walkTo(0, placeX);
+  const readPiece = () =>
+    page.evaluate((slot) => {
+      const play = window.game.scene.getScene('play');
+      const { y, depth } = play.chinaImages[slot];
+      return { y, isInFront: depth > play.tray.depth, sharedPixels: window.countSharedPixels(slot), state: window.describeRound().china[slot].state };
+    }, place);
+  for (const [index, leaveAfter] of exits.entries()) {
+    const side = index % 2 === 0 ? 1 : -1;
+    const lateTouches = [];
+    await walkTo(1, placeX + side * offset);
+    await hold(new Set([CAT_KEYS.act]));
+    await untilChina(place, 'falling');
+    await hold(new Set());
+    await step(leaveAfter);
+    await hold(new Set([side > 0 ? BUTLER_KEYS.right : BUTLER_KEYS.left]));
+    const at = `the butler leaves from ${offset} beside the piece after ${leaveAfter} steps`;
+    let now = await readPiece();
+    while (now.state === 'falling') {
+      const before = now;
+      await step();
+      now = await readPiece();
+      if (now.state !== 'falling') break;
+      if (now.isInFront !== before.isInFront) assert.equal(now.sharedPixels, 0, `${at}: the piece changes between front and behind while it touches him, at y ${now.y.toFixed(0)}`);
+      if (now.y > TRAY_TOUCH_Y) lateTouches.push(now.sharedPixels);
+    }
+    assert.equal(now.state, 'empty', `${at}: it breaks`);
+    assert.ok(lateTouches.length > 0 && lateTouches.every((count) => count === 0), `${at}: from the height of the tray down it touches nothing of him (${lateTouches.join(' ')} shared pixels)`);
+    await hold(new Set());
+    await untilChina(place, 'standing');
+    await step(secondsToSteps(1));
+  }
+  await page.close();
+}
+
 async function checkPause(browser) {
   const { page, stepper, hold, read, untilAllRest } = await openDuel(browser, 'pause');
   const { step, waitForScene } = stepper;
@@ -1247,6 +1297,10 @@ const STEPPED_PARTS = {
   win: checkCatWins,
   rush: checkRush,
   butler: checkButler,
+  exits: async (browser) => {
+    await Promise.all(LATE_EXITS.map((exits) => checkLateExits(browser, exits)));
+    passed('the butler runs out from under a falling piece at twelve moments: it keeps its side of him while they touch, and it lands clear of his tray');
+  },
   pause: checkPause,
   sound: checkSound,
   node: checkSameRoundInNode,
