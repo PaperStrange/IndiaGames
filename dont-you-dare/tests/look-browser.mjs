@@ -12,7 +12,7 @@ import { LOCALES } from '../src/locales.js';
 import { GAME_LOOK_ID, LOOKS } from '../src/looks/index.js';
 import { PLAYER_ROLES } from '../src/modes.js';
 import { FIELD_TEXTURES, MARK_TEXTURES, ROLE_TEXTURES, SIGN_TEXTURES, THING_TEXTURES } from './game.mjs';
-import { FLOORS, LARGEST_REACH, measureFigure, measureMark, measureText, outlineOverlap } from './look-measures.mjs';
+import { FLOORS, LARGEST_REACH, measureFigure, measureMark, measureText, shapeOf, shapeOverlap } from './look-measures.mjs';
 import { openStepped, watch } from './page.mjs';
 import {
   assertBuildIsCurrent,
@@ -198,27 +198,33 @@ const readTexts = (page, sceneKey, onlyPassing) =>
   );
 
 // 场地上的每一个图形，返回 { players, marks, others }，每一项的形状见 readEach，players 与 marks 的每一项还有玩家的编号 player。
-// 量图形的那一刻，文字、图标与其余的图形都藏起来，底色是 look 画出的背景；标记的下面是 listFigures 给出的 under 与它四周的背景
-const readFigures = (page) =>
-  page.evaluate((signs) => {
-    const { players, marks, others } = window.listFigures();
-    const isOverField = (object) => object.type === 'Text' || (object.type === 'Image' && signs.includes(object.texture.key));
-    const overField = window.game.scene.getScene('play').children.list.filter((object) => isOverField(object) && !players.includes(object));
-    const present = players.flatMap((object, player) => (object === null ? [] : [{ object, player, under: [] }]));
-    const read = window.readEach(
-      [
-        ...present,
-        ...marks.map(({ object, under }) => ({ object, under: [under] })),
-        ...others.map((object) => ({ object, under: [] })),
-      ],
-      overField,
-    );
-    return {
-      players: present.map(({ player }, index) => ({ player, ...read[index] })),
-      marks: marks.map(({ player }, index) => ({ player, ...read[present.length + index] })),
-      others: read.slice(present.length + marks.length),
-    };
-  }, signTextures);
+// 量图形的那一刻，文字、图标与其余的图形都藏起来，底色是 look 画出的背景；标记的下面是 listFigures 给出的 under 与它四周的背景。
+// known 是已经量过的 texture，{ players: [每个玩家的], others }：只返回其余的图形。没有写出 known 时返回全部
+const readFigures = (page, known = { players: [[], []], others: [] }) =>
+  page.evaluate(
+    ([signs, { players: knownOfPlayers, others: knownOthers }]) => {
+      const { players, marks, others } = window.listFigures();
+      const isOverField = (object) => object.type === 'Text' || (object.type === 'Image' && signs.includes(object.texture.key));
+      const overField = window.game.scene.getScene('play').children.list.filter((object) => isOverField(object) && !players.includes(object));
+      const isNew = (object, textures) => !textures.includes(object.texture.key);
+      const present = players.flatMap((object, player) => (object === null || !isNew(object, knownOfPlayers[player]) ? [] : [{ object, player, under: [] }]));
+      const measured = others.filter((object) => isNew(object, knownOthers));
+      const read = window.readEach(
+        [
+          ...present,
+          ...marks.map(({ object, under }) => ({ object, under: [under] })),
+          ...measured.map((object) => ({ object, under: [] })),
+        ],
+        [...overField, ...[...players, ...others].filter((object) => object !== null)],
+      );
+      return {
+        players: present.map(({ player }, index) => ({ player, ...read[index] })),
+        marks: marks.map(({ player }, index) => ({ player, ...read[present.length + index] })),
+        others: read.slice(present.length + marks.length),
+      };
+    },
+    [signTextures, known],
+  );
 
 // 正在进行的一局里画着的内容：players[index] 是玩家 index 的 texture，看不见的玩家是 null；others 是场地上其余图形的 texture；
 // passings 是每一段经过图形的文字与它下面的每一个图形，每一项写成 "+10 over mote"，图形的中心在笔画的下面时写成
@@ -296,12 +302,9 @@ const readFigure = (page, textureKey) =>
 
 // 猫的每个 texture 与管家的外形有多像，每一项是 { pair, overlap }
 async function measureOverlaps(page) {
-  const { cat, butler } = ROLE_TEXTURES;
-  const overlaps = [];
-  for (const one of cat) {
-    for (const other of butler) overlaps.push({ pair: `${one}/${other}`, overlap: outlineOverlap(await readFigure(page, one), await readFigure(page, other)) });
-  }
-  return overlaps;
+  const readShapes = (textures) => Promise.all(textures.map(async (texture) => ({ texture, shape: shapeOf(await readFigure(page, texture)) })));
+  const [cats, butlers] = [await readShapes(ROLE_TEXTURES.cat), await readShapes(ROLE_TEXTURES.butler)];
+  return cats.flatMap((one) => butlers.map((other) => ({ pair: `${one.texture}/${other.texture}`, overlap: shapeOverlap(one.shape, other.shape) })));
 }
 
 // 每一个场地上的 texture 画在 look 的每一种颜色上，量出它对这块颜色的对比度。
@@ -316,7 +319,7 @@ async function measureOnInks(page, textures) {
           const image = window.game.textures.get(key).getSourceImage();
           const canvas = new OffscreenCanvas(image.width + 2 * margin, image.height + 2 * margin);
           const context = canvas.getContext('2d');
-          const read = () => Array.from(context.getImageData(0, 0, canvas.width, canvas.height).data);
+          const read = () => new Uint8Array(context.getImageData(0, 0, canvas.width, canvas.height).data);
           context.fillStyle = fill;
           context.fillRect(0, 0, canvas.width, canvas.height);
           const ground = read();
@@ -354,8 +357,8 @@ async function measureLook(browser, look) {
     }
   };
 
-  const measureFigures = async (page) => {
-    const figures = await readFigures(page);
+  const measureFigures = async (page, { onlyNew = false } = {}) => {
+    const figures = await readFigures(page, onlyNew ? { players: players.map((contrasts) => [...contrasts.keys()]), others: [...things.keys()] } : undefined);
     for (const { player, texture, box, shown, ground } of figures.players) keepLowest(players[player], texture, measureFigure(shown, ground, box));
     for (const { player, texture, box, shown, ground } of figures.marks) keepLowest(marks[player], texture, measureMark(shown, ground, box));
     for (const { texture, box, shown, ground } of figures.others) keepLowest(things, texture, measureFigure(shown, ground, box));
@@ -399,7 +402,7 @@ async function measureLook(browser, look) {
       for (const { act } of CHECKED_KEYS) await page.keyboard.press(act);
       await step();
       await measureFigures(page);
-      // 每隔一段时间量一次图形与文字，场地上出现还没有量过的图形时也量一次。
+      // 每隔一段时间量一次图形与文字，场地上出现还没有量过的图形时只量那个图形。
       // 得分这样的文字第一次出现、第一次碰到一种图形、这种图形的中心第一次到了笔画下面的时候，单独量这样的文字
       const measuredPassings = new Set();
       let stepsLeft = 0;
@@ -410,14 +413,12 @@ async function measureLook(browser, look) {
         if (shown === null) return;
         const showsNewFigure =
           shown.players.some((texture, index) => texture !== null && !players[index].has(texture)) || shown.others.some((texture) => !things.has(texture));
-        const isMoment = stepsLeft <= 0 || showsNewFigure;
+        const isMoment = stepsLeft <= 0;
         const showsNewPassing = shown.passings.some((passing) => !measuredPassings.has(passing));
-        if (!isMoment && !showsNewPassing) return;
         for (const passing of shown.passings) measuredPassings.add(passing);
-        await measureTexts(page, 'play', `during a round, ${lang}`, { onlyPassing: !isMoment });
-        if (!isMoment) return;
-        stepsLeft = STEPS_BETWEEN_MOMENTS;
-        await measureFigures(page);
+        if (isMoment || showsNewPassing) await measureTexts(page, 'play', `during a round, ${lang}`, { onlyPassing: !isMoment });
+        if (isMoment || showsNewFigure) await measureFigures(page, { onlyNew: !isMoment });
+        if (isMoment) stepsLeft = STEPS_BETWEEN_MOMENTS;
       });
     };
 
@@ -594,17 +595,18 @@ async function checkTiltedImages(browser) {
   await page.close();
 }
 
-const browser = await chromium.launch();
+// 一个 browser 的全部页面由同一个进程画出来，所以两项慢的测量各用自己的 browser
+const [browser, browserOfBreaks] = await Promise.all([chromium.launch(), chromium.launch()]);
 try {
   await checkTiltedImages(browser);
   const problems = [];
   for (const look of lookIds) {
-    const [measures, breaks] = await Promise.all([measureLook(browser, look), measureBreaks(browser, look)]);
+    const [measures, breaks] = await Promise.all([measureLook(browser, look), measureBreaks(browserOfBreaks, look)]);
     problems.push(...report(look, measures), ...reportBreaks(look, breaks));
   }
   assert.equal(problems.length, 0, `${problems.length} measures of the looks lie outside their limits:\n${problems.join('\n')}`);
   const seconds = ((performance.now() - startedAt) / 1000).toFixed(1);
   console.log(`\nlook checks passed for ${lookIds.join(', ')} (${checkedLocales.join(', ')}) in ${seconds} seconds`);
 } finally {
-  await browser.close();
+  await Promise.all([browser.close(), browserOfBreaks.close()]);
 }

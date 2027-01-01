@@ -57,17 +57,24 @@ function changesIn(first, second, area) {
   return changes;
 }
 
-// mask 里每个像素向四周扩大 reach 个像素，mask 是 0 与 1 的 Uint8Array
+// mask 里每个像素向四周扩大 reach 个像素，mask 是 0 与 1 的 Uint8Array。
+// 八个邻居都在 mask 里的像素不用扩大：它够得着的地方，mask 边缘上的像素离得更近
 function grow(mask, { width, height }, reach) {
+  const isInner = (index, x, y) =>
+    x > 0 && y > 0 && x < width - 1 && y < height - 1 &&
+    mask[index - 1] && mask[index + 1] &&
+    mask[index - width - 1] && mask[index - width] && mask[index - width + 1] &&
+    mask[index + width - 1] && mask[index + width] && mask[index + width + 1];
   const offsets = [];
   for (let y = -reach; y <= reach; y += 1) {
     for (let x = -reach; x <= reach; x += 1) if (Math.hypot(x, y) <= reach) offsets.push({ x, y });
   }
-  const grown = new Uint8Array(mask.length);
+  const grown = new Uint8Array(mask);
   mask.forEach((isSet, index) => {
     if (!isSet) return;
     const x = index % width;
     const y = (index - x) / width;
+    if (isInner(index, x, y)) return;
     for (const offset of offsets) {
       const [toX, toY] = [x + offset.x, y + offset.y];
       if (toX >= 0 && toY >= 0 && toX < width && toY < height) grown[toY * width + toX] = 1;
@@ -182,17 +189,27 @@ export function overlapDepth(first, second) {
 
 // 两个图形的外形有多像：外框的中心放在一起，两个外形共有的面积除以合起来的面积。1 是完全相同。
 // 每个图形是 { width, height, mask }，mask 说明见 outlineOf
-export function outlineOverlap(first, second) {
-  const [firstShape, secondShape] = [first, second].map((figure) => {
-    const outline = outlineOf(figure.mask, figure);
-    const points = [];
-    outline.forEach((isInside, index) => {
-      if (isInside) points.push({ x: index % figure.width, y: Math.floor(index / figure.width) });
-    });
-    if (points.length === 0) throw new Error('a figure has no outline');
-    const middle = (values) => Math.round((Math.min(...values) + Math.max(...values)) / 2);
-    const centre = { x: middle(points.map(({ x }) => x)), y: middle(points.map(({ y }) => y)) };
-    return new Set(points.map(({ x, y }) => `${x - centre.x},${y - centre.y}`));
+export const outlineOverlap = (first, second) => shapeOverlap(shapeOf(first), shapeOf(second));
+
+// 一个图形的外形里的每一点，从外形的中央算起。两个外形可以用 shapeOverlap 比较很多次，外形只算一次
+const SHAPE_ROW = 4096;
+export function shapeOf(figure) {
+  const outline = outlineOf(figure.mask, figure);
+  const points = [];
+  outline.forEach((isInside, index) => {
+    if (isInside) points.push({ x: index % figure.width, y: Math.floor(index / figure.width) });
   });
-  return firstShape.intersection(secondShape).size / firstShape.union(secondShape).size;
+  if (points.length === 0) throw new Error('a figure has no outline');
+  const middleOf = (key) => {
+    let [least, most] = [Infinity, -Infinity];
+    for (const point of points) [least, most] = [Math.min(least, point[key]), Math.max(most, point[key])];
+    return Math.round((least + most) / 2);
+  };
+  const centre = { x: middleOf('x'), y: middleOf('y') };
+  return new Set(points.map(({ x, y }) => (y - centre.y) * SHAPE_ROW + x - centre.x));
+}
+
+export function shapeOverlap(first, second) {
+  const shared = first.intersection(second).size;
+  return shared / (first.size + second.size - shared);
 }
