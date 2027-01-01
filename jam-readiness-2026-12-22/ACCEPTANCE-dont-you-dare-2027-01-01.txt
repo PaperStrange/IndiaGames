@@ -1,0 +1,417 @@
+=== six leftovers ===
+{
+ "items": [
+  {
+   "item": "1. The cat's feet are hidden while she pushes",
+   "found": true,
+   "what_the_frames_show": "I see the seated cat with two round feet on the shelf. In the step in which the push begins she changes to a picture with a closed curve under the body and no feet. She leans 5 degrees and one front leg bends down to the side of the china. Behind the teapot and the vase the missing feet are covered by the china. At the bowl, the lowest piece, the whole lower curve is in view and she reads as a cat lying low behind the bowl. I see no cut edge and no stump. When she pushes from the right, a thin strip of wall shows between her body and the shelf.",
+   "measured": "Device scale 2, 10 push positions at the pieces 1, 2, 4 and 6. Lowest pixel of the cat: y 309 while she sits, y 296 in the first step of a push from the left or from behind, y 294 from the right. The shelf begins at y 298, so the gap to the shelf is 1 unit, and 3 units from the right. The change takes one step (17 ms). The pushing picture stays as long as the key is held, at most 1.75 s until the piece drops; one push in a round on the game's own clock lasted 1.75 s of game time. Colours: outline #c6ff1a, body #0c0c0c.",
+   "frames": [
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/push-s5-behind.png",
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/push-s5-left.png",
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/push-s0-right.png",
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/push-s3-left.png",
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/face-cat-push.png",
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/face-cat-stand.png"
+   ],
+   "a_guest_notices_at_normal_speed": "only when told",
+   "reads_as_broken_or_unpleasant": false,
+   "gate_point_it_touches": "(6) feet that agree with the ground: no foot slides or floats in view, but sitting changes to pushing in one step, without a way between the two.",
+   "smallest_repair": "Lower the pushing body by 3 units when she pushes from the right, so that her outline meets the shelf on both sides.",
+   "advice": "leave as it is",
+   "why": "I expect the eye to be on the paw and on the piece that begins to move. The pose reads as a cat crouching behind the china, which fits what she does."
+  },
+  {
+   "item": "2. Shards up to 32 units beside the landing place",
+   "found": true,
+   "what_the_frames_show": "I see the lime piece over its black shadow, then a row of six white shards on the same spot with a small burst of white chips, a shake of the picture and the word SMASH! above. The row is wider than the piece was, so it covers the landing place each time. Repeated breaks at one place grow into a wider heap.",
+   "measured": "Six breaks measured. The middle of the shard row lies -25, +12, -1, -14, +23 and +10 units from the slot's centre. Between the centres of the visible pixels the distance is 1 value of 7.6 at least and 36.7 at most, so a little more than the 32 that the session named. The row is 121 to 129 units wide and the piece 77 to 93 wide. They share 73 to 92 units of width each time, at least 83% of the piece. The shards stay until the end of the round.",
+   "frames": [
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/shards-0-before.png",
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/shards-0-after.png",
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/shards-0-after12.png",
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/shards-room.png"
+   ],
+   "a_guest_notices_at_normal_speed": "no",
+   "reads_as_broken_or_unpleasant": false,
+   "gate_point_it_touches": "(4) no gap between the contact and its result: none shows, because the shards always lie across the landing place.",
+   "smallest_repair": "Halve the sideways shift of the shard rows (from a range of 50 units to 25).",
+   "advice": "leave as it is",
+   "why": "China that breaks scatters. The shift also keeps several breaks at one place from lying exactly on each other, and the growing heap tells the round."
+  },
+  {
+   "item": "3. The butler's mouth can read as a chin beard",
+   "found": true,
+   "what_the_frames_show": "Enlarged four times. Calm: I see a moustache with a short smile below it, and it reads as a smile. Proud: closed happy eyes and a wider smile, clear. Alarmed: I see round eyes that look up, a moustache whose ends curl up, and one small filled black dot between the moustache and the chin. That dot reads as a small chin beard to me, and I see no open mouth. The mood can still be named from the eyes: startled, looking up at the china. The face is friendly and a little silly, and I see nothing creepy in it. The same dot stands on the result screen when the cat wins.",
+   "measured": "Alarmed mouth: about 8 units wide and 6 high, filled #0c0c0c. Moustache: 32 units wide. Each round eye: 20 units wide with its ring. White between moustache and mouth: 4 units; between mouth and chin line: 2 units. No mark on the face is larger than an eye. In a round where the cat pushed without pause and the butler stood idle, the alarmed face showed in 138 of 176 samples (78%), so it is the face a guest sees most.",
+   "frames": [
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/face-butler-alarm.png",
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/face-butler-alarm-walk-left.png",
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/face-butler-calm.png",
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/face-butler-proud.png",
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/reach-alarm.png",
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/over-cat-won.png"
+   ],
+   "a_guest_notices_at_normal_speed": "yes",
+   "reads_as_broken_or_unpleasant": false,
+   "gate_point_it_touches": "(5) a clear mouth: the alarmed face misses this part by the letter. The other parts of (5) hold in all three moods.",
+   "smallest_repair": "Draw the alarmed mouth as an open oval about 12 units wide and 9 high, with a black ring and a lime or violet inside, and raise the moustache by 3 units to make room for it.",
+   "advice": "repair in the game's next step",
+   "why": "A guest sees a butler with a moustache and a small beard, which is a complete and pleasant figure, and the eyes carry the alarm. It loses a joke and breaks nothing. A change to the most visible face an hour before the owner plays would need the whole check of faces again."
+  },
+  {
+   "item": "4. His hair is black on stage and lilac in the top row",
+   "found": true,
+   "what_the_frames_show": "I see black hair on the title screen, on the stage and on the large figure of the result screen, and lilac hair on the small head beside the clock. The result screen shows both at once: the black-haired butler at the right and a lilac-haired head beside the line of the next butler. Brows, moustache, side parting and ears are the same, so I recognise him.",
+   "measured": "Hair on stage #0c0c0c, in the top row #b594ff, read from the figures' pixels. The head in the top row is drawn 62 units high and stays for the whole round. Contrast: lilac on the black band 8.05:1, lilac on the plum floor of the result screen 3.57:1, black on that plum 2.25:1. Black hair without an outline would vanish on the black band.",
+   "frames": [
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/face-hud-butler.png",
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/face-butler-calm.png",
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/over-butler-won-prompt.png",
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/00-title.png"
+   ],
+   "a_guest_notices_at_normal_speed": "only when told",
+   "reads_as_broken_or_unpleasant": false,
+   "gate_point_it_touches": "(10) in part: the head is a sign that stands for the figure, and its hair differs from the figure.",
+   "smallest_repair": "Draw the small head with black hair and the white outline that the figure on stage already has, as the cat's small head keeps her lime outline.",
+   "advice": "repair in the game's next step",
+   "why": "The head stands beside the clock and nobody needs it to play. On the result screen a guest can see two hair colours for one man, which is a small untidiness and no fault of the game."
+  },
+  {
+   "item": "5. Two neighbouring \"SMASH! ×2\" overlap for a third of a second",
+   "found": true,
+   "what_the_frames_show": "I see two lime plates side by side under the shelf. The upper one covers the end of the other, and the digit 2 of the left plate is cut through. With a delay between the two breaks, the first plate is already half transparent and the new one lies over it or under it. In the last ten seconds this reads as a pile of two hits.",
+   "measured": "Each plate is 224 units wide and the places are 192 apart, so they share 32 units, 14% of a plate. Breaks 17 steps apart: 23 steps, 0.38 s. Breaks at the same moment: 40 steps, 0.67 s, of which 36 steps with both plates above 30% opacity. This is longer than the third of a second that the session named. In the rules model with computer players it happened 3 times in 1,200 rounds. SMASH! without ×2 is 172 wide and cannot overlap itself. By calculation from the widths, SMASH! ×2 beside CAUGHT! (203 wide) would share about 21 units; I did not capture that pair.",
+   "frames": [
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/smash-d17-38.png",
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/smash-d17-43.png",
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/smash-d0-59.png"
+   ],
+   "a_guest_notices_at_normal_speed": "only when told",
+   "reads_as_broken_or_unpleasant": false,
+   "gate_point_it_touches": "(3) nothing covers a fifth of another text for longer than a second: it stays inside the limit, with 14% for at most 0.67 s.",
+   "smallest_repair": "Fit every word of an event to a plate of at most 184 units, which the function fitWidth in the game already does for other texts.",
+   "advice": "repair in the game's next step",
+   "why": "It is rare, short and stays inside the gate. It belongs in the next step because the owner named overlaid text as one of the things that spoiled the evening of 30 December, and the repair is small."
+  },
+  {
+   "item": "6. China grazes the end of the tray for 1 or 2 steps when he leaves in the last 4 of 48",
+   "found": true,
+   "what_the_frames_show": "The butler stands at the edge of his reach and the key goes down 2, 3 or 4 steps before the landing. I see the cup against his glove and the end of the tray, and in the next picture it is broken on the floor. With 2 steps the last picture shows the cup clearly over his hand, so the picture shows a touch and the rule counts a miss. I also see a second thing that the session did not name: the last picture of the falling cup hangs at about tray height, and the shards then lie on the floor below it without the last part of the fall.",
+   "measured": "Butler 80 units beside the piece, both sides, cup and jug. Leaving 1 step before: caught. 2 steps: broken, 1 step of contact, tray 121 to 203 pixels (up to 27 by 11 units), body up to 236. 3 steps: up to 2 steps, tray 12 to 45 pixels. 4 steps: up to 2 steps at the cup, none at the jug. 5 steps: 1 pixel of the tray and up to 11 of the body. 6 or 8 steps: no contact. One step is 17 ms. Last picture of the piece: 42 to 52 units above the floor, where an ordinary fall ends about 10 above it. Rules model with computer players: a miss with a turn away in the last 4 steps came 27 to 45 times in 300 rounds, about once in 7 to 11 rounds.",
+   "frames": [
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/strip-graze-right.png",
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/fallD-s2R-n80-k2-t01.png",
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/fallD-s2R-n80-k3-t02.png",
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/fallD-s2R-n80-k4-t02.png",
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/fallD-s4R-n80-k2-t01.png"
+   ],
+   "a_guest_notices_at_normal_speed": "only when told",
+   "reads_as_broken_or_unpleasant": false,
+   "gate_point_it_touches": "(4) no hit in the picture where the rule sees a miss: missed by the letter for 17 to 33 ms in this one case.",
+   "smallest_repair": "Let the rule count a catch when the tray was in reach at any of the last 5 steps before the landing, so that the picture and the rule agree.",
+   "advice": "repair in the game's next step",
+   "why": "The contact lasts one or two pictures and is followed at once by the shake, the burst and the word. I expect that a guest may say \"I had that one!\" now and then, and hardly as a complaint about a fault. The good repair changes a rule, so the balance tables and the browser checks have to run again, which does not fit the hour before the owner plays."
+  },
+  {
+   "item": "7. For the owner's eye: does china that swings aside from a butler who leaves late feel fair",
+   "found": true,
+   "what_the_frames_show": "The butler stands under the falling cup and walks away. I see the cup slide sideways in the opposite direction while it falls, past the end of the tray, and break with a clear gap beside him. In single pictures it looks as if the cup dodged him. In order, his walk and the widening gap tell that he left.",
+   "measured": "Standing 40 units beside the piece: leaving 8 steps before the landing is still a catch; leaving 10 or 12 steps before gives a sideways slide of 67 units, most of it within 5 steps (83 ms), and no contact. Standing exactly below: leaving 16 steps before gives a slide of 88 to 96 units, 24 steps before 43 to 51. The fastest slide is 960 units a second in the source; the butler walks 340. Rules model with computer players: a miss with a turn away in the last 9 steps came 47 to 107 times in 300 rounds, about once in 3 to 6 rounds.",
+   "frames": [
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/strip-leave10.png",
+    "/home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/strip-arrive-and-centre.png"
+   ],
+   "a_guest_notices_at_normal_speed": "not checked",
+   "reads_as_broken_or_unpleasant": false,
+   "gate_point_it_touches": "(4): the gap in the picture agrees with the miss in the rule whenever he leaves 6 or more steps before the landing.",
+   "smallest_repair": "The same grace in the rule as in item 6: a late departure counts as a catch, so the fastest slides disappear.",
+   "advice": "leave as it is",
+   "why": "The picture tells the truth about who missed, and the player pressed the key that led him away. Whether it feels fair is a feeling of a person with the key in hand. The owner can test it in the ten minutes: as butler, stand under a falling piece and walk away at the last moment, three times."
+  }
+ ],
+ "other_things_seen": [
+  "My verdict for this part: none of these leftovers is a reason to send the file back before the owner plays. By the letter of the gate, two miss a point: item 3 (a clear mouth in the alarmed face, point 5) and item 6 (contact for 17 to 33 ms, point 4).",
+  "Late arrival, the mirror of item 6, which the session did not name. A butler who stands 105 units away and presses toward the piece in the last 4 to 6 steps gets the catch, while the cup is drawn with its foot 14 to 24 units below the top of the tray and across its end for 3 to 5 steps (up to 939 pixels shared with the tray). Then it lifts onto the tray within 0.2 s. It reads as a generous catch. In the rules model a turn toward the piece in the last 4 steps came 0 to 4 times in 300 rounds. Frames: /home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/strip-arrive-and-centre.png, top row.",
+  "While a piece falls toward a butler who stands below it, it passes in front of his face for some steps. It belongs to the catch and lasts far less than a second. Frame: /home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/strip-leave10.png, first two pictures.",
+  "One of the eight running pictures of the butler shows both shoes stacked at one place, so that he stands on a narrow post. It lasts about 3 steps (47 ms) in a run. Frame: /home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/real-solo-push.png.",
+  "The shake at a break moves the picture by up to about 15 units, and the cat's small head is then cut by the left edge for an instant. Frame: /home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/smash-d0-59.png.",
+  "The title screen, the intro of a round and both result screens show no text on a face and no cut title in the frames I looked at (English, 1280 by 720, device scale 2). The cat's glad face and her sulking face can both be named at once. Frames: 00-title.png, 01-intro.png, over-cat-won.png and over-butler-won-prompt.png in /home/user/IndiaGames/.scratch/dyd-accept/leftovers/frames/.",
+  "No page error and no console error was reported in the runs that printed them (the first probe, the faces, the late departures, the cat's win and the solo round). The SHA-256 of the file is still 63258acc…908e9 after my runs, and git status shows no change in the repository."
+ ],
+ "not_checked": [
+  "No person looked at anything. Every answer about what a guest notices is my expectation from frames and measured times.",
+  "Normal speed with my own eye: I saw still frames only. Times come from the steps of the game (60 a second). This machine has no graphics card and other programs loaded it, so a round on the game's own clock ran at about half speed (8.7 s of the game in 15.8 s).",
+  "Most measurements ran with the clock of the page driven by my script through the game's own loop, with real key events. One solo round ran on the game's own clock.",
+  "The numbers of how often something happens come from the rules and computer players of the commit, 300 rounds for each of four pairs of plans, first-round rules only. People can play differently.",
+  "Item 5 in Japanese and Simplified Chinese: the width of the words there was not measured, and neither was the pair SMASH! ×2 beside CAUGHT! in a picture.",
+  "Item 6 was measured at the cup and the jug with the butler 80 units away, and item 7 at the cup. The other pieces, other distances and the round with the cushion were not measured.",
+  "The third round (Soft Landing), the pause screen, the sound and any other window size or screen were not part of my look.",
+  "Of docs/knowledge/art-direction.md I read only the opening of the owner's cards that a search returned, not the whole file. No card was written."
+ ]
+}
+=== cold look ===
+{
+ "glance": [
+  {
+   "second": 1,
+   "what_this_is": "A cheeky cat game called Don't You Dare!, with a big black cat pushing a cup off a shelf.",
+   "who_is_there": "A smug black cat in the centre, the same cat at lower left as P1, and a small butler with a moustache and a tray at lower right as P2.",
+   "what_i_do": "Pick 1 player or 2 players, then press Space (and Enter). The keys stand beside each figure. The screen does not say which key picks 1 player. I clicked it and it worked, and the 1 key works too.",
+   "how_it_feels": "Funny, bold, mischievous and clean. No skull, wound, dead, broken or creepy came to mind.",
+   "frame": "/home/user/IndiaGames/.scratch/dyd-accept/cold-look/frames/first/s01.png"
+  },
+  {
+   "second": 5,
+   "what_this_is": "The same picture: the cat is about to drop the cup and looks me in the eye.",
+   "who_is_there": "The cat and the butler. The cat's mood is smug. The small butler's mood is polite and a little worried.",
+   "what_i_do": "The pulsing line says 'Both press to start', so each of us presses the lime key.",
+   "how_it_feels": "Confident and friendly, but it is a still poster. Between second 1 and second 5 only the line at the bottom changed.",
+   "frame": "/home/user/IndiaGames/.scratch/dyd-accept/cold-look/frames/first/s05.png"
+  },
+  {
+   "second": 10,
+   "what_this_is": "Still the title screen: cat against butler.",
+   "who_is_there": "The same cat and butler.",
+   "what_i_do": "Press Space and Enter. I can guess that the cat pushes and the butler catches, and the next screen confirms it in words.",
+   "how_it_feels": "Inviting, with nothing unpleasant. I wait for the cat to blink or the cup to tip, and neither happens.",
+   "frame": "/home/user/IndiaGames/.scratch/dyd-accept/cold-look/frames/first/s10.png"
+  }
+ ],
+ "findings": [
+  {
+   "where": "Cat's round, on the shelf edge under the cat, at the moment a piece breaks",
+   "what": "A round mark with a bar (it reads as 'no') lands on top of the word SMASH! and covers the middle letters. It appears when the cat's player presses Space again right after the piece falls. The cat's outline shows through the ring, so it looks like a small grimacing face. The game says 'no' over the word that says I succeeded. Repair: show no such mark while a sign stands there, or place it clear of the sign.",
+   "measured": "1280 x 680 recording of a quiet machine. Sign box x 1012-1173, y about 318-372. Ring about 75 px wide, centred near x 1093, y 307. At 16003 ms, 173 of the 1091 dark letter pixels were painted lime, and the ring's black edge merges with the letters M, A and S. Shown from 15987 to 16237 ms (250 ms), and again on 'SMASH! x2' from 53402 to 53635 ms. It happened on 2 of the 5 smashes in my first round as the cat. I did not count it in the later, slower rounds.",
+   "frame": "/home/user/IndiaGames/.scratch/dyd-accept/cold-look/frames/cat1/c016020.jpg (enlarged: /home/user/IndiaGames/.scratch/dyd-accept/cold-look/crop-badge.png; second case: frames/cat1/c053402.jpg)",
+   "severity": "a guest sees it in the first two rounds and it reads as broken or unpleasant"
+  },
+  {
+   "where": "End of a round on the clock, under the sign 'The butler wins!'",
+   "what": "When the time runs out, a piece in the air stops in the air. In one round a bowl hung tilted across the winning butler's forehead and one eye while he smiled and the cat kept moving. In another round a cup stayed tilted at the shelf edge with its '!' still up. With a bowl it can pass for a hat. With the plate at the same height his face would be gone. Repair: let the piece finish its fall, or clear it, before the winner is shown.",
+   "measured": "Bowl box x 1041-1104, y 366-426 in the 1280 x 680 recording. Position and pixel count (1890) identical in every frame from 76644 to 77811 ms, so at least 1.1 s. The result screen stood at 78077 ms. Seen with a piece at the butler in 1 of 3 rounds that ended on the clock, and with a tilted cup in 1 more. The machine was under load in this round, so the duration on a quiet machine can differ. There the same sign stood for about 1 s.",
+   "frame": "/home/user/IndiaGames/.scratch/dyd-accept/cold-look/frames/two1/c077494.jpg (enlarged: /home/user/IndiaGames/.scratch/dyd-accept/cold-look/crop-end-bowl.png; the tilted cup: frames/match2/c143291.jpg)",
+   "severity": "a guest sees it in the first two rounds and it reads as broken or unpleasant"
+  },
+  {
+   "where": "Every catch in the middle of the tray",
+   "what": "The falling piece slides down in front of the butler's head and face before it reaches the tray at his waist. For a moment he has a plate for a face. After the catch the piece still covers his mouth, so the happy face of the best moment is partly hidden.",
+   "measured": "Plate caught at about 12.58 s of the quiet recording. Share of his white face still visible: 50 % at 12303 ms, 20 % at 12370 ms, 5 % at 12403 ms, 2 % at 12453-12487 ms, 50 % at 12553 ms. Half or more of the face is covered for about 250 ms. The same path shows with the jug at 14570-14787 ms.",
+   "frame": "/home/user/IndiaGames/.scratch/dyd-accept/cold-look/frames/cat1/c012487.jpg (sequence: /home/user/IndiaGames/.scratch/dyd-accept/cold-look/sheet-cat1-12060-12640-33-crop.png)",
+   "severity": "a guest may see it and it reads as a rough edge"
+  },
+  {
+   "where": "Opening of every round, before GO!",
+   "what": "After the start key the picture stands completely still while the texts are shown, and the keys do nothing. Cat and butler do not breathe or blink, there is no countdown, and the clock stands at 56. A guest who presses a key at once gets no answer and can think that the game hangs.",
+   "measured": "From 204 ms to 4104 ms no pixel changed by more than 40 of 255 (20 frames compared). GO! appears between 4220 and 4254 ms after the start key. I held Space from 3162 ms, and the cat's paw moved only at GO!.",
+   "frame": "/home/user/IndiaGames/.scratch/dyd-accept/cold-look/sheet-cat1-0-5000-250.png",
+   "severity": "a guest may see it and it reads as a rough edge"
+  },
+  {
+   "where": "Title screen, whole picture",
+   "what": "The large cat and the tilting cup never move, although the picture promises a push. Only the start line pulses.",
+   "measured": "Between seconds 1 and 5, and between 5 and 10, all changed pixels lie in the box x 1028-1530, y 1257-1307 of the 2560 x 1360 frame, which is the start line (0.2 % of the picture).",
+   "frame": "/home/user/IndiaGames/.scratch/dyd-accept/cold-look/frames/first/s10.png",
+   "severity": "a guest may see it and it reads as a rough edge"
+  },
+  {
+   "where": "Result after the cat wins, butler at lower left, and the butler after each smash",
+   "what": "The butler's mood when he loses cannot be named. His eyes look at the ceiling and his mouth is a small dot, the same face that he has while he watches a wobble. The cat has a clear sad face when it loses.",
+   "measured": "Butler about x 235-500, y 603-930 in the 2560 x 1360 frame. The face stays through the whole result screen. After the smash at 53402 ms he still looks up, and his usual face is back by 54485 ms.",
+   "frame": "/home/user/IndiaGames/.scratch/dyd-accept/cold-look/frames/match2/279753-result-butler-0.png",
+   "severity": "a guest may see it and it reads as a rough edge"
+  },
+  {
+   "where": "Result screen",
+   "what": "Nine text plates stand on one screen, and the line that says what to press next is the faintest of them while it pulses. I had to search for what to do. The plate 'Back to the title: T' runs into the black scalloped edge at the bottom.",
+   "measured": "Start line of the next round: contrast 3.72 to 1 in the dim phase and 5.35 to 1 in another frame, against black on white or lime around it. 'Back to the title: T' is a black plate at x 1020-1538, from y 1232 down, and the scallops begin near y 1297 of the 2560 x 1360 frame.",
+   "frame": "/home/user/IndiaGames/.scratch/dyd-accept/cold-look/frames/match2/153574-result-cat-0.png",
+   "severity": "a guest may see it and it reads as a rough edge"
+  },
+  {
+   "where": "Second result screen, next role of player 1",
+   "what": "The goal of the cat changes from 'break 12' to 'break 10' with no word about why. I expect a guest to read it as a mistake or not to notice it.",
+   "measured": "Plate 'Player 1 CAT: break 10 to win!' at x 255-1199, y 982-1085 of the 2560 x 1360 frame, after player 1 had lost two rounds. The first round said 'break 12 to win!'.",
+   "frame": "/home/user/IndiaGames/.scratch/dyd-accept/cold-look/frames/match2/279753-result-butler-0.png",
+   "severity": "a guest may see it and it reads as a rough edge"
+  },
+  {
+   "where": "Head of the butler beside the clock, and beside his plate on the result screen",
+   "what": "The small portrait has pale lilac hair, while the butler in play has black hair. At first sight it is another, older man.",
+   "measured": "Portrait about x 1243-1337, y 35-125 and figure's head about x 1022-1173, y 768-900 in the same 2560 x 1360 frame. Shown during the whole round.",
+   "frame": "/home/user/IndiaGames/.scratch/dyd-accept/cold-look/frames/two1/001882-opening-2x.png",
+   "severity": "only on a close look"
+  },
+  {
+   "where": "Opening of a round, left goal plate and butler",
+   "what": "The plate 'CAT: break 12 to win!' ends exactly where the butler's tray begins, so the two look stuck together. The hint plates at the bottom lie over the black scalloped edge and almost touch the end of the picture.",
+   "measured": "2560 x 1360 frame: plate ends at x 932, the white of the tray begins at x 940 with its black outline between them. Hint plate ends at y 1351 of 1360. Shown for 4.2 s.",
+   "frame": "/home/user/IndiaGames/.scratch/dyd-accept/cold-look/crop-opening.png",
+   "severity": "only on a close look"
+  },
+  {
+   "where": "Sign 'The cat wins!' over the shelf",
+   "what": "The sign covers the tip of the cat's tail and stands close beside its face. Lime on lime, the two melt together.",
+   "measured": "Sign begins at x 690 and the tail reaches about x 705 in the 1280 x 680 frame, so about 15 px of the tail tip lie under it. Recorded from 277119 to 278469 ms on a slowed machine.",
+   "frame": "/home/user/IndiaGames/.scratch/dyd-accept/cold-look/crop-catwins.png",
+   "severity": "only on a close look"
+  },
+  {
+   "where": "Signs SMASH!, CAUGHT! and GO! while they fade",
+   "what": "The signs turn see-through and muddy, and the shelf edge and its bracket show through the letters.",
+   "measured": "SMASH! fades from about 16103 to 16437 ms (about 330 ms). Contrast of letters to plate 4.16 to 1 at 16320 ms, and 3.27 to 1 for CAUGHT! at 13170 ms.",
+   "frame": "/home/user/IndiaGames/.scratch/dyd-accept/cold-look/sheet-cat1-15860-16460-33-crop.png",
+   "severity": "only on a close look"
+  },
+  {
+   "where": "Whole picture on a dense display",
+   "what": "Edges and letters are slightly blurred, because the picture is drawn smaller than it is shown.",
+   "measured": "Canvas of 1280 x 720 pixels shown at 1208.9 x 680 page pixels at device scale 2, so each drawn pixel covers about 1.9 screen pixels. Black bars of 35 page pixels stand at the left and the right.",
+   "frame": "/home/user/IndiaGames/.scratch/dyd-accept/cold-look/frames/first/s01.png",
+   "severity": "only on a close look"
+  }
+ ],
+ "best_at_first_sight": [
+  "The large cat that looks you in the eye while its paw tips the cup: the joke, the character and the rule in one picture. /home/user/IndiaGames/.scratch/dyd-accept/cold-look/frames/first/s01.png",
+  "One strong look: black, violet, lime and white with thick outlines. Cat, butler and the six china shapes can be told apart at once, and nothing looks creepy.",
+  "The butler's long arm that reaches up to steady a jug while he still balances a caught plate: funny and clear without a word. /home/user/IndiaGames/.scratch/dyd-accept/cold-look/frames/cat1/c013170.jpg"
+ ],
+ "verdict": "send it back",
+ "reason": "Things lie on other things at the payoff moments of a round, which is the kind of fault the owner named: a 'no' mark covers the word SMASH! (2 of 5 smashes in my first round as the cat), and a falling bowl stops across the winner's face for at least 1.1 s when the clock ends. The named repair is these two. The first screen and the opening texts can go to the guest as they are: clear, funny and free of anything unpleasant.",
+ "not_looked_at": [
+  "Sound and music: not heard, and whether sound starts was not checked.",
+  "Japanese and Chinese, the pause screen, mute, the volume keys, and the way back to the title with T.",
+  "The end of a whole match and any third round. I saw the result after one round and after two.",
+  "A full screen window, other window sizes, a projector, a phone or a tablet.",
+  "Smooth movement on a quiet machine beyond the first recorded round as the cat (75 s, about 26 frames per second). From about 21:15 UTC other programs filled the processor (load 18 to 98), so the full butler round and the two-player rounds ran at only a few to about 15 frames per second. I therefore report no finding about jumps or stutter from them.",
+  "How often the mark covers SMASH! when real people press the keys. My figure comes from one scripted round.",
+  "Two further two-player recordings (two2, two3) stopped with 12 and 13 seconds left on the clock, so their endings were not seen.",
+  "The event frames come from a recording at 1280 x 680. Only the title, menu, opening and result frames are at device scale 2.",
+  "The knowledge file on art direction was left unread, because it can hold cards on this game and the task asked for a cold look.",
+  "Whether the game is fun: only people can show that."
+ ]
+}
+=== count the leftovers ===
+{
+ "method": "I opened the exact delivered file (SHA-256 checked before the runs) from its file address in headless Chromium 1280x720 with motion on. A read-only recorder ran after every 1/60 s step and noted label boxes, the place of every falling piece, and the opaque pixels shared by piece, tray, butler and arm, taken from the game's own textures. Both seats were played by real Playwright key events chosen by scripted players (five from the game's own src/bots.js at commit d94e72b5, one restless butler and one \"neighbour\" cat of mine), and in solo the second seat was the game's own computer. The 597 main rounds were stepped with Date.now following the steps, as the game's own tests do, so key durations there are game time; 17 rounds ran on the game's own clock with sound at 45 to 60 frames a second and agree with them, allowing for the small N.\n\nOne departure: in the stepped rounds the AudioContext stayed suspended, because the audio threads took the whole machine. 39 rounds played with and without sound gave byte-identical records.\n\nThese are scripted players, so this is automated engineering evidence. It says nothing about what people find fair or fun. Scripts and raw records: /home/user/IndiaGames/.scratch/dyd-accept/measure/ (recorder.js, bots-entry.mjs, run-fast.mjs, run-real.mjs, analyse.mjs; quiet.jsonl, rocker-quiet.jsonl, pairs.jsonl, plain-ja.jsonl, real2.jsonl, real3.jsonl).",
+ "rounds_measured": 597,
+ "smash_labels": "ENGLISH, main set (N = 597 rounds, ten kinds of play):\n- Two \"SMASH! ×2\" overlap in 1 of 597 rounds (0.2%), for 583 ms. The boxes share 32.4 x 62.8 px, and both labels are at least half opaque for 450 ms of it.\n- Any two event labels overlap in 11 of 597 rounds (1.8%). Besides the one above: \"CAUGHT!\" with \"SMASH! ×2\" in 7 rounds (21.5 px wide, 517 to 650 ms), and \"SAVED!\" with \"SMASH! ×2\" in 3 rounds (0.9 px, 17 to 200 ms).\n- A round shows 0 to 3 labels with ×2, median 1.\n\nIT DEPENDS ON HOW THE CAT PLAYS. My cat that rocks one piece and then pushes its neighbour (N = 102 rounds) got two \"SMASH! ×2\" over each other in 8 rounds (7.8%; 11.1% with two people, 4.2% against the computer), each time 350 ms and 32.4 px. Any label pair overlapped in 29 of those 102 rounds (28.4%). A person could find this way of playing, so the realistic figure for the ×2 pair lies between \"almost never\" and about one round in ten.\n\nThe session's words \"a third of a second\" fit the neighbour cat (350 ms). The longest I saw was 583 ms for this pair and 650 ms for any pair.\n\nJAPANESE IS WORSE, and the list of leftovers does not name it:\n- Usual plays (N = 85): labels overlap in 14 rounds (16.5%), also without ×2. \"ガシャーン！\" with itself shares 45 px, with \"キャッチ！\" 33.5 px.\n- Neighbour cat (N = 44): 34 rounds (77%). Two \"ガシャーン！ ×2\" share up to 98 px.\n\nCHINESE: 0 overlaps in 42 rounds with the neighbour cat.\n\nBox widths come from this machine's fonts (Inter for English), so they will differ on the owner's computer.",
+ "china_and_tray": "Main set: N = 597 rounds, 9,509 falls, of which 4,952 were not caught (4,719 broke, 233 landed on the cushion).\n\n1. END OF THE TRAY (the leftover as named)\n- 31 of 4,952 uncaught pieces (0.6%), in 29 of 597 rounds (4.9%), about one round in twenty.\n- Duration: median 1 step (17 ms), three quarters at most 2 steps, longest 6 steps (100 ms). \"1 or 2 steps\" is right for most and too low for the worst.\n- Shared area: median 67 px, 90% at most 431 px, largest 716 px.\n- It is not limited to \"the last 4 of 48\". Of the 23 cases where he had been in reach during the fall, he left a median of 12 steps and up to 33 steps before the landing.\n- 25 pieces (0.5%), in 23 rounds (3.9%), still touch him or the tray in the last step before they break. To an eye these can look like a catch that did not count.\n- With the neighbour cat (N = 102) the tray graze rises to 24 rounds (23.5%).\n\n2. THE BUTLER HIMSELF (not named in the leftovers)\n- 270 uncaught pieces (5.5%) share pixels with his figure, in 208 of 597 rounds (34.8%).\n- Duration: median 7 steps (117 ms), 90% at most 13 steps (217 ms), longest 18 steps (300 ms).\n- Shared area: median 795 px, largest 4,573 px.\n- The piece is drawn in front of him. In most cases he stood under it or close by, then walked off while it was falling, so the piece crosses him and then moves aside.\n- Tray, butler and arm together: 306 pieces (6.2%), in 226 rounds (37.9%). For 100 ms or longer: 121 rounds (20.3%), 0.25 per round, so two or three times in ten rounds.\n\n3. SWINGING ASIDE\n- Any sideways swing: 1,056 pieces (21.3%), 1.8 per round, in 75.5% of rounds; median 32 px, largest 96 px.\n- He was in reach during the fall, left, and the piece was not caught: 500 pieces (10.1%), in 313 rounds (52.4%).\n- He left in the last 12 steps (200 ms) and the piece swung 30 px or more: 165 pieces, 0.28 per round, in 140 rounds (23.5%). By kind of play this runs from 15% of rounds (two skilled) to 37% (restless butler).\n- He left in the last 4 steps (67 ms): 95 pieces, in 83 rounds (13.9%). Median swing 71 px, at the speed limit of 960 px a second, and 89 of the 95 share pixels with him or the tray on the way.\n\nSo in an evening of ten rounds a person sees a clear late sideways jump about three times, a piece crossing the butler for 100 ms or more two or three times, and the end-of-tray graze about once in two evenings. Whether the jump feels fair needs the owner's eye.",
+ "shards": "4,717 broken pieces from the 597 main rounds. Two more that broke in the same step were left out, because the record cannot tell their piles apart.\n\nDistance between the last drawn place of the piece and the pile of shards, in world pixels:\n\n| Measure | Median | 75% | 90% | 95% | Largest |\n|---|---|---|---|---|---|\n| Foot of the piece to foot of the pile | 12 | 21 | 25 | 25 | 25 |\n| Middle of the drawn pixels of both | 12.5 | 22.5 | 25.2 | 29.2 | 35.5 |\n\n- By the middle of the drawn pixels, 65% of piles lie more than 10 px beside the landing, 29% more than 20 px, and 3.2% (150) more than 32 px. The named limit of 32 is slightly exceeded, by 3.5 px.\n- The shift is deliberate in the code: shardShift in play-scene.js moves each pile by -25 to +24 px so that piles in one column do not cover each other.\n- A pile is 116 to 130 px wide, so the landing place always lies inside its pile.\n- No pile reaches past the edge of the picture. 24 piles (0.5%) appear partly behind the butler.\n- The pile follows the swing: pieces land up to 60 px from their shelf column and the pile goes with them.\n\nA person sees a small shift in most rounds and never a pile lying somewhere else.",
+ "round_length_and_balance": "LENGTH (N = 597): the clock runs 22.5 to 56 s. More than half of the rounds run the full 56 s. Rounds that the cat wins last a median of 47.3 s. The 3 s opening and about 1.1 s at the end come on top, so a full round takes about 60 s. On the game's own clock at 60 frames a second I measured 59.3 and 59.6 s.\n\nWINS OVERALL: the cat won 288 of 597 (48%); 184 of 399 plain rounds (46%) and 104 of 198 cushion rounds (53%).\n\nONE PERSON AGAINST THE COMPUTER (how often the person's script wins):\n\n| Script of the person | As cat, computer is butler | As butler, computer is cat |\n|---|---|---|\n| Newcomer (same strength as the computer) | 11 of 30 (37%) | 14 of 30 (47%) |\n| Skilled | 24 of 29 (83%) | 27 of 29 (93%) |\n| Chaser | 25 of 27 (93%) | 27 of 27 (100%) |\n| Cat that rocks every piece / butler who holds the middle | 30 of 35 (86%) | 30 of 34 (88%) |\n| Holds only the action key | 2 of 27 (7%) | 2 of 27 (7%) |\n\nThe computer is an even match for a newcomer script in both seats, and every competent script beats it clearly in both seats.\n\nTWO PEOPLE, both seats by keys (the cat wins):\n- skilled against skilled: 19 of 60 (32%)\n- newcomer against newcomer: 23 of 60 (38%)\n- chaser against chaser: 17 of 56 (30%)\n- cat that rocks every piece against a butler who holds the middle: 36 of 72 (50%)\n- a cat that reads him against a butler who walks at random: 54 of 54 (100%)\n\nBetween scripts of equal strength the butler is ahead. Which player sits in which seat made no clear difference.",
+ "anything_else_measured": [
+  "Leftover 1, the cat while she pushes: the cat pushes for a median of 50% of the clock (28% to 75%), in 9 to 37 pushes a round. If her feet are hidden in the pushing pose, a person sees that for about half of every round. I did not look at the pose itself.",
+  "At the start of every round (597 of 597) the box of \"GO!\" overlaps the box of the clock text by 53 x 8.5 px during its last 117 ms, while it fades out. In Japanese it is 150 px wide for 183 ms, in Chinese 75 x 10.5 px for 133 ms. Boxes include padding, so whether the letters themselves touch was not checked.",
+  "No page error stopped any run that reached a round, and no console error stopped any stepped run. I did not listen for console errors in the 17 real-time rounds.",
+  "The sound of one page is heavy in headless Chromium on this machine: each page's audio thread took roughly 13% to 58% of a processor core while several pages ran. I did not measure this on a normal computer with a sound device.",
+  "Further rounds outside the 597: 102 English with the neighbour cat, 85 Japanese with usual plays, 44 Japanese and 42 Chinese with the neighbour cat, 17 on the game's own clock with sound.",
+  "In the 17 real-time rounds: 7 of 140 uncaught pieces crossed the butler, in 5 rounds, for 150 to 250 ms; 0 tray grazes; 2 rounds with a label overlap, both with the neighbour cat; the largest shard distance was again 35.5 px.",
+  "My reading for the decision: in English none of the three counted leftovers is frequent and large enough to send the file back by itself. Two points should be known before the file goes out. Uncaught china crosses the butler in about a third of the rounds, which the list of leftovers does not say. Labels overlap in about one Japanese round in six with usual plays, which matters if this evening's person plays in Japanese."
+ ],
+ "not_measured": [
+  "Human play. All rates come from scripts; how often a real person leaves late or works neighbouring pieces is unknown, so the evening figures are estimates.",
+  "Whether a late swing feels fair, and whether a graze or an overlap is noticed at all. I opened no picture.",
+  "Leftovers 3 and 4 (the mouth as a chin beard, the hair colour on stage and in the top row), and the look of the hidden feet in leftover 1.",
+  "Label widths with the fonts of the owner's computer. They depend on the system font, so the overlap in pixels and even whether two labels touch can change.",
+  "A real sound device, a real screen and a physical keyboard. Everything ran headless with software drawing.",
+  "Real-time play on a slow computer. 9 early real-time rounds ran while the machine was overloaded and the game fell behind the clock; I left them out. My early real-time runs also stopped on waits in my own scripts under that load, and I did not study whether the game itself has a problem when it runs that slowly.",
+  "The tilt of the labels (1.5 degrees): overlaps are between upright boxes around them, so the true shared area is slightly smaller.",
+  "Play by touch, the pause screen and the title screen were outside this task."
+ ]
+}
+=== cold play ===
+{
+ "started_a_round_without_help": true,
+ "seconds_and_keys_to_the_first_round": "One player: 1 click on '1 player' and 1 key (Space). The round screen, with roles, goals and the first key hint, was on the screen at my first reading, 0.3 s after Space was released. 'GO!' came about 3 s after the key (real time, before the machine became busy). Two players: 2 keys (Space, then Enter), then the same opening of about 3 s (3.2 s measured in real time on the second round). My script had seen the page for 2.5 s before its first key, so a person's reading time is not measured. Lone-person detour: the page opens on '2 players'. Space alone changed 'P1' to 'Ready' and the title was still there 5 s later with 'Both press to start'. After the click on '1 player', one more Space started the round.",
+ "what_the_title_told_me": "Text before any input: 'Don't You Dare!', '1 player', '2 players', 'P1' with A, D, Space, 'P2' with the two arrows and Enter, 'Both press to start', L with 'English', M beside a sound icon, no goal and no role. From the words alone: what the game is = unknown, what wins = unknown, which keys are mine = clear, how to start = clear for two people. The title also draws pictures named title-cat and title-cup; I opened no picture, so I cannot say what they tell a person. What wins became clear on the round screen: 'P1 CAT: break 12 to win!' and 'P2 BUTLER: outlast the clock!' (the computer's seat reads 'PC'), with 'Hold Space at the china: push!' and 'Hold Enter under a wobble: save it!'. After the first round my answer is the same: the cat needs 12 breaks before 56 s run out, the butler wins when the clock reaches 0.",
+ "rounds": [
+  {
+   "my_role": "Cat (P1), script that takes the nearest china, sees china and opponent 0.3 s late",
+   "other_seat": "Computer as butler",
+   "result": "The butler wins! Computer takes the round. Broken 10 of 12, Saved 13. P1 0 : 1 PC",
+   "seconds": 57.1,
+   "notes": "Stepped page clock, real key events. Close loss. 'Broken 10' counts points: 9 pieces fell, and one in the last 10 seconds counted twice, as the screen announces ('EVERY BREAK COUNTS x2!')."
+  },
+  {
+   "my_role": "Butler (P1), same script, 0.3 s late",
+   "other_seat": "Computer as cat",
+   "result": "The butler wins! Player 1 takes the round. Broken 2 of 12, Saved 14. P1 1 : 1 PC",
+   "seconds": 57.1,
+   "notes": "Stepped page clock. Roles changed as the result screen had said. Easy win."
+  },
+  {
+   "my_role": "Both seats by script: P1 cat, P2 butler (cat picks the china far from the butler)",
+   "other_seat": "Second scripted person",
+   "result": "The butler wins! Player 2 takes the round. Broken 9 of 12, Saved 6. P1 0 : 1 P2",
+   "seconds": 66.9,
+   "notes": "Real time on a busy machine (about 6 readings per second), so 56 game seconds took 66.9 s and the opening took longer than 3 s. Texts SMASH!, CAUGHT!, and the x2 notice appeared with the events."
+  },
+  {
+   "my_role": "Both seats by script, roles changed: P1 butler, P2 cat",
+   "other_seat": "Second scripted person",
+   "result": "The butler wins! Player 1 takes the round. Broken 7 of 12, Saved 8. P1 1 : 1 P2",
+   "seconds": 62.6,
+   "notes": "Real time, busy machine. The key hints followed the change: Space for the butler on the left, Enter for the cat on the right. 'SAVED!' appeared when a wobble was put back."
+  },
+  {
+   "my_role": "Extra: cat (P1), script that avoids the butler, 0.25 s late",
+   "other_seat": "Computer as butler",
+   "result": "The cat wins! Player 1 takes the round. Broken 12 of 12, Saved 2. P1 1 : 0 PC",
+   "seconds": 47,
+   "notes": "Stepped page clock. The cat seat can beat the computer. The same script as butler in the next round won with Broken 2, Saved 21."
+  },
+  {
+   "my_role": "Extra: slow newcomer, 0.7 s late, cat and then butler",
+   "other_seat": "Computer",
+   "result": "Cat: lost, Broken 4 of 12, Saved 14. Butler: won, Broken 1 of 12, Saved 20",
+   "seconds": 57.1,
+   "notes": "Stepped page clock, two rounds of 57.1 s each."
+  },
+  {
+   "my_role": "Extra: nobody presses a key, first as cat and then as butler",
+   "other_seat": "Computer",
+   "result": "Cat idle: The butler wins!, Broken 0. Butler idle: The cat wins!, Broken 12 of 12, Saved 5. P1 0 : 2 PC",
+   "seconds": 52.7,
+   "notes": "Stepped page clock. 52.7 s is the second round; the first ran to the end of the clock. The idle butler still saved 5: a china that drops onto the standing tray is caught."
+  },
+  {
+   "my_role": "Extra: both seats by script, cat always takes the nearest china, two rounds",
+   "other_seat": "Second scripted person",
+   "result": "The butler wins! twice, Broken 0 of 12, Saved 22 each time",
+   "seconds": 57.1,
+   "notes": "Stepped page clock. This cat went back and forth between two neighbours and the butler caught everything. With a cat that picks far china against a butler that goes to the most urgent one, both rounds ended Broken 10 of 12, Saved 8, butler wins."
+  }
+ ],
+ "from_result_to_next_round": "The result screen shows the winner, who takes the round, broken and saved, the running score, 'Now you swap!' and both next roles with their goals. About 2 s later it adds 'Press Space or Enter for the next round' and 'Back to the title: T'. One key is enough: Space or Enter alone, also with two players. Shortest way: about 2 s of waiting, 1 key, then about 3 s of opening. Keys pressed by both seats during the first 1.8 s of the result skipped nothing. T led to the title. The score runs on without an end: I read six rounds (3 : 3) and no winner of the whole match was named.",
+ "blocks": [],
+ "confusions": [
+  "A lone person meets a waiting screen. The title opens on '2 players'. Steps: open the file, press Space. P1 reads 'Ready', the prompt stays 'Both press to start', and nothing says that '1 player' is the way out. A click on '1 player' works, and so do the keys 1 and 2, but no visible text names those keys. A, D, all four arrows and Tab do not change the choice.",
+  "The words of the title name neither the cat, the butler nor the goal. They appear first in the opening of the round, where they stand for about 3 s and then leave. The pause screen shows them again.",
+  "Escape does nothing in a round: the clock went on from 50.5 to 48.5 s. A newcomer who wants to leave finds the 'II' sign by mouse, or P; the round screen does not write 'P' beside 'II'. From the pause, T leads to the title.",
+  "The mouse starts a round and then plays nothing. Steps: click '1 player', click the start prompt, hold the mouse on a china, on the cat, on the left half and on the right half for 0.9 s each: no effect. No visible text I read says that play needs the keyboard; only the text for a screen reader says 'Keyboard only'.",
+  "Short taps do not push a china over: 12 taps of 60 ms and 8 taps of 80 ms left it 'pushed'. The hint does say 'Hold'.",
+  "'Wobbling? Hold Space: it drops!' can read as if the china needs the key. In my test it fell by itself after about 2.5 s of wobbling; holding makes it fall sooner.",
+  "The cat's goal changes between rounds: 12 in rounds 1 and 2, 10 in round 3, 12 in 4 and 5, 10 in 6. The result screen gives the new number without a reason; the reason appears in the next opening ('Soft Landing', 'A cushion! Nothing breaks on it').",
+  "Within rounds 3 and 4 the two people get different conditions: one cat plays the cushion round for 10, the other the plain round for 12. It evens out only at round 6.",
+  "The computer is called 'Computer' on the title and the result and 'PC' in the round and in the score."
+ ],
+ "looks_or_acts_broken": [
+  "Nothing acted broken in my runs: no page error, no console error, no network request beside the file itself, no frozen round, and every result that I compared with my own count of the events agreed with it.",
+  "No text lay over another text and no text left the canvas on the title, opening, round and result screens in English, and on the title, opening and pause screens in Japanese and Simplified Chinese (measured by boxes at 1280 x 680). This says nothing about how the pictures look or whether a figure covers a text."
+ ],
+ "the_computer_seat": "As butler the computer is a fair opponent for a newcomer: it won with 10 of 12 broken against the simple script and 4 of 12 against the slow one, and lost to the script that avoids it after 47 s. A newcomer can win and can lose. As cat it is weak against anyone who moves: it broke 2, 2 and 1 of 12 against scripts that react after 0.3, 0.25 and 0.7 s, so even a slow butler won clearly. It won only against a butler who pressed nothing (12 of 12 in 52.7 s). One early butler round in real time, with the page at about 3 readings per second, stood at 11 of 12 when my time limit cut it; I count it as no evidence. In solo play both key sets (A, D, Space and arrows, Enter) move the player's figure. Between two scripted people the butler won all six rounds in which both seats played; this comes from my scripts' choices and is a question for real people, no proof of a fault.",
+ "verdict": "a newcomer can play it as it is",
+ "reason": "From the screen alone my script started a round with two inputs, was told its role, goal and key before the clock ran, reached a result that matched the events, changed roles and started the next round with one key. I found no block and no malfunction. The weakest point for this evening is a person alone at the title: it opens on two players and waits at 'Ready' without naming '1 player' as the way on. If one repair is made before the file goes out, I name that one (writer and gameplay engineer): a visible key beside '1 player' and '2 players', or a line for the lone person after the first Space. With two people at the keyboard it does not arise. This is automated demo QA by an agent. It gives no evidence on look, fun or sound, and the owner's complaint of 30 December was largely about look, so that part of the decision needs eyes on the screen.",
+ "not_checked": [
+  "Look, art style, clipping of figures, and what the title picture tells a person: I opened no picture. Captures for the owner lie in the subfolders of /home/user/IndiaGames/.scratch/dyd-accept/cold-play/.",
+  "Sound: I saw only that the icon changes with M and with a click, and that the pause screen shows 'Volume 9 / 10' after the volume key. Nothing was heard.",
+  "Smooth motion and frame rate: the machine was shared and heavily loaded (load average 17 to 58 on 4 cores). Most rounds therefore ran with a page clock stepped by Playwright in steps of 50 ms (100 ms while I read later openings); the two-person rounds in the list were also run in real time at 6 to 8 readings per second.",
+  "My first real-time solo match was slowed by the load and cut by my own time limit in its second round; I left its results out of the judgement of the computer seat.",
+  "Real people: reading time, comprehension, fun, balance between two humans, and comfort of two people on one keyboard.",
+  "A real keyboard with several keys held at once: the script sent all six keys together and the page stayed in order, but a physical keyboard can drop keys.",
+  "A double click on the file in the owner's own browser, other browsers, other window sizes, full screen, phones, tablets, reduced motion, enlarged text and gamepads.",
+  "Touch: one emulated tap chose '1 player' and one started the round; play by touch was not tried.",
+  "Fluency of the Japanese and Chinese text, and the result screen in both languages.",
+  "The cushion round against the computer, and any round after the sixth."
+ ]
+}
