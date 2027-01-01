@@ -1,4 +1,4 @@
-import { addText, setTextRole, showChoice } from './art.js';
+import { addText, fitHeight, fitWidth, setTextRole, showChoice } from './art.js';
 import { EVENTS } from './events.js';
 import { prefersReducedMotion } from './motion.js';
 import { playSound } from './sounds.js';
@@ -8,6 +8,10 @@ import { playSound } from './sounds.js';
 const EFFECT_DEPTH = 9;
 // 事件的文字与画面的左右边缘之间的距离
 const EDGE_MARGIN = 16;
+// 有 wordsSize 的文字，它的底板在字的左右多出来的宽度
+const EVENT_PADDING_X = 8;
+// 玩家身上的标记出现的时候是原来的这么多倍
+const LARGEST_MARK_SCALE = 1.2;
 const STILL_BURST_MILLISECONDS = 350;
 // 粒子是这么多个的时候，代替它们的静止图形是原来的大小；粒子越多，图形越大
 const STILL_BURST_COUNT = 8;
@@ -17,6 +21,8 @@ const STILL_BURST_COUNT = 8;
 //   x, y      发生的位置，world 像素
 //   words     显示片刻的文字，例如 "+3"
 //   wordsX, wordsBottom  words 开始时底板的中央与下边缘，world 像素
+//   wordsSize            可以没有：{ width, height }，底板最宽多少、正好多高，world 像素
+//   wordsTop             可以没有：底板的上边缘最高到哪里，world 像素
 //   figure    跳起来的图形，一个 image
 //   sign      此刻要看的一个 text：摇晃的瓷器下面的惊叹号、标题画面上准备好了的玩家的名字、暂停画面上怎样继续的一行
 //   shelf     架子的板，一个 graphics
@@ -62,17 +68,20 @@ export const EFFECTS = {
   },
 
   // 文字的底板的下边缘从 wordsBottom 开始，向上移动 travel 并逐渐淡出。wordsBottom 由 scene 决定，
-  // 所以文字从头到尾都不碰到任何一张脸。减少动态效果时它保持静止，到时间后消失
-  words(scene, { role, size, milliseconds, travel }, { words, wordsX, wordsBottom }) {
+  // 所以文字从头到尾都不碰到任何一张脸。文字宽过 wordsSize 的时候字号变小，到了 wordsTop 就停下，
+  // 所以它也不碰到旁边的文字。减少动态效果时它保持静止，到时间后消失
+  words(scene, { role, size, milliseconds, travel }, { words, wordsX, wordsBottom, wordsSize, wordsTop = -Infinity }) {
     const text = addText(scene, 0, 0, words, size, role).setOrigin(0.5).setDepth(EFFECT_DEPTH);
+    if (wordsSize !== undefined) fitHeight(fitWidth(text.setPadding(EVENT_PADDING_X, 0), size, wordsSize.width), wordsSize.height);
     const { width, height } = text.getBounds();
+    const rise = Math.min(travel, wordsBottom - height - wordsTop);
     const closestToEdge = EDGE_MARGIN + width / 2;
     text.setPosition(Math.min(Math.max(wordsX, closestToEdge), scene.cameras.main.width - closestToEdge), wordsBottom - height / 2);
     if (prefersReducedMotion()) {
       scene.time.delayedCall(milliseconds, () => text.destroy());
       return;
     }
-    scene.tweens.add({ targets: text, y: text.y - travel, duration: milliseconds });
+    scene.tweens.add({ targets: text, y: text.y - rise, duration: milliseconds });
     scene.tweens.add({ targets: text, alpha: 0, duration: milliseconds, ease: 'Cubic.easeIn', onComplete: () => text.destroy() });
   },
 
@@ -109,7 +118,7 @@ export const EFFECTS = {
     mark.setData('hideTimer', scene.time.delayedCall(milliseconds, () => mark.setVisible(false)));
     if (prefersReducedMotion()) return;
     scene.tweens.killTweensOf(mark);
-    scene.tweens.add({ targets: mark, scale: { from: 1.4, to: 1 }, duration: 120 });
+    scene.tweens.add({ targets: mark, scale: { from: LARGEST_MARK_SCALE, to: 1 }, duration: 120 });
   },
 
   // figure 从 y 跳起再回来；减少动态效果时，它直接换到高处，片刻之后回来

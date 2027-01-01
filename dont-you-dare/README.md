@@ -28,6 +28,7 @@ Hold the action: the cat pushes the china at her paw, the butler steadies the ro
 | `npm run balance` | Prints the tables of `model/TABLES.md` from the rules of the game, played by bots |
 | `npm run build:session` | Writes `dist-session/index.html`, one file that opens without a network |
 | `npm run browser:guest-view` | Checks the session build as a guest meets it: no text on a face, nothing on a fifth of a figure for longer than a second, at most 12 words beside the name, the cat as the largest figure of the title, no note for the team |
+| `npm run browser:moments` | Plays the session build with the rhythm of a person's keys: no mark and no sign on an event sign, a clean end on the clock, a way on for a person alone at the title, and a clear way on from the result |
 | `npm run route -- <file>` | Plays one built file to its end in real time, with real keys and the network off: two rounds for two, and one round in each role against the computer |
 
 ## Where things are

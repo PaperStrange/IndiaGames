@@ -212,16 +212,23 @@ function assertShownByRules(round, picture, tuning, restY, label) {
   assert.equal(picture.time, fillText(english.time, { seconds: Math.ceil(round.secondsLeft) }), `${label}: the clock`);
   assert.deepEqual(picture.figureX, { cat: round.cat.x, butler: round.butler.x }, `${label}: the cat and the butler stand where the rules say`);
   assert.equal(picture.paw.visible, round.cat.slot !== null, `${label}: the paw shows while the cat pushes`);
-  assert.deepEqual([picture.arm.visible, picture.tray.visible], [round.butler.slot !== null, true], `${label}: the butler shows the arm while holding, and always the tray`);
+  const isOver = round.winner !== null;
+  const isHolding = round.butler.slot !== null && !isOver;
+  assert.deepEqual([picture.arm.visible, picture.tray.visible], [isHolding, true], `${label}: the butler shows the arm while holding, and always the tray`);
   if (round.cat.slot !== null) {
     const distance = Math.abs(picture.paw.x - slotX(round.cat.slot, tuning));
     assert.ok(distance >= CHINA_SIDE.nearest && distance <= CHINA_SIDE.farthest, `${label}: the paw touches the side of the pushed china, ${distance} px from its middle`);
   }
-  if (round.butler.slot !== null) assert.equal(picture.arm.x, slotX(round.butler.slot, tuning), `${label}: the arm is under the held china`);
+  if (isHolding) assert.equal(picture.arm.x, slotX(round.butler.slot, tuning), `${label}: the arm is under the held china`);
 
   round.china.forEach(({ state, pushSeconds, secondsLeft, holder }, slot) => {
     const at = `${label}: the china at place ${slot + 1} is ${state}`;
     const { x, y, angle, visible, texture, isBeforeButler } = picture.china[slot];
+    // 胜负已定之后，半空的瓷器与惊叹号怎样离开由 moments-browser.mjs 检查
+    if (isOver && state !== 'standing') {
+      assert.deepEqual([picture.warnings[slot].visible, picture.shadows[slot]], [false, false], `${at} when the round is over, and it has no warning and no shadow`);
+      return;
+    }
     const isLoose = state === 'rocking' || state === 'falling';
     const isAlarming = state === 'rocking' && round.butler.slot !== slot;
     assert.equal(picture.warnings[slot].visible, isAlarming, `${at}${round.butler.slot === slot ? ' and held' : ''}, so its warning ${isAlarming ? 'shows' : 'is hidden'}`);
@@ -1051,7 +1058,7 @@ async function checkReducedMotion(browser, mode) {
     assert.deepEqual({ particleCount, tweenCount, isShaking, shelfY: picture.shelfY }, { particleCount: 0, tweenCount: 0, isShaking: false, shelfY: 0 }, at);
     assert.ok([...picture.warnings, ...round.players.map(({ refusal }) => refusal)].every(({ scale }) => scale === 1), `${at}: every sign keeps its size`);
     round.china.forEach(({ state, putBackSeconds }, slot) => {
-      if (state === 'rocking' && putBackSeconds === 0) rockingAngles.add(picture.china[slot].angle);
+      if (round.winner === null && state === 'rocking' && putBackSeconds === 0) rockingAngles.add(picture.china[slot].angle);
     });
     for (const effect of effects) {
       if (!firstSeen.has(effect.id)) firstSeen.set(effect.id, effect);

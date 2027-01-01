@@ -1,5 +1,5 @@
 import * as Phaser from 'phaser';
-import { addFigure, addGameName, addGround, addHead, addPortrait, addText, CHINA_TEXTURES, fitWidth, ROLE_TEXTS, SIZES } from '../art.js';
+import { addFigure, addGameName, addGround, addHead, addPortrait, addText, CHINA_TEXTURES, fitHeight, fitWidth, ROLE_TEXTS, SIZES } from '../art.js';
 import { addMuteControl, addVolumeKeys, MODE_KEYS, onCodePress, onKeyPress, onTap } from '../controls.js';
 import { happen } from '../feel.js';
 import { t } from '../i18n.js';
@@ -17,7 +17,7 @@ const WAIT_DOT_SPACING = 44;
 
 // 每个玩家的图形站在自己那一侧的地面上，赢的更大
 const PORTRAIT_X = [158, 1122];
-const FEET_Y = 486;
+const FEET_Y = 472;
 const PORTRAIT_HEIGHTS = { won: 300, lost: 180 };
 // 管家的旁边是这一局的瓷器：猫赢了的时候是碎片，管家赢了的时候是完好的茶壶。distance 是它离管家的中央多远
 const CHINA_BESIDE = {
@@ -26,6 +26,12 @@ const CHINA_BESIDE = {
 };
 // 下一局的角色的头，在每个玩家那一行字的左边
 const NEXT_HEAD = { width: 56, height: 50 };
+// 每一行的中央离画面的上边缘多远，world 像素
+const LINES_Y = { name: 43, winner: 146, leader: 245, china: 313, tally: 384, swap: 452, goals: 528, again: 591, leave: 651 };
+// 开始下一局的提示是结算画面上谁赢了以下最大的文字，它变大变小，颜色不变，所以一直看得清
+const AGAIN = { size: 44, height: 60, largestScale: 1.05 };
+// 回到标题画面的一行在下面的花边的上方
+const LEAVE_HEIGHT = 44;
 
 // 结算画面，最上面是游戏的名称。result 由 play scene 传入，形状见 rules.js 的 roundResult，再加上这一局自己收到的数据：
 // { reason, leader, winnerRole, broken, saved, goalBroken, mode, inputs, roundNumber, catIndex }
@@ -35,7 +41,7 @@ export class OverScene extends Phaser.Scene {
   }
 
   create(result) {
-    const { width, height } = TUNING.view;
+    const { width } = TUNING.view;
     const { mode, leader, winnerRole, goalBroken, broken, saved } = result;
     this.result = result;
     this.tally = recordRound(readTally(this.registry, mode), leader);
@@ -44,13 +50,13 @@ export class OverScene extends Phaser.Scene {
     const { goalBroken: nextGoalBroken } = tuningOfRound(nextRoundNumber);
 
     addGround(this, 'over');
-    const addLine = (heightFraction, content, size, role) =>
-      fitWidth(addText(this, width / 2, height * heightFraction, content, size, role).setOrigin(0.5).setAngle(0), size, width - 2 * 320);
-    addGameName(this, width / 2, height * 0.06, 40);
-    addLine(0.203, t(winnerRole === 'cat' ? 'catWins' : 'butlerWins'), 66, ROLE_TEXTS[winnerRole]);
-    addLine(0.34, t('resultLeader', { name: fullNameOf(t, mode, leader) }), 40, ROLE_TEXTS[winnerRole]);
-    addLine(0.435, t('resultChina', { broken, goal: goalBroken, saved }), 32);
-    this.tallyText = addTally(this, width / 2, height * 0.545, mode, this.tally, 46);
+    const addLine = (y, content, size, role) =>
+      fitWidth(addText(this, width / 2, y, content, size, role).setOrigin(0.5).setAngle(0), size, width - 2 * 320);
+    addGameName(this, width / 2, LINES_Y.name, 40);
+    addLine(LINES_Y.winner, t(winnerRole === 'cat' ? 'catWins' : 'butlerWins'), 66, ROLE_TEXTS[winnerRole]);
+    addLine(LINES_Y.leader, t('resultLeader', { name: fullNameOf(t, mode, leader) }), 40, ROLE_TEXTS[winnerRole]);
+    addLine(LINES_Y.china, t('resultChina', { broken, goal: goalBroken, saved }), 32);
+    this.tallyText = addTally(this, width / 2, LINES_Y.tally, mode, this.tally, 40);
     this.portraits = PORTRAIT_X.map((x, index) => {
       const outcome = index === leader ? 'won' : 'lost';
       return addPortrait(this, x, FEET_Y, roleOf(result.catIndex, index), PORTRAIT_HEIGHTS[outcome], outcome);
@@ -60,18 +66,18 @@ export class OverScene extends Phaser.Scene {
     addFigure(this, figure, texture, PORTRAIT_X[butlerIndex] + (butlerIndex === 0 ? distance : -distance), FEET_Y).setScale(scale);
 
     // 下一局每个玩家的角色与怎样才算赢，写在他自己那一侧
-    addText(this, width / 2, height * 0.655, t('swap'), 32).setOrigin(0.5);
+    addText(this, width / 2, LINES_Y.swap, t('swap'), 32).setOrigin(0.5);
     for (const index of [0, 1]) {
       const role = roleOf(nextCatIndex, index);
       const words = `${fullNameOf(t, mode, index)}  ${t(ROLE_GOAL_KEYS[role], { count: nextGoalBroken })}`;
       const textX = width * (0.25 + index * 0.5) + NEXT_HEAD.width / 2;
-      const text = addText(this, textX, height * 0.76, words, 32, ROLE_TEXTS[role]).setOrigin(0.5).setAngle(0);
+      const text = addText(this, textX, LINES_Y.goals, words, 32, ROLE_TEXTS[role]).setOrigin(0.5).setAngle(0);
       fitWidth(text, 32, width / 2 - 12 - NEXT_HEAD.width);
       addHead(this, textX - (text.displayWidth + NEXT_HEAD.width) / 2, text.y, role, NEXT_HEAD.height);
     }
     // 停留时间里，开始下一局的提示还没有出现，它的位置上是一排圆点
-    this.againText = addText(this, width / 2, height * 0.845, t('again'), 34).setOrigin(0.5).setVisible(false);
-    this.leaveText = addText(this, width / 2, height * 0.94, t('leave'), SIZES.smallestText, 'quiet').setOrigin(0.5).setVisible(false);
+    this.againText = fitHeight(addText(this, width / 2, LINES_Y.again, t('again'), AGAIN.size, 'chosen'), AGAIN.height).setOrigin(0.5).setVisible(false);
+    this.leaveText = fitHeight(addText(this, width / 2, LINES_Y.leave, t('leave'), SIZES.smallestText, 'quiet'), LEAVE_HEIGHT).setOrigin(0.5).setVisible(false);
     this.waitDots = Array.from({ length: WAIT_DOT_COUNT }, (unused, index) =>
       this.add.image(width / 2 + (index - (WAIT_DOT_COUNT - 1) / 2) * WAIT_DOT_SPACING, this.againText.y, 'wait-dot'),
     );
@@ -132,9 +138,9 @@ export class OverScene extends Phaser.Scene {
     this.promptAt = this.time.now;
     this.againText.setVisible(true);
     this.leaveText.setVisible(true);
-    // 与标题画面的开始提示相同：玩家要求减少动态效果时，这行文字保持静止
+    // 玩家要求减少动态效果时，这行文字保持静止
     if (!this.reducedMotion) {
-      this.tweens.add({ targets: this.againText, alpha: 0.35, duration: 700, yoyo: true, repeat: -1 });
+      this.tweens.add({ targets: this.againText, scale: AGAIN.largestScale, duration: 700, ease: 'Sine.easeInOut', yoyo: true, repeat: -1 });
     }
     onTap(this, () => this.startNextRound());
     listenForLeave(this, () => this.result.mode);

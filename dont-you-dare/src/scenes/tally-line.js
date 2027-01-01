@@ -8,7 +8,7 @@ import { createTally, writeTally } from '../tally.js';
 // 从打开页面开始两边各赢了几局的一行，结算画面显示它。中心在 (x, y)
 export function addTally(scene, x, y, mode, { wins }, size = 30) {
   const [one, two] = [0, 1].map((index) => shortNameOf(t, mode, index));
-  return addText(scene, x, y, t('tally', { one, two, oneWins: wins[0], twoWins: wins[1] }), size, 'gain').setOrigin(0.5).setAngle(0);
+  return addText(scene, x, y, t('tally', { one, two, oneWins: wins[0], twoWins: wins[1] }), size).setOrigin(0.5).setAngle(0);
 }
 
 // T 键回到标题画面，N 键在新的客人坐下时使用：全部 mode 的计数从 0 开始，再回到标题画面。readMode 返回标题画面要选中的 mode
